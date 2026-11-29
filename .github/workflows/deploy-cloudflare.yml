@@ -1,0 +1,86 @@
+name: Deploy to Cloudflare
+
+# Replaces the Replit server's scheduled publishing and GitHub content sync:
+# - every push to main that touches site/ builds (with all editorial/SEO gates)
+#   and deploys the Worker;
+# - every 15 minutes, deploys only if a future-dated article's time has passed
+#   since the deployed build;
+# - after a deploy, new sitemap URLs are submitted to IndexNow.
+# A failed build never deploys, so the current site keeps serving.
+#
+# Required repository secrets: CLOUDFLARE_API_TOKEN (Workers Scripts:Edit,
+# Workers Routes:Edit on globalainews.in), CLOUDFLARE_ACCOUNT_ID.
+
+on:
+  push:
+    branches: [main]
+    paths: ['site/**', '.github/workflows/deploy-cloudflare.yml']
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: cloudflare-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.repository == 'unpairedelectron/globalainews'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: site
+    env:
+      SITE_URL: https://www.globalainews.in
+      WORKER_URL: ${{ vars.WORKER_URL || 'https://global-ai-news.career-reality-cloudflare.workers.dev' }}
+      WRANGLER_VERSION: 4.169.1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+
+      - name: Is a scheduled article due?
+        id: due
+        if: github.event_name == 'schedule'
+        run: node scripts/cf-deploy.mjs due "$WORKER_URL" >> "$GITHUB_OUTPUT"
+
+      - name: Build (editorial lint, Astro build, SEO checks)
+        id: build
+        if: github.event_name != 'schedule' || steps.due.outputs.due == 'true'
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+
+      - name: Save the live sitemap for IndexNow
+        if: steps.build.outcome == 'success'
+        run: curl -fsS "$SITE_URL/sitemap.xml" -o "$RUNNER_TEMP/prev-sitemap.xml" || true
+
+      - name: Deploy Worker
+        if: steps.build.outcome == 'success'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        # _redirects/_headers are the Cloudflare Pages format; the Worker
+        # applies the same rules itself and wrangler rejects the absolute
+        # apex rule, so they are not uploaded.
+        run: >
+          rm -f dist/_redirects dist/_headers &&
+          npx --yes wrangler@"$WRANGLER_VERSION" deploy
+          --var BUILD_TIME:"$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          --var GIT_SHA:"$GITHUB_SHA"
+
+      - name: Smoke test
+        if: steps.build.outcome == 'success'
+        run: |
+          sleep 5
+          curl -fsS "$WORKER_URL/healthz"
+          curl -fsS "$WORKER_URL/ads.txt" | grep -q 'pub-3766621537317806'
+          curl -fsS "$WORKER_URL/build-info.json"
+
+      - name: IndexNow
+        if: steps.build.outcome == 'success'
+        run: node scripts/cf-deploy.mjs indexnow "$SITE_URL" "$RUNNER_TEMP/prev-sitemap.xml"
