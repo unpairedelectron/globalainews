@@ -1,0 +1,73 @@
+---
+// Retirement calendar. Rendered fully at build time (works without JS, indexable);
+// a small script then recomputes "days left" against the reader's clock so the
+// status stays right between rebuilds, and wires the vendor filter.
+import { RETIREMENTS, SOURCES } from '../data/retirements';
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+const rows = [...RETIREMENTS].sort((a, b) => a.date.localeCompare(b.date));
+const fmt = (s: string) => new Date(`${s}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+const now = Date.now();
+const days = (d: string) => Math.ceil((Date.parse(`${d}T00:00:00Z`) - now) / 864e5);
+---
+<div class="rt" data-rt>
+  {!compact && (
+    <div class="rt-filter" role="group" aria-label="Filter by vendor">
+      {['All', 'OpenAI', 'Anthropic'].map((v, i) => <button type="button" class="chip" data-vendor={v} aria-pressed={i === 0 ? 'true' : 'false'}>{v}</button>)}
+      <label class="rt-past"><input type="checkbox" data-show-past checked /> Show already retired</label>
+    </div>
+  )}
+  <div class="prose"><table>
+    <thead><tr><th>Date</th><th>Status</th><th>Vendor</th><th>What</th><th>Move to</th>{!compact && <th>Source</th>}</tr></thead>
+    <tbody>{rows.filter((r) => !compact || days(r.date) >= -1).map((r) => {
+      const d = days(r.date);
+      return (
+        <tr data-vendor={r.vendor} data-date={r.date} data-kind={r.dateKind}>
+          <td><strong>{r.dateKind === 'not-sooner-than' ? 'Not before ' : ''}{fmt(r.date)}</strong></td>
+          <td><span class="rt-status" data-status>{r.dateKind === 'not-sooner-than' ? 'Active' : d <= 0 ? 'Gone' : `${d} days left`}</span></td>
+          <td>{r.vendor}</td>
+          <td>{r.what.map((w, i) => <>{i > 0 && ', '}<code>{w}</code></>)}<br /><span class="meta">{r.outcome}</span></td>
+          <td>{r.replacement}</td>
+          {!compact && <td><a href={SOURCES[r.source].url} rel="noopener">{SOURCES[r.source].label}</a><br /><span class="meta">Checked {fmt(r.checked)}</span></td>}
+        </tr>
+      );
+    })}</tbody>
+  </table></div>
+</div>
+
+<style is:global>
+  .rt-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0 4px; }
+  .rt-filter .chip { cursor: pointer; font: inherit; }
+  .rt-filter .chip[aria-pressed='true'] { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .rt-past { font-size: 14px; color: var(--muted); margin-left: auto; }
+  .rt code { font-size: 13px; white-space: nowrap; }
+  .rt-status { display: inline-block; font-size: 12.5px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--bg-2); white-space: nowrap; }
+  .rt-status.soon { background: #fdecea; color: #a1281b; }
+  .rt-status.gone { background: var(--bg-2); color: var(--muted); text-decoration: line-through; }
+  .rt-status.ok { background: #e6f4ee; color: var(--teal-ink, #0a7350); }
+  [data-theme='dark'] .rt-status.soon { background: #3a1d1a; color: #f3a69c; }
+  [data-theme='dark'] .rt-status.ok { background: #12302a; color: #7fd6b4; }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-rt]').forEach((root) => {
+    const rows = [...root.querySelectorAll<HTMLTableRowElement>('tbody tr')];
+    const now = Date.now();
+    for (const tr of rows) {
+      const s = tr.querySelector<HTMLElement>('[data-status]')!;
+      const d = Math.ceil((Date.parse(`${tr.dataset.date}T00:00:00Z`) - now) / 864e5);
+      if (tr.dataset.kind === 'not-sooner-than') { s.textContent = 'Active'; s.className = 'rt-status ok'; continue; }
+      tr.dataset.past = d <= 0 ? '1' : '';
+      s.textContent = d <= 0 ? 'Gone' : d === 1 ? '1 day left' : `${d} days left`;
+      s.className = 'rt-status ' + (d <= 0 ? 'gone' : d <= 30 ? 'soon' : '');
+    }
+    let vendor = 'All', past = true;
+    const apply = () => rows.forEach((tr) => { tr.hidden = (vendor !== 'All' && tr.dataset.vendor !== vendor) || (!past && tr.dataset.past === '1'); });
+    root.querySelectorAll<HTMLButtonElement>('button[data-vendor]').forEach((b) => b.addEventListener('click', () => {
+      vendor = b.dataset.vendor!;
+      root.querySelectorAll('button[data-vendor]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      apply();
+    }));
+    root.querySelector<HTMLInputElement>('[data-show-past]')?.addEventListener('change', (e) => { past = (e.target as HTMLInputElement).checked; apply(); });
+  });
+</script>

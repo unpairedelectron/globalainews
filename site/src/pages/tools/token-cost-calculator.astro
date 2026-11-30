@@ -1,0 +1,159 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../site.config';
+import TokenGapChart from '../../components/TokenGapChart.astro';
+import EmbedCode from '../../components/EmbedCode.astro';
+import { TOKEN_GAP } from '../../lib/token-gap';
+import { UDHR_SAMPLES } from '../../data/udhr-samples';
+import { PRICE_PRESETS } from '../../data/prices';
+import { absolute } from '../../lib/articles';
+const top = TOKEN_GAP.at(-1)!, low = TOKEN_GAP.filter((r) => r.code !== 'eng')[0];
+const hindi = TOKEN_GAP.find((r) => r.code === 'hin')!;
+const f = (v: number) => `${v.toFixed(1)}×`;
+const faq = [
+  { q: 'Why does Hindi or Tamil text use more tokens than English?', a: `Tokenizers are built mostly from English-heavy training text, so English words are often a single token while words in Indian scripts are split into several pieces. In our test the same passage needed ${f(hindi.ratio)} as many tokens in Hindi and up to ${f(top.ratio)} in ${top.name}.` },
+  { q: 'Does this calculator work for Claude, Gemini or Mistral?', a: 'It counts tokens with OpenAI’s published o200k_base tokenizer. Other vendors use their own tokenizers, so for them treat the count as an estimate; the cost maths is the same once you enter their price.' },
+  { q: 'Is my text sent anywhere?', a: 'No. Tokens are counted in your browser. Nothing you type leaves your device.' },
+  { q: 'How do I reduce token costs for Indian-language apps?', a: 'Use a model whose tokenizer was built for Indian scripts where one fits, keep system prompts and few-shot examples in English when the task allows it, and cap output length. Measure with your own text, because the gap varies by language and domain.' },
+];
+const jsonLd = [
+  { '@type': 'WebApplication', name: 'AI Token Cost Calculator (with Indian languages)', url: absolute('/tools/token-cost-calculator/'), applicationCategory: 'DeveloperApplication', operatingSystem: 'Any (browser)', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, publisher: { '@id': `${SITE.url}/#organization` } },
+  { '@type': 'FAQPage', mainEntity: faq.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) },
+];
+---
+<Base title="AI Token Cost Calculator for Hindi, Tamil and More" description={`Count tokens and estimate LLM API cost for any text, in your browser. Includes our measurement of the Indian-language token premium: up to ${f(top.ratio)} English for the same passage.`} path="/tools/token-cost-calculator/" jsonLd={jsonLd}>
+  <div class="wrap">
+    <article class="page tracker" style="max-width:1080px">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/tools/">Tools</a></li></ol></nav>
+      <h1>AI token cost calculator</h1>
+      <p class="dek">Paste any text to count its tokens and estimate what it costs to send to an AI model. It works in Hindi, Tamil, Bengali and other Indian languages, where the same sentence can cost {f(low.ratio)} to {f(top.ratio)} as much as English.</p>
+      <p class="meta">Runs entirely in your browser: nothing you type is sent anywhere.</p>
+
+      <section class="calc" data-calc aria-label="Calculator">
+        <label for="calc-text"><strong>Your text</strong></label>
+        <div class="calc-samples" role="group" aria-label="Load a sample">
+          <span class="meta">Try a sample:</span>
+          {UDHR_SAMPLES.map((s) => <button type="button" class="chip" data-sample={s.code}>{s.name}</button>)}
+        </div>
+        <textarea id="calc-text" rows="8" placeholder="Paste a prompt, a document or a chat message…" data-text></textarea>
+        <div class="calc-row">
+          <label>Tokenizer
+            <select data-enc>
+              <option value="o200k">o200k_base (GPT-4o and later OpenAI models)</option>
+              <option value="cl100k">cl100k_base (GPT-4, GPT-3.5)</option>
+            </select>
+          </label>
+        </div>
+        <div class="stats calc-stats" aria-live="polite">
+          <div class="stat"><div class="stat-value" data-out="tokens">0</div><div class="stat-label">tokens</div></div>
+          <div class="stat"><div class="stat-value" data-out="chars">0</div><div class="stat-label">characters</div></div>
+          <div class="stat"><div class="stat-value" data-out="words">0</div><div class="stat-label">words</div></div>
+          <div class="stat"><div class="stat-value" data-out="cpt">–</div><div class="stat-label">characters per token</div></div>
+        </div>
+
+        <h2>Cost</h2>
+        <div class="calc-grid">
+          <label>Price preset
+            <select data-preset>
+              <option value="">Custom</option>
+              {PRICE_PRESETS.map((p) => <option value={p.id} data-in={p.input} data-out={p.output}>{p.label} (checked {p.checked})</option>)}
+            </select>
+          </label>
+          <label>Input price, US$ per 1M tokens <input type="number" min="0" step="0.01" value={PRICE_PRESETS[0].input} data-in /></label>
+          <label>Output price, US$ per 1M tokens <input type="number" min="0" step="0.01" value={PRICE_PRESETS[0].output} data-outp /></label>
+          <label>Reply length, tokens per request <input type="number" min="0" step="50" value="500" data-reply /></label>
+          <label>Requests per month <input type="number" min="0" step="1000" value="10000" data-reqs /></label>
+          <label>₹ per US$ (optional) <input type="number" min="0" step="0.01" placeholder="Today’s rate" data-fx /></label>
+        </div>
+        <div class="stats calc-stats" aria-live="polite">
+          <div class="stat"><div class="stat-value" data-out="per">–</div><div class="stat-label">per request</div></div>
+          <div class="stat"><div class="stat-value" data-out="month">–</div><div class="stat-label">per month</div></div>
+        </div>
+        <p class="meta">Prices change often: check the vendor’s pricing page before you budget. Presets list the date we last checked them ({PRICE_PRESETS.map((p, i) => <>{i > 0 && ', '}<a href={p.source} rel="noopener">{p.label}</a></>)}). Reply tokens depend on the reply language too.</p>
+      </section>
+
+      <h2>The Indian-language token premium</h2>
+      <p>We ran the same passage, Articles 1–3 of the Universal Declaration of Human Rights in its official translations, through OpenAI’s tokenizers. English needed {TOKEN_GAP.find((r) => r.code === 'eng')!.o200k} tokens. Every Indian language needed more, from {f(low.ratio)} ({low.name}) to {f(top.ratio)} ({top.name}). Because API prices are per token, that multiple is roughly what you pay extra for the same content.</p>
+      <TokenGapChart />
+      <EmbedCode embed="/embed/token-gap/" tracker="/tools/token-cost-calculator/" title="The Indian-language token premium" height={500} />
+      <p>The older cl100k_base tokenizer (GPT-4 era) showed a much wider gap, which is why newer tokenizers matter for Indian apps; open “View data” for both. For why this happens, read <a href="/article/what-is-a-token-indian-languages-cost-more/">What is a token in AI, and why do Indian languages cost more?</a></p>
+
+      <h2>FAQ</h2>
+      <div class="prose">{faq.map((x) => <><h3>{x.q}</h3><p>{x.a}</p></>)}</div>
+      <p class="meta">Method: token counts use the open-source tiktoken encodings (o200k_base and cl100k_base) via js-tiktoken. Texts are Articles 1–3 of the UDHR from the copyright-free Unicode translations. Other vendors’ tokenizers will give different counts.</p>
+    </article>
+  </div>
+</Base>
+
+<style>
+  .calc { border: 1px solid var(--line); background: var(--surface); border-radius: var(--radius); padding: 18px 20px; margin: 20px 0 32px; }
+  .calc textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; padding: 12px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--bg); color: var(--ink); resize: vertical; margin-top: 8px; }
+  .calc-samples { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; }
+  .calc-samples .chip { cursor: pointer; font: inherit; font-size: 13.5px; }
+  .calc-row, .calc-grid { display: grid; gap: 12px; margin: 14px 0; }
+  .calc-grid { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .calc label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: var(--muted); }
+  .calc select, .calc input { font: inherit; font-size: 16px; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+  .calc-stats { margin: 8px 0; }
+  .calc h2 { margin-top: 24px; }
+</style>
+
+<script>
+  import { UDHR_SAMPLES } from '../../data/udhr-samples';
+  const root = document.querySelector<HTMLElement>('[data-calc]')!;
+  const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
+  const text = $<HTMLTextAreaElement>('[data-text]');
+  const out = (k: string, v: string) => { $(`[data-out="${k}"]`).textContent = v; };
+  const encoders: Record<string, any> = {};
+  let tokens = 0;
+  async function encoder(name: string) {
+    if (!encoders[name]) {
+      const { Tiktoken } = await import('js-tiktoken/lite');
+      const ranks = name === 'o200k' ? await import('js-tiktoken/ranks/o200k_base') : await import('js-tiktoken/ranks/cl100k_base');
+      encoders[name] = new Tiktoken(ranks.default);
+    }
+    return encoders[name];
+  }
+  const num = (s: string) => { const v = parseFloat($<HTMLInputElement>(s).value); return Number.isFinite(v) && v > 0 ? v : 0; };
+  const money = (usd: number) => {
+    const fx = num('[data-fx]');
+    const d = usd < 0.01 ? usd.toPrecision(2) : usd.toFixed(2);
+    return fx ? `₹${(usd * fx < 1 ? (usd * fx).toPrecision(2) : (usd * fx).toFixed(2))}` : `$${d}`;
+  };
+  function cost() {
+    const per = (tokens * num('[data-in]') + num('[data-reply]') * num('[data-outp]')) / 1e6;
+    out('per', tokens ? money(per) : '–');
+    out('month', tokens ? money(per * num('[data-reqs]')) : '–');
+  }
+  let pending = 0;
+  async function count() {
+    const t = text.value, id = ++pending;
+    const chars = [...t].length;
+    out('chars', chars.toLocaleString('en-IN'));
+    out('words', (t.trim() ? t.trim().split(/\s+/).length : 0).toLocaleString('en-IN'));
+    if (!t) { tokens = 0; out('tokens', '0'); out('cpt', '–'); cost(); return; }
+    out('tokens', '…');
+    const enc = await encoder($<HTMLSelectElement>('[data-enc]').value);
+    if (id !== pending) return;
+    tokens = enc.encode(t).length;
+    out('tokens', tokens.toLocaleString('en-IN'));
+    out('cpt', tokens ? (chars / tokens).toFixed(1) : '–');
+    cost();
+  }
+  let timer: number | undefined;
+  text.addEventListener('input', () => { clearTimeout(timer); timer = window.setTimeout(count, 150); });
+  $('[data-enc]').addEventListener('change', count);
+  root.querySelectorAll<HTMLButtonElement>('[data-sample]').forEach((b) => b.addEventListener('click', () => {
+    text.value = UDHR_SAMPLES.find((s) => s.code === b.dataset.sample)!.text; count();
+  }));
+  $<HTMLSelectElement>('[data-preset]').addEventListener('change', (e) => {
+    const o = (e.target as HTMLSelectElement).selectedOptions[0];
+    if (o.dataset.in) { $<HTMLInputElement>('[data-in]').value = o.dataset.in; $<HTMLInputElement>('[data-outp]').value = o.dataset.out!; }
+    cost();
+  });
+  root.querySelectorAll('[data-in],[data-outp],[data-reply],[data-reqs],[data-fx]').forEach((el) => el.addEventListener('input', () => {
+    if (el.matches('[data-in],[data-outp]')) $<HTMLSelectElement>('[data-preset]').value = '';
+    cost();
+  }));
+  $<HTMLSelectElement>('[data-preset]').value = 'mistral-small-4';
+</script>

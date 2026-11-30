@@ -19,6 +19,10 @@ export async function GET() {
     for (const a of items) lines.push(`- [${a.data.title}](${absolute(articlePath(a))}): ${a.data.description}`);
     lines.push('');
   }
+  lines.push('## Tools and trackers', '',
+    `- [AI model retirement tracker](${absolute('/trackers/model-retirements/')}): OpenAI and Anthropic model and API shutdown dates with replacements`,
+    `- [AI token cost calculator](${absolute('/tools/token-cost-calculator/')}): token counts and API cost, with measured token premiums for 10 Indian languages`,
+    `- [Big Tech AI capex tracker](${absolute('/trackers/ai-capex/')})`, `- [India AI tracker](${absolute('/trackers/india-ai/')})`, '');
   lines.push('## About', '', `- [AI glossary](${absolute('/glossary/')})`, `- [About us](${absolute('/about-us/')})`, `- [Editorial policy](${absolute('/editorial-policy/')})`, `- [Contact](${absolute('/contact-us/')})`, '');
   return new Response(lines.join('\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 }
