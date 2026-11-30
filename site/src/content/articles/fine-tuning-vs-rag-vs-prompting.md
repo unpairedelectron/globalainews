@@ -1,16 +1,17 @@
 ---
 title: "Fine-Tuning vs RAG vs Prompting: How to Choose, and Why OpenAI Is Closing Its Fine-Tuning Door"
 seoTitle: "Fine-Tuning vs RAG vs Prompting: How to Choose"
-description: "Three ways to make a model fit your task, and they are not interchangeable. What each one actually changes, and why OpenAI's self-serve fine-tuning ends on 6 January 2027."
+description: "Three ways to make a model fit your task, and they are not interchangeable. What each one actually changes, and why OpenAI's self-serve fine-tuning now ends on 15 December 2026."
 category: "models"
 image: "/images/articles/fine-tuning-vs-rag-vs-prompting/hero.jpg"
 imageAlt: "Fine-Tuning vs RAG vs Prompting: How to Choose, and Why OpenAI Is Closing Its Fine-Tuning Door"
 tags: ["Fine-tuning", "RAG", "Prompt engineering"]
 date: "2026-12-01T07:30:00Z"
+updated: "2026-11-30"
 takeaways:
   - "Prompting changes the instructions. RAG changes what the model can look up. Fine-tuning changes the model's weights. They solve different problems and are often combined."
   - "RAG is the answer when the issue is missing or changing knowledge. Fine-tuning is the answer when the issue is consistent behaviour, format or tone."
-  - "OpenAI is winding down its fine-tuning platform: it is already closed to new users, and eligible existing customers can create training jobs only until 6 January 2027."
+  - "OpenAI is winding down its fine-tuning platform: it is already closed to new users, and eligible existing customers can create training jobs only until 15 December 2026 — a cutoff OpenAI moved forward from 6 January 2027."
   - "The base models that supported OpenAI's supervised fine-tuning are themselves being retired, with gpt-4.1 and gpt-4.1-mini and their fine-tuned versions shutting down on 14 January 2027."
   - "That leaves open-weight models with LoRA or PEFT as the main route to a genuinely custom model, which you can run on hardware you control."
 ---
@@ -20,7 +21,7 @@ takeaways:
 
 Most teams reach for the wrong one. The useful rule: if the model does not *know* something, that is a retrieval problem. If the model knows but will not behave — wrong format, wrong tone, inconsistent structure — that is a fine-tuning problem, and often a prompting problem first.
 
-There is also a deadline that changes the practical answer. **OpenAI is winding down its fine-tuning platform.** Its documentation states the platform "is no longer accessible to new users", and that "eligible existing customers can create training jobs until January 6, 2027, unless the base model shuts down earlier". [2] For most teams starting today, hosted fine-tuning at OpenAI is simply not on the table.
+There is also a deadline that changes the practical answer. **OpenAI is winding down its fine-tuning platform.** Its documentation states the platform "is no longer accessible to new users", and that "Eligible existing customers can create training jobs until December 15, 2026, unless the base model shuts down earlier". [2] That date was 6 January 2027 when this guide first ran; OpenAI brought it forward (see the update note). [3] For most teams starting today, hosted fine-tuning at OpenAI is simply not on the table.
 
 ## Key facts at a glance
 
@@ -30,7 +31,7 @@ There is also a deadline that changes the practical answer. **OpenAI is winding 
 | RAG | Combines a pre-trained model's "parametric" memory with an external "non-parametric" index retrieved at query time [4] |
 | Fine-tuning | Trains the weights on your own input/output examples [1][2] |
 | OpenAI fine-tuning, new users | Closed [2] |
-| OpenAI fine-tuning, existing customers | New training jobs until **6 January 2027** [2][3] |
+| OpenAI fine-tuning, existing customers | New training jobs until **15 December 2026** [2][3] |
 | Fine-tuned model inference | Continues until the base model shuts down [2][3] |
 | SFT base models retiring | `gpt-4.1-nano-2025-04-14` shut down 23 October 2026; `gpt-4.1` and `gpt-4.1-mini` and their fine-tuned versions shut down 14 January 2027 [2] |
 | Open-weight route | LoRA / PEFT: fine-tune a small number of added parameters [5][6] |
@@ -82,7 +83,7 @@ OpenAI says it notified developers on 7 May 2026 of changes to the availability 
 |---|---|
 | 7 May 2026 | Creating fine-tuning jobs "is not available to organizations that have not previously run fine-tuning" |
 | 2 July 2026 | Creating jobs "no longer available to organizations that have not run inference on a fine-tuned model in the past 60 days" |
-| 6 January 2027 | "Active existing customers will no longer be able to create new fine-tuning jobs on this date" |
+| **15 December 2026** | "Starting on this date, no organization can create new self-serve fine-tuning jobs" — brought forward from 6 January 2027 |
 
 Inference is treated separately: "Inference on fine-tuned models will continue to be available until the base models are deprecated." [3]
 
@@ -147,7 +148,7 @@ Usually no. That is a retrieval problem. The 2020 RAG paper's motivation was exa
 
 ### Can I still fine-tune an OpenAI model?
 
-Only if you are an eligible existing customer, and only until 6 January 2027. OpenAI's documentation says the platform "is no longer accessible to new users". [2][3]
+Only if you are an eligible existing customer, and only until 15 December 2026 — OpenAI moved that cutoff forward from 6 January 2027. Its documentation says the platform "is no longer accessible to new users". [2][3]
 
 ### What replaces hosted fine-tuning?
 
@@ -167,10 +168,18 @@ A method that freezes a pre-trained model's weights and trains small added matri
 
 1. OpenAI, *Model optimization* (API documentation), accessed 22 November 2026. https://platform.openai.com/docs/guides/model-optimization
 2. OpenAI, *Supervised fine-tuning* (API documentation), accessed 22 November 2026. https://developers.openai.com/api/docs/guides/supervised-fine-tuning
-3. OpenAI, *Deprecations* — including "Update to OpenAI's self-serve fine-tuning", accessed 22 November 2026. https://developers.openai.com/api/docs/deprecations
+3. OpenAI, *Deprecations* — including "Update to OpenAI's self-serve fine-tuning", accessed 30 November 2026. https://developers.openai.com/api/docs/deprecations
 4. Lewis, Perez, Piktus, Petroni, Karpukhin et al., *Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks*, arXiv:2005.11401, May 2020 (revised April 2021; NeurIPS 2020). https://arxiv.org/abs/2005.11401
 5. Hu, Shen, Wallis, Allen-Zhu, Li, Wang, Wang and Chen, *LoRA: Low-Rank Adaptation of Large Language Models*, arXiv:2106.09685, June 2021 (revised October 2021). https://arxiv.org/abs/2106.09685
 6. Hugging Face, *PEFT* (library documentation), accessed 22 November 2026. https://huggingface.co/docs/peft/en/index
+
+## Update: 30 November 2026
+
+**OpenAI has moved its self-serve fine-tuning cutoff forward, from 6 January 2027 to 15 December 2026.** Its deprecations page states: "We previously announced January 6, 2027, as the cutoff for creating new self-serve fine-tuning jobs. We're moving that cutoff up to December 15, 2026." [3] The fine-tuning guide now matches it. [2]
+
+This guide originally carried the January date, correct when written; every figure above now uses the new one. The window for creating a hosted fine-tuning job at OpenAI is three weeks shorter than announced, which strengthens rather than changes the conclusion here.
+
+Inference is unaffected: OpenAI still says "You can continue to run inference on each existing fine-tuned model until OpenAI retires its underlying base model." [3]
 
 ## Methodology note
 
