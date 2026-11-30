@@ -91,7 +91,38 @@ async function notFound(env, request, status) {
   return finish(body, '/404.html', status);
 }
 
+// Cron Trigger (wrangler.jsonc "triggers"): GitHub's own schedule fires too
+// rarely for scheduled publishing, so every 15 minutes the Worker asks GitHub
+// to run the deploy workflow in "only if due" mode. The workflow decides
+// whether an article is due; usually it exits without deploying.
+const DISPATCH_URL =
+  'https://api.github.com/repos/unpairedelectron/globalainews/actions/workflows/deploy-cloudflare.yml/dispatches';
+
+async function dispatchDeploy(env) {
+  if (!env.GITHUB_DISPATCH_TOKEN) {
+    console.log('[cron] GITHUB_DISPATCH_TOKEN not set; skipping');
+    return;
+  }
+  const res = await fetch(DISPATCH_URL, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${env.GITHUB_DISPATCH_TOKEN}`,
+      Accept: 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28',
+      'User-Agent': 'global-ai-news-worker-cron',
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ ref: 'main', inputs: { only_if_due: 'true' } }),
+  });
+  if (res.status === 204) console.log('[cron] deploy workflow dispatched (only if due)');
+  else console.error(`[cron] dispatch failed: HTTP ${res.status} ${(await res.text()).slice(0, 200)}`);
+}
+
 export default {
+  async scheduled(_event, env, ctx) {
+    ctx.waitUntil(dispatchDeploy(env));
+  },
+
   async fetch(request, env) {
     if (request.method !== 'GET' && request.method !== 'HEAD') {
       return new Response(null, { status: 405, headers: { Allow: 'GET, HEAD' } });

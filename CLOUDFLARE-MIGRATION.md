@@ -38,7 +38,7 @@ workers.dev preview: https://global-ai-news.career-reality-cloudflare.workers.de
    Without this, the Cloudflare site stays frozen at the last manual deploy.
    `samy123-cmd` has read-only access to that repo, so the owner has to push or
    merge, or add `samy123-cmd` as a collaborator.
-2. GitHub cron can lag 5–20 minutes, so scheduled articles may go live slightly
+2. GitHub cron proved unreliable (1 run in ~11 h on day one). Fixed 2026-11-30: the Worker's Cron Trigger (every 15 min) dispatches the workflow with only_if_due=true; needs the Worker secret GITHUB_DISPATCH_TOKEN. GitHub's schedule stays as an hourly backup. Previously: scheduled articles may go live slightly
    later than on Replit (≤5 min).
 3. Pushes to `main` that change site code also deploy automatically (Replit
    only auto-synced content; code needed a Republish). The build gates

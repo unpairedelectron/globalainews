@@ -3,8 +3,10 @@ name: Deploy to Cloudflare
 # Replaces the Replit server's scheduled publishing and GitHub content sync:
 # - every push to main that touches site/ builds (with all editorial/SEO gates)
 #   and deploys the Worker;
-# - every 15 minutes, deploys only if a future-dated article's time has passed
-#   since the deployed build;
+# - every 15 minutes the Worker's Cron Trigger dispatches this workflow with
+#   only_if_due=true (GitHub's own schedule below is an hourly backup; it
+#   fires unreliably). Those runs deploy only if a future-dated article's time
+#   has passed since the deployed build;
 # - after a deploy, new sitemap URLs are submitted to IndexNow.
 # A failed build never deploys, so the current site keeps serving.
 #
@@ -16,8 +18,13 @@ on:
     branches: [main]
     paths: ['site/**', '.github/workflows/deploy-cloudflare.yml']
   schedule:
-    - cron: '*/15 * * * *'
+    - cron: '7 * * * *'
   workflow_dispatch:
+    inputs:
+      only_if_due:
+        description: Deploy only if a scheduled article is due
+        type: boolean
+        default: false
 
 concurrency:
   group: cloudflare-deploy
@@ -45,12 +52,12 @@ jobs:
 
       - name: Is a scheduled article due?
         id: due
-        if: github.event_name == 'schedule'
+        if: github.event_name == 'schedule' || inputs.only_if_due
         run: node scripts/cf-deploy.mjs due "$WORKER_URL" >> "$GITHUB_OUTPUT"
 
       - name: Build (editorial lint, Astro build, SEO checks)
         id: build
-        if: github.event_name != 'schedule' || steps.due.outputs.due == 'true'
+        if: steps.due.outcome == 'skipped' || steps.due.outputs.due == 'true'
         run: |
           npm ci --no-audit --no-fund
           npm run build

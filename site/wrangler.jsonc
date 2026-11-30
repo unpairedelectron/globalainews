@@ -15,6 +15,10 @@
     "not_found_handling": "none"
   },
   "observability": { "enabled": true },
+  // Every 15 min: ask GitHub to run the deploy workflow if an article is due.
+  // Needs the secret GITHUB_DISPATCH_TOKEN (fine-grained PAT for
+  // unpairedelectron/globalainews with Actions: Read and write).
+  "triggers": { "crons": ["*/15 * * * *"] },
   // Zone routes (not custom domains) so the DNS records keep their values and
   // the switch from Replit has no downtime.
   "routes": [
