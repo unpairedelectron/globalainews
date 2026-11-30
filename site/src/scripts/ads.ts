@@ -19,7 +19,7 @@ function placeMidArticle() {
 }
 
 function lazyRequest() {
-  const slots = Array.from(document.querySelectorAll<HTMLElement>('aside.ad[data-ad-place]'));
+  const slots = Array.from(document.querySelectorAll<HTMLElement>('.ad[data-ad-place]'));
   if (!slots.length) return;
   const request = (el: HTMLElement) => {
     if (el.dataset.requested || el.offsetWidth === 0) return; // hidden (e.g. rail on mobile)

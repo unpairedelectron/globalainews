@@ -1,0 +1,47 @@
+---
+// Horizontal bars: tokens needed for the same passage, relative to English.
+// Single hue; English is the reference line; direct labels; table view.
+import { TOKEN_GAP } from '../lib/token-gap';
+interface Props { compact?: boolean; level?: 2 | 3 }
+const { compact = false, level = 3 } = Astro.props;
+const Title = `h${level}`;
+const rows = TOKEN_GAP;
+const max = Math.ceil(Math.max(...rows.map((r) => r.ratio)) * 2) / 2 + 0.5;
+const W = 640, L = 96, Rt = 580, rowH = compact ? 30 : 34, top = 8;
+const H = top + rows.length * rowH + 28;
+const x = (v: number) => L + (v / max) * (Rt - L);
+const ticks = Array.from({ length: Math.floor(max) + 1 }, (_, i) => i);
+const f = (v: number) => `${v.toFixed(1)}×`;
+---
+<figure class="viz" aria-labelledby={compact ? undefined : 'gap-title'}>
+  <Title id={compact ? undefined : 'gap-title'}>The same text costs more tokens in Indian languages</Title>
+  <p class="viz-sub">Tokens needed for Articles 1–3 of the Universal Declaration of Human Rights, relative to English (= 1.0×). Counted with OpenAI’s o200k_base tokenizer.</p>
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Token multiple versus English: ${rows.map((r) => `${r.name} ${f(r.ratio)}`).join('; ')}`}>
+    {ticks.map((t) => (
+      <g>
+        <line class="v-grid" x1={x(t)} x2={x(t)} y1={top - 4} y2={H - 24} />
+        <text x={x(t)} y={H - 8} text-anchor="middle">{t}×</text>
+      </g>
+    ))}
+    {rows.map((r, i) => {
+      const cy = top + i * rowH + rowH / 2;
+      return (
+        <g class="v-row" tabindex="0" data-tip={`${r.name}|${f(r.ratio)} the tokens of English|${r.o200k} tokens for ${r.chars} characters (o200k_base); ${f(r.ratioOld)} with the older cl100k_base`}>
+          <rect class="v-hl" x="0" y={cy - rowH / 2 + 2} width={W} height={rowH - 4} rx="8" />
+          <text class="v-label" x={L - 12} y={cy + 4} text-anchor="end">{r.name}</text>
+          <rect class="v-range grow" x={L} y={cy - 8} width={x(r.ratio) - L} height="16" rx="4" opacity={r.code === 'eng' ? 0.45 : 1} />
+          <text x={x(r.ratio) + 8} y={cy + 4}>{f(r.ratio)}</text>
+        </g>
+      );
+    })}
+  </svg>
+  {!compact && (
+    <details>
+      <summary>View data</summary>
+      <table>
+        <thead><tr><th>Language</th><th>Characters</th><th>Tokens (o200k_base)</th><th>× English</th><th>Tokens (cl100k_base)</th><th>× English</th></tr></thead>
+        <tbody>{rows.map((r) => <tr><td>{r.name}</td><td>{r.chars}</td><td>{r.o200k}</td><td>{f(r.ratio)}</td><td>{r.cl100k}</td><td>{f(r.ratioOld)}</td></tr>)}</tbody>
+      </table>
+    </details>
+  )}
+</figure>

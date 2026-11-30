@@ -14,12 +14,12 @@ const active = /^\d+$/.test(unit);
 const inArticle = place === 'mid' || place === 'mid2';
 ---
 {active && (
-  <aside class={`ad ad-${place}`} aria-label="Advertisement" data-ad-place={place}>
+  <div class={`ad ad-${place}`} data-ad-place={place}>
     <p class="ad-label">Advertisement</p>
     {inArticle
       ? <ins class="adsbygoogle" style="display:block; text-align:center;" data-ad-client={ADS.client} data-ad-slot={unit} data-ad-layout="in-article" data-ad-format="fluid"></ins>
       : place === 'rail'
         ? <ins class="adsbygoogle" style="display:inline-block;width:300px;height:600px" data-ad-client={ADS.client} data-ad-slot={unit}></ins>
         : <ins class="adsbygoogle" style="display:block" data-ad-client={ADS.client} data-ad-slot={unit} data-ad-format="auto" data-full-width-responsive="true"></ins>}
-  </aside>
+  </div>
 )}

@@ -65,6 +65,10 @@ For a significant development in the last 24 hours that doesn't need a full expl
 ## Step 3c: Trackers
 `site/src/data/trackers.ts` powers `/trackers/india-ai/` and `/trackers/ai-capex/`. When an article or brief verifies a new official figure that belongs in a tracker (a rule notified, a tender result, new capex guidance, a model release), add or update that row with its primary source URL and today's date as `checked`. Never add a row from secondary reporting alone. This is a code file, so batch tracker updates and ship them with the weekly code changes (Step 6.6).
 
+**Model retirement tracker** (`site/src/data/retirements.ts` → `/trackers/model-retirements/`): on Mondays, re-read the OpenAI and Anthropic deprecation pages listed in its `SOURCES`. Add newly announced shutdowns, update changed dates or replacements, and bump `checked` on every row you confirmed. Leave rows whose date has passed (the page marks them "Gone"), and remove them once they are more than 90 days old. Keep each vendor's own words ("shutdown" vs "retired"). This page is a traffic asset, and a stale date on it costs reader trust, so treat a mismatch as a correction.
+
+**Token cost calculator presets** (`site/src/data/prices.ts` → `/tools/token-cost-calculator/`): add a preset only when you have read the price on the vendor's own pricing page, with that URL as `source` and today's date as `checked`. Re-check existing presets monthly, and remove any you cannot re-confirm. Never add prices from memory or from aggregator sites.
+
  (separate pass; be adversarial)
 1. Re-read the article as a sceptical fact-checker. For **every** sentence containing a number, date, name, product claim or quote, confirm it against the fetched source text. Fix or delete anything that doesn't match exactly.
 2. Check that each Sources URL was actually fetched and supports what it's cited for.

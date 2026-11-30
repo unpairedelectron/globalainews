@@ -1,0 +1,50 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../site.config';
+import RetirementTable from '../../components/RetirementTable.astro';
+import EmbedCode from '../../components/EmbedCode.astro';
+import { RETIREMENTS, SOURCES, NOTICE_POLICY } from '../../data/retirements';
+import { getArticles, articlePath, absolute } from '../../lib/articles';
+const explainer = (await getArticles()).find((a) => a.id === 'ai-model-deprecations-december-2026');
+const lastChecked = RETIREMENTS.map((r) => r.checked).sort().at(-1)!;
+const fmt = (s: string) => new Date(`${s}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+const faq = [
+  { q: 'Does “deprecated” mean a model has stopped working?', a: 'No. At both OpenAI and Anthropic a deprecated model still works until its shutdown or retirement date. It is a notice to migrate, not an outage.' },
+  { q: 'Does pinning the undated model alias protect me?', a: 'No. Anthropic states that retiring claude-sonnet-4-5-20250929 also retires the undated claude-sonnet-4-5 ID. An alias hides which version you are on; it does not extend its life.' },
+  { q: 'Do fine-tuned models outlive their base model?', a: 'No. OpenAI says fine-tuned versions follow the same shutdown schedule as their underlying base models.' },
+  { q: 'How can I check shutdown dates automatically?', a: 'For OpenAI, call GET /v1/models and read each model’s optional shutdown_date field. Anthropic has no equivalent field; it notifies affected customers by email and in its documentation.' },
+];
+const jsonLd = [
+  { '@type': 'Dataset', name: 'AI Model Retirement Tracker', description: 'Dated shutdown and retirement calendar for OpenAI and Anthropic models and API features, with the vendor-recommended replacement for each.', url: absolute('/trackers/model-retirements/'), creator: { '@id': `${SITE.url}/#organization` }, dateModified: lastChecked, isAccessibleForFree: true, citation: Object.values(SOURCES).map((s) => s.url) },
+  { '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+---
+<Base title="AI Model Retirement Tracker: OpenAI and Claude Shutdown Dates" description="Every announced OpenAI and Anthropic model shutdown and retirement date in one calendar, with days left, the recommended replacement and a link to the vendor's own page." path="/trackers/model-retirements/" jsonLd={jsonLd}>
+  <div class="wrap">
+    <article class="page tracker" style="max-width:1080px">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/trackers/">Trackers</a></li></ol></nav>
+      <h1>AI model retirement tracker</h1>
+      <p class="dek">When each OpenAI and Anthropic model or API feature stops working, how many days are left, and what the vendor says to move to. Read straight from the vendors’ deprecation pages.</p>
+      <p class="meta">Last checked: {fmt(lastChecked)} · Maintained by the {SITE.desk} · <a href="/contact-us/">Report a change</a></p>
+      <h2>The calendar</h2>
+      <RetirementTable />
+      <EmbedCode embed="/embed/model-retirements/" tracker="/trackers/model-retirements/" title="AI model retirement tracker" height={520} label="table" />
+      <h2>How much notice you get</h2>
+      <div class="prose"><ul>{NOTICE_POLICY.map((p) => <li><strong>{p.vendor}:</strong> {p.rule} <a href={SOURCES[p.source].url} rel="noopener">Source</a></li>)}</ul></div>
+      <h2>Same lifecycle, two vocabularies</h2>
+      <div class="prose"><table>
+        <thead><tr><th>Stage</th><th>OpenAI</th><th>Anthropic</th></tr></thead>
+        <tbody>
+          <tr><td>Fully supported</td><td>Active</td><td>Active</td></tr>
+          <tr><td>Works, but no more updates</td><td><em>no equivalent</em></td><td>Legacy</td></tr>
+          <tr><td>Dated for removal, still works</td><td>Deprecated</td><td>Deprecated</td></tr>
+          <tr><td>Requests fail</td><td>Shutdown</td><td>Retired</td></tr>
+        </tbody>
+      </table></div>
+      <p>{explainer && <>For what changed on 30 November and how to plan a migration, read <a href={articlePath(explainer)}>{explainer.data.title}</a>. </>}Choosing a replacement? See <a href="/article/how-to-read-an-ai-model-card/">how to read a model card</a> and <a href="/reports/hosted-vs-open-weight-models/">hosted vs open-weight models</a>.</p>
+      <h2>FAQ</h2>
+      <div class="prose">{faq.map((f) => <><h3>{f.q}</h3><p>{f.a}</p></>)}</div>
+      <p class="meta">Dates apply to each vendor’s own platform. Claude on third-party clouds and models resold by cloud platforms can follow different dates; check your platform’s page.</p>
+    </article>
+  </div>
+</Base>
