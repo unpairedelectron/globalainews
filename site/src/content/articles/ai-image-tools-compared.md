@@ -7,6 +7,7 @@ image: "/images/articles/ai-image-tools-compared/hero.jpg"
 imageAlt: "AI Image Generators Compared: What Each Tool Documents in 2026"
 tags: ["Comparison","Buyer’s guide"]
 date: "2026-10-14"
+updated: "2026-12-02"
 takeaways: ["Compare specific editing workflows and reference controls, not broad claims of image quality.","No shared independent test in these sources establishes a product winner.","Check rights, source-image permission, export behavior and provenance separately.","Run repeatable briefs and measure correction effort as well as the final image."]
 type: "guide"
 ---
@@ -14,14 +15,28 @@ The table compares capabilities described in first-party documentation, not imag
 
 > Criteria: documented image-generation and editing controls, reference-image workflows, and stated access limits. Source dates identify a release/update date when the vendor provides one; otherwise they show when we checked the documentation.
 
+## Update: 2 December 2026
+
+Re-checked all four vendor pages. Three resolved and two had changed; one could not be re-verified.
+
+**The API models underneath these tools moved this week, which a feature table alone would hide.** On 1 December 2026 OpenAI shut down `gpt-image-1-mini`, `gpt-image-1.5` and `chatgpt-image-latest`, directing users to `gpt-image-2.6-sunburst` or `gpt-image-2.6-flare`. Google's `gemini-2.5-flash-image` is deprecated with a shutdown date of 15 March 2027, with Gemini 3.1 Flash Lite Image named as the migration target. Neither changes what the consumer apps in this table do today, but both matter if you call these models directly — or through Adobe Firefly, which routes to GPT Image and Gemini as partner models. Our [model retirement tracker](/trackers/model-retirements/) carries the dated OpenAI and Anthropic shutdowns.
+
+**Adobe has added Runway to Firefly's image partner models.** Its help index now lists image generation using FLUX, Gemini, GPT Image, Imagen, Ideogram and Runway, where this guide previously named the first five. Newer editing entries include "Edit images with Precision Flow (beta)" and vector generation using partner models.
+
+**Google now documents two image models rather than one**, and spells out access conditions this guide had only summarised: 18 or over to generate *and* edit images, 13 or over to generate, and availability limited to each app's supported languages and countries. Nano Banana Pro requires a Google AI plan.
+
+**OpenAI's page is unchanged in substance** and still dated 8 September 2026. It does give a current scale figure: "more than 3 billion images" a week "across ChatGPT Images and the GPT‑Image models in the API".
+
+**Midjourney could not be re-verified.** Its documentation returned HTTP 403 to our request. That is a block on automated access, not evidence the page is gone or the version has changed, so we have left the October figures in place and labelled them rather than guessing. Check that page yourself before relying on the version row.
+
 ## At a glance
 
 | Product | What the vendor documents | Limitation | Source |
 |---|---|---|---|
-| **ChatGPT Images 2.5** | OpenAI documents image generation, iterative edits, reference-photo subject preservation, sketch input and prompt sharing. The product announcement is dated September 8, 2026. | OpenAI reports the capabilities; the announcement is not an independent image-quality comparison. Availability may change. | [OpenAI: ChatGPT Images 2.5](https://openai.com/index/introducing-chatgpt-images-2-5/) (Published 2026-09-08) |
-| **Adobe Firefly** | Adobe documents image generation and editing, reference images and multiple partner models, including FLUX, Gemini, GPT Image, Imagen and Ideogram. | Model access, credits and features depend on the current Firefly plan and release; inclusion is not an endorsement. | [Adobe Firefly: What’s new](https://helpx.adobe.com/firefly/web/whats-new/new-features/whats-new.html) (Accessed 2026-10-14) |
-| **Midjourney** | Midjourney documents version selection and personalization profiles. Its version guide identifies V8.2 as the current default and describes its Edit Model. | This is a vendor feature description, not a controlled comparison of prompt adherence, fidelity or rights clearance. | [Midjourney version guide](https://docs.midjourney.com/hc/en-us/articles/32199405667853-Version) (V8.2 released 2026-07-24; accessed 2026-10-14) |
-| **Gemini Apps** | Google documents Nano Banana 2 image generation and editing, including local edits, character consistency and combining images. | Google notes that supported languages and countries, sign-in, age and school-account restrictions affect access; paid subscribers can also use Nano Banana Pro. | [Google: Generate and edit images](https://support.google.com/gemini/answer/14286560?hl=en) (Accessed 2026-10-14) |
+| **ChatGPT Images 2.5** | OpenAI documents image generation, iterative edits, reference-photo subject preservation, sketch input and prompt sharing, plus an "Images 2.5 in the API" section. It puts current scale at "more than 3 billion images" a week "across ChatGPT Images and the GPT‑Image models in the API". | OpenAI reports both the capabilities and the usage figure; the announcement is not an independent image-quality comparison. Availability may change, and the API model IDs beneath it have changed — see the update note. | [OpenAI: ChatGPT Images 2.5](https://openai.com/index/introducing-chatgpt-images-2-5/) (Published 2026-09-08; re-checked 2026-12-02) |
+| **Adobe Firefly** | Adobe documents image generation and editing, reference images and multiple partner models. Its help index now lists generating images using FLUX, Gemini, GPT Image, Imagen, Ideogram **and Runway**, alongside newer editing entries including "Edit images with Precision Flow (beta)" and vector generation using partner models. | Model access, credits and features depend on the current Firefly plan and release; inclusion is not an endorsement. Because Firefly routes to partner models, a change at OpenAI or Google can reach you through Firefly. | [Adobe Firefly: What’s new](https://helpx.adobe.com/firefly/web/whats-new/new-features/whats-new.html) (Accessed 2026-12-02) |
+| **Midjourney** | Midjourney documents version selection and personalization profiles. Its version guide identifies V8.2 as the current default and describes its Edit Model. | This is a vendor feature description, not a controlled comparison of prompt adherence, fidelity or rights clearance. **Not re-verified on 2026-12-02:** the page returned HTTP 403 to our request, so treat the version as of the October check, not as confirmed current. | [Midjourney version guide](https://docs.midjourney.com/hc/en-us/articles/32199405667853-Version) (V8.2 released 2026-07-24; accessed 2026-10-14, re-check blocked 2026-12-02) |
+| **Gemini Apps** | Google documents two image models: Nano Banana 2, selected "when you make an image request with the Gemini model set to Flash or Pro", and Nano Banana Pro, which it says has "the highest level of world knowledge, advanced text and language capabilities" and needs a Google AI plan. | Google states you "must be 18 or over" to generate *and* edit images, and 13 or over to generate; availability is "limited to the supported languages and countries" of the app. GIF creation is restricted to a named country list that does not include India. | [Google: Generate and edit images](https://support.google.com/gemini/answer/14286560?hl=en) (Accessed 2026-12-02) |
 
 ## Editing controls are not an image-quality score
 
@@ -49,7 +64,7 @@ Evaluate at least three dimensions independently: adherence to the brief, number
 
 ## What it means for readers in India
 
-Google’s documentation identifies country, language, age and account eligibility as conditions that may affect Gemini access. The sources do not establish comparable availability or commercial terms for India across all four services. Teams should check local account access and the terms for their own use rather than infer regional availability from this feature table.
+Google’s documentation identifies country, language, age and account eligibility as conditions that may affect Gemini access — and today’s re-check found a concrete instance: Google states that to create GIFs "you must be in Australia, Canada, France, Germany, Japan, Korea, the UK, or the US". India is not on that list, which is a reminder that a documented feature is not necessarily an available one here. The sources do not establish comparable availability or commercial terms for India across all four services. Teams should check local account access and the terms for their own use rather than infer regional availability from this feature table.
 
 ## Limitations of this comparison
 
@@ -59,4 +74,4 @@ Google’s documentation identifies country, language, age and account eligibili
 
 ## How we review this guide
 
-Sources last reviewed on 2026-10-14. Review cadence: monthly. Product features, plans and regional availability change often—check the linked vendor documentation before making a decision. See our [editorial policy](/editorial-policy/).
+Sources last reviewed on 2026-12-02, when all four vendor pages were re-fetched: two had changed materially, one was unchanged, and Midjourney returned HTTP 403 and could not be re-verified. Review cadence: monthly. Product features, plans and regional availability change often—check the linked vendor documentation before making a decision. See our [editorial policy](/editorial-policy/).
