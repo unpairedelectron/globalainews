@@ -6,11 +6,22 @@ category: "policy"
 tags: ["EU AI Act","Regulation","Compliance"]
 takeaways: ["Regulation (EU) 2026/1744, the AI Omnibus amendment, entered into force on 27 July 2026, but it did not move every obligation to a single date.","Specified new Article 5 prohibitions apply from 2 December 2026, which is also the transition date for some Article 50(2) marking duties.","High-risk obligations start on 2 December 2027 for Annex III systems and on 2 August 2028 for Annex I product-linked systems."]
 date: "2026-11-16T07:30:00Z"
+updated: "2026-12-03"
 reviewer: "Aman Mishra"
 image: "/images/articles/eu-ai-act-december-2026-deadlines/hero-1200x675.webp"
 imageAlt: "EU AI Act Deadlines 2026–2028: The Date-by-Date Guide After the AI Omnibus"
 ---
 ## The bottom line
+
+> **Update, 3 December 2026: the December date has passed, and these provisions are now in force.** Article 113 provides that "Article 5(1), first subparagraph, points (ba) and (bb), and Article 5(1a) and (1b)... shall apply from 2 December 2026", and that date is now behind us. [3]
+>
+> **Point (ba)** covers an AI system generating or manipulating realistic intimate imagery "of an identifiable natural person" without their "freely-given, specific, informed, unambiguous and explicit consent". **Point (bb)** covers child sexual abuse material "within the meaning of Article 2, points (c) and (e), of Directive 2011/93/EU", subject to any national "without right" defence. [5]
+>
+> **Paragraphs (1a) and (1b) are the scope tests, and they matter as much as the bans.** Placing such a system on the market is prohibited only where that generation is "the intended purpose", or where the system's "design, training, architecture, capabilities or user-facing functionalities make that generation or manipulation a reasonably foreseeable and reproducible outcome". *Use* is prohibited only "where the deployer uses the system for the purpose of" generating such material. A general-purpose model is assessed against those tests, not caught automatically. [5]
+>
+> Breach of an Article 5 prohibition carries fines "up to EUR 35 000 000 or... up to 7 % of its total worldwide annual turnover... whichever is higher" — the top tier, against "up to EUR 15 000 000 or... up to 3 %" for most other operator duties. Those are ceilings; Member States set the rules. [10]
+>
+> This guide's job remains the dates: it records the application date without deciding whether a given tool or use falls inside those tests. All quotations re-read from the consolidated text on 3 December 2026.
 
 There is no single new “AI Act deadline.” Regulation (EU) 2026/1744, the AI Omnibus amendment, entered into force on 27 July 2026, but its changes do not move every AI Act duty to one later date. The amended Article 113 distinguishes at least three timelines: specified new prohibitions under Article 5 apply from 2 December 2026; certain providers have until that date to meet the Article 50(2) marking obligation for systems already on the market before 2 August 2026; and high-risk obligations under Chapter III Sections 1–3 start on different dates for Annex III and Annex I systems. [1–3]
 
@@ -158,6 +169,7 @@ No. This is a dated explainer of the application schedule, not a legal opinion o
 7. European Commission AI Act Service Desk, Annex I: Union harmonisation legislation. https://ai-act-service-desk.ec.europa.eu/en/ai-act/annex-1
 8. European Commission AI Act Service Desk, Annex III: high-risk use cases. https://ai-act-service-desk.ec.europa.eu/en/ai-act/annex-3
 9. European Commission, *Regulatory framework for artificial intelligence*. https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai
+10. European Commission AI Act Service Desk, Article 99: penalties (re-read 3 December 2026). https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-99
 
 ## Methodology note
 
