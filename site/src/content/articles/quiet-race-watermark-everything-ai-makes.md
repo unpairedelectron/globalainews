@@ -5,7 +5,7 @@ description: "Content Credentials, watermarks like SynthID and new EU and Indian
 category: "policy"
 tags: ["C2PA","Watermarking","Deepfakes"]
 date: "2026-09-10"
-updated: "2026-11-14"
+updated: "2026-12-04"
 image: "/images/articles/quiet-race-watermark-everything-ai-makes/hero-1024.webp"
 imageAlt: "A signed provenance record shown beside an image, with its limits made explicit"
 takeaways:
@@ -27,7 +27,7 @@ None of these is a lie detector. A 2026 independent security analysis argues tha
 
 | | |
 |---|---|
-| C2PA standard | Content Credentials specification, currently version 2.4 [3] |
+| C2PA standard | Content Credentials specification, currently **version 2.5** (October 2026) [2] |
 | What a credential records | Origin and edit history; for AI content, which model or platform produced it and when [3] |
 | EU rule | AI Act Article 50 transparency obligations, applicable from 2 August 2026 [1] |
 | EU Code of Practice | Voluntary; about 190 signatories by the end of July 2026 [1] |
@@ -129,12 +129,20 @@ Yes. Intermediaries that enable synthetic content must label it prominently and 
 
 An independent April 2026 analysis says versions 2.2–2.4 fall short of their security goals. It found that timestamps can be altered and that validators accept revoked certificates and disagree with each other. [4]
 
+## Update: 4 December 2026
+
+**C2PA has published specification 2.5, dated October 2026, superseding the 2.4 version this article originally cited.** The 2.4 link still resolves, so this is not a broken reference — but it is no longer the current specification, and the table above now points to 2.5. [2]
+
+Two changes in 2.5 bear directly on what this article reports. Under "Cryptography and Trust", the release "Added bounded process timestamps and trust-list snapshot identifiers" and "recommended validity intervals for TSA trust anchors" — the same area as the timestamp-alteration and revoked-certificate problems the April 2026 security analysis describes. We are **not** saying that analysis has been answered: it examined versions 2.2–2.4, we have seen no re-test against 2.5, and the findings below are left as published and still attached to those versions. [2][4]
+
+The release also adds embedding and binding specifications for formats including **SafeTensors and ONNX**, which extends Content Credentials from media files to model weight files. [2]
+
 ## Sources
 
 **Primary**
 
 1. European Commission, *Code of Practice on Transparency of AI-generated Content* (policy page), accessed 14 November 2026. https://digital-strategy.ec.europa.eu/en/policies/code-practice-ai-generated-content
-2. Coalition for Content Provenance and Authenticity, *C2PA Specifications* (index, version 2.4), accessed 14 November 2026. https://spec.c2pa.org/specifications/specifications/2.4/index.html
+2. Coalition for Content Provenance and Authenticity, *C2PA Specifications* (index and technical specification, version 2.5, October 2026, including the Appendix F version history), accessed 4 December 2026. https://spec.c2pa.org/specifications/specifications/2.5/index.html
 3. Coalition for Content Provenance and Authenticity, *Content Credentials: Deployment Guidance*, version 1.0, 8 July 2026. https://c2pa.org/wp-content/uploads/sites/33/2026/07/Content-Credentials-Deployment-Guidance.pdf
 4. University of Maryland, Baltimore County, Cyber Defense Lab, *Verifying Provenance of Digital Media: Why the C2PA Specifications Fall Short*, arXiv:2604.24890, 27 April 2026. https://arxiv.org/abs/2604.24890v1
 5. Google DeepMind, *SynthID*, accessed 14 November 2026. https://deepmind.google/models/synthid/
