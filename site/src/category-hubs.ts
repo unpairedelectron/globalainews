@@ -1,6 +1,14 @@
 // Editorial hub content for section pages: an introduction, recommended
 // starting points, and how we cover the beat. Slugs in `startHere` are shown
 // only once the article is published, so future-dated picks are safe.
+//
+// Two constraints come from CategoryHub.astro, which resolves these slugs
+// against that section's own articles and then takes `.slice(0, 3)`:
+//   1. A pick must carry the same `category:` as the hub it sits in. A slug
+//      from another section silently resolves to nothing and renders no card.
+//   2. Only the first three picks that resolve are shown; anything after that
+//      is a fallback for when an earlier pick is not published yet.
+// So order matters, and a longer list is not a longer row of cards.
 import type { CategoryKey } from './site.config';
 
 export interface CategoryHub {
@@ -16,7 +24,7 @@ export const HUBS: Record<CategoryKey, CategoryHub> = {
       'A new AI model seems to launch every week, each with a benchmark chart claiming a lead. This section explains what actually changed: what the model can do, who can use it, what it costs to run, and which claims come from the company and which have been tested independently.',
       'We also explain the building blocks behind the headlines—agents, context windows, retrieval, open weights and protocols such as MCP—so you can judge the next launch yourself instead of relying on the press release.',
     ],
-    startHere: ['what-is-an-ai-agent', 'context-window-vs-memory-vs-rag', 'what-is-mcp-model-context-protocol', 'gated-frontier-models-gemini-4-carbon'],
+    startHere: ['how-to-read-an-ai-model-card', 'what-is-an-ai-agent', 'context-window-vs-memory-vs-rag', 'what-is-mcp-model-context-protocol', 'gated-frontier-models-gemini-4-carbon'],
     coverage: [
       'Model specifications come from the developer’s own model card or release notes, and we link to them.',
       'Benchmark scores are labelled with who ran them and how; company-run results are never presented as independent tests.',
@@ -41,7 +49,7 @@ export const HUBS: Record<CategoryKey, CategoryHub> = {
       'Big numbers are common in Indian AI announcements. We explain what each one measures—GPUs installed versus tendered versus allocated, models announced versus downloadable—so readers can tell progress from plans.',
     ],
     tracker: { label: 'India AI tracker: rules, GPUs and models', path: '/trackers/india-ai/' },
-    startHere: ['india-ai-compute-access-2026', 'india-ai-consultation-paper-what-is-law', 'indiaai-10000-gpu-tender-explained', 'indiaai-eka-1-dhir-models-explained'],
+    startHere: ['india-ai-compute-access-2026', 'india-deepfake-rules-what-platforms-must-do', 'indiaai-eka-1-dhir-models-explained', 'india-ai-consultation-paper-what-is-law', 'indiaai-10000-gpu-tender-explained'],
     coverage: [
       'Primary sources first: Press Information Bureau releases, MeitY and IndiaAI documents, tender papers and company filings.',
       'Figures are reported with their date, unit and status, and we flag when official numbers don’t reconcile.',
@@ -54,7 +62,11 @@ export const HUBS: Record<CategoryKey, CategoryHub> = {
       'We read company filings and energy-agency reports directly, and explain why figures from different companies or agencies often can’t simply be added together.',
     ],
     tracker: { label: 'Big Tech AI capex tracker', path: '/trackers/ai-capex/' },
-    startHere: ['hyperscaler-capex-2026-reconciled', 'weekly-deep-dive-cost-of-intelligence', 'india-ai-compute-access-2026'],
+    // Only two articles carry category 'infrastructure' so far, so this row
+    // shows two cards. A third pick has to be a new infrastructure article;
+    // 'india-ai-compute-access-2026' used to sit here and never rendered,
+    // because it belongs to the india section.
+    startHere: ['hyperscaler-capex-2026-reconciled', 'weekly-deep-dive-cost-of-intelligence'],
     coverage: [
       'Spending figures come from earnings releases, filings and calls, with the period and accounting basis stated.',
       'Energy figures distinguish data centres in general from AI specifically, and measured values from projections.',
@@ -90,7 +102,7 @@ export const HUBS: Record<CategoryKey, CategoryHub> = {
       'AI research papers increasingly shape products, medicine and policy, but most coverage repeats the abstract. This section explains notable studies in plain English: what the researchers did, what they found, and the limits of the result.',
       'We say whether a paper is peer-reviewed or a preprint, which models and conditions were tested, and what the findings do not show.',
     ],
-    startHere: ['ai-models-antibiotic-discovery', 'study-finds-word-cues-can-override-game-theory-choices-in-llms'],
+    startHere: ['alphaproof-code-signal-formal-verification-explained', 'nvidia-nemotron-for-science-explained', 'study-finds-word-cues-can-override-game-theory-choices-in-llms', 'ai-models-antibiotic-discovery'],
     coverage: [
       'We link to the paper itself and state its review status and version.',
       'Results are described for the tested conditions only, not generalised beyond them.',
