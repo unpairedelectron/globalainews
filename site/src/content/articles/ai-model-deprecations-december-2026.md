@@ -8,17 +8,17 @@ imageAlt: "The Deprecation Wave: What Stopped Working on 30 November, and the Si
 tags: ["Deprecations", "OpenAI", "Anthropic", "API"]
 date: "2026-12-09T07:30:00Z"
 takeaways:
-  - "Three OpenAI features reached their shutdown date on 30 November 2026: reusable prompt objects, Agent Builder, and the Evals dashboard, API and graders — the last now read-only."
+  - "Three OpenAI features reached their shutdown date on 30 November 2026: reusable prompt objects, Agent Builder, and the Evals API and dashboard. OpenAI's own migration guides say each \"shut down on November 30, 2026\"."
   - "Anthropic retired claude-sonnet-4-5 the same day. Its documentation is blunt about what that means: \"Requests to retired models fail.\""
   - "The undated alias dies with the dated one. Anthropic states the retirement \"includes claude-sonnet-4-5, the same model's ID without a date\"."
-  - "OpenAI publishes minimum notice periods — 6 months for generally available models, 3 for image and specialised variants, and as little as 2 weeks for preview models. Anthropic instead publishes a per-model \"not sooner than\" floor."
+  - "Both vendors publish minimum notice. OpenAI: at least 6 months for generally available models, 3 for image and specialised variants, as little as 2 weeks for preview models. Anthropic: \"at least 60 days’ notice\", plus a per-model \"not sooner than\" floor."
   - "OpenAI moved its self-serve fine-tuning cutoff forward, from 6 January 2027 to 15 December 2026."
 ---
 ## The bottom line
 
-If something in your stack broke over the weekend, this is probably why. **30 November 2026 was a shutdown date at both OpenAI and Anthropic**, and it was not a small one.
+If something in your stack stopped working in the last week or two, this is probably why. **Monday 30 November 2026 was a shutdown date at both OpenAI and Anthropic**, and it was not a small one.
 
-Anthropic retired Claude Sonnet 4.5. OpenAI shut down reusable prompt objects, deprecated Agent Builder, and turned its Evals dashboard, API and graders read-only. [1][3]
+Anthropic retired Claude Sonnet 4.5. OpenAI shut down reusable prompt objects, Agent Builder, and the Evals API and dashboard along with Datasets, the prompt optimizer and graders. [1][3][5][6]
 
 None of this was a surprise — every item had been on a published page for months, with notice dates in June and September. That is the point worth taking away. These calendars are public, machine-readable in OpenAI's case, and almost nobody reads them until something fails.
 
@@ -29,27 +29,30 @@ Here is the dated list, and the part that is more useful than any single date: h
 | Vendor | What | New state | Where to go |
 |---|---|---|---|
 | Anthropic | `claude-sonnet-4-5-20250929` **and** `claude-sonnet-4-5` | Retired — "Requests to retired models fail" | `claude-sonnet-5-5` [3] |
-| OpenAI | `/v1/prompts` and reusable prompt objects | Shut down | "Move prompt content into your application code" [1][4] |
-| OpenAI | Evals dashboard, API and graders | **Read-only** | Migrate to Promptfoo [1] |
-| OpenAI | Agent Builder | Deprecated | Agents SDK or ChatGPT Workspace Agents; "ChatKit remains available" [1][5] |
+| OpenAI | `/v1/prompts` and reusable prompt objects | Shut down | Move the prompt content "out of the managed `prompt` object and into your application code" [1][4] |
+| OpenAI | Evals API and dashboard, Datasets, prompt optimizer and graders | Shut down | Promptfoo [1][6] |
+| OpenAI | Agent Builder | Shut down | Agents SDK or ChatGPT Workspace Agents [1][5] |
 
 Notice dates: 3 June 2026 for all three OpenAI items, 30 September 2026 for the Anthropic retirement. [1][3]
 
-Two details that will catch people. First, the **Evals change is read-only, not gone** — your history is still there, but you cannot run new workflows, so a team that evaluates releases through that dashboard has lost a step in its pipeline rather than a page. Second, the **Agent Builder export is not lossless**. OpenAI's own migration guide says it "does not convert your workflow graph or guarantee that every behavior transfers unchanged". [5] Budget time to re-test, not just to export.
+Two details that will catch people. First, the **Evals shutdown is wider than the dashboard**: it took Datasets, the prompt optimizer and the graders used in eval workflows with it. [1] OpenAI's migration guide assumes the hosted copies are no longer reachable — it tells you to "[l]ook for exported datasets, prompts, grader definitions, and results in your repository or saved CI artifacts", and to write fresh cases from your requirements if you have none. [6] Second, **an Agent Builder export is not a guaranteed port**. The guide's own limitations say "[w]orkflows with strong determinism at their core may not migrate faithfully to a workspace agent", and it tells you to "[v]alidate the migrated behavior before using it in production". [5] Budget time to re-test, not just to export.
 
 ## The next six weeks
 
 | Date | What shuts down | Replacement |
 |---|---|---|
 | **1 Dec 2026** | `gpt-image-1-mini`, `gpt-image-1.5`, `chatgpt-image-latest` | `gpt-image-2.6-sunburst` or `gpt-image-2.6-flare` [1] |
-| **11 Dec 2026** | `gpt-5`, `gpt-5-mini`, `gpt-5-nano`, `gpt-5-pro`, `o3`, `o3-pro` | `gpt-6.1-sol`, `gpt-6.1-terra`, `gpt-6-luna` [1] |
+| **11 Dec 2026** | `gpt-5`, `o3` | `gpt-6.2-sol` [1] |
+| **11 Dec 2026** | `gpt-5-pro`, `o3-pro` | `gpt-6.2-sol` with `reasoning.mode: pro`, in the Responses API [1] |
+| **11 Dec 2026** | `gpt-5-mini` | `gpt-6.1-terra` [1] |
+| **11 Dec 2026** | `gpt-5-nano` | `gpt-6-luna` [1] |
 | **15 Dec 2026** | Self-serve fine-tuning **job creation**, for every organisation | No hosted replacement [1][2] |
 | **6 Jan 2027** | `tts-1`, `tts-1-hd`, `gpt-4o-mini-tts` | `gpt-realtime-2.1-mini` [1] |
 | **14 Jan 2027** | GPT-4o, GPT-4o mini, GPT-4.1, GPT-4.1 mini | `gpt-6-luna` [1] |
 | **20 Jan 2027** | `gpt-realtime`, `gpt-audio`, `gpt-4o-realtime`, `gpt-4o-audio` and the mini variants | `gpt-realtime-2.1`, `gpt-audio-1.5` [1] |
 | **22 Jan 2027** | `claude-opus-4-5-20251101` | `claude-opus-5-5` [3] |
 
-The 11 December row is the one to look at hardest: the whole GPT-5 generation, including `o3` and `o3-pro`, stops accepting requests on one day. If you pinned `gpt-5` in June and have not revisited it, that is eleven days from publication of this piece.
+The 11 December row is the one to look at hardest: the whole GPT-5 generation, including `o3` and `o3-pro`, stops accepting requests on one day. The notice date was 11 June 2026, so if you pinned `gpt-5` then and have not revisited it, you have until **Friday 11 December 2026**. Note that each model has its own named replacement rather than one shared successor, and that the `-pro` variants move to a reasoning mode on a different endpoint, not to a drop-in model ID. [1]
 
 The 15 December row is also newly tighter. OpenAI had announced 6 January 2027 as the cutoff for creating self-serve fine-tuning jobs and has **moved it forward**: "We previously announced January 6, 2027... We're moving that cutoff up to December 15, 2026." [1] Inference on existing fine-tuned models continues "until OpenAI retires its underlying base model". [1] We have updated our [fine-tuning versus RAG versus prompting](/article/fine-tuning-vs-rag-vs-prompting/) guide for the new date.
 
@@ -114,10 +117,10 @@ For how to read what a model actually is before you commit to it, see our guide 
 
 ## What we don't know yet
 
-- **Whether the Evals read-only state is permanent.** OpenAI's table says "Read-only" without an end date or a deletion date for existing eval data. [1]
+- **What happens to eval data you did not export.** The migration guide points you to your own repository and CI artifacts to recover datasets, prompts and graders, which implies the hosted copies are gone, but neither page says whether or when stored eval results are deleted. [1][6]
 - **What happens to Claude on third-party platforms.** Anthropic points to an overview for non-Claude-API platforms rather than listing those dates in the same table, so we cannot state them here. [3]
 - **Whether dedicated capacity is realistically available to small customers.** OpenAI documents the option but names no price, minimum or eligibility. [1]
-- **Anthropic's notice policy.** We found per-model floors but no published minimum notice period equivalent to OpenAI's six months. [3]
+- **How the two notice commitments interact for Anthropic.** The page gives both a class-wide floor of "at least 60 days" and a longer per-model "not sooner than" date, but does not say which governs if a model is retired early. [3]
 
 ## FAQ
 
@@ -127,11 +130,11 @@ It was retired from Anthropic-operated platforms on 30 November 2026, having bee
 
 ### Is Agent Builder gone?
 
-It reached its shutdown date on 30 November 2026. OpenAI points to the Agents SDK or ChatGPT Workspace Agents, and says ChatKit remains available. Its migration guide exports a workflow as Agents SDK code but warns the export "does not convert your workflow graph or guarantee that every behavior transfers unchanged". [1][5]
+Yes. Its migration guide says "Agent Builder shut down on November 30, 2026", and points to the Agents SDK or a ChatGPT Workspace Agent. If you saved the TypeScript or Python code from the Code dialog you can run that with the Agents SDK; if not, OpenAI tells you to rebuild from your workflow requirements. Its stated limitations include that "[w]orkflows with strong determinism at their core may not migrate faithfully to a workspace agent". [5]
 
 ### Can I still use the OpenAI Evals dashboard?
 
-It is read-only as of 30 November 2026. OpenAI's recommended path is migrating to Promptfoo; for fine-tuning graders it points to its fine-tuning timeline. [1]
+No. OpenAI's migration guide states that "[t]he OpenAI Evals API and dashboard shut down on November 30, 2026". The shutdown also covered Datasets, the prompt optimizer and graders for eval workflows. The recommended path is Promptfoo; for fine-tuning graders OpenAI points to its fine-tuning timeline. [1][6]
 
 ### Does "deprecated" mean it has stopped working?
 
@@ -139,7 +142,7 @@ No, in both systems. OpenAI: "You can still use it until its shutdown date." Ant
 
 ### How much notice will I get before a model disappears?
 
-From OpenAI, at least 6 months for generally available models, at least 3 for image and specialised variants, and possibly as little as 2 weeks for `preview` models. Anthropic does not publish a class-wide minimum; it lists a "not sooner than" date per model. [1][3]
+From OpenAI, at least 6 months for generally available models, at least 3 for image and specialised variants, and possibly as little as 2 weeks for `preview` models. Anthropic publishes both: "[f]or publicly released models, Anthropic gives at least 60 days’ notice before retirement", and a per-model "not sooner than" date in its status table. [1][3]
 
 ### How do I track this automatically?
 
@@ -149,11 +152,12 @@ For OpenAI, call `GET /v1/models` and read each model's optional `shutdown_date`
 
 **Primary**
 
-1. OpenAI, *Deprecations* — lifecycle states, the upcoming model and feature/endpoint tables, notice periods, best practices, and the self-serve fine-tuning update. Accessed 30 November 2026. https://platform.openai.com/docs/deprecations
-2. OpenAI, *Supervised fine-tuning* guide — the 15 December 2026 cutoff for creating training jobs and the base-model shutdown dates. Accessed 30 November 2026. https://developers.openai.com/api/docs/guides/supervised-fine-tuning
-3. Anthropic, *Model deprecations* — lifecycle definitions, the Claude Sonnet 4.5 retirement, the platform-scope statement and the per-model table. Accessed 30 November 2026. https://docs.anthropic.com/en/docs/about-claude/model-deprecations
-4. OpenAI, *Migrate from prompt objects* — confirms `v1/prompts` "is scheduled to shut down on November 30, 2026" and the recommended migration. Accessed 30 November 2026. https://developers.openai.com/api/docs/guides/prompting/migrate-from-prompt-object
-5. OpenAI, *Migrate from Agent Builder* — the export path and its stated limitations. Accessed 30 November 2026. https://developers.openai.com/api/docs/guides/agent-builder/migrate-from-agent-builder
+1. OpenAI, *Deprecations* — lifecycle states, the upcoming model and feature/endpoint tables, notice periods, best practices, and the self-serve fine-tuning update. Accessed 7 December 2026. https://developers.openai.com/api/docs/deprecations
+2. OpenAI, *Supervised fine-tuning* guide — the 15 December 2026 cutoff for creating training jobs and the base-model shutdown dates. Accessed 7 December 2026. https://developers.openai.com/api/docs/guides/supervised-fine-tuning
+3. Anthropic, *Model deprecations* — lifecycle definitions, the Claude Sonnet 4.5 retirement, the 60-day notice commitment, the platform-scope statement and the per-model table. Accessed 7 December 2026. https://platform.claude.com/docs/en/about-claude/model-deprecations
+4. OpenAI, *Migrate from prompt objects* — the recommended migration out of the managed `prompt` object. Accessed 7 December 2026. https://developers.openai.com/api/docs/guides/prompting/migrate-from-prompt-object
+5. OpenAI, *Migrate from Agent Builder* — "Agent Builder shut down on November 30, 2026", the export path and the stated limitations. Accessed 7 December 2026. https://developers.openai.com/api/docs/guides/agent-builder/migrate-from-agent-builder
+6. OpenAI, *Migrate from OpenAI Evals* — "The OpenAI Evals API and dashboard shut down on November 30, 2026", and how to recover datasets and graders. Accessed 7 December 2026. https://developers.openai.com/api/docs/guides/evals
 
 ## Methodology note
 
