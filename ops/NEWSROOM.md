@@ -69,12 +69,28 @@ For a significant development in the last 24 hours that doesn't need a full expl
 
 **Token cost calculator presets** (`site/src/data/prices.ts` → `/tools/token-cost-calculator/`): add a preset only when you have read the price on the vendor's own pricing page, with that URL as `source` and today's date as `checked`. Re-check existing presets monthly, and remove any you cannot re-confirm. Never add prices from memory or from aggregator sites.
 
- (separate pass; be adversarial)
+## Step 4: Fact-check (separate pass; be adversarial)
 1. Re-read the article as a sceptical fact-checker. For **every** sentence containing a number, date, name, product claim or quote, confirm it against the fetched source text. Fix or delete anything that doesn't match exactly.
 2. Check that each Sources URL was actually fetched and supports what it's cited for.
 3. Check the headline and takeaways are fully supported by the body.
 4. Record a verification table (claim | source # | status) in the pull request body.
 5. Run the gates: `npm run build && npm run test:schedule` (includes the editorial lint, SEO checks and future-date builds). All must pass.
+
+## Step 4b: Re-verify the scheduled queue (every run, before Step 5)
+
+Articles are written days before they publish. On 7 December 2026 the queue was nine days deep and the two pieces due next both contained errors that did not exist when they were written, plus two quotes that could not be found in the sources they were attributed to. Assume the same of the queue now.
+
+**Every run, take the article due next** (the earliest unpublished `date:`) and do this before anything else in Step 5:
+
+1. **Re-fetch every source it cites.** If a source URL now redirects, follow it and update the URL in the Sources list.
+2. **Re-check every quoted sentence** against the page you just fetched, with a literal string search, not from memory. If a quotation is not in the source, it does not go in the article: delete the sentence or replace it with wording the page actually uses. This is hard rule 3; a quote that cannot be found today is treated as invented regardless of how it got there.
+3. **Re-check every number, date and recommended replacement.** Vendor pages change silently. A figure that was right when written and is wrong now is still wrong.
+4. **Re-check relative time words.** "Eleven days from now", "last week", "over the weekend" are counted from the writing date and are usually wrong by the publish date. Prefer an absolute date.
+5. **Re-check platform metrics for which measure they are.** Hugging Face's `downloads` is a rolling recent window and `downloadsAllTime` is the lifetime total; the API returns only the first unless you pass `?expand[]=downloadsAllTime`, and on real repositories they differ by four to thirty times and can rank models in a different order. Never present one as "downloads" without saying which.
+6. **Check internal consistency.** Takeaways, section headings, tables and FAQ answers drift apart during edits; make the counts and claims in them match each other.
+7. **Then re-run `npm run build && npm run test:schedule`.** The schedule test is what catches an internal link to an article that is not live yet, so it also constrains **moving a publish date**: if a later article links to this one, this one cannot move after it.
+
+Only update the access dates of sources you actually re-fetched in this run. Record what you corrected in the log. If the article cannot be made accurate in the time available, move its date to a free slot rather than publishing it — unless step 7 shows a later article links to it, in which case fix it now.
 
 ## Step 5: Maintain (every run, small)
 Do **one** of these per run, rotating:

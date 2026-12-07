@@ -1,37 +1,37 @@
 ---
 title: "India's Open AI Models: What Each One Is For, and What the Licence Lets You Do"
 seoTitle: "India's Open AI Models Compared"
-description: "Sarvam, Krutrim, BharatGen and AI4Bharat all publish open weights. The licences differ far more than the models do — and the most-downloaded Indian models are not chatbots."
+description: "Sarvam, Krutrim, BharatGen and AI4Bharat all publish open weights. The licences differ far more than the models — and the download number everyone cites measures the wrong thing."
 category: "models"
 image: "/images/articles/indian-open-ai-models-compared/hero.jpg"
 imageAlt: "India's Open AI Models: What Each One Is For, and What the Licence Lets You Do"
 tags: ["India AI", "Open weights", "Licensing", "Sarvam", "BharatGen"]
 date: "2026-12-07T07:30:00Z"
 takeaways:
-  - "Across all four organisations, the most-downloaded model is not a chatbot. AI4Bharat's IndicTrans2 translation model reports 351,585 downloads; the most-downloaded Indian general-purpose LLM we found reports 4,489."
+  - "Hugging Face reports two download figures and they tell different stories. On `downloads`, a rolling recent window, AI4Bharat's IndicTrans2 leads on 352,699 against 4,710 for the best Indian chat LLM — about 75 to one. On `downloadsAllTime`, it is 5,515,053 against 593,102 — about nine to one."
   - "The licences are not interchangeable. AI4Bharat publishes under MIT, Sarvam's LLMs under Apache-2.0 — but sarvam-translate is GPL-3.0, a copyleft licence with very different obligations."
   - "Krutrim's models carry the Krutrim Community License Agreement v1.0, which is not an OSI-approved licence. It requires a separate agreement for commercial use and bars use to support products that compete with Krutrim."
-  - "Krutrim's most-downloaded model by a wide margin is Vyakyarth, an Indic embedding model on 238,754 downloads — and it carries that same restrictive licence."
-  - "Four of the repositories we checked are gated: you must share your Hugging Face username and email with the authors before you can download the files."
+  - "Krutrim's most-downloaded model on either measure is Vyakyarth, an Indic embedding model on 98,848 recent downloads and 383,772 all time — and it carries that same restrictive licence."
+  - "Gating follows the publisher, not the model: 13 of the 19 repositories we checked are gated — every AI4Bharat and BharatGen one, and none of Sarvam's or Krutrim's."
 ---
 ## The bottom line
 
 India now has four substantial open-weight model families: **Sarvam AI**, **Krutrim AI Labs**, **BharatGen** and **AI4Bharat**. Most comparisons rank them on chat quality. That is the least useful thing to know, for two reasons.
 
-First, **almost nobody is downloading the chatbots.** The most-used Indian open models are translation, speech and embedding models, by two orders of magnitude.
+First, **"nobody uses the Indian chatbots" depends entirely on which download number you read.** Hugging Face exposes two: `downloads`, a rolling recent window, and `downloadsAllTime`, a lifetime total. On the rolling figure the chat models trail translation and speech by about 75 to one. On the lifetime figure the gap is nine to one, and Sarvam's most-downloaded model of all time is its 30B chat LLM, not its translation model. The API returns only the first unless you ask for the second, which is the one almost every comparison quotes.
 
 Second, **the licences differ far more than the models do.** One of these families is not open source at all in the sense most developers assume, and one widely used translation model is copyleft. Those facts decide whether you can ship, long before benchmark scores matter.
 
-This piece maps what each organisation publishes, what its licence permits, and what the usage signals say. Every figure comes from Hugging Face's own model metadata, read on 28 November 2026.
+This piece maps what each organisation publishes, what its licence permits, and what the usage signals will and will not support. Every figure comes from Hugging Face's own model metadata, read on 7 December 2026, with both download measures given side by side throughout. [1]
 
 ## Key facts at a glance
 
-| Organisation | Backing | Licence(s) seen | Most-downloaded model | Downloads |
-|---|---|---|---|---|
-| AI4Bharat | IIT Madras initiative; Nilekani Centre since 2022 [6] | MIT | IndicTrans2 (translation) | 351,585 [1] |
-| Krutrim AI Labs | Ola Krutrim | Krutrim Community Licence v1.0 (not OSI-approved) [3][5] | Vyakyarth (embeddings) | 238,754 [1] |
-| Sarvam AI | IndiaAI Mission Innovation Centre pillar; ₹246.72 crore [13] | Apache-2.0; GPL-3.0 for sarvam-translate | sarvam-translate | 71,205 [1] |
-| BharatGen | NM-ICPS / DST, led by IIT Bombay; ₹1,293 crore of government support [7] | Apache-2.0 | Param2-17B-A2.4B-Thinking | 3,841 [1] |
+| Organisation | Backing | Licence(s) seen | Most-downloaded model, all time | `downloadsAllTime` | `downloads` (recent) |
+|---|---|---|---|---|---|
+| AI4Bharat | IIT Madras initiative; Nilekani Centre since 2022 [6] | MIT | `indic-parler-tts` (text-to-speech) | 5,515,053 [1] | 196,741 [1] |
+| Sarvam AI | IndiaAI Mission Innovation Centre pillar; ₹246.72 crore [13] | Apache-2.0; GPL-3.0 for sarvam-translate | `sarvam-30b` (**chat LLM**) | 593,102 [1] | 4,710 [1] |
+| Krutrim AI Labs | Ola Krutrim | Krutrim Community Licence v1.0 (not OSI-approved) [3][5] | `Vyakyarth` (embeddings) | 383,772 [1] | 98,848 [1] |
+| BharatGen | NM-ICPS / DST, led by IIT Bombay; ₹1,293 crore of government support [7] | Apache-2.0 | `Param2-17B-A2.4B-Thinking` (**chat LLM**) | 168,942 [1] | 2,404 [1] |
 
 ## The four organisations
 
@@ -41,29 +41,31 @@ This piece maps what each organisation publishes, what its licence permits, and 
 
 **BharatGen** is the government-funded academic consortium: "supported under NM-ICPS" and "led by IIT Bombay", spanning "text, speech and vision-language technologies", with Param-2 at "17 billion parameters" supporting "all 22 Scheduled Indian languages". [8] A December 2024 Lok Sabha answer named the members as "IIT Bombay, IIIT Hyderabad, IIT Mandi, IIT Kanpur, IIT Hyderabad, IIM Indore, and IIT Madras". [9] In November 2025 the government put the support at "₹1,293 Crore". [7]
 
-Its catalogue shows that structure: alongside Param-2 sit domain models `AyurParam`, `AgriParam`, `FinanceParam` and `LegalParam`, plus `Shrutam-2` (speech-to-text) and `sooktam2` (text-to-speech). Download counts of 337, 142, 102 and 81 mark them as research outputs. [1]
+Its catalogue shows that structure: alongside Param-2 sit domain models `AyurParam`, `AgriParam`, `FinanceParam` and `LegalParam`, plus `Shrutam-2` (speech-to-text) and `sooktam2` (text-to-speech). Lifetime download counts of 9,942 (`AyurParam`), 5,129 (`AgriParam`), 4,317 (`LegalParam`) and 3,492 (`FinanceParam`), against 168,942 for Param-2 itself, mark them as research outputs. [1]
 
 **Krutrim AI Labs** is Ola's AI arm, publishing `Krutrim-2-instruct`, the vision-language `Chitrarth`, and `Vyakyarth`, "A Multilingual Sentence Embedding Model for Indic Languages". [4]
 
 ## What people actually download
 
-This is the finding that reframes everything else. For each organisation, the single most-downloaded model:
+This is the finding that reframes everything else — but only once you read both of Hugging Face's download fields, because they rank these models differently. Sorted by lifetime total:
 
-| Model | What it does | Downloads |
-|---|---|---|
-| `ai4bharat/indictrans2-en-indic-dist-200M` | Translation | 351,585 |
-| `krutrim-ai-labs/Vyakyarth` | Sentence embeddings | 238,754 |
-| `ai4bharat/indic-conformer-600m-multilingual` | Speech recognition | 218,743 |
-| `ai4bharat/indic-parler-tts` | Text-to-speech | 195,440 |
-| `sarvamai/sarvam-translate` | Translation | 71,205 |
-| `sarvamai/sarvam-30b` | **Chat / general LLM** | 4,489 |
-| `bharatgenai/Param2-17B-A2.4B-Thinking` | **Chat / reasoning LLM** | 3,841 |
-| `sarvamai/sarvam-105b` | **Chat / general LLM** | 3,245 |
-| `krutrim-ai-labs/Krutrim-2-instruct` | **Chat / general LLM** | 293 |
+| Model | What it does | `downloadsAllTime` | `downloads` (recent) |
+|---|---|---|---|
+| `ai4bharat/indic-parler-tts` | Text-to-speech | 5,515,053 | 196,741 |
+| `ai4bharat/indic-conformer-600m-multilingual` | Speech recognition | 1,908,539 | 204,928 |
+| `ai4bharat/indictrans2-en-indic-dist-200M` | Translation | 1,533,120 | 352,699 |
+| `sarvamai/sarvam-30b` | **Chat / general LLM** | 593,102 | 4,710 |
+| `sarvamai/sarvam-translate` | Translation | 488,144 | 55,263 |
+| `krutrim-ai-labs/Vyakyarth` | Sentence embeddings | 383,772 | 98,848 |
+| `sarvamai/sarvam-105b` | **Chat / general LLM** | 210,111 | 3,716 |
+| `bharatgenai/Param2-17B-A2.4B-Thinking` | **Chat / reasoning LLM** | 168,942 | 2,404 |
+| `krutrim-ai-labs/Krutrim-2-instruct` | **Chat / general LLM** | 10,071 | 325 |
 
-Hugging Face metadata, 28 November 2026. [1]
+Hugging Face metadata, 7 December 2026. [1]
 
-The gap is roughly a hundredfold. The models pulled into real systems do jobs a frontier model does badly or expensively: translating into Odia, transcribing Telugu speech, embedding Indic text for search. Those competing head-on with GPT-class assistants sit in the low thousands.
+Read the recent column alone and the story is a hundredfold gap. Read the lifetime column and it narrows to nine to one, with `sarvam-30b` — a chat LLM — ahead of every Indian embedding model and most translation ones.
+
+The two measure different things. Lifetime totals show the chat models were downloaded heavily, mostly in bursts around release. The recent window shows what is being pulled into running systems **now**, and there the work is translation, speech and embeddings: jobs a frontier model does badly or expensively, like translating into Odia or embedding Indic text for search. A model with 593,102 lifetime downloads and 4,710 recent ones is not in wide production use; it is one a great many people tried once.
 
 That is not a verdict on quality. It says where an Indian open model currently has an advantage, and it matches the demand we described in [why Indian languages cost more per token](/article/what-is-a-token-indian-languages-cost-more/).
 
@@ -88,16 +90,13 @@ The sting is the combination. Krutrim's most-downloaded artefact, by a factor of
 
 "Open weights" and "open source" are not the same claim, and this is the clearest live example of the gap in the Indian ecosystem.
 
-## Four of these repositories are gated
+## Gating follows the publisher, not the model
 
-A detail that breaks automated pipelines. Hugging Face reports a `gated` status per repository. For the models we checked:
+A detail that breaks automated pipelines, and it splits cleanly by organisation. Of the 19 repositories we checked, 13 are gated: **every AI4Bharat and BharatGen repository**, and **none of Sarvam's or Krutrim's**. [1]
 
-- **Not gated:** `sarvam-105b`, `sarvam-30b`, `sarvam-translate`, `Krutrim-2-instruct`, `Vyakyarth`
-- **Gated (`auto`):** `Param2-17B-A2.4B-Thinking`, `patram-7b-instruct`, `Param-1-2.9B-Instruct`, `IndicF5`, `indic-conformer-600m-multilingual`, `indictrans2-en-indic-dist-200M` [1]
+Hugging Face's documentation explains what gating means: "users must submit an access request to access the model files, which shares their Hugging Face information (username and email address) with the model authors unless the authors opted out of collecting it". With automatic approval — the `auto` setting every one of these uses — "any user can access your model once they've shared their personal information with you". [10]
 
-Hugging Face's documentation explains what gating means: "users must submit an access request to access the model files, which shares their Hugging Face information (username and email address) with the model authors unless the authors opted out of collecting it". With automatic approval — the `auto` setting — "any user can access your model once they've shared their personal information with you". [10]
-
-So `auto` is not a wait; it is a form. But an anonymous `git clone` or unauthenticated CI job still gets HTTP 401, and your contact details go to the authors. India's two most-downloaded models are in this group.
+So `auto` is not a wait; it is a form. But an anonymous `git clone` or unauthenticated CI job still gets HTTP 401, and your contact details go to the authors. India's two most-downloaded models of all time are both in this group.
 
 ## What the benchmark evidence can and cannot settle
 
@@ -124,7 +123,7 @@ On where to run any of this, see [IndiaAI compute against commercial cloud](/rep
 
 ## What we don't know yet
 
-- **The download window.** Hugging Face documents how downloads are counted but, on the page we read, not the period the headline number covers. We present these as the platform's reported counts, not monthly usage.
+- **Exactly what period the `downloads` field covers.** On these repositories it differs from `downloadsAllTime` by four to thirty times, consistent with a rolling recent window. Hugging Face's download-stats page explains how downloads are counted but never states the period. [12] Its Publisher Analytics page offers organisations a toggle between "All Time" and "Last Month" views, which is the clearest indication that the shorter measure is a month. [14] We still label the column "recent" rather than putting a number of days on an API field the documentation does not label.
 - **Who the downloaders are.** The documentation is explicit that every GET and HEAD request counts, that all files in a GGUF repository count, and that deduplicating users or excluding CI/CD traffic requires Publisher Analytics. [12] A heavily automated repository looks busier than a human-popular one.
 - **Whether Krutrim's licence has since been revised.** We read version 1.0 as published on 28 November 2026.
 - **Independent Indic benchmark results.** The arXiv assessment's central point is that these are missing or uneven. [11]
@@ -145,11 +144,11 @@ Not by the Open Source Initiative's reckoning — the Krutrim Community License 
 
 ### Why can't I download some of these models?
 
-Six of those we checked are gated. You must be signed in to Hugging Face and submit an access request, which shares your username and email with the authors; approval is automatic, but unauthenticated requests are rejected. [10]
+13 of the 19 we checked are gated, and the split follows the publisher: every AI4Bharat and BharatGen repository carries `gated: auto`, none of Sarvam's or Krutrim's do. You must be signed in and submit an access request, which shares your username and email with the authors; approval is automatic, but unauthenticated requests are rejected. [1][10]
 
 ### Why are translation models downloaded so much more than Indian chatbots?
 
-Because that is where an Indian open model has a real edge. Frontier chat models are already adequate in major Indian languages, but translation, speech recognition and Indic embeddings are specialised jobs where a purpose-built 200M-parameter model beats a general one on cost and often on quality.
+On recent downloads they are, by roughly 75 to one; on lifetime totals the gap is nine to one and Sarvam's 30B chat model outranks every Indian embedding model. [1] The recent gap reflects a durable edge: frontier models are already adequate in major Indian languages, whereas translation, speech recognition and Indic embeddings are specialised jobs where a purpose-built 200M-parameter model beats a general one on cost and often quality. The chat models were downloaded heavily too, but in bursts around release rather than steadily since.
 
 ### Does a higher download count mean a better model?
 
@@ -159,7 +158,7 @@ No. It is a noisy usage signal: it counts automated and CI/CD traffic, does not 
 
 **Primary**
 
-1. Hugging Face model API metadata for `sarvamai/*`, `krutrim-ai-labs/*`, `bharatgenai/*` and `ai4bharat/*` repositories (fields: `downloads`, `likes`, `gated`, `cardData.license`, `safetensors.total`, `createdAt`). Read 28 November 2026. https://huggingface.co/api/models
+1. Hugging Face model API metadata for `sarvamai/*`, `krutrim-ai-labs/*`, `bharatgenai/*` and `ai4bharat/*` repositories (fields: `downloads`, `downloadsAllTime`, `likes`, `gated`, `cardData.license`, `safetensors.total`, `createdAt`; `downloadsAllTime` must be requested explicitly with `?expand[]=downloadsAllTime`). Read 7 December 2026. https://huggingface.co/api/models
 2. Open Source Initiative, *Licenses*. Accessed 28 November 2026. https://opensource.org/licenses
 3. Hugging Face model cards, front-matter licence declarations: `sarvamai/sarvam-translate` (`license: gpl-3.0`), `krutrim-ai-labs/Krutrim-2-instruct` (`license: other`, `license_name: krutrim-community-license-agreement-version-1.0`). Accessed 28 November 2026. https://huggingface.co/sarvamai/sarvam-translate
 4. Krutrim AI Labs, *Vyakyarth: A Multilingual Sentence Embedding Model for Indic Languages*, model card. Accessed 28 November 2026. https://huggingface.co/krutrim-ai-labs/Vyakyarth
@@ -170,8 +169,9 @@ No. It is a noisy usage signal: it counts automated and CI/CD traffic, does not 
 9. Press Information Bureau, *Parliament Question: Launch of BharatGen*, 18 December 2024. Accessed 28 November 2026. https://www.pib.gov.in/PressReleasePage.aspx?PRID=2085534
 10. Hugging Face, *Gated models* (Hub documentation). Accessed 28 November 2026. https://huggingface.co/docs/hub/models-gated
 11. Agarwal and Jain, *Benchmark-Based Comparative Assessment of Publicly Benchmarked Indian Foundation Models: A Capability and Evaluation-Maturity Framework*, arXiv:2608.11891. Accessed 28 November 2026. https://arxiv.org/abs/2608.11891
-12. Hugging Face, *Models Download Stats* (Hub documentation). Accessed 28 November 2026. https://huggingface.co/docs/hub/models-download-stats
+12. Hugging Face, *Models Download Stats* (Hub documentation) — how downloads are counted, the GGUF rule, and what Publisher Analytics adds. Re-read 7 December 2026. https://huggingface.co/docs/hub/models-download-stats
 13. Press Information Bureau, *Sarvam AI: Powering a Made-in-India AI Revolution*, 21 February 2026. Accessed 28 November 2026. https://www.pib.gov.in/PressReleasePage.aspx?PRID=2231169
+14. Hugging Face, *Publisher Analytics* (Hub documentation) — "Toggle between “All Time” and “Last Month” views". Accessed 7 December 2026. https://huggingface.co/docs/hub/publisher-analytics
 
 ## Methodology note
 
