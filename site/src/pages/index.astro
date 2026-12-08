@@ -5,7 +5,9 @@ import Newsletter from '../components/Newsletter.astro';
 import AdSlot from '../components/AdSlot.astro';
 import { SITE, CATEGORIES, FRONT_PAGE, type CategoryKey } from '../site.config';
 import { TERMS } from '../glossary';
-import { getArticles, articlePath, category, formatDate, readingTime, type Article } from '../lib/articles';
+import { getArticles, articlePath, category, formatDate, isoIST, readingTime, type Article } from '../lib/articles';
+import { RETIREMENTS } from '../data/retirements';
+import { INDIA_GPU_STAGES, CAPEX_TRACKER } from '../data/trackers';
 
 const all = await getArticles();
 const news = all.filter((a) => a.data.type !== 'brief');
@@ -20,12 +22,15 @@ const take = (list: Article[], n: number) => {
 const lead = news.find((a) => a.id === FRONT_PAGE.lead) ?? news.find((a) => a.data.type === 'article') ?? news[0];
 if (lead) pool.add(lead.id);
 const secondary = take(news, 3);
-const latest = take(news, 6);
+// The latest: a wire of everything newest-first (briefs included), minus the stories already on the front.
+const shownOnFront = new Set([lead?.id, ...secondary.map((a) => a.id)]);
+const latest = all.filter((a) => !shownOnFront.has(a.id)).slice(0, 8);
+latest.forEach((a) => pool.add(a.id));
 const inCat = (...keys: CategoryKey[]) => news.filter((a) => keys.includes(a.data.category));
 const india = take(inCat('india'), 4);
 const economy = take(inCat('infrastructure', 'business'), 3);
 const explainers = take(news.filter((a) => /^(what-is|how-to)|-vs-|explained/.test(a.id) || a.data.type === 'guide'), 4);
-const ticker = news.slice(0, 3);
+const ticker = all.slice(0, 8);
 const terms = ['ai-agent', 'token', 'rag', 'hallucination', 'open-weights', 'mcp', 'context-window', 'deepfake']
   .map((id) => TERMS.find((t) => t.id === id)).filter(Boolean);
 const desk = [
@@ -37,15 +42,36 @@ const jsonLd = [
   { '@type': 'WebSite', '@id': `${SITE.url}/#website`, name: SITE.name, url: `${SITE.url}/`, description: SITE.description, inLanguage: SITE.lang, publisher: { '@id': `${SITE.url}/#organization` } },
 ];
 const when = (a: Article) => formatDate(a.data.date);
+const dateOnly = (d: Date) => d.getUTCHours() === 0 && d.getUTCMinutes() === 0;
+const istTime = (d: Date) => d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Kolkata' });
+const istDay = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'Asia/Kolkata' });
+const stamp = (a: Article) => (dateOnly(a.data.date) ? istDay(a.data.date) : `${istDay(a.data.date)} ${istTime(a.data.date)}`);
+
+// By the numbers: single sourced figures from the trackers (never summed across different bases).
+const upcoming = RETIREMENTS
+  .filter((r) => r.kind === 'model' && r.dateKind === 'shutdown' && Date.parse(`${r.date}T00:00:00Z`) > Date.now())
+  .sort((a, b) => a.date.localeCompare(b.date));
+const shutdownDays = [...new Set(upcoming.map((r) => r.date))].slice(0, 6).map((date) => {
+  const models = upcoming.filter((r) => r.date === date).flatMap((r) => r.what);
+  return { date, label: models.length > 2 ? `${models.slice(0, 2).join(', ')} and ${models.length - 2} more` : models.join(' and ') };
+});
+const nextShutdown = shutdownDays[0];
+const daysTo = (date: string) => Math.max(0, Math.ceil((Date.parse(`${date}T00:00:00Z`) - Date.now()) / 86_400_000));
+const gpu = INDIA_GPU_STAGES[INDIA_GPU_STAGES.length - 1];
+const capex = [...CAPEX_TRACKER].sort((a, b) => b.max - a.max)[0];
+const longDate = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 ---
 <Base title={`${SITE.name} – AI News, Analysis and Explainers`} description={SITE.description} path="/" jsonLd={jsonLd}>
   <div class="wrap">
     <h1 class="sr-only">{SITE.name}: AI news, analysis and explainers</h1>
 
     {ticker.length > 0 && (
-      <div class="ticker">
-        <span class="kicker">Latest</span>
-        <ul>{ticker.map((a) => <li><a href={articlePath(a)}>{a.data.title}</a></li>)}</ul>
+      <div class="ticker" data-ticker>
+        <span class="ticker-label"><span class="live-dot" aria-hidden="true"></span>Latest</span>
+        <div class="ticker-viewport">
+          <ul class="ticker-track">{ticker.map((a) => <li><time datetime={isoIST(a.data.date)}>{stamp(a)}</time><a href={articlePath(a)}>{a.data.title}</a></li>)}</ul>
+        </div>
+        <button class="ticker-pause" type="button" aria-pressed="false" hidden>Pause</button>
       </div>
     )}
 
@@ -71,18 +97,57 @@ const when = (a: Article) => formatDate(a.data.date);
       </section>
     )}
 
+    {(nextShutdown || gpu || capex) && (
+      <section class="numbers" aria-labelledby="numbers-h">
+        <h2 id="numbers-h" class="sr-only">By the numbers</h2>
+        {nextShutdown && (
+          <div class="number" data-countdown={JSON.stringify(shutdownDays)}>
+            <p class="number-label">Next AI model shutdown</p>
+            <p class="number-fig"><span data-days>{daysTo(nextShutdown.date)}</span> <span class="number-unit" data-unit>{daysTo(nextShutdown.date) === 1 ? 'day' : 'days'}</span></p>
+            <p class="number-text"><span data-models>{nextShutdown.label}</span> stop working on <time data-date datetime={nextShutdown.date}>{longDate(nextShutdown.date)}</time>.</p>
+            <p class="number-src"><a href="/trackers/model-retirements/">Retirement tracker</a> · Source: OpenAI and Anthropic deprecation pages</p>
+          </div>
+        )}
+        {gpu && (
+          <div class="number">
+            <p class="number-label">India’s shared AI compute</p>
+            <p class="number-fig">{gpu.value.toLocaleString('en-IN')}{gpu.plus && '+'} <span class="number-unit">GPUs</span></p>
+            <p class="number-text">{gpu.note}. A different stage from the original 10,000-GPU target, not an addition to it.</p>
+            <p class="number-src"><a href="/trackers/india-ai/">India AI tracker</a> · Source: <a href={gpu.source} rel="noopener">PIB</a></p>
+          </div>
+        )}
+        {capex && (
+          <div class="number">
+            <p class="number-label">Largest 2026 AI capex guidance</p>
+            <p class="number-fig">${capex.max}<span class="number-unit">bn</span></p>
+            <p class="number-text">{capex.company}: {capex.guidance}. {capex.basis}.</p>
+            <p class="number-src"><a href="/trackers/ai-capex/">Capex tracker</a> · Source: <a href={capex.source.url} rel="noopener">{capex.source.label}</a></p>
+          </div>
+        )}
+      </section>
+    )}
+
     {latest.length > 0 && (
-      <section class="latest" aria-labelledby="latest-h">
-        <div class="rule-head"><h2 id="latest-h">The latest</h2><a href="/latest/">All stories</a></div>
-        <ul class="latest-list">
+      <section class="latest live-wire" aria-labelledby="latest-h">
+        <div class="rule-head">
+          <h2 id="latest-h"><span class="live-dot" aria-hidden="true"></span>The latest</h2>
+          <span class="wire-updated">Updated <time datetime={isoIST(all[0].data.date)}>{stamp(all[0])}{!dateOnly(all[0].data.date) && ' IST'}</time></span>
+          <a href="/latest/">All stories</a>
+        </div>
+        <ol class="wire-list">
           {latest.map((a) => (
             <li>
-              <span class="when"><time datetime={a.data.date.toISOString()}>{when(a)}</time> · <a href={category(a).path}>{category(a).name}</a></span>
-              <div><h3><a href={articlePath(a)}>{a.data.title}</a></h3><p>{a.data.description}</p></div>
-              <span class="len">{readingTime(a)} min</span>
+              <div class="wire-when">
+                <time datetime={isoIST(a.data.date)} data-ago>{dateOnly(a.data.date) ? istDay(a.data.date) : istTime(a.data.date)}</time>
+                <span class="wire-day" data-day={a.data.date.toISOString()}>{istDay(a.data.date)}</span>
+              </div>
+              <div class="wire-body">
+                <a class="kicker" href={category(a).path}>{a.data.type === 'brief' ? 'Wire · ' : ''}{category(a).name}</a>
+                <h3><a href={articlePath(a)}>{a.data.title}</a></h3>
+              </div>
             </li>
           ))}
-        </ul>
+        </ol>
       </section>
     )}
   </div>
@@ -169,4 +234,63 @@ const when = (a: Article) => formatDate(a.data.date);
     <Newsletter />
     <AdSlot place="home" />
   </div>
+
+  <script>
+    // Ticker: duplicate the headlines for a seamless crawl; pause on hover, focus or the button.
+    // People who prefer reduced motion get a static, scrollable row instead.
+    const t = document.querySelector<HTMLElement>('[data-ticker]');
+    const track = t?.querySelector<HTMLElement>('.ticker-track');
+    if (t && track && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const clone = track.cloneNode(true) as HTMLElement;
+      clone.setAttribute('aria-hidden', 'true');
+      clone.querySelectorAll('a').forEach((a) => a.setAttribute('tabindex', '-1'));
+      track.after(clone);
+      t.style.setProperty('--crawl', `${Math.max(30, track.scrollWidth / 55)}s`);
+      t.classList.add('is-running');
+      const btn = t.querySelector<HTMLButtonElement>('.ticker-pause');
+      if (btn) {
+        btn.hidden = false;
+        btn.addEventListener('click', () => {
+          const paused = t.classList.toggle('is-paused');
+          btn.setAttribute('aria-pressed', String(paused));
+          btn.textContent = paused ? 'Play' : 'Pause';
+        });
+      }
+    }
+
+    // Wire: relative ages ("12 min ago", "Yesterday") kept current while the page is open.
+    const rtf = new Intl.RelativeTimeFormat('en-GB', { numeric: 'auto' });
+    const dayKey = (d: Date) => d.toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
+    const tick = () => {
+      const now = Date.now();
+      document.querySelectorAll<HTMLElement>('[data-day]').forEach((el) => {
+        const d = new Date(el.dataset.day!);
+        const diff = Math.round((Date.parse(dayKey(d)) - Date.parse(dayKey(new Date(now)))) / 86_400_000);
+        if (diff >= -1 && diff <= 0) el.textContent = rtf.format(diff, 'day').replace(/^./, (c) => c.toUpperCase());
+      });
+      document.querySelectorAll<HTMLElement>('.wire-when [data-ago]').forEach((el) => {
+        const mins = Math.round((now - Date.parse(el.getAttribute('datetime')!)) / 60_000);
+        if (mins >= 0 && mins < 60) el.title = rtf.format(-mins, 'minute');
+        else if (mins >= 60 && mins < 1440) el.title = rtf.format(-Math.round(mins / 60), 'hour');
+      });
+    };
+    tick();
+    setInterval(tick, 60_000);
+
+    // Countdown: pick the next shutdown date that is still ahead, so the figure stays right between builds.
+    const box = document.querySelector<HTMLElement>('[data-countdown]');
+    if (box) {
+      const days: { date: string; label: string }[] = JSON.parse(box.dataset.countdown || '[]');
+      const next = days.find((x) => Date.parse(`${x.date}T00:00:00Z`) > Date.now());
+      if (next) {
+        const n = Math.ceil((Date.parse(`${next.date}T00:00:00Z`) - Date.now()) / 86_400_000);
+        box.querySelector('[data-days]')!.textContent = String(n);
+        box.querySelector('[data-unit]')!.textContent = n === 1 ? 'day' : 'days';
+        box.querySelector('[data-models]')!.textContent = next.label;
+        const dt = box.querySelector('[data-date]')!;
+        dt.setAttribute('datetime', next.date);
+        dt.textContent = new Date(`${next.date}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+      } else box.hidden = true;
+    }
+  </script>
 </Base>

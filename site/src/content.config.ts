@@ -13,6 +13,9 @@ const articles = defineCollection({
     date: z.coerce.date(),
     updated: z.coerce.date().optional(),
     reviewer: z.string().optional(),
+    // Date the named reviewer actually checked the article against its sources. Fill in only from
+    // the reviewer's own record; the byline shows it when present.
+    reviewedAt: z.coerce.date().optional(),
     // Slug of a real person in src/data/people.ts who wrote the article.
     author: z.string().optional(),
     image: z.string().optional(),

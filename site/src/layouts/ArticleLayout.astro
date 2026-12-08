@@ -10,7 +10,7 @@ import { SITE } from '../site.config';
 import { PEOPLE, personByName } from '../data/people';
 import { termsInText } from '../glossary';
 import {
-  absolute, articlePath, category, formatIST, isoIST, lastModified, ogImage, readingTime, related, sourceUrls, wordCount,
+  absolute, articlePath, category, formatDate, formatIST, isoIST, lastModified, ogImage, readingTime, related, sourceUrls, wordCount,
   type Article,
 } from '../lib/articles';
 
@@ -90,7 +90,9 @@ const jsonLd = [
       <p class="dek">{d.description}</p>
       <div class="byline">
         <span>By <strong>{author ? <a href={`/authors/${author.slug}/`} style="color:inherit">{author.name}</a> : <a href="/about-us/" style="color:inherit">{SITE.desk}</a>}</strong></span>
-        {reviewer ? <span>Reviewed by <strong><a href={`/authors/${reviewer.slug}/`} style="color:inherit">{reviewer.name}</a></strong>, {reviewer.jobTitle}</span> : d.reviewer && <span>Reviewed by <strong>{d.reviewer}</strong></span>}
+        {reviewer ? (
+          <span class="reviewed">Reviewed by <strong><a href={`/authors/${reviewer.slug}/`} style="color:inherit">{reviewer.name}</a></strong> · {reviewer.jobTitle}{d.reviewedAt && <> · <time datetime={isoIST(d.reviewedAt)}>{formatDate(d.reviewedAt)}</time></>}</span>
+        ) : d.reviewer && <span>Reviewed by <strong>{d.reviewer}</strong></span>}
         <span>Published <time datetime={isoIST(d.date)}>{formatIST(d.date)}</time></span>
         {modified > d.date && <span>Updated <time datetime={isoIST(modified)}>{formatIST(modified)}</time></span>}
         <span>{readingTime(article)} min read</span>
