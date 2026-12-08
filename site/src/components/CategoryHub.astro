@@ -1,14 +1,16 @@
 ---
 import ArticleCard from './ArticleCard.astro';
 import ArticleList from './ArticleList.astro';
-import Emblem from './Emblem.astro';
 import AdSlot from './AdSlot.astro';
 import { HUBS } from '../category-hubs';
 import { CATEGORIES, type CategoryKey } from '../site.config';
-import type { Article } from '../lib/articles';
+import SectionFigure from './SectionFigure.astro';
+import { articlePath, category, formatDate, hasCardImage, type Article } from '../lib/articles';
 
-interface Props { categoryKey: CategoryKey; items: Article[] }
-const { categoryKey, items } = Astro.props;
+interface Props { categoryKey: CategoryKey; items: Article[]; elsewhere?: Article[] }
+const { categoryKey, items, elsewhere = [] } = Astro.props;
+const isIndia = categoryKey === 'india';
+const newest = [...items, ...elsewhere].sort((a, b) => b.data.date.getTime() - a.data.date.getTime()).slice(0, 4);
 const cat = CATEGORIES[categoryKey];
 const hub = HUBS[categoryKey];
 const bySlug = new Map(items.map((a) => [a.id, a]));
@@ -16,24 +18,43 @@ const picks = hub.startHere.map((s) => bySlug.get(s)).filter((a): a is Article =
 const pickIds = new Set(picks.map((a) => a.id));
 const rest = items.filter((a) => !pickIds.has(a.id));
 ---
-<header class="page-head hub-head">
+<div class="hub-top has-aside">
   <div>
-    <span class="eyebrow">Section</span>
-    <h1>{cat.name}</h1>
-    <p>{cat.description}</p>
-  </div>
-  <Emblem kind={categoryKey} />
-</header>
+    <header class="page-head hub-head">
+      <div>
+        <span class="eyebrow">Section</span>
+        <h1>{cat.name}</h1>
+        <p>{cat.description}</p>
+      </div>
+    </header>
 
-<section class="hub-intro">
-  {hub.intro.map((p) => <p>{p}</p>)}
-  {hub.tracker && <p><strong>Data:</strong> <a href={hub.tracker.path}>{hub.tracker.label} →</a></p>}
-</section>
+    <section class="hub-intro">
+      {hub.intro.map((p) => <p>{p}</p>)}
+      {hub.tracker && <p><strong>Data:</strong> <a href={hub.tracker.path}>{hub.tracker.label}</a></p>}
+    </section>
+  </div>
+  <aside class="hub-aside" aria-labelledby="hub-latest-h">
+    <SectionFigure categoryKey={categoryKey} />
+    {newest.length > 0 && (
+      <>
+        <h2 id="hub-latest-h" class="hub-aside-h">{isIndia ? 'Latest on India' : `Latest in ${cat.name}`}</h2>
+        <ol class="hub-aside-list">
+          {newest.map((a) => (
+            <li>
+              <span class="eyebrow">{formatDate(a.data.date)}{a.data.category !== categoryKey && ` · ${category(a).name}`}</span>
+              <a href={articlePath(a)}>{a.data.title}</a>
+            </li>
+          ))}
+        </ol>
+      </>
+    )}
+  </aside>
+</div>
 
 {picks.length > 0 && (
   <section class="section" aria-labelledby="start-h">
     <div class="section-head"><h2 id="start-h">Start here</h2></div>
-    <div class="grid grid-3" data-reveal-group>{picks.map((a, i) => <ArticleCard article={a} eager={i < 2} />)}</div>
+    <div class="grid grid-3">{picks.map((a, i) => <ArticleCard article={a} eager={i < 2} image={picks.every(hasCardImage)} />)}</div>
   </section>
 )}
 
@@ -46,9 +67,16 @@ const rest = items.filter((a) => !pickIds.has(a.id));
   </section>
 )}
 
+{elsewhere.length > 0 && (
+  <section class="section" aria-labelledby="elsewhere-h">
+    <div class="section-head"><h2 id="elsewhere-h">India stories in other sections</h2></div>
+    <ArticleList articles={elsewhere} showCategory={true} />
+  </section>
+)}
+
 {items.length === 0 && <p>New stories in this section are on the way. Meanwhile, see the <a href="/latest/">latest stories</a>.</p>}
 
-<section class="hub-coverage" aria-labelledby="how-h" data-reveal>
+<section class="hub-coverage" aria-labelledby="how-h">
   <h2 id="how-h">How we cover {cat.name}</h2>
   <ul>{hub.coverage.map((c) => <li>{c}</li>)}</ul>
   <p>Full standards: <a href="/editorial-policy/">editorial policy</a> · Spotted an error? <a href="/contact-us/">Tell us</a>.</p>

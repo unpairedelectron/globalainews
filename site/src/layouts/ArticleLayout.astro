@@ -10,7 +10,7 @@ import { SITE } from '../site.config';
 import { PEOPLE, personByName } from '../data/people';
 import { termsInText } from '../glossary';
 import {
-  absolute, articlePath, category, formatIST, isoIST, lastModified, ogImage, readingTime, related, sourceUrls, wordCount,
+  absolute, articlePath, category, formatDate, formatIST, hasCardImage, isoIST, lastModified, ogImage, readingTime, related, sourceUrls, wordCount,
   type Article,
 } from '../lib/articles';
 
@@ -76,14 +76,9 @@ const jsonLd = [
   tags={d.tags}
   jsonLd={jsonLd}
 >
+  <div class="article-page">
   <div class="wrap">
     <div class="article-shell">
-    {toc.length >= 4 && (
-      <nav class="toc-float" aria-label="In this article">
-        <p class="eyebrow">In this article</p>
-        <ol>{toc.map((h) => <li><a href={`#${h.slug}`} data-toc={h.slug}>{h.text}</a></li>)}</ol>
-      </nav>
-    )}
     <article class="article">
       <nav class="crumbs" aria-label="Breadcrumb">
         <ol>
@@ -95,7 +90,9 @@ const jsonLd = [
       <p class="dek">{d.description}</p>
       <div class="byline">
         <span>By <strong>{author ? <a href={`/authors/${author.slug}/`} style="color:inherit">{author.name}</a> : <a href="/about-us/" style="color:inherit">{SITE.desk}</a>}</strong></span>
-        {reviewer ? <span>Reviewed by <strong><a href={`/authors/${reviewer.slug}/`} style="color:inherit">{reviewer.name}</a></strong>, {reviewer.jobTitle}</span> : d.reviewer && <span>Reviewed by <strong>{d.reviewer}</strong></span>}
+        {reviewer ? (
+          <span class="reviewed">Reviewed by <strong><a href={`/authors/${reviewer.slug}/`} style="color:inherit">{reviewer.name}</a></strong> · {reviewer.jobTitle}{d.reviewedAt && <> · <time datetime={isoIST(d.reviewedAt)}>{formatDate(d.reviewedAt)}</time></>}</span>
+        ) : d.reviewer && <span>Reviewed by <strong>{d.reviewer}</strong></span>}
         <span>Published <time datetime={isoIST(d.date)}>{formatIST(d.date)}</time></span>
         {modified > d.date && <span>Updated <time datetime={isoIST(modified)}>{formatIST(modified)}</time></span>}
         <span>{readingTime(article)} min read</span>
@@ -124,6 +121,21 @@ const jsonLd = [
         </details>
       )}
 
+      {d.evidence && d.evidence.length > 0 && (
+        <section class="evidence" aria-labelledby="evidence-h">
+          <h2 id="evidence-h">What we know</h2>
+          <dl>
+            {d.evidence.map((row) => (
+              <div class={`ev-row${row.uncertain ? ' ev-uncertain' : ''}`}>
+                <dt>{row.label}</dt>
+                <dd><ul>{row.items.map((i) => <li>{i}</li>)}</ul></dd>
+              </div>
+            ))}
+          </dl>
+          <p class="ev-note">Numbers in brackets refer to the Sources list at the end of this article.</p>
+        </section>
+      )}
+
       <div class="prose">
         <Content />
       </div>
@@ -136,6 +148,11 @@ const jsonLd = [
           <ul class="chips">{keyTerms.map((t) => <li><a class="chip" href={`/glossary/#${t.id}`} title={t.definition}>{t.term}</a></li>)}</ul>
         </aside>
       )}
+
+      <p class="correction-line">
+        <span>Last updated <time datetime={isoIST(modified)}>{formatIST(modified)}</time></span>
+        <span>Spotted an error? <a href="/contact-us/">Request a correction</a></span>
+      </p>
 
       {d.tags.length > 0 && <ul class="tags" aria-label="Topics">{d.tags.map((t) => <li>{t}</li>)}</ul>}
 
@@ -157,13 +174,27 @@ const jsonLd = [
 
       <AdSlot place="end" />
     </article>
-    <div class="rail"><AdSlot place="rail" /></div>
+    <aside class="rail" aria-label="Article sidebar">
+      <div class="rail-inner">
+        {toc.length >= 4 && (
+          <nav class="toc-float" aria-label="In this article">
+            <p class="eyebrow">In this article</p>
+            <ol>{toc.map((h) => <li><a href={`#${h.slug}`} data-toc={h.slug}>{h.text}</a></li>)}</ol>
+          </nav>
+        )}
+        <AdSlot place="rail" />
+      </div>
+    </aside>
     </div>
+  </div>
+  </div>
+
+  <div class="wrap">
 
     {more.length > 0 && (
       <section class="related" aria-labelledby="related-h">
         <h2 id="related-h">Read next</h2>
-        <div class="grid grid-3">{more.map((a) => <ArticleCard article={a} />)}</div>
+        <div class="grid grid-3">{more.map((a) => <ArticleCard article={a} image={more.every(hasCardImage)} />)}</div>
       </section>
     )}
   </div>

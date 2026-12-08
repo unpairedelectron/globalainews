@@ -1,134 +1,300 @@
 ---
 import Base from '../layouts/Base.astro';
-import ArticleCard from '../components/ArticleCard.astro';
-import ArticleList from '../components/ArticleList.astro';
-import Globe from '../components/Globe.astro';
-import Emblem from '../components/Emblem.astro';
-import CapexChart from '../components/CapexChart.astro';
+import SectionFigure from '../components/SectionFigure.astro';
 import Newsletter from '../components/Newsletter.astro';
 import AdSlot from '../components/AdSlot.astro';
-import { SITE, CATEGORIES, type CategoryKey } from '../site.config';
+import { SITE, CATEGORIES, FRONT_PAGE, type CategoryKey } from '../site.config';
 import { TERMS } from '../glossary';
-import { CAPEX_TRACKER, INDIA_GPU_STAGES } from '../data/trackers';
-import { getArticles, articlePath, category, formatIST, isoIST } from '../lib/articles';
+import { getArticles, articlePath, category, formatDate, isoIST, readingTime, type Article } from '../lib/articles';
+import { RETIREMENTS } from '../data/retirements';
+import { INDIA_GPU_STAGES, CAPEX_TRACKER } from '../data/trackers';
 
 const all = await getArticles();
 const news = all.filter((a) => a.data.type !== 'brief');
-const briefs = all.filter((a) => a.data.type === 'brief').slice(0, 4);
-const lead = news.find((a) => a.data.type === 'article') ?? news[0];
-const latest = news.filter((a) => a.id !== lead?.id).slice(0, 4);
-const shown = new Set([lead, ...latest].filter(Boolean).map((a) => a!.id));
-const sections: CategoryKey[] = ['india', 'models', 'policy', 'safety'];
-const onboarded = INDIA_GPU_STAGES.find((s) => s.stage === 'Onboarded')!;
-const biggestCapex = [...CAPEX_TRACKER].sort((a, b) => b.max - a.max)[0];
+const pool = new Set<string>();
+const take = (list: Article[], n: number) => {
+  const out = list.filter((a) => !pool.has(a.id)).slice(0, n);
+  out.forEach((a) => pool.add(a.id));
+  return out;
+};
+
+// Lead: the editor's pick when set and published, else the newest full article.
+const lead = news.find((a) => a.id === FRONT_PAGE.lead) ?? news.find((a) => a.data.type === 'article') ?? news[0];
+if (lead) pool.add(lead.id);
+const secondary = take(news, 3);
+// The latest: a wire of everything newest-first (briefs included), minus the stories already on the front.
+const shownOnFront = new Set([lead?.id, ...secondary.map((a) => a.id)]);
+const latest = all.filter((a) => !shownOnFront.has(a.id)).slice(0, 8);
+latest.forEach((a) => pool.add(a.id));
+const inCat = (...keys: CategoryKey[]) => news.filter((a) => keys.includes(a.data.category));
+const india = take(inCat('india'), 4);
+const economy = take(inCat('infrastructure', 'business'), 3);
+const explainers = take(news.filter((a) => /^(what-is|how-to)|-vs-|explained/.test(a.id) || a.data.type === 'guide'), 4);
+const ticker = all.slice(0, 8);
 const terms = ['ai-agent', 'token', 'rag', 'hallucination', 'open-weights', 'mcp', 'context-window', 'deepfake']
   .map((id) => TERMS.find((t) => t.id === id)).filter(Boolean);
+const desk = [
+  { href: '/trackers/model-retirements/', name: 'Model retirement tracker', text: 'Every announced OpenAI and Anthropic shutdown date, with what to move to.' },
+  { href: '/trackers/india-ai/', name: 'India AI tracker', text: 'India’s AI rules, IndiaAI Mission compute figures and Indian foundation models.' },
+  { href: '/tools/token-cost-calculator/', name: 'Token cost calculator', text: 'Count tokens and estimate cost in English and Indian languages.' },
+];
 const jsonLd = [
   { '@type': 'WebSite', '@id': `${SITE.url}/#website`, name: SITE.name, url: `${SITE.url}/`, description: SITE.description, inLanguage: SITE.lang, publisher: { '@id': `${SITE.url}/#organization` } },
 ];
+const when = (a: Article) => formatDate(a.data.date);
+const dateOnly = (d: Date) => d.getUTCHours() === 0 && d.getUTCMinutes() === 0
+  // 13:00 IST is the default scheduled publish slot; showing it on every story says nothing.
+  || (d.getUTCHours() === 7 && d.getUTCMinutes() === 30);
+const istTime = (d: Date) => d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Kolkata' });
+const istDay = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'Asia/Kolkata' });
+const stamp = (a: Article) => (dateOnly(a.data.date) ? istDay(a.data.date) : `${istDay(a.data.date)} ${istTime(a.data.date)}`);
+
+// By the numbers: single sourced figures from the trackers (never summed across different bases).
+const upcoming = RETIREMENTS
+  .filter((r) => r.kind === 'model' && r.dateKind === 'shutdown' && Date.parse(`${r.date}T00:00:00Z`) > Date.now())
+  .sort((a, b) => a.date.localeCompare(b.date));
+const shutdownDays = [...new Set(upcoming.map((r) => r.date))].slice(0, 6).map((date) => {
+  const models = upcoming.filter((r) => r.date === date).flatMap((r) => r.what);
+  return { date, label: models.length > 2 ? `${models.slice(0, 2).join(', ')} and ${models.length - 2} more` : models.join(' and ') };
+});
+const nextShutdown = shutdownDays[0];
+const daysTo = (date: string) => Math.max(0, Math.ceil((Date.parse(`${date}T00:00:00Z`) - Date.now()) / 86_400_000));
+const gpu = INDIA_GPU_STAGES[INDIA_GPU_STAGES.length - 1];
+const capex = [...CAPEX_TRACKER].sort((a, b) => b.max - a.max)[0];
+const longDate = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 ---
 <Base title={`${SITE.name} – AI News, Analysis and Explainers`} description={SITE.description} path="/" jsonLd={jsonLd}>
   <div class="wrap">
-    <section class="hero-home" aria-labelledby="home-h1">
-      <div>
-        <span class="eyebrow">Independent · Source-linked · From India, for the world</span>
-        <h1 id="home-h1">AI news, <em>explained</em> with the sources.</h1>
-        <p class="lede">The biggest stories in artificial intelligence—models, policy, chips, jobs and India’s AI push—decoded in plain English, with every claim linked to the document behind it.</p>
-        <div class="hero-actions">
-          <a class="btn" href={lead ? articlePath(lead) : '/latest/'}>Read today’s top story →</a>
-          <a class="btn ghost" href="/trackers/">Explore the trackers</a>
+    <h1 class="sr-only">{SITE.name}: AI news, analysis and explainers</h1>
+
+    {ticker.length > 0 && (
+      <div class="ticker" data-ticker>
+        <span class="ticker-label"><span class="live-dot" aria-hidden="true"></span>Latest</span>
+        <div class="ticker-viewport">
+          <ul class="ticker-track">{ticker.map((a) => <li><time datetime={isoIST(a.data.date)}>{stamp(a)}</time><a href={articlePath(a)}>{a.data.title}</a></li>)}</ul>
         </div>
+        <button class="ticker-pause" type="button" aria-pressed="false" hidden>Pause</button>
       </div>
-      <Globe />
-    </section>
+    )}
 
-    <div class="stats" data-reveal-group>
-      <a class="stat" href="/trackers/india-ai/">
-        <div class="stat-value" data-count={onboarded.value}>{onboarded.value.toLocaleString('en-IN')}</div>
-        <div class="stat-label">GPUs onboarded under the IndiaAI Mission ({onboarded.date})</div>
-      </a>
-      <a class="stat" href="/trackers/ai-capex/">
-        <div class="stat-value" data-count={biggestCapex.max} data-prefix="$" data-suffix="B">${biggestCapex.max}B</div>
-        <div class="stat-label">{biggestCapex.company}’s 2026 capex guidance, the largest in Big Tech</div>
-      </a>
-      <a class="stat" href="/latest/">
-        <div class="stat-value" data-count={news.length}>{news.length}</div>
-        <div class="stat-label">In-depth explainers, every claim sourced</div>
-      </a>
-      <a class="stat" href="/glossary/">
-        <div class="stat-value" data-count={TERMS.length}>{TERMS.length}</div>
-        <div class="stat-label">AI terms decoded in our glossary</div>
-      </a>
-    </div>
-
-    <section class="section" aria-labelledby="latest-h">
-      <div class="section-head"><h2 id="latest-h">Top stories</h2><a href="/this-week/">This week in AI →</a></div>
-      <div class="grid grid-3 bento" data-reveal-group>
-        {lead && <ArticleCard article={lead} eager />}
-        {latest.map((a, i) => <ArticleCard article={a} eager={i < 2} />)}
-      </div>
-    </section>
-
-    <AdSlot place="home" />
-
-    {briefs.length > 0 && (
-      <section class="section" aria-labelledby="wire-h" data-reveal>
-        <div class="section-head"><h2 id="wire-h">AI news wire</h2><a href="/wire/">All updates →</a></div>
-        <ol class="wire">{briefs.map((b) => <li><time datetime={isoIST(b.data.date)}>{formatIST(b.data.date)}</time><h2><a href={articlePath(b)}>{b.data.title}</a></h2></li>)}</ol>
+    {lead && (
+      <section class="front" aria-label="Top stories">
+        <article class="lead-story">
+          <span class="kicker"><a href={category(lead).path} style="color:inherit;text-decoration:none">{category(lead).name}</a> · {when(lead)}</span>
+          <h2><a href={articlePath(lead)}>{lead.data.title}</a></h2>
+          <p class="dek">{lead.data.description}</p>
+          <ul class="lead-points">{lead.data.takeaways.slice(0, 2).map((t) => <li>{t}</li>)}</ul>
+          <p class="meta">{lead.data.author ? '' : `${SITE.desk} · `}{readingTime(lead)} min read</p>
+        </article>
+        <div class="secondary">
+          {secondary.map((a) => (
+            <article class="story">
+              <a class="kicker" href={category(a).path}>{category(a).name}</a>
+              <h3><a href={articlePath(a)}>{a.data.title}</a></h3>
+              <p>{a.data.description}</p>
+              <p class="meta"><time datetime={a.data.date.toISOString()}>{when(a)}</time> · {readingTime(a)} min read</p>
+            </article>
+          ))}
+        </div>
       </section>
     )}
 
-    <section class="section" aria-labelledby="data-h">
-      <div class="panel" data-reveal>
-        <div>
-          <span class="eyebrow">Data desk</span>
-          <h2 id="data-h">The numbers behind the AI boom</h2>
-          <p>How much Big Tech says it will spend, how many GPUs India has actually onboarded, and which AI rules are already law. Every figure links to the filing or government document it comes from.</p>
-          <div class="hero-actions">
-            <a class="btn" href="/trackers/ai-capex/">Big Tech capex tracker →</a>
-            <a class="btn ghost" href="/trackers/india-ai/">India AI tracker</a>
+    {(nextShutdown || gpu || capex) && (
+      <section class="numbers" aria-labelledby="numbers-h">
+        <h2 id="numbers-h" class="sr-only">By the numbers</h2>
+        {nextShutdown && (
+          <div class="number" data-countdown={JSON.stringify(shutdownDays)}>
+            <p class="number-label">Next AI model shutdown</p>
+            <p class="number-fig"><span data-days>{daysTo(nextShutdown.date)}</span> <span class="number-unit" data-unit>{daysTo(nextShutdown.date) === 1 ? 'day' : 'days'}</span></p>
+            <p class="number-text"><span data-models>{nextShutdown.label}</span> stop working on <time data-date datetime={nextShutdown.date}>{longDate(nextShutdown.date)}</time>.</p>
+            <p class="number-src"><a href="/trackers/model-retirements/">Retirement tracker</a> · Source: OpenAI and Anthropic deprecation pages</p>
           </div>
+        )}
+        {gpu && (
+          <div class="number">
+            <p class="number-label">India’s shared AI compute</p>
+            <p class="number-fig">{gpu.value.toLocaleString('en-IN')}{gpu.plus && '+'} <span class="number-unit">GPUs</span></p>
+            <p class="number-text">{gpu.note}. A different stage from the original 10,000-GPU target, not an addition to it.</p>
+            <p class="number-src"><a href="/trackers/india-ai/">India AI tracker</a> · Source: <a href={gpu.source} rel="noopener">PIB</a></p>
+          </div>
+        )}
+        {capex && (
+          <div class="number">
+            <p class="number-label">Largest 2026 AI capex guidance</p>
+            <p class="number-fig">${capex.max}<span class="number-unit">bn</span></p>
+            <p class="number-text">{capex.company}: {capex.guidance}. {capex.basis}.</p>
+            <p class="number-src"><a href="/trackers/ai-capex/">Capex tracker</a> · Source: <a href={capex.source.url} rel="noopener">{capex.source.label}</a></p>
+          </div>
+        )}
+      </section>
+    )}
+
+    {latest.length > 0 && (
+      <section class="latest live-wire" aria-labelledby="latest-h">
+        <div class="rule-head">
+          <h2 id="latest-h"><span class="live-dot" aria-hidden="true"></span>The latest</h2>
+          <span class="wire-updated">Updated <time datetime={isoIST(all[0].data.date)}>{stamp(all[0])}{!dateOnly(all[0].data.date) && ' IST'}</time></span>
+          <a href="/latest/">All stories</a>
         </div>
-        <CapexChart compact />
+        <ol class="wire-list">
+          {latest.map((a) => (
+            <li>
+              <div class="wire-when">
+                {dateOnly(a.data.date)
+                  ? <time datetime={isoIST(a.data.date)} data-day={a.data.date.toISOString()}>{istDay(a.data.date)}</time>
+                  : <><time datetime={isoIST(a.data.date)} data-ago>{istTime(a.data.date)}</time>
+                    <span class="wire-day" data-day={a.data.date.toISOString()}>{istDay(a.data.date)}</span></>}
+              </div>
+              <div class="wire-body">
+                <a class="kicker" href={category(a).path}>{a.data.type === 'brief' ? 'Wire · ' : ''}{category(a).name}</a>
+                <h3><a href={articlePath(a)}>{a.data.title}</a></h3>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+    )}
+  </div>
+
+  {india.length > 0 && (
+    <section class="band" aria-labelledby="india-h">
+      <div class="wrap band-inner">
+        <div class="band-head">
+          <div>
+            <span class="kicker">India, in focus</span>
+            <h2 id="india-h">Understanding India’s position in the global AI economy</h2>
+          </div>
+          <p>Read from the Gazette, PIB releases and tender documents themselves: the rules, compute and models that decide what Indian teams can build. <a href={CATEGORIES.india.path}>All India coverage</a></p>
+        </div>
+        <div class="band-grid">
+          <article class="band-feature">
+            <span class="eyebrow">{when(india[0])}</span>
+            <h3><a href={articlePath(india[0])}>{india[0].data.title}</a></h3>
+            <p>{india[0].data.description}</p>
+          </article>
+          {india.length > 1 && (
+            <div class="band-more">
+              {india.slice(1).map((a) => (
+                <article class="story">
+                  <span class="eyebrow">{when(a)}</span>
+                  <h3><a href={articlePath(a)}>{a.data.title}</a></h3>
+                </article>
+              ))}
+            </div>
+          )}
+        </div>
       </div>
     </section>
+  )}
 
-    {sections.map((key) => {
-      const items = all.filter((a) => a.data.category === key && !shown.has(a.id)).slice(0, 3);
-      return items.length > 0 && (
-        <section class="section" aria-labelledby={`sec-${key}`} data-reveal>
-          <div class="section-head">
-            <div style="display:flex;align-items:center;gap:14px">
-              <Emblem kind={key} />
-              <h2 id={`sec-${key}`}>{CATEGORIES[key].name}</h2>
-            </div>
-            <a href={CATEGORIES[key].path}>More →</a>
-          </div>
-          <ArticleList articles={items} showCategory={false} />
-        </section>
-      );
-    })}
-
+  <div class="wrap">
     <AdSlot place="home" />
 
+    <div class="split">
+      <section aria-labelledby="economy-h">
+        <div class="rule-head"><h2 id="economy-h">The AI economy</h2><a href={CATEGORIES.infrastructure.path}>Compute</a></div>
+        {economy[0] && (
+          <>
+            <h3 class="big"><a href={articlePath(economy[0])}>{economy[0].data.title}</a></h3>
+            <p class="meta" style="margin:0 0 6px">{when(economy[0])} · {readingTime(economy[0])} min read</p>
+          </>
+        )}
+        {economy.slice(1).map((a) => (
+          <article class="story">
+            <a class="kicker" href={category(a).path}>{category(a).name}</a>
+            <h3><a href={articlePath(a)}>{a.data.title}</a></h3>
+          </article>
+        ))}
+      </section>
+      <section class="home-desk" aria-labelledby="desk-h">
+        <div class="rule-head"><h2 id="desk-h">The Data Desk</h2><span>Numbers behind the AI economy</span></div>
+        <h3 class="big"><a href="/trackers/ai-capex/">How much Big Tech plans to spend in 2026</a></h3>
+        <SectionFigure categoryKey="infrastructure" />
+        <ul class="desk-links">
+          {desk.map((d) => <li><a href={d.href}><strong>{d.name}</strong><span>{d.text}</span></a></li>)}
+        </ul>
+      </section>
+    </div>
+
+    {explainers.length > 0 && (
+      <section class="explainers" aria-labelledby="explain-h">
+        <div class="rule-head"><h2 id="explain-h">Understanding AI</h2><a href="/glossary/">AI glossary</a></div>
+        <div class="explainer-grid">
+          {explainers.map((a, i) => (
+            <article class="story">
+              <span class="num" aria-hidden="true">{i + 1}</span>
+              <h3><a href={articlePath(a)}>{a.data.title}</a></h3>
+              <p>{a.data.description}</p>
+            </article>
+          ))}
+        </div>
+        <ul class="term-list">
+          <li class="eyebrow">In plain English:</li>
+          {terms.map((t) => <li><a href={`/glossary/#${t!.id}`}>{t!.term}</a></li>)}
+        </ul>
+      </section>
+    )}
+
     <Newsletter />
-
-    <section class="section" aria-labelledby="gloss-h">
-      <div class="panel" data-reveal>
-        <div>
-          <span class="eyebrow">New to AI?</span>
-          <h2 id="gloss-h">Start with the basics</h2>
-          <p>{TERMS.length} AI terms in plain English, from agents and tokens to RAG and open weights, each linked to our full explainer.</p>
-          <a class="btn" href="/glossary/">Open the AI glossary →</a>
-        </div>
-        <div class="chips">
-          {terms.map((t) => <a class="chip" href={`/glossary/#${t!.id}`}>{t!.term}</a>)}
-        </div>
-      </div>
-    </section>
+    <AdSlot place="home" />
   </div>
-</Base>
 
-<style>
-  .section-head :global(.emblem) { width: 56px; height: 56px; flex: none; }
-</style>
+  <script>
+    // Ticker: duplicate the headlines for a seamless crawl; pause on hover, focus or the button.
+    // People who prefer reduced motion get a static, scrollable row instead.
+    const t = document.querySelector<HTMLElement>('[data-ticker]');
+    const track = t?.querySelector<HTMLElement>('.ticker-track');
+    if (t && track && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const clone = track.cloneNode(true) as HTMLElement;
+      clone.setAttribute('aria-hidden', 'true');
+      clone.querySelectorAll('a').forEach((a) => a.setAttribute('tabindex', '-1'));
+      track.after(clone);
+      t.style.setProperty('--crawl', `${Math.max(30, track.scrollWidth / 55)}s`);
+      t.classList.add('is-running');
+      const btn = t.querySelector<HTMLButtonElement>('.ticker-pause');
+      if (btn) {
+        btn.hidden = false;
+        btn.addEventListener('click', () => {
+          const paused = t.classList.toggle('is-paused');
+          btn.setAttribute('aria-pressed', String(paused));
+          btn.textContent = paused ? 'Play' : 'Pause';
+        });
+      }
+    }
+
+    // Wire: relative ages ("12 min ago", "Yesterday") kept current while the page is open.
+    const rtf = new Intl.RelativeTimeFormat('en-GB', { numeric: 'auto' });
+    const dayKey = (d: Date) => d.toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
+    const tick = () => {
+      const now = Date.now();
+      document.querySelectorAll<HTMLElement>('[data-day]').forEach((el) => {
+        const d = new Date(el.dataset.day!);
+        const diff = Math.round((Date.parse(dayKey(d)) - Date.parse(dayKey(new Date(now)))) / 86_400_000);
+        if (diff >= -1 && diff <= 0) el.textContent = rtf.format(diff, 'day').replace(/^./, (c) => c.toUpperCase());
+      });
+      document.querySelectorAll<HTMLElement>('.wire-when [data-ago]').forEach((el) => {
+        const mins = Math.round((now - Date.parse(el.getAttribute('datetime')!)) / 60_000);
+        if (mins >= 0 && mins < 60) el.title = rtf.format(-mins, 'minute');
+        else if (mins >= 60 && mins < 1440) el.title = rtf.format(-Math.round(mins / 60), 'hour');
+      });
+    };
+    tick();
+    setInterval(tick, 60_000);
+
+    // Countdown: pick the next shutdown date that is still ahead, so the figure stays right between builds.
+    const box = document.querySelector<HTMLElement>('[data-countdown]');
+    if (box) {
+      const days: { date: string; label: string }[] = JSON.parse(box.dataset.countdown || '[]');
+      const next = days.find((x) => Date.parse(`${x.date}T00:00:00Z`) > Date.now());
+      if (next) {
+        const n = Math.ceil((Date.parse(`${next.date}T00:00:00Z`) - Date.now()) / 86_400_000);
+        box.querySelector('[data-days]')!.textContent = String(n);
+        box.querySelector('[data-unit]')!.textContent = n === 1 ? 'day' : 'days';
+        box.querySelector('[data-models]')!.textContent = next.label;
+        const dt = box.querySelector('[data-date]')!;
+        dt.setAttribute('datetime', next.date);
+        dt.textContent = new Date(`${next.date}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+      } else box.hidden = true;
+    }
+  </script>
+</Base>

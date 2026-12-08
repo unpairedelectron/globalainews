@@ -7,6 +7,7 @@ tags: ["IndiaAI","C-DAC","GPUs","Tenders"]
 takeaways: ["C-DAC seeks providers for an initial requirement of up to 10,000 AI compute units, a term that covers GPUs, TPUs and other accelerators.","Stage 1 is technical qualification. Actual procurement happens in Stage 2 through the Government e-Marketplace, and empanelment does not guarantee an award.","A 27 October corrigendum moved the bid deadline to 13 November 2026 at 3:30 p.m. IST, with bids opening on 14 November."]
 date: "2026-11-13T07:30:00Z"
 reviewer: "Aman Mishra"
+reviewedAt: "2026-11-30"
 image: "/images/articles/indiaai-10000-gpu-tender-explained/hero-1200x675.webp"
 imageAlt: "India’s 10,000 AI Compute Unit Tender: What C-DAC Is Actually Buying"
 ---

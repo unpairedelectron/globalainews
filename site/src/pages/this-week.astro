@@ -23,7 +23,7 @@ const thin = items.length < 3;
     </header>
     {items.length === 0 && <p>Nothing new in the last seven days. See the <a href="/latest/">latest stories</a>.</p>}
     {[...days].map(([day, list]) => (
-      <section class="section" aria-labelledby={`d-${day.replace(/\W+/g, '-')}`} data-reveal>
+      <section class="section" aria-labelledby={`d-${day.replace(/\W+/g, '-')}`}>
         <div class="section-head"><h2 id={`d-${day.replace(/\W+/g, '-')}`}>{day}</h2></div>
         <ul class="list">
           {list.map((a) => (

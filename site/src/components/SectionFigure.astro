@@ -1,0 +1,145 @@
+---
+// One figure per section hub, drawn in the same ink style as the India map.
+// Models and Chips & Infrastructure plot sourced tracker data; the other sections
+// get a line illustration. India uses the official-boundary map.
+import IndiaMap from './IndiaMap.astro';
+import { RETIREMENTS } from '../data/retirements';
+import { CAPEX_TRACKER } from '../data/trackers';
+import type { CategoryKey } from '../site.config';
+
+interface Props { categoryKey: CategoryKey }
+const { categoryKey: k } = Astro.props;
+
+// Models: model IDs scheduled to shut down in each of the next six months.
+const now = new Date();
+const months = Array.from({ length: 6 }, (_, i) => {
+  const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + i, 1));
+  const key = d.toISOString().slice(0, 7);
+  const ids = RETIREMENTS.filter((r) => r.kind === 'model' && r.dateKind === 'shutdown' && r.date.startsWith(key) && Date.parse(`${r.date}T00:00:00Z`) > now.getTime())
+    .flatMap((r) => r.what);
+  return { label: d.toLocaleDateString('en-GB', { month: 'short', timeZone: 'UTC' }), n: ids.length };
+});
+const maxN = Math.max(1, ...months.map((m) => m.n));
+const retChecked = RETIREMENTS.map((r) => r.checked).sort().at(-1)!;
+
+// Infrastructure: 2026 capex guidance by company (ranges drawn as a lighter extension).
+const capex = [...CAPEX_TRACKER].sort((a, b) => b.max - a.max);
+const capMax = Math.max(...capex.map((c) => c.max));
+const capChecked = capex.map((c) => c.checked).sort().at(-1)!;
+const day = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+---
+{k === 'india' && <IndiaMap />}
+
+{k === 'models' && (
+  <figure class="section-fig">
+    <svg viewBox="0 0 300 190" role="img" aria-label={`Model IDs scheduled to shut down by month: ${months.map((m) => `${m.label} ${m.n}`).join(', ')}`}>
+      <line class="fig-axis" x1="0" y1="160" x2="300" y2="160" />
+      {months.map((m, i) => {
+        const h = Math.round((m.n / maxN) * 120);
+        const x = i * 50 + 12;
+        return (
+          <g>
+            {m.n > 0 && <rect class={i === 0 ? 'fig-bar is-accent' : 'fig-bar'} x={x} y={160 - h} width="26" height={h} />}
+            <text class="fig-num" x={x + 13} y={152 - h} text-anchor="middle">{m.n}</text>
+            <text class="fig-lab" x={x + 13} y="180" text-anchor="middle">{m.label}</text>
+          </g>
+        );
+      })}
+    </svg>
+    <figcaption>Model IDs that OpenAI and Anthropic will shut down, by month. Source: vendor deprecation pages, checked {day(retChecked)}. <a href="/trackers/model-retirements/">Full tracker</a></figcaption>
+  </figure>
+)}
+
+{k === 'infrastructure' && (
+  <figure class="section-fig">
+    <svg viewBox={`0 0 300 ${capex.length * 44}`} role="img" aria-label={`2026 capital spending guidance: ${capex.map((c) => `${c.company} ${c.guidance}`).join('; ')}`}>
+      {capex.map((c, i) => {
+        const y = i * 44;
+        const wMin = (c.min / capMax) * 300, wMax = (c.max / capMax) * 300;
+        return (
+          <g>
+            <text class="fig-lab" x="0" y={y + 13}>{c.company}</text>
+            <text class="fig-num" x="300" y={y + 13} text-anchor="end">{c.guidance.replace(' billion', 'bn').replace(/ \(.*\)/, '')}</text>
+            <rect class="fig-bar" x="0" y={y + 20} width={wMin} height="14" />
+            {wMax > wMin && <rect class="fig-range" x={wMin} y={y + 20} width={wMax - wMin} height="14" />}
+          </g>
+        );
+      })}
+    </svg>
+    <figcaption>2026 capital spending guidance, US dollars. Each company counts it differently, so the figures should not be added up. Source: company results, checked {day(capChecked)}. <a href="/trackers/ai-capex/">Full tracker</a></figcaption>
+  </figure>
+)}
+
+{k === 'policy' && (
+  <figure class="section-fig is-art">
+    <svg viewBox="0 0 300 220" role="img" aria-label="Illustration: a legal text with an official seal">
+      <path class="fig-paper" d="M80 16 H200 L222 38 V204 H80 Z" />
+      <path class="fig-line" d="M200 16 V38 H222" />
+      <text class="fig-glyph" x="151" y="68" text-anchor="middle">§</text>
+      {[84, 98, 112, 126, 140].map((y, i) => <line class="fig-line thin" x1="98" y1={y} x2={[204, 196, 204, 184, 160][i]} y2={y} />)}
+      <circle class="fig-seal" cx="190" cy="176" r="21" />
+      <circle class="fig-seal-in" cx="190" cy="176" r="14" />
+      <path class="fig-seal-in" d="M180 195 L175 214 L184 208 L188 216 L190 197 M200 195 L205 214 L196 208 L192 216" />
+    </svg>
+  </figure>
+)}
+
+{k === 'safety' && (
+  <figure class="section-fig is-art">
+    <svg viewBox="0 0 300 220" role="img" aria-label="Illustration: a padlock">
+      <path class="fig-line heavy" d="M112 98 V72 a38 38 0 0 1 76 0 V98" />
+      <rect class="fig-paper" x="88" y="98" width="124" height="100" />
+      {[114, 182].map((y) => <line class="fig-line thin" x1="100" y1={y} x2="200" y2={y} />)}
+      <circle class="fig-accent-fill" cx="150" cy="140" r="10" />
+      <path class="fig-accent-fill" d="M145 144 H155 L158 170 H142 Z" />
+    </svg>
+  </figure>
+)}
+
+{k === 'business' && (
+  <figure class="section-fig is-art">
+    <svg viewBox="0 0 300 220" role="img" aria-label="Illustration: a laptop showing code">
+      <rect class="fig-paper" x="66" y="36" width="168" height="112" />
+      <rect class="fig-line thin" x="76" y="46" width="148" height="92" />
+      <text class="fig-code" x="88" y="70">&lt;/&gt;</text>
+      {[[88, 88, 180], [100, 104, 200], [100, 120, 168]].map(([x1, y, x2]) => <line class="fig-line thin" x1={x1} y1={y} x2={x2} y2={y} />)}
+      <rect class="fig-accent-fill" x="172" y="116" width="8" height="12" />
+      <path class="fig-paper" d="M44 160 H256 L246 176 H54 Z" />
+      <line class="fig-line" x1="66" y1="148" x2="44" y2="160" />
+      <line class="fig-line" x1="234" y1="148" x2="256" y2="160" />
+      <line class="fig-line thin" x1="130" y1="160" x2="170" y2="160" />
+    </svg>
+  </figure>
+)}
+
+{k === 'research' && (
+  <figure class="section-fig is-art">
+    <svg viewBox="0 0 300 220" role="img" aria-label="Illustration: a research paper with a figure">
+      <rect class="fig-paper" x="72" y="12" width="156" height="198" />
+      <line class="fig-line heavy" x1="92" y1="34" x2="208" y2="34" />
+      <line class="fig-line heavy" x1="110" y1="46" x2="190" y2="46" />
+      {[66, 76, 86, 96, 106].map((y) => <><line class="fig-line thin" x1="88" y1={y} x2="144" y2={y} /><line class="fig-line thin" x1="156" y1={y} x2="212" y2={y} /></>)}
+      <rect class="fig-line thin" x="88" y="120" width="124" height="58" />
+      {[[100, 168], [112, 160], [124, 163], [136, 150], [148, 152], [160, 141], [172, 144], [184, 133], [196, 130]].map(([x, y]) => <circle class="fig-dot" cx={x} cy={y} r="2.4" />)}
+      <line class="fig-accent-line" x1="96" y1="170" x2="204" y2="128" />
+      {[190, 200].map((y) => <><line class="fig-line thin" x1="88" y1={y} x2="144" y2={y} /><line class="fig-line thin" x1="156" y1={y} x2="212" y2={y} /></>)}
+    </svg>
+  </figure>
+)}
+
+{k === 'guides' && (
+  <figure class="section-fig is-art">
+    <svg viewBox="0 0 300 220" role="img" aria-label="Illustration: a compass">
+      <circle class="fig-paper" cx="150" cy="110" r="92" />
+      <circle class="fig-line thin" cx="150" cy="110" r="78" />
+      {Array.from({ length: 16 }, (_, i) => {
+        const a = (i * Math.PI) / 8, r1 = i % 4 === 0 ? 66 : 72;
+        return <line class="fig-line thin" x1={150 + Math.sin(a) * r1} y1={110 - Math.cos(a) * r1} x2={150 + Math.sin(a) * 78} y2={110 - Math.cos(a) * 78} />;
+      })}
+      {[['N', 150, 48], ['E', 214, 115], ['S', 150, 182], ['W', 86, 115]].map(([t, x, y]) => <text class="fig-lab" x={x} y={y} text-anchor="middle">{t}</text>)}
+      <path class="fig-accent-fill" d="M150 58 L162 110 H138 Z" />
+      <path class="fig-paper" d="M150 162 L162 110 H138 Z" />
+      <circle class="fig-paper" cx="150" cy="110" r="5" />
+    </svg>
+  </figure>
+)}

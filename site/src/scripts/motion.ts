@@ -1,39 +1,5 @@
-// Shared motion layer: scroll reveals, count-up numbers, reading progress and
+// Shared behaviour layer: reading progress, citations, contents highlighting and
 // chart tooltips. Everything degrades to fully visible, static content.
-const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-function reveal() {
-  // Article figures, tables and data blocks rise in gently as you read.
-  document.querySelectorAll<HTMLElement>('.prose img, .prose table, .prose details, .takeaways').forEach((el) => el.setAttribute('data-reveal', ''));
-  const els = document.querySelectorAll<HTMLElement>('[data-reveal], [data-reveal-group], .viz');
-  if (!('IntersectionObserver' in window)) { els.forEach((e) => e.classList.add('in')); return; }
-  const io = new IntersectionObserver((entries) => {
-    for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-  els.forEach((e) => io.observe(e));
-  // Safety net: never leave content hidden.
-  setTimeout(() => els.forEach((e) => e.classList.add('in')), 2500);
-}
-
-function countUp() {
-  const els = document.querySelectorAll<HTMLElement>('[data-count]');
-  const run = (el: HTMLElement) => {
-    const target = Number(el.dataset.count);
-    const fmt = (n: number) => (el.dataset.prefix ?? '') + Math.round(n).toLocaleString('en-IN') + (el.dataset.suffix ?? '');
-    if (reduce || !Number.isFinite(target)) { el.textContent = fmt(target); return; }
-    const start = performance.now(), dur = 1400;
-    const tick = (t: number) => {
-      const p = Math.min(1, (t - start) / dur), eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = fmt(target * eased);
-      if (p < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  };
-  const io = new IntersectionObserver((entries) => {
-    for (const e of entries) if (e.isIntersecting) { run(e.target as HTMLElement); io.unobserve(e.target); }
-  }, { threshold: 0.4 });
-  els.forEach((e) => io.observe(e));
-}
 
 function progress() {
   const bar = document.querySelector<HTMLElement>('.progress');
@@ -157,9 +123,7 @@ function freshBadges() {
   });
 }
 
-reveal();
 freshBadges();
-countUp();
 progress();
 citations();
 tocSpy();

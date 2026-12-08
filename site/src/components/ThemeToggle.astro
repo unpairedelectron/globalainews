@@ -9,8 +9,8 @@
 </button>
 
 <style is:global>
-  .theme-btn { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line-2); background: var(--surface); color: var(--muted); cursor: pointer; transition: border-color .2s, color .2s, transform .3s var(--ease); }
-  .theme-btn:hover { border-color: var(--accent); color: var(--accent); transform: rotate(-15deg); }
+  .theme-btn { display: inline-grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--line-2); background: transparent; color: var(--ink); cursor: pointer; transition: border-color .15s, color .15s; }
+  .theme-btn:hover { border-color: var(--ink); color: var(--accent); }
   .theme-btn svg { display: none; grid-area: 1 / 1; }
   :root:not([data-theme]) .theme-btn .t-auto,
   :root[data-theme='light'] .theme-btn .t-light,

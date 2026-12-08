@@ -8,6 +8,7 @@ takeaways: ["More than 40% of pull requests on GitHub in September 2026 started 
 date: "2026-11-03T07:30:00Z"
 updated: "2026-11-04"
 reviewer: "Aman Mishra"
+reviewedAt: "2026-11-15"
 image: "/images/articles/github-octoverse-2026-agents-pull-requests/hero-1200x675.webp"
 imageAlt: "GitHub Octoverse 2026: AI Agents Now Start 40% of Pull Requests. Here’s What That Really Means"
 ---

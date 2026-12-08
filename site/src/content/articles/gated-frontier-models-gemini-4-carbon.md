@@ -7,6 +7,7 @@ tags: ["Google DeepMind","Gemini","Cybersecurity","Benchmarks"]
 takeaways: ["Google DeepMind announced Gemini 4 Carbon on 28 October as a frontier model for cybersecurity and long-horizon work.","Access starts with a subset of cyber defenders, then trusted partners through Fairwind. Google has given no public date for a broader release.","The headline security scores come from different places—some self-computed by Google, others from public leaderboards—so they are not one comparable score."]
 date: "2026-11-05T07:30:00Z"
 reviewer: "Aman Mishra"
+reviewedAt: "2026-11-18"
 image: "/images/articles/gated-frontier-models-gemini-4-carbon/hero-1200x675.webp"
 imageAlt: "Gemini 4 Carbon: Who Gets Google’s Cyber Model First, and What Its Benchmarks Really Show"
 ---

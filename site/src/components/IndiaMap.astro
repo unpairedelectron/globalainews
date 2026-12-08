@@ -1,0 +1,14 @@
+---
+// Outline map of India with the boundary as officially depicted by the Government of India.
+// The path comes from src/data/india-map.ts (generated from Natural Earth's India point-of-view
+// boundaries). Renders nothing until that file holds a path.
+import { INDIA_MAP } from '../data/india-map';
+---
+{INDIA_MAP.path && (
+  <figure class="india-map">
+    <svg viewBox={INDIA_MAP.viewBox} role="img" aria-label="Outline map of India">
+      <path d={INDIA_MAP.path} />
+    </svg>
+    <figcaption>Map: boundaries as depicted by the Government of India. Source: Natural Earth.</figcaption>
+  </figure>
+)}

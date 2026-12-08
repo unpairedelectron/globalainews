@@ -7,6 +7,21 @@ image: "/images/articles/indian-open-ai-models-compared/hero.jpg"
 imageAlt: "India's Open AI Models: What Each One Is For, and What the Licence Lets You Do"
 tags: ["India AI", "Open weights", "Licensing", "Sarvam", "BharatGen"]
 date: "2026-12-07T07:30:00Z"
+evidence:
+  - label: "Confirmed"
+    items:
+      - "Licences, read from each model card and licence text: AI4Bharat publishes under MIT, Sarvam's LLMs under Apache-2.0, sarvam-translate under GPL-3.0. Krutrim's Community License Agreement v1.0 is not OSI-approved. [3][5]"
+  - label: "Platform data"
+    items:
+      - "Hugging Face reports two download figures. All time: 5,515,053 for AI4Bharat's indic-parler-tts against 593,102 for sarvam-30b, the top Indian chat LLM, about nine to one. Recent window: 352,699 for IndicTrans2 against 4,710, about 75 to one. [1]"
+  - label: "Government-reported"
+    items:
+      - "Sarvam AI is one of 12 organisations selected under the IndiaAI Mission's Innovation Centre pillar, with support of ₹246.72 crore. [13]"
+  - label: "Still uncertain"
+    uncertain: true
+    items:
+      - "Exactly what period the recent download figure covers, and who the downloaders are: counts include automated traffic and are not deduplicated. [12]"
+      - "Independent Indic benchmark results, which are missing or uneven across organisations. [11]"
 takeaways:
   - "Hugging Face reports two download figures and they tell different stories. On `downloads`, a rolling recent window, AI4Bharat's IndicTrans2 leads on 352,699 against 4,710 for the best Indian chat LLM — about 75 to one. On `downloadsAllTime`, it is 5,515,053 against 593,102 — about nine to one."
   - "The licences are not interchangeable. AI4Bharat publishes under MIT, Sarvam's LLMs under Apache-2.0 — but sarvam-translate is GPL-3.0, a copyleft licence with very different obligations."

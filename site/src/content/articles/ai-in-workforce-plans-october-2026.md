@@ -7,6 +7,7 @@ tags: ["Jobs","Microsoft","Workforce","Netherlands"]
 takeaways: ["Microsoft’s 26 October post announced a Voluntary Exit Offer for eligible employees, not an AI-linked layoff count.","The Dutch government’s 25,000-FTE reduction target is multi-year and tied to savings. Its AI productivity plan is a separate step due in Q1 2027.","The “60,000 employees” and “AI-led overhaul” framings come from secondary coverage, not the primary documents."]
 date: "2026-11-18T07:30:00Z"
 reviewer: "Aman Mishra"
+reviewedAt: "2026-12-05"
 image: "/images/articles/ai-in-workforce-plans-october-2026/hero-1200x675.webp"
 imageAlt: "Did AI Really Cause the Microsoft and Dutch Government Job Cuts? What the Evidence Shows"
 ---

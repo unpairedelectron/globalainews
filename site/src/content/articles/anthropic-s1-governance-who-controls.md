@@ -7,6 +7,7 @@ tags: ["Anthropic","IPO","Corporate governance"]
 takeaways: ["Public Class A shareholders would receive economic rights, but not control of the board.","A single Class F share held by the founders’ LLC would carry 50.1% of voting power on matters put to shareholders generally.","The Long-Term Benefit Trust’s Class T share elects the Class T directors, who would form a board majority. Price, share count and offering date are still undetermined."]
 date: "2026-11-07T07:30:00Z"
 reviewer: "Aman Mishra"
+reviewedAt: "2026-11-21"
 image: "/images/articles/anthropic-s1-governance-who-controls/hero-1200x675.webp"
 imageAlt: "Anthropic’s IPO Filing Explained: Who Owns It, and Who Really Controls the Board?"
 ---

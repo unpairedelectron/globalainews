@@ -8,6 +8,7 @@ takeaways: ["The IT (Intermediary Guidelines and Digital Media Ethics Code) Amen
 date: "2026-11-02T07:30:00Z"
 updated: "2026-11-27"
 reviewer: "Aman Mishra"
+reviewedAt: "2026-11-12"
 image: "/images/articles/india-ai-consultation-paper-what-is-law/hero-1200x675.webp"
 imageAlt: "India’s AI Rules Explained: What Is Already Law, and What Is Still Only Expected"
 ---
