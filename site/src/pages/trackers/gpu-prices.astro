@@ -55,7 +55,7 @@ const calcData = GPU_OFFERS.map((o) => ({
   lt: o.term ? Math.round(perGpuInr(o, o.term.price) * 100) / 100 : null, ltLabel: o.term?.label ?? null,
 }));
 ---
-<Base title="GPU Price in India per Hour: H100, H200, B200 Compared (2026)" description={`What one GPU-hour costs in India: IndiaAI Compute Portal rates against E2E, Yotta, AWS Mumbai and Azure, for H100, H200, B200, A100 and L40S. Checked ${fmt(lastChecked)}.`} path="/trackers/gpu-prices/" jsonLd={jsonLd}>
+<Base title="GPU Price in India per Hour: H100, H200, B200 Compared (2026)" description={`What one GPU-hour costs in India: IndiaAI Compute Portal rates against E2E, Yotta, AWS Mumbai and Azure, for H100, H200, B200, A100 and L40S. Checked ${fmt(lastChecked)}.`} path="/trackers/gpu-prices/" image="/images/trackers/gpu-prices-og.png" imageAlt="Bar chart: NVIDIA H100 price per GPU-hour in India, IndiaAI portal compared with E2E Networks, Yotta, AWS Mumbai and Azure India" jsonLd={jsonLd}>
   <div class="wrap">
     <article class="page tracker" style="max-width:1080px">
       <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/trackers/">Trackers</a></li></ol></nav>
