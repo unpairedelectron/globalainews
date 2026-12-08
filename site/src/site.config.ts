@@ -41,6 +41,13 @@ export const ADS = {
   },
 };
 
+// Front page: the lead story is an editorial choice. Put an article slug here
+// to lead with it; leave empty to lead with the newest full article.
+// A slug that is not published (draft or future-dated) is ignored.
+export const FRONT_PAGE = {
+  lead: '',
+};
+
 // IndexNow key (file public/<key>.txt). Lets the server notify Bing and others of new URLs.
 export const INDEXNOW_KEY = '2abb0c77dfd1018d907f3426f86ce2a9';
 

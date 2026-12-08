@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { SITE, ADS, ANALYTICS, CATEGORIES, NAV } from '../site.config';
+import { SITE, ADS, ANALYTICS, CATEGORIES, NAV, NEWSLETTER, type CategoryKey } from '../site.config';
 import { getArticles } from '../lib/articles';
 import SearchPalette from '../components/SearchPalette.astro';
 import ThemeToggle from '../components/ThemeToggle.astro';
@@ -60,6 +60,12 @@ const org = {
 const graph = { '@context': 'https://schema.org', '@graph': [org, ...jsonLd] };
 const loadAds = ads && !noindex;
 const hasWire = (await getArticles()).some((a) => a.data.type === 'brief');
+// Short newspaper-style labels for the section bar; full names stay on section pages.
+const SHORT: Record<CategoryKey, string> = {
+  india: 'India', models: 'Models', policy: 'Policy', infrastructure: 'Compute',
+  safety: 'Safety', business: 'Business', research: 'Research', guides: 'Guides',
+};
+const navKeys = (['india', ...NAV.filter((k) => k !== 'india')] as CategoryKey[]);
 ---
 <!doctype html>
 <html lang={SITE.lang}>
@@ -71,8 +77,8 @@ const hasWire = (await getArticles()).some((a) => a.data.type === 'brief');
     <link rel="canonical" href={canonical} />
     <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />
     <meta name="google-adsense-account" content={ADS.client} />
-    <meta name="theme-color" content="#f6f8fc" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0d1220" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f5f1e9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#161514" media="(prefers-color-scheme: dark)" />
     <script is:inline>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('gan-theme');if(t==='light'||t==='dark')d.dataset.theme=t;}catch(e){}})()</script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
@@ -80,7 +86,8 @@ const hasWire = (await getArticles()).some((a) => a.data.type === 'brief');
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="alternate" type="application/rss+xml" title={`${SITE.name} RSS`} href="/feed.xml" />
     {feed && <link rel="alternate" type="application/rss+xml" title={feed.title} href={feed.href} />}
-    <link rel="preload" href="/fonts/instrument-serif-regular-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/source-serif-4-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
 
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:locale" content={SITE.locale} />
@@ -131,27 +138,33 @@ const hasWire = (await getArticles()).some((a) => a.data.type === 'brief');
     <div class="progress" aria-hidden="true"></div>
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-header">
-      <div class="wrap masthead">
-        <a class="brand" href="/" aria-label={`${SITE.name} home`}>
-          <img src="/logo.svg" alt="" width="36" height="36" />
-          <span class="brand-name">{SITE.name}</span>
-        </a>
-        <div class="masthead-right">
-          <span class="brand-tag">{SITE.tagline}</span>
-          <SearchPalette />
-          <ThemeToggle />
+      <div class="wrap">
+        <div class="masthead">
+          <a class="brand" href="/" aria-label={`${SITE.name} home`}>
+            <span class="brand-name">{SITE.name}</span>
+            <span class="brand-tag">Independent journalism · Artificial intelligence · Global economy</span>
+          </a>
+          <div class="masthead-right">
+            <span class="masthead-date" data-today></span>
+            <SearchPalette />
+            <ThemeToggle />
+            {NEWSLETTER.url && <a class="briefing-link" href={NEWSLETTER.url} target="_blank" rel="noopener">The Briefing</a>}
+          </div>
         </div>
+        <div class="double-rule" aria-hidden="true"></div>
+        <nav class="nav" aria-label="Sections">
+          <ul>
+            <li><a href="/latest/" aria-current={current === '/latest/' ? 'page' : undefined}>Latest</a></li>
+            {navKeys.map((key) => (
+              <li><a href={CATEGORIES[key].path} aria-current={current === CATEGORIES[key].path ? 'page' : undefined}>{SHORT[key]}</a></li>
+            ))}
+            <li><a href="/trackers/" aria-current={current.startsWith('/trackers/') ? 'page' : undefined}>Data Desk</a></li>
+            {hasWire && <li><a href="/wire/" aria-current={current === '/wire/' ? 'page' : undefined}>Wire</a></li>}
+          </ul>
+        </nav>
       </div>
-      <nav class="nav" aria-label="Sections">
-        <ul>
-          <li><a href="/latest/" aria-current={current === '/latest/' ? 'page' : undefined}>Latest</a></li>
-          {hasWire && <li><a href="/wire/" aria-current={current === '/wire/' ? 'page' : undefined}>Wire</a></li>}
-          {NAV.map((key) => (
-            <li><a href={CATEGORIES[key].path} aria-current={current === CATEGORIES[key].path ? 'page' : undefined}>{CATEGORIES[key].name}</a></li>
-          ))}
-        </ul>
-      </nav>
     </header>
+    <script is:inline>(function(){var e=document.querySelector('[data-today]');if(!e)return;try{e.textContent=new Intl.DateTimeFormat('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Kolkata'}).format(new Date());}catch(x){}})()</script>
 
     <main id="main">
       <slot />
@@ -161,24 +174,32 @@ const hasWire = (await getArticles()).some((a) => a.data.type === 'brief');
       <div class="wrap">
         <div class="footer-grid">
           <div>
-            <p><strong style="color:var(--ink)">{SITE.name}</strong> — {SITE.tagline} An independent publication based in {SITE.publisher.location}. Every article links to the primary sources behind it.</p>
-            <p><a href="/feed.xml">RSS feed</a></p>
+            <p class="footer-brand">{SITE.name}</p>
+            <p>Intelligence deserves context. An independent publication based in {SITE.publisher.location}, covering artificial intelligence and its consequences. Every article links to the primary sources behind it.</p>
           </div>
           <div>
             <h2>Sections</h2>
             <ul>
               {Object.values(CATEGORIES).map((c) => <li><a href={c.path}>{c.name}</a></li>)}
-              <li><a href="/this-week/">This week in AI</a></li>
-              <li><a href="/glossary/">AI glossary</a></li>
-              <li><a href="/trackers/">Trackers</a></li>
-              <li><a href="/tools/">Free AI tools</a></li>
+              <li><a href="/latest/">All stories</a></li>
             </ul>
           </div>
           <div>
-            <h2>About</h2>
+            <h2>Data and tools</h2>
+            <ul>
+              <li><a href="/trackers/">Data Desk trackers</a></li>
+              <li><a href="/tools/">Free AI tools</a></li>
+              <li><a href="/glossary/">AI glossary</a></li>
+              <li><a href="/this-week/">This week in AI</a></li>
+              <li><a href="/feed.xml">RSS feed</a></li>
+              <li><a href="/sitemap.xml">Sitemap</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Publication</h2>
             <ul>
               <li><a href="/about-us/">About us</a></li>
-              <li><a href="/authors/">Our team</a></li>
+              <li><a href="/authors/">Authors</a></li>
               <li><a href="/editorial-policy/">Editorial policy</a></li>
               <li><a href="/editorial-policy/#corrections">Corrections</a></li>
               <li><a href="/contact-us/">Contact</a></li>

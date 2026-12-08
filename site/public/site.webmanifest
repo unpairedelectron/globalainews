@@ -4,8 +4,8 @@
   "description": "AI news, explained with the sources.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#fbfaf7",
-  "theme_color": "#1f4fd1",
+  "background_color": "#f5f1e9",
+  "theme_color": "#202321",
   "icons": [
     {
       "src": "/apple-touch-icon.png",

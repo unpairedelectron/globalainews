@@ -18,6 +18,13 @@ const articles = defineCollection({
     image: z.string().optional(),
     imageAlt: z.string().optional(),
     takeaways: z.array(z.string()).min(2).max(6),
+    // Optional "what we know" panel. Fill it only from claims already sourced in the article body,
+    // keeping the [n] source numbers. Mark rows that are open questions with uncertain: true.
+    evidence: z.array(z.object({
+      label: z.string(),
+      items: z.array(z.string()).min(1),
+      uncertain: z.boolean().default(false),
+    })).optional(),
     type: z.enum(['article', 'guide', 'brief']).default('article'),
     draft: z.boolean().default(false),
   }),

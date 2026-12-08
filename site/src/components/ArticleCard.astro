@@ -7,7 +7,7 @@ const href = articlePath(article);
 const cat = category(article);
 ---
 <article class="card">
-  {image && article.data.image && (
+  {image && article.data.image && !article.data.image.endsWith('/hero.jpg') && (
     <a href={href} tabindex="-1" aria-hidden="true">
       <img class="card-img" src={article.data.image} alt="" width="640" height="360" loading={eager ? 'eager' : 'lazy'} decoding="async" />
     </a>

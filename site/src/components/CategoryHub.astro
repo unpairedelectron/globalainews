@@ -1,7 +1,6 @@
 ---
 import ArticleCard from './ArticleCard.astro';
 import ArticleList from './ArticleList.astro';
-import Emblem from './Emblem.astro';
 import AdSlot from './AdSlot.astro';
 import { HUBS } from '../category-hubs';
 import { CATEGORIES, type CategoryKey } from '../site.config';
@@ -22,7 +21,6 @@ const rest = items.filter((a) => !pickIds.has(a.id));
     <h1>{cat.name}</h1>
     <p>{cat.description}</p>
   </div>
-  <Emblem kind={categoryKey} />
 </header>
 
 <section class="hub-intro">

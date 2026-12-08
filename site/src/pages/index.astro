@@ -1,134 +1,172 @@
 ---
 import Base from '../layouts/Base.astro';
-import ArticleCard from '../components/ArticleCard.astro';
-import ArticleList from '../components/ArticleList.astro';
-import Globe from '../components/Globe.astro';
-import Emblem from '../components/Emblem.astro';
 import CapexChart from '../components/CapexChart.astro';
 import Newsletter from '../components/Newsletter.astro';
 import AdSlot from '../components/AdSlot.astro';
-import { SITE, CATEGORIES, type CategoryKey } from '../site.config';
+import { SITE, CATEGORIES, FRONT_PAGE, type CategoryKey } from '../site.config';
 import { TERMS } from '../glossary';
-import { CAPEX_TRACKER, INDIA_GPU_STAGES } from '../data/trackers';
-import { getArticles, articlePath, category, formatIST, isoIST } from '../lib/articles';
+import { getArticles, articlePath, category, formatDate, readingTime, type Article } from '../lib/articles';
 
 const all = await getArticles();
 const news = all.filter((a) => a.data.type !== 'brief');
-const briefs = all.filter((a) => a.data.type === 'brief').slice(0, 4);
-const lead = news.find((a) => a.data.type === 'article') ?? news[0];
-const latest = news.filter((a) => a.id !== lead?.id).slice(0, 4);
-const shown = new Set([lead, ...latest].filter(Boolean).map((a) => a!.id));
-const sections: CategoryKey[] = ['india', 'models', 'policy', 'safety'];
-const onboarded = INDIA_GPU_STAGES.find((s) => s.stage === 'Onboarded')!;
-const biggestCapex = [...CAPEX_TRACKER].sort((a, b) => b.max - a.max)[0];
+const pool = new Set<string>();
+const take = (list: Article[], n: number) => {
+  const out = list.filter((a) => !pool.has(a.id)).slice(0, n);
+  out.forEach((a) => pool.add(a.id));
+  return out;
+};
+
+// Lead: the editor's pick when set and published, else the newest full article.
+const lead = news.find((a) => a.id === FRONT_PAGE.lead) ?? news.find((a) => a.data.type === 'article') ?? news[0];
+if (lead) pool.add(lead.id);
+const secondary = take(news, 3);
+const latest = take(news, 6);
+const inCat = (...keys: CategoryKey[]) => news.filter((a) => keys.includes(a.data.category));
+const india = take(inCat('india'), 4);
+const economy = take(inCat('infrastructure', 'business'), 3);
+const explainers = take(news.filter((a) => /^(what-is|how-to)|-vs-|explained/.test(a.id) || a.data.type === 'guide'), 4);
+const ticker = news.slice(0, 3);
 const terms = ['ai-agent', 'token', 'rag', 'hallucination', 'open-weights', 'mcp', 'context-window', 'deepfake']
   .map((id) => TERMS.find((t) => t.id === id)).filter(Boolean);
+const desk = [
+  { href: '/trackers/model-retirements/', name: 'Model retirement tracker', text: 'Every announced OpenAI and Anthropic shutdown date, with what to move to.' },
+  { href: '/trackers/india-ai/', name: 'India AI tracker', text: 'India’s AI rules, IndiaAI Mission compute figures and Indian foundation models.' },
+  { href: '/tools/token-cost-calculator/', name: 'Token cost calculator', text: 'Count tokens and estimate cost in English and Indian languages.' },
+];
 const jsonLd = [
   { '@type': 'WebSite', '@id': `${SITE.url}/#website`, name: SITE.name, url: `${SITE.url}/`, description: SITE.description, inLanguage: SITE.lang, publisher: { '@id': `${SITE.url}/#organization` } },
 ];
+const when = (a: Article) => formatDate(a.data.date);
 ---
 <Base title={`${SITE.name} – AI News, Analysis and Explainers`} description={SITE.description} path="/" jsonLd={jsonLd}>
   <div class="wrap">
-    <section class="hero-home" aria-labelledby="home-h1">
-      <div>
-        <span class="eyebrow">Independent · Source-linked · From India, for the world</span>
-        <h1 id="home-h1">AI news, <em>explained</em> with the sources.</h1>
-        <p class="lede">The biggest stories in artificial intelligence—models, policy, chips, jobs and India’s AI push—decoded in plain English, with every claim linked to the document behind it.</p>
-        <div class="hero-actions">
-          <a class="btn" href={lead ? articlePath(lead) : '/latest/'}>Read today’s top story →</a>
-          <a class="btn ghost" href="/trackers/">Explore the trackers</a>
+    <h1 class="sr-only">{SITE.name}: AI news, analysis and explainers</h1>
+
+    {ticker.length > 0 && (
+      <div class="ticker">
+        <span class="kicker">Latest</span>
+        <ul>{ticker.map((a) => <li><a href={articlePath(a)}>{a.data.title}</a></li>)}</ul>
+      </div>
+    )}
+
+    {lead && (
+      <section class="front" aria-label="Top stories">
+        <article class="lead-story">
+          <span class="kicker"><a href={category(lead).path} style="color:inherit;text-decoration:none">{category(lead).name}</a> · {when(lead)}</span>
+          <h2><a href={articlePath(lead)}>{lead.data.title}</a></h2>
+          <p class="dek">{lead.data.description}</p>
+          <ul class="lead-points">{lead.data.takeaways.slice(0, 2).map((t) => <li>{t}</li>)}</ul>
+          <p class="meta">{lead.data.author ? '' : `${SITE.desk} · `}{readingTime(lead)} min read</p>
+        </article>
+        <div class="secondary">
+          {secondary.map((a) => (
+            <article class="story">
+              <a class="kicker" href={category(a).path}>{category(a).name}</a>
+              <h3><a href={articlePath(a)}>{a.data.title}</a></h3>
+              <p>{a.data.description}</p>
+              <p class="meta"><time datetime={a.data.date.toISOString()}>{when(a)}</time> · {readingTime(a)} min read</p>
+            </article>
+          ))}
         </div>
-      </div>
-      <Globe />
-    </section>
-
-    <div class="stats" data-reveal-group>
-      <a class="stat" href="/trackers/india-ai/">
-        <div class="stat-value" data-count={onboarded.value}>{onboarded.value.toLocaleString('en-IN')}</div>
-        <div class="stat-label">GPUs onboarded under the IndiaAI Mission ({onboarded.date})</div>
-      </a>
-      <a class="stat" href="/trackers/ai-capex/">
-        <div class="stat-value" data-count={biggestCapex.max} data-prefix="$" data-suffix="B">${biggestCapex.max}B</div>
-        <div class="stat-label">{biggestCapex.company}’s 2026 capex guidance, the largest in Big Tech</div>
-      </a>
-      <a class="stat" href="/latest/">
-        <div class="stat-value" data-count={news.length}>{news.length}</div>
-        <div class="stat-label">In-depth explainers, every claim sourced</div>
-      </a>
-      <a class="stat" href="/glossary/">
-        <div class="stat-value" data-count={TERMS.length}>{TERMS.length}</div>
-        <div class="stat-label">AI terms decoded in our glossary</div>
-      </a>
-    </div>
-
-    <section class="section" aria-labelledby="latest-h">
-      <div class="section-head"><h2 id="latest-h">Top stories</h2><a href="/this-week/">This week in AI →</a></div>
-      <div class="grid grid-3 bento" data-reveal-group>
-        {lead && <ArticleCard article={lead} eager />}
-        {latest.map((a, i) => <ArticleCard article={a} eager={i < 2} />)}
-      </div>
-    </section>
-
-    <AdSlot place="home" />
-
-    {briefs.length > 0 && (
-      <section class="section" aria-labelledby="wire-h" data-reveal>
-        <div class="section-head"><h2 id="wire-h">AI news wire</h2><a href="/wire/">All updates →</a></div>
-        <ol class="wire">{briefs.map((b) => <li><time datetime={isoIST(b.data.date)}>{formatIST(b.data.date)}</time><h2><a href={articlePath(b)}>{b.data.title}</a></h2></li>)}</ol>
       </section>
     )}
 
-    <section class="section" aria-labelledby="data-h">
-      <div class="panel" data-reveal>
-        <div>
-          <span class="eyebrow">Data desk</span>
-          <h2 id="data-h">The numbers behind the AI boom</h2>
-          <p>How much Big Tech says it will spend, how many GPUs India has actually onboarded, and which AI rules are already law. Every figure links to the filing or government document it comes from.</p>
-          <div class="hero-actions">
-            <a class="btn" href="/trackers/ai-capex/">Big Tech capex tracker →</a>
-            <a class="btn ghost" href="/trackers/india-ai/">India AI tracker</a>
+    {latest.length > 0 && (
+      <section class="latest" aria-labelledby="latest-h">
+        <div class="rule-head"><h2 id="latest-h">The latest</h2><a href="/latest/">All stories</a></div>
+        <ul class="latest-list">
+          {latest.map((a) => (
+            <li>
+              <span class="when"><time datetime={a.data.date.toISOString()}>{when(a)}</time> · <a href={category(a).path}>{category(a).name}</a></span>
+              <div><h3><a href={articlePath(a)}>{a.data.title}</a></h3><p>{a.data.description}</p></div>
+              <span class="len">{readingTime(a)} min</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </div>
+
+  {india.length > 0 && (
+    <section class="band" aria-labelledby="india-h">
+      <div class="wrap band-inner">
+        <div class="band-head">
+          <div>
+            <span class="kicker">India, in focus</span>
+            <h2 id="india-h">Understanding India’s position in the global AI economy</h2>
           </div>
+          <p>Read from the Gazette, PIB releases and tender documents themselves: the rules, compute and models that decide what Indian teams can build. <a href={CATEGORIES.india.path}>All India coverage</a></p>
         </div>
-        <CapexChart compact />
+        <div class="band-grid">
+          <article class="band-feature">
+            <span class="eyebrow">{when(india[0])}</span>
+            <h3><a href={articlePath(india[0])}>{india[0].data.title}</a></h3>
+            <p>{india[0].data.description}</p>
+          </article>
+          {india.length > 1 && (
+            <div class="band-more">
+              {india.slice(1).map((a) => (
+                <article class="story">
+                  <span class="eyebrow">{when(a)}</span>
+                  <h3><a href={articlePath(a)}>{a.data.title}</a></h3>
+                </article>
+              ))}
+            </div>
+          )}
+        </div>
       </div>
     </section>
+  )}
 
-    {sections.map((key) => {
-      const items = all.filter((a) => a.data.category === key && !shown.has(a.id)).slice(0, 3);
-      return items.length > 0 && (
-        <section class="section" aria-labelledby={`sec-${key}`} data-reveal>
-          <div class="section-head">
-            <div style="display:flex;align-items:center;gap:14px">
-              <Emblem kind={key} />
-              <h2 id={`sec-${key}`}>{CATEGORIES[key].name}</h2>
-            </div>
-            <a href={CATEGORIES[key].path}>More →</a>
-          </div>
-          <ArticleList articles={items} showCategory={false} />
-        </section>
-      );
-    })}
-
+  <div class="wrap">
     <AdSlot place="home" />
 
-    <Newsletter />
+    <div class="split">
+      <section aria-labelledby="economy-h">
+        <div class="rule-head"><h2 id="economy-h">The AI economy</h2><a href={CATEGORIES.infrastructure.path}>Compute</a></div>
+        {economy[0] && (
+          <>
+            <h3 class="big"><a href={articlePath(economy[0])}>{economy[0].data.title}</a></h3>
+            <p class="meta" style="margin:0 0 6px">{when(economy[0])} · {readingTime(economy[0])} min read</p>
+          </>
+        )}
+        {economy.slice(1).map((a) => (
+          <article class="story">
+            <a class="kicker" href={category(a).path}>{category(a).name}</a>
+            <h3><a href={articlePath(a)}>{a.data.title}</a></h3>
+          </article>
+        ))}
+      </section>
+      <section class="home-desk" aria-labelledby="desk-h">
+        <div class="rule-head"><h2 id="desk-h">The Data Desk</h2><span>Numbers behind the AI economy</span></div>
+        <h3 class="big"><a href="/trackers/ai-capex/">Big Tech’s 2026 AI capital-spending guidance</a></h3>
+        <CapexChart compact />
+        <ul class="desk-links">
+          {desk.map((d) => <li><a href={d.href}><strong>{d.name}</strong><span>{d.text}</span></a></li>)}
+        </ul>
+      </section>
+    </div>
 
-    <section class="section" aria-labelledby="gloss-h">
-      <div class="panel" data-reveal>
-        <div>
-          <span class="eyebrow">New to AI?</span>
-          <h2 id="gloss-h">Start with the basics</h2>
-          <p>{TERMS.length} AI terms in plain English, from agents and tokens to RAG and open weights, each linked to our full explainer.</p>
-          <a class="btn" href="/glossary/">Open the AI glossary →</a>
+    {explainers.length > 0 && (
+      <section class="explainers" aria-labelledby="explain-h">
+        <div class="rule-head"><h2 id="explain-h">Understanding AI</h2><a href="/glossary/">AI glossary</a></div>
+        <div class="explainer-grid">
+          {explainers.map((a, i) => (
+            <article class="story">
+              <span class="num" aria-hidden="true">{i + 1}</span>
+              <h3><a href={articlePath(a)}>{a.data.title}</a></h3>
+              <p>{a.data.description}</p>
+            </article>
+          ))}
         </div>
-        <div class="chips">
-          {terms.map((t) => <a class="chip" href={`/glossary/#${t!.id}`}>{t!.term}</a>)}
-        </div>
-      </div>
-    </section>
+        <ul class="term-list">
+          <li class="eyebrow">In plain English:</li>
+          {terms.map((t) => <li><a href={`/glossary/#${t!.id}`}>{t!.term}</a></li>)}
+        </ul>
+      </section>
+    )}
+
+    <Newsletter />
+    <AdSlot place="home" />
   </div>
 </Base>
-
-<style>
-  .section-head :global(.emblem) { width: 56px; height: 56px; flex: none; }
-</style>
