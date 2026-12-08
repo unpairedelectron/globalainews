@@ -10,7 +10,7 @@ import { SITE } from '../site.config';
 import { PEOPLE, personByName } from '../data/people';
 import { termsInText } from '../glossary';
 import {
-  absolute, articlePath, category, formatDate, formatIST, isoIST, lastModified, ogImage, readingTime, related, sourceUrls, wordCount,
+  absolute, articlePath, category, formatDate, formatIST, hasCardImage, isoIST, lastModified, ogImage, readingTime, related, sourceUrls, wordCount,
   type Article,
 } from '../lib/articles';
 
@@ -194,7 +194,7 @@ const jsonLd = [
     {more.length > 0 && (
       <section class="related" aria-labelledby="related-h">
         <h2 id="related-h">Read next</h2>
-        <div class="grid grid-3">{more.map((a) => <ArticleCard article={a} />)}</div>
+        <div class="grid grid-3">{more.map((a) => <ArticleCard article={a} image={more.every(hasCardImage)} />)}</div>
       </section>
     )}
   </div>

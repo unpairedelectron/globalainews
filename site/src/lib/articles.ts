@@ -93,3 +93,6 @@ export function ogImage(a: Article): string {
   if (img.endsWith('/hero.jpg')) return img.replace('hero.jpg', 'og.jpg');
   return img;
 }
+
+/** True when an article has its own card image (generic hero.jpg placeholders don't count). */
+export const hasCardImage = (a: Article) => Boolean(a.data.image && !a.data.image.endsWith('/hero.jpg'));

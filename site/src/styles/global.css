@@ -191,7 +191,7 @@ h1, h2, h3 { line-height: 1.12; letter-spacing: -0.01em; }
 .wire-list li:first-child { border-top: 0; }
 .wire-when { display: flex; flex-direction: column; gap: 2px; padding-top: 2px; border-right: 2px solid var(--line); padding-right: 14px; }
 .wire-list li:first-child .wire-when { border-right-color: var(--accent); }
-.wire-when time { font-family: var(--mono); font-size: 15px; font-weight: 500; color: var(--ink); font-variant-numeric: tabular-nums; }
+.wire-when time { font-family: var(--mono); font-size: 15px; font-weight: 500; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .wire-day { font-family: var(--mono); font-size: 12px; color: var(--muted); }
 .wire-body h3 { font-family: var(--serif); font-weight: 600; font-size: 20px; line-height: 1.28; margin: 4px 0 0; }
 .wire-body h3 a { color: var(--ink); text-decoration: none; }
@@ -421,6 +421,8 @@ h1, h2, h3 { line-height: 1.12; letter-spacing: -0.01em; }
 .ad { margin: 34px 0; padding: 10px 0 14px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); text-align: center; min-height: 280px; }
 .ad-label { font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; text-align: left; }
 .ad-home, .ad-list { min-height: 250px; }
+/* AdSense marks a slot it could not fill; collapse it instead of leaving a blank box. */
+.ad:has(ins.adsbygoogle[data-ad-status="unfilled"]) { display: none; }
 .ad-mid, .ad-mid2 { display: none; }
 .prose .ad-mid, .prose .ad-mid2 { display: block; font-family: var(--sans); }
 .ad-li { list-style: none; padding: 0 !important; border-bottom: 0 !important; }
@@ -557,7 +559,7 @@ body { font-kerning: normal; font-variant-ligatures: common-ligatures; }
 ::selection { background: var(--accent-soft); color: var(--ink); }
 .byline .reviewed { padding-left: 10px; border-left: 2px solid var(--accent); color: var(--ink-2); }
 .prose blockquote { hanging-punctuation: first; }
-@media (max-width: 600px) { .wire-list li { grid-template-columns: 58px minmax(0, 1fr); gap: 0 14px; } .wire-when { padding-right: 10px; } .wire-when time { font-size: 14px; } }
+@media (max-width: 600px) { .wire-list li { grid-template-columns: 80px minmax(0, 1fr); gap: 0 14px; } .wire-when { padding-right: 10px; } .wire-when time { font-size: 13px; } }
 
 /* Section hub with a right-hand aside (India: map + latest stories) */
 @media (min-width: 1000px) { .hub-top.has-aside { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 0 56px; align-items: start; } }
@@ -570,6 +572,8 @@ body { font-kerning: normal; font-variant-ligatures: common-ligatures; }
 .section-fig { margin: 0 0 18px; }
 .section-fig svg { display: block; width: 100%; max-width: 300px; height: auto; margin: 0 auto; overflow: visible; }
 .section-fig.is-art svg { max-width: 240px; }
+.home-desk .section-fig { margin: 8px 0 20px; }
+.home-desk .section-fig svg { max-width: 360px; margin: 0; }
 .section-fig figcaption { margin-top: 10px; font-size: 12px; line-height: 1.5; color: var(--muted); }
 .section-fig figcaption a { color: var(--ink); }
 .section-fig .fig-axis { stroke: var(--ink); stroke-width: 1; }

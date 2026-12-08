@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import CapexChart from '../components/CapexChart.astro';
+import SectionFigure from '../components/SectionFigure.astro';
 import Newsletter from '../components/Newsletter.astro';
 import AdSlot from '../components/AdSlot.astro';
 import { SITE, CATEGORIES, FRONT_PAGE, type CategoryKey } from '../site.config';
@@ -42,7 +42,9 @@ const jsonLd = [
   { '@type': 'WebSite', '@id': `${SITE.url}/#website`, name: SITE.name, url: `${SITE.url}/`, description: SITE.description, inLanguage: SITE.lang, publisher: { '@id': `${SITE.url}/#organization` } },
 ];
 const when = (a: Article) => formatDate(a.data.date);
-const dateOnly = (d: Date) => d.getUTCHours() === 0 && d.getUTCMinutes() === 0;
+const dateOnly = (d: Date) => d.getUTCHours() === 0 && d.getUTCMinutes() === 0
+  // 13:00 IST is the default scheduled publish slot; showing it on every story says nothing.
+  || (d.getUTCHours() === 7 && d.getUTCMinutes() === 30);
 const istTime = (d: Date) => d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Kolkata' });
 const istDay = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'Asia/Kolkata' });
 const stamp = (a: Article) => (dateOnly(a.data.date) ? istDay(a.data.date) : `${istDay(a.data.date)} ${istTime(a.data.date)}`);
@@ -138,8 +140,10 @@ const longDate = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateStrin
           {latest.map((a) => (
             <li>
               <div class="wire-when">
-                <time datetime={isoIST(a.data.date)} data-ago>{dateOnly(a.data.date) ? istDay(a.data.date) : istTime(a.data.date)}</time>
-                <span class="wire-day" data-day={a.data.date.toISOString()}>{istDay(a.data.date)}</span>
+                {dateOnly(a.data.date)
+                  ? <time datetime={isoIST(a.data.date)} data-day={a.data.date.toISOString()}>{istDay(a.data.date)}</time>
+                  : <><time datetime={isoIST(a.data.date)} data-ago>{istTime(a.data.date)}</time>
+                    <span class="wire-day" data-day={a.data.date.toISOString()}>{istDay(a.data.date)}</span></>}
               </div>
               <div class="wire-body">
                 <a class="kicker" href={category(a).path}>{a.data.type === 'brief' ? 'Wire · ' : ''}{category(a).name}</a>
@@ -204,8 +208,8 @@ const longDate = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateStrin
       </section>
       <section class="home-desk" aria-labelledby="desk-h">
         <div class="rule-head"><h2 id="desk-h">The Data Desk</h2><span>Numbers behind the AI economy</span></div>
-        <h3 class="big"><a href="/trackers/ai-capex/">Big Tech’s 2026 AI capital-spending guidance</a></h3>
-        <CapexChart compact />
+        <h3 class="big"><a href="/trackers/ai-capex/">How much Big Tech plans to spend in 2026</a></h3>
+        <SectionFigure categoryKey="infrastructure" />
         <ul class="desk-links">
           {desk.map((d) => <li><a href={d.href}><strong>{d.name}</strong><span>{d.text}</span></a></li>)}
         </ul>

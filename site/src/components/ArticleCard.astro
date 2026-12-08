@@ -1,5 +1,5 @@
 ---
-import { articlePath, category, formatDate, readingTime, type Article } from '../lib/articles';
+import { articlePath, category, formatDate, hasCardImage, readingTime, type Article } from '../lib/articles';
 
 interface Props { article: Article; image?: boolean; eager?: boolean }
 const { article, image = true, eager = false } = Astro.props;
@@ -7,7 +7,7 @@ const href = articlePath(article);
 const cat = category(article);
 ---
 <article class="card">
-  {image && article.data.image && !article.data.image.endsWith('/hero.jpg') && (
+  {image && hasCardImage(article) && (
     <a href={href} tabindex="-1" aria-hidden="true">
       <img class="card-img" src={article.data.image} alt="" width="640" height="360" loading={eager ? 'eager' : 'lazy'} decoding="async" />
     </a>

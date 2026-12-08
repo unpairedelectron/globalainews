@@ -5,7 +5,7 @@ import AdSlot from './AdSlot.astro';
 import { HUBS } from '../category-hubs';
 import { CATEGORIES, type CategoryKey } from '../site.config';
 import SectionFigure from './SectionFigure.astro';
-import { articlePath, category, formatDate, type Article } from '../lib/articles';
+import { articlePath, category, formatDate, hasCardImage, type Article } from '../lib/articles';
 
 interface Props { categoryKey: CategoryKey; items: Article[]; elsewhere?: Article[] }
 const { categoryKey, items, elsewhere = [] } = Astro.props;
@@ -54,7 +54,7 @@ const rest = items.filter((a) => !pickIds.has(a.id));
 {picks.length > 0 && (
   <section class="section" aria-labelledby="start-h">
     <div class="section-head"><h2 id="start-h">Start here</h2></div>
-    <div class="grid grid-3">{picks.map((a, i) => <ArticleCard article={a} eager={i < 2} />)}</div>
+    <div class="grid grid-3">{picks.map((a, i) => <ArticleCard article={a} eager={i < 2} image={picks.every(hasCardImage)} />)}</div>
   </section>
 )}
 
