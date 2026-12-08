@@ -34,6 +34,12 @@
   font-display: swap;
 }
 
+/* Metric-matched fallbacks: text keeps its size and line breaks while web fonts load,
+   so the swap causes no layout shift. Computed from the font files with fontTools. */
+@font-face { font-family: 'Source Serif Fallback'; src: local('Georgia'); size-adjust: 107.39%; ascent-override: 96.47%; descent-override: 31.19%; line-gap-override: 0%; }
+@font-face { font-family: 'Inter Fallback'; src: local('Arial'); size-adjust: 107.42%; ascent-override: 90.19%; descent-override: 22.46%; line-gap-override: 0%; }
+@font-face { font-family: 'Plex Mono Fallback'; src: local('Courier New'); size-adjust: 99.98%; ascent-override: 102.52%; descent-override: 27.50%; line-gap-override: 0%; }
+
 :root {
   --bg: #f5f1e9;          /* warm paper */
   --bg-2: #efebe3;        /* data desk, secondary bands */
@@ -49,9 +55,9 @@
   --rule: #202321;
   --max: 1240px;
   --read: 700px;
-  --serif: 'Source Serif 4', 'Source Serif Pro', Georgia, 'Times New Roman', serif;
-  --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
-  --mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --serif: 'Source Serif 4', 'Source Serif Fallback', Georgia, 'Times New Roman', serif;
+  --sans: 'Inter', 'Inter Fallback', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --mono: 'IBM Plex Mono', 'Plex Mono Fallback', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   --ease: cubic-bezier(.2, .7, .2, 1);
   color-scheme: light;
 }

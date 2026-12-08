@@ -112,6 +112,8 @@ input?.addEventListener('keydown', (e) => {
   if (e.key === 'ArrowDown') { e.preventDefault(); sel = Math.min(results.length - 1, sel + 1); render(); }
   else if (e.key === 'ArrowUp') { e.preventDefault(); sel = Math.max(0, sel - 1); render(); }
   else if (e.key === 'Enter' && results[sel]) { e.preventDefault(); location.href = results[sel].u; dlg?.close(); }
+  // One Escape closes the dialog (a search input would otherwise clear its text first).
+  else if (e.key === 'Escape') { e.preventDefault(); dlg?.close(); }
 });
 dlg?.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
 </script>
