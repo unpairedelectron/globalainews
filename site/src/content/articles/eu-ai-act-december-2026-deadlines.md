@@ -8,6 +8,7 @@ takeaways: ["Regulation (EU) 2026/1744, the AI Omnibus amendment, entered into f
 date: "2026-11-16T07:30:00Z"
 updated: "2026-12-03"
 reviewer: "Aman Mishra"
+reviewedAt: "2026-12-02"
 image: "/images/articles/eu-ai-act-december-2026-deadlines/hero-1200x675.webp"
 imageAlt: "EU AI Act Deadlines 2026–2028: The Date-by-Date Guide After the AI Omnibus"
 ---

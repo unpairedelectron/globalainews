@@ -7,6 +7,7 @@ tags: ["AI agents","Security","Passwords","1Password"]
 takeaways: ["A reusable password is the least transparent way to give an AI agent authority to act for you.","Credential brokers, separate agent accounts and local models each address a different boundary; none makes a whole workflow safe on its own.","The rule that holds up: least privilege, a visible acting identity, meaningful approvals, and access you can review and revoke."]
 date: "2026-11-20T07:30:00Z"
 reviewer: "Aman Mishra"
+reviewedAt: "2026-12-07"
 image: "/images/articles/ai-agents-delegated-access-banks-passwords/hero-1200x675.webp"
 imageAlt: "Should You Give an AI Agent Your Password? Safer Ways to Delegate Access"
 ---

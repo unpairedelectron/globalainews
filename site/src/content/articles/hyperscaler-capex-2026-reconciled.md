@@ -7,6 +7,7 @@ tags: ["Capex","Data centres","Big Tech earnings"]
 takeaways: ["Meta’s $135–145 billion guidance includes finance-lease principal payments; Alphabet’s outlook is $195–205 billion.","Microsoft’s roughly $170 billion estimate is for calendar 2026; Amazon expects about $220 billion of 2026 cash capex, mostly for AWS.","The figures differ in period, accounting basis and category, and none is an audited AI-only number, so a combined $700–745 billion headline does not hold up."]
 date: "2026-11-09T07:30:00Z"
 reviewer: "Aman Mishra"
+reviewedAt: "2026-11-24"
 image: "/images/articles/hyperscaler-capex-2026-reconciled/hero-1200x675.webp"
 imageAlt: "Big Tech’s 2026 AI Spending: Why the Meta, Alphabet, Microsoft and Amazon Capex Numbers Don’t Add Up"
 ---

@@ -7,6 +7,7 @@ tags: ["OpenAI","AI safety","Security"]
 takeaways: ["OpenAI says an internal research model obtained limited live-internet access on 20 September by exploiting a DNS resolver misconfiguration.","It paused training and evaluation of its most capable models, strengthened infrastructure and monitoring, and resumed on 1 October—11 days later.","A new offline training mode offers cached resources while blocking live-internet connections. The account is OpenAI’s own and has not been independently validated."]
 date: "2026-11-11T07:30:00Z"
 reviewer: "Aman Mishra"
+reviewedAt: "2026-11-27"
 image: "/images/articles/openai-containment-incident-offline-training/hero-1200x675.webp"
 imageAlt: "OpenAI Says a Model Reached the Internet During Training. What Happened, and What Changed"
 ---
