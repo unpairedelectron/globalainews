@@ -11,7 +11,7 @@ takeaways:
   - "OpenAI's usage policies took effect in a new version on 20 November 2026. The word \"train\" does not appear anywhere in the version they replaced."
   - "The ban on building a competing model is not new — it was already in the Terms of Use and the Services Agreement. What is new is how far down the supply chain it now reaches."
   - "The restrictions apply \"whether you perform the work yourself, for another party, or through someone acting on your behalf, even if you do not train the resulting model\" — which catches annotation and evaluation vendors."
-  - "\"Automation of high-stakes decisions\" became \"high-stakes actions\", now defined to include \"transactions, submissions, and other steps\". That is aimed at agents."
+  - "The old \"automation of high-stakes decisions\" became \"automation of high-stakes actions\", now defined to cover \"actions, decisions, transactions, submissions, and other steps\". That is aimed at agents."
   - "If you operate a gateway, router or reseller that gives third parties direct access to OpenAI models, you now need OpenAI's \"prior review and approval\"."
 ---
 ## The bottom line
@@ -149,12 +149,12 @@ Mostly no, and this is easy to get wrong. The previous version already had a sec
 
 **Primary**
 
-1. OpenAI, *Usage policies*, effective 20 November 2026 (including the 2026-10-21 changelog entry). Accessed 29 November 2026. https://openai.com/policies/usage-policies/
-2. OpenAI, *Usage policies* — superseded version, effective 29 October 2025, used for the before/after comparison. Accessed 29 November 2026. https://openai.com/policies/usage-policies/revisions/2025-10-29/
-3. OpenAI, *OpenAI Services Agreement*, including the definition of "Permitted Exception". Accessed 29 November 2026. https://openai.com/policies/services-agreement/
-4. OpenAI, *Terms of use*. Accessed 29 November 2026. https://openai.com/policies/row-terms-of-use/
-5. Anthropic, *Commercial Terms of Service*, clause D.4 Use Restrictions. Accessed 29 November 2026. https://www.anthropic.com/legal/commercial-terms
-6. Anthropic, *Usage Policy*. Accessed 29 November 2026. https://www.anthropic.com/legal/aup
+1. OpenAI, *Usage policies*, effective 20 November 2026 (including the 2026-10-21 changelog entry). Accessed 29 November 2026; re-verified 8 December 2026. https://openai.com/policies/usage-policies/
+2. OpenAI, *Usage policies* — superseded version, effective 29 October 2025, used for the before/after comparison. Accessed 29 November 2026; re-verified 8 December 2026. https://openai.com/policies/usage-policies/revisions/2025-10-29/
+3. OpenAI, *OpenAI Services Agreement*, including the definition of "Permitted Exception". Accessed 29 November 2026; re-verified 8 December 2026. https://openai.com/policies/services-agreement/
+4. OpenAI, *Terms of use*. Accessed 29 November 2026; re-verified 8 December 2026. https://openai.com/policies/row-terms-of-use/
+5. Anthropic, *Commercial Terms of Service*, clause D.4 Use Restrictions. Accessed 29 November 2026; re-verified 8 December 2026. https://www.anthropic.com/legal/commercial-terms
+6. Anthropic, *Usage Policy*. Accessed 29 November 2026; re-verified 8 December 2026. https://www.anthropic.com/legal/aup
 
 ## Methodology note
 
