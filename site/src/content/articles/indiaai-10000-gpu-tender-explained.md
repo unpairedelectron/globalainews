@@ -111,7 +111,7 @@ This also limits comparisons with other national compute initiatives. The tender
 
 ## What this means for…
 
-**Startups and researchers:** The RFE signals a planned provider-empanelment process, not immediate access to 10,000 units. Check the official user portal for current registration and application conditions, and wait for the relevant procurement and service notices before assuming capacity, price or eligibility.
+**Startups and researchers:** The RFE signals a planned provider-empanelment process, not immediate access to 10,000 units. Check the official user portal for current registration and application conditions, and wait for the relevant procurement and service notices before assuming capacity, price or eligibility. The portal's current list rates, beside commercial cloud prices, are in our [India GPU price tracker](/trackers/gpu-prices/).
 
 **Potential providers:** Stage-1 technical qualification is only the first step. Read the full RFE, amendments and later GeM documents; the final quantity, award strategy and service terms are determined later.
 
