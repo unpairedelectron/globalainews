@@ -22,7 +22,7 @@ export async function GET() {
   lines.push('## Tools and trackers', '',
     `- [AI model retirement tracker](${absolute('/trackers/model-retirements/')}): OpenAI and Anthropic model and API shutdown dates with replacements`,
     `- [AI token cost calculator](${absolute('/tools/token-cost-calculator/')}): token counts and API cost, with measured token premiums for 10 Indian languages`,
-    `- [Big Tech AI capex tracker](${absolute('/trackers/ai-capex/')})`, `- [India AI tracker](${absolute('/trackers/india-ai/')})`, '');
+    `- [Big Tech AI capex tracker](${absolute('/trackers/ai-capex/')})`, `- [India AI tracker](${absolute('/trackers/india-ai/')})`, `- [India GPU price tracker](${absolute('/trackers/gpu-prices/')}): per-hour H100, H200, B200, A100 and L40S prices from IndiaAI, Indian clouds and hyperscaler India regions`, '');
   lines.push('## About', '', `- [AI glossary](${absolute('/glossary/')})`, `- [About us](${absolute('/about-us/')})`, `- [Editorial policy](${absolute('/editorial-policy/')})`, `- [Contact](${absolute('/contact-us/')})`, '');
   return new Response(lines.join('\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 }

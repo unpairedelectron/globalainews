@@ -7,7 +7,7 @@ image: "/images/articles/indiaai-vs-commercial-cloud/hero.jpg"
 imageAlt: "IndiaAI Compute vs Commercial Cloud GPUs: Access, Pricing and Trade-offs"
 tags: ["Comparison","Buyer’s guide"]
 date: "2026-10-04"
-updated: "2026-11-21"
+updated: "2026-12-08"
 takeaways: ["IndiaAI is an eligibility- and application-based programme; EC2 On-Demand is a commercial billing model.","Allocation records do not establish live or schedulable capacity.","Available sources do not support a like-for-like price or service-level winner.","Compare the same accelerator, region, term, support and utilization before budgeting."]
 type: "guide"
 ---
@@ -37,7 +37,7 @@ Commercial cloud availability also has limits, but the cited EC2 billing page do
 
 ## Price comparisons need a common denominator
 
-A rate comparison is valid only when it refers to a sufficiently similar accelerator, region, billing period, software configuration, support level and utilization assumption. The IndiaAI portal’s rate calculator capture has no explicit update date and does not create a directly comparable all-in price against a public cloud page. Programme subsidy and application decisions also affect the effective cost for a user. The available evidence does not support a numeric claim that one route is cheaper than another for a defined workload.
+A rate comparison is valid only when it refers to a sufficiently similar accelerator, region, billing period, software configuration, support level and utilization assumption. The IndiaAI portal’s rate calculator capture has no explicit update date and does not create a directly comparable all-in price against a public cloud page. Programme subsidy and application decisions also affect the effective cost for a user. The available evidence does not support a numeric claim that one route is cheaper than another for a defined workload. For published per-hour list prices side by side, with their caveats, see our [India GPU price tracker](/trackers/gpu-prices/).
 
 A team preparing a budget should record the exact accelerator model and count, region, memory, storage, network, software, discounts or subsidy, minimum commitment, setup time and support. It should include idle time and the cost of waiting for an allocation, not only the hourly rate. For a short experiment, flexibility may matter more than the lowest theoretical unit price. For a longer research project, a supported allocation may have value even when terms differ, but that is a project-specific judgment rather than a general ranking.
 
@@ -64,3 +64,5 @@ Sources last reviewed on 2026-10-04. Review cadence: monthly. Product features, 
 ## Update
 
 **21 November 2026.** The IndiaAI Compute Portal link was pointing at the `www.compute.indiaai.gov.in` hostname, which fails TLS certificate validation for any client and so could not be opened. It now points to `https://compute.indiaai.gov.in/`, which resolves correctly (verified 21 November 2026). This is the same defect we corrected in a different article on 18 November; no other link in this guide changed, and no statement of fact was altered. Note that the portal currently displays a "Technical / Staging Environment" banner, although its own "Visit Live Website" button points back to the same address, so figures shown there should not be treated as final.
+
+**8 December 2026.** We now publish list prices for the same GPU types across the IndiaAI Compute Portal price calculator, E2E Networks, Yotta Shakti Cloud, AWS Mumbai and Azure Central India in the [India GPU price tracker](/trackers/gpu-prices/). On 8 December 2026 the portal listed an H100 SXM at ₹153 per GPU-hour before subsidy, against ₹379.05 on-demand at E2E Networks. These are list prices for eligible, approved IndiaAI projects and do not change this guide's point that access terms, eligibility and capacity differ between the routes.

@@ -1,0 +1,7 @@
+---
+import Embed from '../../layouts/Embed.astro';
+import GpuPriceChart from '../../components/GpuPriceChart.astro';
+---
+<Embed title="H100 price per GPU-hour in India: IndiaAI vs cloud providers" tracker="/trackers/gpu-prices/" trackerName="India GPU price tracker">
+  <GpuPriceChart gpu="h100" level={2} compact />
+</Embed>
