@@ -11,7 +11,13 @@ export async function getStaticPaths() {
 }
 const { key } = Astro.props as { key: CategoryKey };
 const cat = CATEGORIES[key];
-const items = (await getArticles()).filter((a) => a.data.category === key);
+const all = await getArticles();
+const items = all.filter((a) => a.data.category === key);
+// India stories filed under other sections (models, policy, guides…) also belong on the India page.
+const INDIA_RE = /\b(india|indian|indiaai|meity|c-dac|sarvam|krutrim|bharatgen|ai4bharat|dpdp)\b/i;
+const elsewhere = key === 'india'
+  ? all.filter((a) => a.data.category !== 'india' && a.data.type !== 'brief' && (INDIA_RE.test(a.data.title) || a.data.tags.some((t) => INDIA_RE.test(t))))
+  : [];
 const jsonLd = [{
   '@type': 'CollectionPage', name: cat.title, url: absolute(cat.path), description: cat.description,
   isPartOf: { '@id': `${SITE.url}/#website` },
@@ -19,5 +25,5 @@ const jsonLd = [{
 }];
 ---
 <Base title={`${cat.title} | ${SITE.name}`} description={cat.description} path={cat.path} jsonLd={jsonLd} feed={{ title: `${SITE.name}: ${cat.name}`, href: `${cat.path}feed.xml` }}>
-  <div class="wrap"><CategoryHub categoryKey={key} items={items} /></div>
+  <div class="wrap"><CategoryHub categoryKey={key} items={items} elsewhere={elsewhere} /></div>
 </Base>
