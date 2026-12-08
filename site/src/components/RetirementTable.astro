@@ -45,8 +45,13 @@ const days = (d: string) => Math.ceil((Date.parse(`${d}T00:00:00Z`) - now) / 864
   .rt-status.soon { background: #fdecea; color: #a1281b; }
   .rt-status.gone { background: var(--bg-2); color: var(--muted); text-decoration: line-through; }
   .rt-status.ok { background: #e6f4ee; color: var(--teal-ink, #0a7350); }
-  [data-theme='dark'] .rt-status.soon { background: #3a1d1a; color: #f3a69c; }
-  [data-theme='dark'] .rt-status.ok { background: #12302a; color: #7fd6b4; }
+  /* Dark: coral for "soon", ivory for "ok" (no extra hues). Applies to the OS setting and the manual toggle. */
+  :root[data-theme='dark'] .rt-status.soon { background: var(--accent-soft); color: var(--accent); }
+  :root[data-theme='dark'] .rt-status.ok { background: var(--bg-2); color: var(--ink); }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) .rt-status.soon { background: var(--accent-soft); color: var(--accent); }
+    :root:not([data-theme='light']) .rt-status.ok { background: var(--bg-2); color: var(--ink); }
+  }
 </style>
 
 <script>

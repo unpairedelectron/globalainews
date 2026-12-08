@@ -61,20 +61,24 @@
   --ease: cubic-bezier(.2, .7, .2, 1);
   color-scheme: light;
 }
+/* Dark theme: three colours only. Midnight Ink #151B1C (backgrounds), Warm Ivory #F1ECE2
+   (text), Editorial Coral #EA756A (links, active states, labels, key actions). Every other
+   value is Ivory or Coral laid over Midnight Ink at a lower opacity, pre-mixed to solid hex:
+   surface 3%, bg-2 5%, line 14%, line-2 24%, muted 64% (6.6:1), ink-2 85%, accent-soft coral 16%. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #161514; --bg-2: #1e1d1b; --surface: #1b1a18;
-    --ink: #ede8df; --ink-2: #d3cdc2; --muted: #a39d92;
-    --line: #34322e; --line-2: #4a4741;
-    --accent: #e5767b; --accent-ink: #161514; --accent-soft: #3a2223; --rule: #ede8df;
+    --bg: #151b1c; --bg-2: #202626; --surface: #1c2122;
+    --ink: #f1ece2; --ink-2: #d0cdc4; --muted: #a2a19b;
+    --line: #343838; --line-2: #4a4d4c;
+    --accent: #ea756a; --accent-ink: #151b1c; --accent-soft: #372929; --rule: #f1ece2;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #161514; --bg-2: #1e1d1b; --surface: #1b1a18;
-  --ink: #ede8df; --ink-2: #d3cdc2; --muted: #a39d92;
-  --line: #34322e; --line-2: #4a4741;
-  --accent: #e5767b; --accent-ink: #161514; --accent-soft: #3a2223; --rule: #ede8df;
+  --bg: #151b1c; --bg-2: #202626; --surface: #1c2122;
+  --ink: #f1ece2; --ink-2: #d0cdc4; --muted: #a2a19b;
+  --line: #343838; --line-2: #4a4d4c;
+  --accent: #ea756a; --accent-ink: #151b1c; --accent-soft: #372929; --rule: #f1ece2;
   color-scheme: dark;
 }
 
@@ -471,8 +475,8 @@ h1, h2, h3 { line-height: 1.12; letter-spacing: -0.01em; }
 /* ---------- Charts: ink marks, one red highlight, recessive axes ---------- */
 .viz { --series-1: #202321; --series-1-soft: #d8d2c7; --viz-grid: #e6e1d8; --viz-text: #5b5852; --viz-ink: #202321;
   background: var(--surface); border-top: 2px solid var(--rule); padding: 14px 0 10px; margin: 18px 0 24px; font-family: var(--sans); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .viz { --series-1: #ede8df; --series-1-soft: #4a4741; --viz-grid: #34322e; --viz-text: #b9b3a8; --viz-ink: #ede8df; } }
-:root[data-theme="dark"] .viz { --series-1: #ede8df; --series-1-soft: #4a4741; --viz-grid: #34322e; --viz-text: #b9b3a8; --viz-ink: #ede8df; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .viz { --series-1: #f1ece2; --series-1-soft: #4a4d4c; --viz-grid: #343838; --viz-text: #a2a19b; --viz-ink: #f1ece2; } }
+:root[data-theme="dark"] .viz { --series-1: #f1ece2; --series-1-soft: #4a4d4c; --viz-grid: #343838; --viz-text: #a2a19b; --viz-ink: #f1ece2; }
 .viz :is(h2, h3) { font-size: 16px; margin: 0 0 2px; font-family: var(--sans); font-weight: 600; letter-spacing: 0; }
 .viz .viz-sub { font-size: 13px; color: var(--muted); margin: 0 0 10px; }
 .viz svg { display: block; width: 100%; max-width: 760px; height: auto; overflow: visible; }
