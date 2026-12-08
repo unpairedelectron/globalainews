@@ -124,6 +124,17 @@ export default {
   },
 
   async fetch(request, env) {
+    const res = await handle(request, env);
+    // The *.workers.dev address serves the same site; keep it out of search indexes.
+    if (!new URL(request.url).hostname.endsWith('.workers.dev')) return res;
+    const out = new Response(res.body, res);
+    out.headers.set('X-Robots-Tag', 'noindex, nofollow');
+    return out;
+  },
+};
+
+async function handle(request, env) {
+  {
     if (request.method !== 'GET' && request.method !== 'HEAD') {
       return new Response(null, { status: 405, headers: { Allow: 'GET, HEAD' } });
     }
@@ -171,5 +182,5 @@ export default {
     const hit = await resolve(env, request, pathname);
     if (hit) return finish(hit.res, hit.file, hit.res.status);
     return notFound(env, request, 404);
-  },
-};
+  }
+}

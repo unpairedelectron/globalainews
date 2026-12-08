@@ -13,7 +13,7 @@ const jsonLd = [{
   name: 'Big Tech AI Capex Tracker 2026',
   description: '2026 capital-expenditure guidance from Alphabet, Amazon, Meta and Microsoft, with the accounting basis of each figure and links to company filings and calls.',
   url: absolute('/trackers/ai-capex/'),
-  creator: { '@id': `${SITE.url}/#organization` },
+  creator: { '@type': 'Organization', '@id': `${SITE.url}/#organization`, name: SITE.name, url: `${SITE.url}/` }, license: `${SITE.url}/terms/`,
   dateModified: lastChecked,
   isAccessibleForFree: true,
   citation: CAPEX_TRACKER.map((r) => r.source.url),

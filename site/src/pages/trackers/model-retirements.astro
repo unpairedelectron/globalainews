@@ -15,7 +15,7 @@ const faq = [
   { q: 'How can I check shutdown dates automatically?', a: 'For OpenAI, call GET /v1/models and read each model’s optional shutdown_date field. Anthropic has no equivalent field; it notifies affected customers by email and in its documentation.' },
 ];
 const jsonLd = [
-  { '@type': 'Dataset', name: 'AI Model Retirement Tracker', description: 'Dated shutdown and retirement calendar for OpenAI and Anthropic models and API features, with the vendor-recommended replacement for each.', url: absolute('/trackers/model-retirements/'), creator: { '@id': `${SITE.url}/#organization` }, dateModified: lastChecked, isAccessibleForFree: true, citation: Object.values(SOURCES).map((s) => s.url) },
+  { '@type': 'Dataset', name: 'AI Model Retirement Tracker', description: 'Dated shutdown and retirement calendar for OpenAI and Anthropic models and API features, with the vendor-recommended replacement for each.', url: absolute('/trackers/model-retirements/'), creator: { '@type': 'Organization', '@id': `${SITE.url}/#organization`, name: SITE.name, url: `${SITE.url}/` }, license: `${SITE.url}/terms/`, dateModified: lastChecked, isAccessibleForFree: true, citation: Object.values(SOURCES).map((s) => s.url) },
   { '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
 ];
 ---
