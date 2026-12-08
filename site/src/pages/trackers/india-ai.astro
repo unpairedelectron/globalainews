@@ -14,7 +14,7 @@ const jsonLd = [{
   name: 'India AI Tracker: rules, public compute and foundation models',
   description: 'Status of India’s AI rules, IndiaAI Mission compute figures and Indian foundation models, each linked to its primary source.',
   url: absolute('/trackers/india-ai/'),
-  creator: { '@id': `${SITE.url}/#organization` },
+  creator: { '@type': 'Organization', '@id': `${SITE.url}/#organization`, name: SITE.name, url: `${SITE.url}/` }, license: `${SITE.url}/terms/`,
   dateModified: lastChecked,
   isAccessibleForFree: true,
   spatialCoverage: 'India',
