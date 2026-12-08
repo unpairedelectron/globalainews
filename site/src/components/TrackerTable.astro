@@ -15,7 +15,7 @@ const fmt = (s: string) => new Date(`${s}T00:00:00Z`).toLocaleDateString('en-GB'
           <td><strong>{r.item}</strong></td>
           <td>{r.status}</td>
           <td><time datetime={r.date}>{fmt(r.date)}</time></td>
-          <td>{r.detail}{a && <> <a href={articlePath(a)}>Explainer →</a></>}</td>
+          <td>{r.detail}{a && <> <a href={articlePath(a)}>Explainer</a></>}</td>
           <td><a href={r.source.url} rel="noopener">{r.source.label}</a><br /><span class="meta">Checked {fmt(r.checked)}</span></td>
         </tr>
       );

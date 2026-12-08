@@ -38,7 +38,7 @@ const days = (d: string) => Math.ceil((Date.parse(`${d}T00:00:00Z`) - now) / 864
 <style is:global>
   .rt-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0 4px; }
   .rt-filter .chip { cursor: pointer; font: inherit; }
-  .rt-filter .chip[aria-pressed='true'] { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .rt-filter .chip[aria-pressed='true'] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
   .rt-past { font-size: 14px; color: var(--muted); margin-left: auto; }
   .rt code { font-size: 13px; white-space: nowrap; }
   .rt-status { display: inline-block; font-size: 12.5px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--bg-2); white-space: nowrap; }
