@@ -1,0 +1,172 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../site.config';
+import GpuPriceChart from '../../components/GpuPriceChart.astro';
+import EmbedCode from '../../components/EmbedCode.astro';
+import { GPU_OFFERS, GPUS, FX, INDIAAI_CONTEXT, INDIAAI_SUBSIDY_MAX, perGpuInr, type GpuKey } from '../../data/gpu-prices';
+import { getArticles, articlePath, absolute } from '../../lib/articles';
+
+const articles = await getArticles();
+const related = ['indiaai-10000-gpu-tender-explained', 'indiaai-vs-commercial-cloud', 'what-is-a-token-indian-languages-cost-more']
+  .map((id) => articles.find((a) => a.id === id)).filter((a) => a !== undefined);
+
+const lastChecked = GPU_OFFERS.map((o) => o.checked).sort().at(-1)!;
+const fmt = (s: string) => new Date(`${s}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+const rs = (n: number) => `₹${Math.round(n).toLocaleString('en-IN')}`;
+const order = Object.keys(GPUS) as GpuKey[];
+
+// Answer-first numbers for the H100, computed from the table so they never drift from it.
+const h100 = GPU_OFFERS.filter((o) => o.gpu === 'h100');
+const gov = h100.find((o) => o.route === 'IndiaAI')!;
+const e2e = h100.find((o) => o.provider === 'E2E Networks')!;
+const aws = h100.find((o) => o.provider === 'AWS')!;
+const govInr = perGpuInr(gov), e2eInr = perGpuInr(e2e), awsInr = perGpuInr(aws);
+const govSubsidised = govInr * (1 - INDIAAI_SUBSIDY_MAX);
+const pct = (a: number, b: number) => Math.round((a / b) * 100);
+
+const faq = [
+  { q: 'How much does an H100 GPU cost per hour in India?', a: `On-demand list prices checked on ${fmt(lastChecked)} range from ${rs(govInr)} per GPU-hour on the IndiaAI Compute Portal (approved projects only, before subsidy) and ${rs(e2eInr)} at E2E Networks, to about ${rs(awsInr)} for AWS in Mumbai. All are before GST.` },
+  { q: 'Who can use IndiaAI compute?', a: 'Eligible users apply through the IndiaAI Compute Portal: the portal names researchers and academia, startups and MSMEs, and students and fellowship participants, with criteria that differ by group. It is not a self-serve public cloud: each project is reviewed before compute is allocated.' },
+  { q: 'Is the ₹65 per hour IndiaAI figure real?', a: 'It is the government’s programme-wide figure for more than 38,000 onboarded GPUs, published by PIB in February 2026. The portal’s own rate card lists a separate price for each GPU type; an H100 SXM is ₹153 per GPU-hour on demand. Use the portal rate for budgeting.' },
+  { q: 'How does the IndiaAI subsidy work?', a: `The portal states a subsidy of up to ${INDIAAI_SUBSIDY_MAX * 100}% of compute cost, subject to approval by IndiaAI. At the maximum, the H100 on-demand rate would fall from ${rs(govInr)} to ${rs(govSubsidised)} per GPU-hour. The subsidy is not automatic and the share granted can be lower.` },
+  { q: 'Do these prices include GST?', a: 'No. The IndiaAI portal and E2E Networks state their prices exclude GST; AWS and Azure list prices exclude taxes. Yotta’s pricing page does not state its tax treatment.' },
+];
+
+const jsonLd = [
+  {
+    '@type': 'Dataset',
+    name: 'India GPU Price Tracker',
+    description: 'On-demand and long-term prices for one GPU-hour of NVIDIA H100, H200, B200, A100 and L40S in India: IndiaAI Compute Portal rates, Indian GPU clouds and hyperscaler India regions, each linked to the provider’s published price.',
+    url: absolute('/trackers/gpu-prices/'),
+    creator: { '@type': 'Organization', '@id': `${SITE.url}/#organization`, name: SITE.name, url: `${SITE.url}/` },
+    license: `${SITE.url}/terms/`,
+    dateModified: lastChecked,
+    isAccessibleForFree: true,
+    spatialCoverage: 'India',
+    citation: [...new Set(GPU_OFFERS.map((o) => o.source.url))],
+  },
+  { '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+
+// Data for the cost calculator (on-demand and long-term, per GPU-hour, in rupees).
+const calcData = GPU_OFFERS.map((o) => ({
+  gpu: o.gpu, provider: o.provider, gov: o.route === 'IndiaAI', usd: o.currency === 'USD',
+  od: Math.round(perGpuInr(o) * 100) / 100,
+  lt: o.term ? Math.round(perGpuInr(o, o.term.price) * 100) / 100 : null, ltLabel: o.term?.label ?? null,
+}));
+---
+<Base title="GPU Price in India per Hour: H100, H200, B200 Compared (2026)" description={`What one GPU-hour costs in India: IndiaAI Compute Portal rates against E2E, Yotta, AWS Mumbai and Azure, for H100, H200, B200, A100 and L40S. Checked ${fmt(lastChecked)}.`} path="/trackers/gpu-prices/" jsonLd={jsonLd}>
+  <div class="wrap">
+    <article class="page tracker" style="max-width:1080px">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/trackers/">Trackers</a></li></ol></nav>
+      <h1>India GPU price tracker</h1>
+      <p class="dek">What one hour on an NVIDIA H100, H200, B200, A100 or L40S costs in India: the IndiaAI Compute Portal’s rates against Indian GPU clouds and the hyperscalers’ Indian regions. Every price links to the provider’s own published rate.</p>
+      <p class="meta">Last checked: {fmt(lastChecked)} · Maintained by the {SITE.desk} · <a href="/contact-us/">Report a price change</a></p>
+
+      <div class="answer-box">
+        <p><strong>The short answer:</strong> an H100 costs {rs(govInr)} per GPU-hour on the IndiaAI Compute Portal, {pct(govInr, e2eInr)}% of E2E Networks’ on-demand {rs(e2eInr)} and about {pct(govInr, awsInr)}% of AWS Mumbai’s ≈{rs(awsInr)}. The catch: IndiaAI is only for projects it approves, and an approved project can also get a subsidy of up to {INDIAAI_SUBSIDY_MAX * 100}%, which would bring the H100 to {rs(govSubsidised)}. All prices are before GST.</p>
+      </div>
+
+      <h2>Price of one GPU-hour, by GPU</h2>
+      {order.map((g) => <GpuPriceChart gpu={g} />)}
+      <EmbedCode embed="/embed/gpu-prices/" tracker="/trackers/gpu-prices/" title="India GPU price tracker: H100" height={330} />
+
+      <h2>Estimate a job’s cost</h2>
+      <form class="gpu-calc" data-gpu-calc={JSON.stringify(calcData)} data-subsidy={INDIAAI_SUBSIDY_MAX} onsubmit="return false">
+        <label>GPU <select name="gpu">{order.map((g) => <option value={g}>{GPUS[g].name}</option>)}</select></label>
+        <label>Number of GPUs <input name="n" type="number" min="1" max="1024" value="8" inputmode="numeric" /></label>
+        <label>Hours <input name="h" type="number" min="1" max="100000" value="100" inputmode="numeric" /></label>
+        <label class="check"><input name="sub" type="checkbox" /> Apply IndiaAI’s maximum {INDIAAI_SUBSIDY_MAX * 100}% subsidy</label>
+      </form>
+      <div class="prose"><table class="gpu-calc-out" aria-live="polite">
+        <thead><tr><th>Provider</th><th>On-demand total</th><th>Longer-term total</th></tr></thead>
+        <tbody><tr><td colspan="3">Turn on JavaScript to use the calculator, or use the table below.</td></tr></tbody>
+      </table></div>
+      <p class="meta">GPU-hours × list price. Excludes GST, storage, networking and support. Real bills differ; ask providers for a quote before you commit.</p>
+
+      <h2>All prices and their sources</h2>
+      <div class="prose"><table>
+        <thead><tr><th>GPU</th><th>Provider</th><th>Instance</th><th>On-demand, per GPU-hour</th><th>Longer term, per GPU-hour</th><th>Notes</th><th>Source</th></tr></thead>
+        <tbody>{order.flatMap((g) => GPU_OFFERS.filter((o) => o.gpu === g).map((o) => (
+          <tr>
+            <td>{GPUS[g].name}</td>
+            <td><strong>{o.provider}</strong><br /><span class="meta">{o.route}</span></td>
+            <td>{o.product}<br /><span class="meta">{o.variant}{o.gpus > 1 ? ` · ${o.gpus} GPUs` : ''}{o.region ? ` · ${o.region}` : ''}</span></td>
+            <td>{o.currency === 'USD' ? <>≈{rs(perGpuInr(o))}<br /><span class="meta">${(o.price / o.gpus).toFixed(3)}</span></> : rs(perGpuInr(o))}</td>
+            <td>{o.term ? <>{o.currency === 'USD' ? '≈' : ''}{rs(perGpuInr(o, o.term.price))}<br /><span class="meta">{o.term.label}</span></> : '—'}</td>
+            <td>{o.notes}</td>
+            <td><a href={o.source.url} rel="noopener">{o.source.label}</a><br /><span class="meta">Checked {fmt(o.checked)}</span></td>
+          </tr>
+        )))}</tbody>
+      </table></div>
+      <p class="meta">US-dollar prices are converted at ₹{FX.inrPerUsd} per dollar, the <a href={FX.source.url} rel="noopener">{FX.source.label}</a>. Instances differ in CPU, memory, storage and networking, so compare like with like before you budget.</p>
+
+      <h2>What the IndiaAI price does and does not mean</h2>
+      <div class="prose">
+        <ul>
+          <li><strong>It is not self-serve.</strong> You apply through the portal and IndiaAI reviews the project before allocating compute. The commercial prices here are available to anyone with an account and quota.</li>
+          <li><strong>The subsidy is a ceiling.</strong> The portal says “Max subsidy up to 40%, subject to approval from IndiaAI”. Budget on the unsubsidised rate until you have an approval.</li>
+          <li><strong>The ₹65 headline is an average.</strong> {INDIAAI_CONTEXT.map((c) => <>{c.text} <a href={c.source.url} rel="noopener">{c.source.label}</a>. </>)}</li>
+          <li><strong>The rate card itself carries a warning.</strong> On {fmt(lastChecked)} the calculator page showed a “Technical / Staging Environment” banner whose “Visit Live Website” button points back to the same address. It also shows a last-updated date of 14 November 2026. We report its figures as published and re-check them on every update.</li>
+          <li><strong>The same providers, two prices.</strong> E2E Networks and Yotta are among the providers on the IndiaAI portal. Their rates through the IndiaAI portal are far below the prices on their own sites, which are what anyone outside the programme pays.</li>
+        </ul>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="prose">{faq.map((f) => <><h3>{f.q}</h3><p>{f.a}</p></>)}</div>
+
+      {related.length > 0 && (
+        <>
+          <h2>Related</h2>
+          <div class="prose"><ul>
+            {related.map((a) => <li><a href={articlePath(a!)}>{a!.data.title}</a></li>)}
+            <li><a href="/trackers/india-ai/">India AI tracker: rules, GPUs and models</a></li>
+            <li><a href="/tools/token-cost-calculator/">AI token cost calculator for Indian languages</a></li>
+          </ul></div>
+        </>
+      )}
+      <p class="meta">List prices change often and are not offers. This tracker is not financial or procurement advice; confirm with the provider before you commit.</p>
+    </article>
+  </div>
+</Base>
+
+<style is:global>
+  .answer-box { margin: 20px 0 8px; padding: 18px 20px; background: var(--surface); border-left: 3px solid var(--accent); }
+  .answer-box p { margin: 0; font-size: 17px; line-height: 1.6; }
+  .gpu-calc { display: grid; gap: 12px 18px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); align-items: end; margin: 8px 0 14px; }
+  .gpu-calc label { display: grid; gap: 4px; font-size: 14px; color: var(--muted); }
+  .gpu-calc select, .gpu-calc input[type=number] { width: 100%; min-width: 0; min-height: 44px; padding: 8px 10px; border: 1px solid var(--line-2); background: var(--surface); color: var(--ink); font: inherit; border-radius: 0; }
+  .gpu-calc label.check { display: flex; align-items: center; gap: 8px; min-height: 44px; color: var(--ink); }
+  .gpu-calc input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--accent); }
+  .gpu-calc-out td:nth-child(2), .gpu-calc-out td:nth-child(3) { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  .gpu-calc-out tr.is-gov td:first-child strong { color: var(--accent); }
+</style>
+
+<script>
+  type Row = { gpu: string; provider: string; gov: boolean; usd: boolean; od: number; lt: number | null; ltLabel: string | null };
+  const form = document.querySelector<HTMLFormElement>('[data-gpu-calc]');
+  const body = document.querySelector<HTMLTableSectionElement>('.gpu-calc-out tbody');
+  if (form && body) {
+    const data: Row[] = JSON.parse(form.dataset.gpuCalc || '[]');
+    const maxSub = Number(form.dataset.subsidy) || 0;
+    const rs = (n: number) => '₹' + Math.round(n).toLocaleString('en-IN');
+    const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+    const update = () => {
+      const f = new FormData(form);
+      const gpu = String(f.get('gpu'));
+      const n = Math.max(1, Math.min(1024, Number(f.get('n')) || 1));
+      const h = Math.max(1, Math.min(100000, Number(f.get('h')) || 1));
+      const sub = f.get('sub') === 'on';
+      const rows = data.filter((r) => r.gpu === gpu).sort((a, b) => a.od - b.od);
+      body.innerHTML = rows.map((r) => {
+        const k = r.gov && sub ? 1 - maxSub : 1;
+        const pre = r.usd ? '≈' : '';
+        const lt = r.lt == null ? '—' : `${pre}${rs(r.lt * n * h * k)}<br><span class="meta">${esc(r.ltLabel || '')}</span>`;
+        return `<tr class="${r.gov ? 'is-gov' : ''}"><td><strong>${esc(r.provider)}</strong>${r.gov && sub ? `<br><span class="meta">with ${Math.round(maxSub * 100)}% subsidy, if approved</span>` : ''}</td><td>${pre}${rs(r.od * n * h * k)}</td><td>${lt}</td></tr>`;
+      }).join('');
+    };
+    form.addEventListener('input', update);
+    form.addEventListener('change', update);
+    update();
+  }
+</script>

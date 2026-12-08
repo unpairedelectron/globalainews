@@ -1,0 +1,42 @@
+---
+// Bar chart: on-demand price of one GPU-hour, in rupees, for one GPU type.
+// IndiaAI is the single accent bar; USD prices are converted at the FBIL rate and marked "≈".
+import { GPU_OFFERS, GPUS, perGpuInr, type GpuKey } from '../data/gpu-prices';
+interface Props { gpu: GpuKey; level?: 2 | 3; compact?: boolean }
+const { gpu, level = 3, compact = false } = Astro.props;
+const Title = `h${level}`;
+const rows = GPU_OFFERS.filter((o) => o.gpu === gpu)
+  .map((o) => ({ o, inr: perGpuInr(o) }))
+  .sort((a, b) => a.inr - b.inr);
+const max = Math.max(...rows.map((r) => r.inr));
+const W = 640, L = 168, R = 548, rowH = compact ? 34 : 40, top = 4;
+const H = top + rows.length * rowH + 4;
+const x = (v: number) => L + (v / max) * (R - L);
+const money = (r: (typeof rows)[number]) => `${r.o.currency === 'USD' ? '≈' : ''}₹${Math.round(r.inr).toLocaleString('en-IN')}`;
+const id = `gpu-${gpu}-title`;
+---
+<figure class="viz gpu-viz" aria-labelledby={id}>
+  <Title id={id}>{GPUS[gpu].name}: on-demand price of one GPU-hour</Title>
+  <p class="viz-sub">Rupees, before tax. IndiaAI rate is for approved projects, before its subsidy. ≈ means converted from US dollars.</p>
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${GPUS[gpu].name} price per GPU-hour: ${rows.map((r) => `${r.o.provider} ${money(r)}`).join('; ')}`}>
+    {rows.map((r, i) => {
+      const y = top + i * rowH;
+      const isGov = r.o.route === 'IndiaAI';
+      return (
+        <g class="v-row" tabindex="0" data-tip={`${r.o.provider}|${money(r)} per GPU-hour|${r.o.product} · ${r.o.variant}${r.o.region ? ` · ${r.o.region}` : ''}|${r.o.notes ?? ''}`}>
+          <text class="v-label" x={L - 12} y={y + rowH / 2 + 4} text-anchor="end">{r.o.provider}</text>
+          <rect class={isGov ? 'gpu-bar is-gov' : 'gpu-bar'} x={L} y={y + rowH / 2 - 9} width={Math.max(2, x(r.inr) - L)} height="18" />
+          <text class="gpu-val" x={x(r.inr) + 8} y={y + rowH / 2 + 4}>{money(r)}</text>
+        </g>
+      );
+    })}
+  </svg>
+</figure>
+
+<style is:global>
+  .gpu-viz svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .gpu-viz .v-label { font-size: 13px; fill: var(--viz-ink); }
+  .gpu-viz .gpu-bar { fill: var(--series-1); }
+  .gpu-viz .gpu-bar.is-gov { fill: var(--accent); }
+  .gpu-viz .gpu-val { font-family: var(--mono); font-size: 13px; fill: var(--viz-ink); }
+</style>
