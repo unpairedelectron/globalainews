@@ -88,7 +88,7 @@ export function related(a: Article, all: Article[], n = 4): Article[] {
 export function ogImage(a: Article): string {
   const img = a.data.image ?? '/og-default.png';
   // Prefer the dedicated 1200x630 social card when the migration produced one.
-  if (img.includes('/hero-1200x675.webp')) return img.replace('hero-1200x675.webp', 'og-1200x630.webp');
+  if (img.includes('/hero-1200x675.webp')) return img.replace('hero-1200x675.webp', 'og-1200x630.jpg'); // JPEG: LinkedIn does not reliably render WebP previews
   if (img.includes('/hero-1024.webp')) return img.replace('hero-1024.webp', 'og.jpg');
   if (img.endsWith('/hero.jpg')) return img.replace('hero.jpg', 'og.jpg');
   return img;

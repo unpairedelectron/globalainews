@@ -1,4 +1,5 @@
 ---
+import fs from 'node:fs';
 import '../styles/global.css';
 import { SITE, ADS, ANALYTICS, CATEGORIES, NAV, NEWSLETTER, type CategoryKey } from '../site.config';
 import { getArticles } from '../lib/articles';
@@ -26,8 +27,8 @@ const {
   title,
   description,
   path,
-  image = '/og-default.png',
-  imageAlt = SITE.name,
+  image: imageProp,
+  imageAlt: imageAltProp,
   type = 'website',
   noindex = false,
   ads = true,
@@ -40,6 +41,12 @@ const {
 } = Astro.props;
 
 const canonical = new URL(path, SITE.url).toString();
+// Pages without their own image use a generated share card when one exists
+// (scripts/make-share-cards.mjs -> public/images/share/<path-with-dashes>.png).
+const shareCard = `/images/share/${path.replace(/^\/|\/$/g, '').replace(/\//g, '-') || 'home'}.png`;
+const hasShareCard = !imageProp && fs.existsSync(`public${shareCard}`);
+const image = imageProp ?? (hasShareCard ? shareCard : '/og-default.png');
+const imageAlt = imageAltProp ?? (hasShareCard ? title : SITE.name);
 const imageUrl = new URL(image, SITE.url).toString();
 const current = Astro.url.pathname;
 
