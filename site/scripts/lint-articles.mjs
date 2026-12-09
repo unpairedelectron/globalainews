@@ -12,6 +12,10 @@ const LINT_FROM = Date.parse('2026-11-09T00:00:00Z');
 // Domains that count as primary sources (official, legal, academic).
 const PRIMARY = [
   'openai.com', 'blog.google', 'deepmind.google', 'ai.google.dev', 'anthropic.com', 'arxiv.org', 'mistral.ai',
+  // Anthropic moved its developer documentation off docs.anthropic.com in 2026:
+  // docs.anthropic.com/en/docs/... now returns 301 to platform.claude.com/docs/en/...,
+  // verified 7 and 9 December 2026. Same publisher, new host, so it counts as primary.
+  'claude.com',
   'ai.meta.com', 'llama.com', 'github.blog', 'huggingface.co', 'microsoft.com', 'nvidia.com', 'pib.gov.in',
   'meity.gov.in', 'indiaai.gov.in', 'gov.in', 'nic.in', 'europa.eu', 'sec.gov', 'nist.gov', 'gov.uk', 'gov.au', 'gc.ca', 'canada.ca', 'whitehouse.gov',
   // Official US federal publishers: the authoritative texts of rules and regulations.
