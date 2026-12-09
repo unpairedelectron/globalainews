@@ -48,11 +48,12 @@ Two details that will catch people. First, the **Evals shutdown is wider than th
 | **11 Dec 2026** | `gpt-5-nano` | `gpt-6-luna` [1] |
 | **15 Dec 2026** | Self-serve fine-tuning **job creation**, for every organisation | No hosted replacement [1][2] |
 | **6 Jan 2027** | `tts-1`, `tts-1-hd`, `gpt-4o-mini-tts` | `gpt-realtime-2.1-mini` [1] |
+| **11 Jan 2027** | GPT-5.2, GPT-5.4 and GPT-5.4 mini **on EU data residency** with `service_tier: fast` or `priority` | Same models on Standard processing (`service_tier: default`), or the GPT-6.2 family [1] |
 | **14 Jan 2027** | GPT-4o, GPT-4o mini, GPT-4.1, GPT-4.1 mini | `gpt-6-luna` [1] |
 | **20 Jan 2027** | `gpt-realtime`, `gpt-audio`, `gpt-4o-realtime`, `gpt-4o-audio` and the mini variants | `gpt-realtime-2.1`, `gpt-audio-1.5` [1] |
 | **22 Jan 2027** | `claude-opus-4-5-20251101` | `claude-opus-5-5` [3] |
 
-The 11 December row is the one to look at hardest: the whole GPT-5 generation, including `o3` and `o3-pro`, stops accepting requests on one day. The notice date was 11 June 2026, so if you pinned `gpt-5` then and have not revisited it, you have until **Friday 11 December 2026**. Note that each model has its own named replacement rather than one shared successor, and that the `-pro` variants move to a reasoning mode on a different endpoint, not to a drop-in model ID. [1]
+The 11 December row is the one to look at hardest: the whole GPT-5 generation, including `o3` and `o3-pro`, stops accepting requests on one day — **Friday 11 December 2026**, six months after the 11 June notice. Each model has its own named successor rather than one shared replacement, and the `-pro` variants move to a reasoning mode on a different endpoint, not to a drop-in model ID. [1]
 
 The 15 December row is also newly tighter. OpenAI had announced 6 January 2027 as the cutoff for creating self-serve fine-tuning jobs and has **moved it forward**: "We previously announced January 6, 2027... We're moving that cutoff up to December 15, 2026." [1] Inference on existing fine-tuned models continues "until OpenAI retires its underlying base model". [1] We have updated our [fine-tuning versus RAG versus prompting](/article/fine-tuning-vs-rag-vs-prompting/) guide for the new date.
 
@@ -103,7 +104,7 @@ The single most practical line in either document is OpenAI's: monitor shutdowns
 
 That turns this whole article into a cron job. A weekly check that lists your in-use model IDs and flags any with a `shutdown_date` inside 90 days costs an afternoon and removes the entire class of problem.
 
-Anthropic offers no equivalent field; its commitment is that "Impacted customers will always be notified by email and in the documentation". [3] So for Claude the mechanism is an email reaching the right person — which is worth testing, because the address on an API account is often not the address of whoever maintains the code.
+Anthropic offers no equivalent field. It "announces the retirement on this page" and "also emails customers with active deployments", then tells you not to lean on that: "If you use a cloud platform, even one that Anthropic operates, check which retirement dates apply to you instead of relying on an email." [3] So there is no programmatic check, the email is explicitly not sufficient on a cloud platform, and the address on an API account is often not the one whoever maintains the code reads.
 
 ## What this means for teams in India
 
@@ -146,7 +147,7 @@ From OpenAI, at least 6 months for generally available models, at least 3 for im
 
 ### How do I track this automatically?
 
-For OpenAI, call `GET /v1/models` and read each model's optional `shutdown_date` field. For Anthropic there is no equivalent field — it commits to notifying affected customers by email and in the documentation, so make sure that email reaches whoever maintains the code. [1][3]
+For OpenAI, call `GET /v1/models` and read each model's optional `shutdown_date` field. Anthropic has no equivalent field: it announces retirements on its page and emails affected customers, but tells cloud-platform users to check the dates that apply to them "instead of relying on an email". So make sure someone reads the page, not just the inbox. [1][3]
 
 ## Sources
 
