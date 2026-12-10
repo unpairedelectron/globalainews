@@ -3,19 +3,16 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { redirects, prefixRedirects } from '../redirects.mjs';
+import { applyRedirects, redirects, resolveRequest, staticHostRedirectLines } from '../redirects.mjs';
 
 const SITE_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ROOT = path.resolve(SITE_DIR, process.env.ASTRO_OUT_DIR || 'dist');
 const SITE = 'https://www.globalainews.in';
 
 // ---- Cloudflare Pages / Netlify config
-const lines = [
-  'https://globalainews.in/* https://www.globalainews.in/:splat 301!',
-  ...Object.entries(redirects).flatMap(([from, to]) =>
-    from.endsWith('/') ? [`${from.replace(/\/$/, '')} ${to} 301`, `${from} ${to} 301`] : [`${from} ${to} 301`]),
-  ...prefixRedirects.map(([from, to]) => `${from}* ${to}:splat 301`),
-];
+// Exact rules point at the final https://www URL and are listed before the
+// apex/http splats, so Pages does not chain host and path redirects.
+const lines = staticHostRedirectLines();
 fs.writeFileSync(path.join(ROOT, '_redirects'), lines.join('\n') + '\n');
 fs.writeFileSync(path.join(ROOT, '_headers'), `/*
   X-Content-Type-Options: nosniff
@@ -87,6 +84,74 @@ for (const m of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
   const p = m[1].replace(SITE, '');
   if (!fs.existsSync(path.join(ROOT, p, 'index.html'))) errors.push(`sitemap: ${p} does not exist`);
 }
+
+function builtFile(urlPath) {
+  const rel = urlPath.replace(/^\/+/, '');
+  if (urlPath.endsWith('/')) return path.join(ROOT, rel, 'index.html');
+  return path.join(ROOT, rel);
+}
+
+if (!fs.existsSync(path.join(ROOT, 'favicon-32.png'))) errors.push('dist/favicon-32.png is missing');
+for (const [from, to] of Object.entries(redirects)) {
+  const finalPath = applyRedirects(to);
+  const file = builtFile(finalPath);
+  if (!fs.existsSync(file) || !fs.statSync(file).isFile()) errors.push(`redirect ${from} -> ${finalPath} is not in the build (${path.relative(ROOT, file)})`);
+}
+
+// Sample the composed resolver against this build. Each legacy URL must 301
+// once to a URL that itself would be served.
+const FINAL_SMALL = 'https://www.globalainews.in/article/small-models-serious-workflows/';
+const redirectSamples = [
+  ['https://globalainews.in/article/small-models/', FINAL_SMALL],
+  ['https://globalainews.in/article/small-models', FINAL_SMALL],
+  ['http://globalainews.in/article/small-models/', FINAL_SMALL],
+  ['https://globalainews.in/article//small-models/', FINAL_SMALL],
+  ['https://www.globalainews.in/amp/article/small-models/', FINAL_SMALL],
+  ['https://globalainews.in/amp/article/small-models', FINAL_SMALL],
+  ['https://www.globalainews.in/favicon.ico', 'https://www.globalainews.in/favicon-32.png'],
+  ['https://globalainews.in/favicon.ico', 'https://www.globalainews.in/favicon-32.png'],
+  ['https://www.globalainews.in/article/', 'https://www.globalainews.in/latest/'],
+  ['https://www.globalainews.in/article', 'https://www.globalainews.in/latest/'],
+  ['https://globalainews.in/article/', 'https://www.globalainews.in/latest/'],
+  ['https://globalainews.in/latest', 'https://www.globalainews.in/latest/'],
+  ['http://www.globalainews.in/brief/', 'https://www.globalainews.in/latest/'],
+];
+function pageExists(slashPath) {
+  const file = path.join(ROOT, slashPath.replace(/^\/+/, ''), 'index.html');
+  return fs.existsSync(file);
+}
+for (const [from, expected] of redirectSamples) {
+  const url = new URL(from);
+  const decision = await resolveRequest({
+    protocol: url.protocol,
+    hostname: url.hostname,
+    host: url.host,
+    pathname: url.pathname,
+    search: url.search,
+  }, { pageExists });
+  if (decision.type !== 'redirect' || decision.location !== expected) {
+    errors.push(`redirect sample ${from}: expected ${expected}, got ${decision.type} ${decision.location || ''}`);
+    continue;
+  }
+  const next = new URL(decision.location);
+  const second = await resolveRequest({
+    protocol: next.protocol,
+    hostname: next.hostname,
+    host: next.host,
+    pathname: next.pathname,
+    search: next.search,
+  }, { pageExists });
+  if (second.type === 'redirect') errors.push(`redirect sample ${from} still redirects to ${second.location}`);
+}
+const canonicalArticle = new URL(FINAL_SMALL);
+const canonicalDecision = await resolveRequest({
+  protocol: canonicalArticle.protocol,
+  hostname: canonicalArticle.hostname,
+  host: canonicalArticle.host,
+  pathname: canonicalArticle.pathname,
+  search: '',
+}, { pageExists });
+if (canonicalDecision.type !== 'serve') errors.push(`canonical article redirected: ${canonicalDecision.location || canonicalDecision.type}`);
 
 console.log(`\nChecked ${pages} pages.`);
 for (const w of warnings) console.log(`  warn  ${w}`);
