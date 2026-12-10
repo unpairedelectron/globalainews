@@ -1,17 +1,18 @@
 // Cloudflare Worker for www.globalainews.in. Serves the static Astro build in
 // ./dist (Workers static assets) and reproduces server.mjs request handling:
-// - apex -> www canonical host redirect (301)
-// - 301 redirects for every old URL (redirects.mjs, shared with server.mjs)
+// - one 301 to the final canonical URL (scheme + apex host + slash + aliases)
 // - 410 Gone for removed URLs and the retired /api/* backend
-// - trailing-slash normalisation (301), real 404 status
+// - real 404 status
 // - cache and security headers identical to server.mjs
 // - /healthz and /build-info.json
 // Scheduled publishing and content sync are done by GitHub Actions
 // (.github/workflows/deploy-cloudflare.yml), which rebuilds and redeploys.
-import { redirects, prefixRedirects, gonePatterns } from '../redirects.mjs';
-
-const CANONICAL_HOST = 'www.globalainews.in';
-const APEX_HOST = 'globalainews.in';
+//
+// Cloudflare's zone setting "Always Use HTTPS" answers bare http:// before
+// this Worker runs, so an http request can still take that one extra hop.
+// Any request that reaches handle() carries scheme, host and path in a
+// single Location.
+import { normalizePath, resolveRequest } from '../redirects.mjs';
 
 const SECURITY_HEADERS = {
   'X-Content-Type-Options': 'nosniff',
@@ -58,6 +59,10 @@ async function asset(env, request, file) {
   url.search = '';
   const res = await env.ASSETS.fetch(new Request(url, request));
   return res.status === 200 || res.status === 304 ? res : null;
+}
+
+async function pageExists(env, request, slashPath) {
+  return !!(await asset(env, request, `${slashPath}index.html`));
 }
 
 // server.mjs resolveFile(): a file, or a directory's index.html.
@@ -133,54 +138,43 @@ export default {
   },
 };
 
-async function handle(request, env) {
-  {
-    if (request.method !== 'GET' && request.method !== 'HEAD') {
-      return new Response(null, { status: 405, headers: { Allow: 'GET, HEAD' } });
-    }
-    const url = new URL(request.url);
-
-    if (url.pathname === '/healthz') {
-      return new Response('ok', { headers: { 'Content-Type': 'text/plain' } });
-    }
-    if (url.pathname === '/build-info.json') {
-      return new Response(JSON.stringify({
-        buildTime: env.BUILD_TIME || new Date(0).toISOString(),
-        contentSync: { sha: env.GIT_SHA || null, result: 'deployed by GitHub Actions' },
-        host: 'cloudflare-workers',
-      }), { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } });
-    }
-
-    // Canonical host (apex -> www). Cloudflare enforces HTTPS.
-    if (url.hostname === APEX_HOST) {
-      return redirect(`https://${CANONICAL_HOST}${url.pathname}${url.search}`);
-    }
-
-    const pathname = url.pathname.replace(/\/{2,}/g, '/');
-    // Repeated slashes: the Replit proxy redirected these; do the same with a 301.
-    if (pathname !== url.pathname) return redirect(pathname + url.search);
-    const withSlash = pathname.endsWith('/') ? pathname : `${pathname}/`;
-
-    const target = redirects[pathname] || redirects[withSlash];
-    if (target) return redirect(target + url.search);
-    for (const [from, to] of prefixRedirects) {
-      if (pathname.startsWith(from)) {
-        const rest = pathname.slice(from.length).replace(/\/?$/, '/');
-        return redirect(to + rest);
-      }
-    }
-
-    // Removed pages and the retired Replit API backend: 410 Gone.
-    if (pathname === '/api' || pathname.startsWith('/api/') || gonePatterns.some((re) => re.test(pathname))) {
-      return notFound(env, request, 410);
-    }
-
-    if (!pathname.endsWith('/') && !ext(pathname)) {
-      if (await asset(env, request, `${withSlash}index.html`)) return redirect(withSlash + url.search);
-    }
-
-    const hit = await resolve(env, request, pathname);
-    if (hit) return finish(hit.res, hit.file, hit.res.status);
-    return notFound(env, request, 404);
+export async function handle(request, env) {
+  if (request.method !== 'GET' && request.method !== 'HEAD') {
+    return new Response(null, { status: 405, headers: { Allow: 'GET, HEAD' } });
   }
+  const url = new URL(request.url);
+
+  if (url.pathname === '/healthz') {
+    return new Response('ok', { headers: { 'Content-Type': 'text/plain' } });
+  }
+  if (url.pathname === '/build-info.json') {
+    return new Response(JSON.stringify({
+      buildTime: env.BUILD_TIME || new Date(0).toISOString(),
+      contentSync: { sha: env.GIT_SHA || null, result: 'deployed by GitHub Actions' },
+      host: 'cloudflare-workers',
+    }), { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } });
+  }
+
+  // Retired Replit API. 410 on the requested host so apex does not 301 first.
+  const normalized = normalizePath(url.pathname);
+  if (normalized === '/api' || normalized.startsWith('/api/')) return notFound(env, request, 410);
+
+  // Scheme, apex host, repeated slashes, trailing slash and alias/prefix
+  // rules collapse into one absolute 301. A second request must not redirect.
+  const decision = await resolveRequest({
+    protocol: url.protocol,
+    hostname: url.hostname,
+    host: url.host,
+    pathname: url.pathname,
+    search: url.search,
+  }, {
+    pageExists: (slashPath) => pageExists(env, request, slashPath),
+  });
+
+  if (decision.type === 'redirect') return redirect(decision.location);
+  if (decision.type === 'gone') return notFound(env, request, 410);
+
+  const hit = await resolve(env, request, decision.pathname);
+  if (hit) return finish(hit.res, hit.file, hit.res.status);
+  return notFound(env, request, 404);
 }

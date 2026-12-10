@@ -12,7 +12,7 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import { spawn } from 'node:child_process';
-import { redirects, prefixRedirects, gonePatterns } from './redirects.mjs';
+import { APEX_HOST, resolveRequest } from './redirects.mjs';
 import { astroBin } from './scripts/astro-bin.mjs';
 
 const SITE_DIR = path.dirname(fileURLToPath(import.meta.url));
@@ -98,46 +98,51 @@ function send(req, res, file, status = 200) {
   res.end(req.method === 'HEAD' ? undefined : body);
 }
 
-const server = http.createServer((req, res) => {
-  if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405, { Allow: 'GET, HEAD' }); return res.end(); }
-  const url = new URL(req.url, `http://${req.headers.host || CANONICAL_HOST}`);
-  const host = (req.headers['x-forwarded-host'] || req.headers.host || '').split(',')[0].trim().split(':')[0];
+const server = http.createServer(async (req, res) => {
+  try {
+    if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405, { Allow: 'GET, HEAD' }); return res.end(); }
+    const hostHeader = (req.headers['x-forwarded-host'] || req.headers.host || CANONICAL_HOST).split(',')[0].trim();
+    const url = new URL(req.url, `http://${hostHeader}`);
+    // Hostname without a port. Bracketed IPv6 is left intact.
+    const hostname = hostHeader.startsWith('[')
+      ? hostHeader.slice(1, hostHeader.indexOf(']'))
+      : hostHeader.replace(/:\d+$/, '');
+    const forwarded = (req.headers['x-forwarded-proto'] || '').split(',')[0].trim().toLowerCase();
+    // The Node server sits behind a TLS proxy and usually cannot see the
+    // client scheme. Assume https for the public hosts unless the proxy
+    // explicitly says the client used http, so a missing header cannot loop.
+    const publicHost = hostname === APEX_HOST || hostname === CANONICAL_HOST;
+    const protocol = publicHost
+      ? (forwarded === 'http' ? 'http:' : 'https:')
+      : (forwarded === 'https' ? 'https:' : 'http:');
 
-  if (url.pathname === '/healthz') { res.writeHead(200, { 'Content-Type': 'text/plain' }); return res.end('ok'); }
-  if (url.pathname === '/build-info.json') {
-    res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' });
-    return res.end(JSON.stringify({ buildTime: new Date(buildTime() || 0).toISOString(), contentSync: syncStatus }));
-  }
-
-  // Canonical host (apex -> www). HTTPS is enforced by the hosting proxy.
-  if (host === 'globalainews.in') {
-    return redirect(res, `https://${CANONICAL_HOST}${url.pathname}${url.search}`);
-  }
-
-  let pathname = url.pathname.replace(/\/{2,}/g, '/');
-  const withSlash = pathname.endsWith('/') ? pathname : `${pathname}/`;
-
-  // Explicit redirects (checked with and without trailing slash).
-  const target = redirects[pathname] || redirects[withSlash];
-  if (target) return redirect(res, target + url.search);
-  for (const [from, to] of prefixRedirects) {
-    if (pathname.startsWith(from)) {
-      const rest = pathname.slice(from.length).replace(/\/?$/, '/');
-      return redirect(res, to + rest);
+    if (url.pathname === '/healthz') { res.writeHead(200, { 'Content-Type': 'text/plain' }); return res.end('ok'); }
+    if (url.pathname === '/build-info.json') {
+      res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' });
+      return res.end(JSON.stringify({ buildTime: new Date(buildTime() || 0).toISOString(), contentSync: syncStatus }));
     }
+
+    const decision = await resolveRequest({
+      protocol,
+      hostname,
+      host: hostHeader,
+      pathname: url.pathname,
+      search: url.search,
+    }, {
+      canonicalHost: CANONICAL_HOST,
+      pageExists: (slashPath) => !!resolveFile(slashPath),
+    });
+    if (decision.type === 'redirect') return redirect(res, decision.location);
+    if (decision.type === 'gone') return send(req, res, path.join(root, '404.html'), 410);
+
+    const file = resolveFile(decision.pathname);
+    if (file) return send(req, res, file);
+    send(req, res, path.join(root, '404.html'), 404);
+  } catch (err) {
+    console.error('[request]', err);
+    if (!res.headersSent) res.writeHead(500);
+    res.end();
   }
-
-  // Old auto-generated pages removed for good: 410 Gone.
-  if (gonePatterns.some((re) => re.test(pathname))) return send(req, res, path.join(root, '404.html'), 410);
-
-  // Add the trailing slash for page routes (not files).
-  if (!pathname.endsWith('/') && !path.extname(pathname)) {
-    if (resolveFile(withSlash)) return redirect(res, withSlash + url.search);
-  }
-
-  const file = resolveFile(pathname);
-  if (file) return send(req, res, file);
-  send(req, res, path.join(root, '404.html'), 404);
 });
 
 // ---------------------------------------------------------------- scheduled publishing

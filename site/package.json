@@ -5,9 +5,10 @@
   "version": "1.0.0",
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/lint-articles.mjs && astro build && node scripts/check-build.mjs",
+    "build": "node scripts/lint-articles.mjs && node --test scripts/test-redirects.mjs && astro build && node scripts/check-build.mjs",
     "preview": "astro preview",
     "check": "node scripts/check-build.mjs",
+    "test:redirects": "node --test scripts/test-redirects.mjs",
     "test:schedule": "node scripts/test-schedule.mjs",
     "lint": "node scripts/lint-articles.mjs"
   },
