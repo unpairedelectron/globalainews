@@ -107,7 +107,7 @@ const calcData = GPU_OFFERS.map((o) => ({
           <li><strong>It is not self-serve.</strong> You apply through the portal and IndiaAI reviews the project before allocating compute. The commercial prices here are available to anyone with an account and quota.</li>
           <li><strong>The subsidy is a ceiling.</strong> The portal says “Max subsidy up to 40%, subject to approval from IndiaAI”. Budget on the unsubsidised rate until you have an approval.</li>
           <li><strong>The ₹65 headline is an average.</strong> {INDIAAI_CONTEXT.map((c) => <>{c.text} <a href={c.source.url} rel="noopener">{c.source.label}</a>. </>)}</li>
-          <li><strong>The rate card itself carries a warning.</strong> On {fmt(lastChecked)} the calculator page showed a “Technical / Staging Environment” banner whose “Visit Live Website” button points back to the same address. It also shows a last-updated date of 14 November 2026. We report its figures as published and re-check them on every update.</li>
+          <li><strong>Check the rate card’s date.</strong> The portal’s price list shows a last-updated date of 14 November 2026. Until 8 December 2026 its calculator also showed a “Technical / Staging Environment” banner; by 9 December that banner was no longer displayed. We report the figures as published and re-check them on every update.</li>
           <li><strong>The same providers, two prices.</strong> E2E Networks and Yotta are among the providers on the IndiaAI portal. Their rates through the IndiaAI portal are far below the prices on their own sites, which are what anyone outside the programme pays.</li>
         </ul>
       </div>
