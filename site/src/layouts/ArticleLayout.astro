@@ -9,6 +9,7 @@ import { render } from 'astro:content';
 import { SITE } from '../site.config';
 import { PEOPLE, personByName } from '../data/people';
 import { termsInText } from '../glossary';
+import { trackersFor } from '../data/tracker-links';
 import {
   absolute, articlePath, category, formatDate, formatIST, hasCardImage, isoIST, lastModified, ogImage, readingTime, related, sourceUrls, wordCount,
   type Article,
@@ -29,6 +30,7 @@ const reviewer = personByName(d.reviewer);
 const citations = sourceUrls(article);
 const bodyText = (article.body ?? '').split(/^## Sources/m)[0];
 const keyTerms = termsInText(bodyText, article.id);
+const dataDesk = trackersFor(article.id, d.tags);
 const personLd = (p: NonNullable<typeof author>) => ({ '@type': 'Person', name: p.name, jobTitle: p.jobTitle, url: absolute(`/authors/${p.slug}/`) });
 const baseTitle = d.seoTitle ?? d.title;
 const pageTitle = baseTitle.length + SITE.name.length + 3 <= 65 ? `${baseTitle} | ${SITE.name}` : baseTitle;
@@ -141,6 +143,13 @@ const jsonLd = [
       </div>
       <AdSlot place="mid" />
       <AdSlot place="mid2" />
+
+      {dataDesk.length > 0 && (
+        <aside class="key-terms data-desk" aria-labelledby="dd-h">
+          <h2 id="dd-h">From the Data Desk</h2>
+          <ul>{dataDesk.map((t) => <li><a href={t.href}>{t.title}</a> <span>{t.blurb}</span></li>)}</ul>
+        </aside>
+      )}
 
       {keyTerms.length >= 2 && (
         <aside class="key-terms" aria-labelledby="kt-h">

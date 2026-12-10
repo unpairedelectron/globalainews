@@ -412,6 +412,9 @@ h1, h2, h3 { line-height: 1.12; letter-spacing: -0.01em; }
 .key-terms { margin: 32px 0 10px; padding-top: 12px; border-top: 1px solid var(--line); }
 .key-terms h2 { font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
 .key-terms ul { list-style: none; margin: 0; padding: 0; }
+.data-desk li { padding: 6px 0; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+.data-desk a { font-weight: 600; color: var(--ink); text-decoration-color: var(--accent); }
+.data-desk a:hover { color: var(--accent); }
 .tags { display: flex; flex-wrap: wrap; gap: 6px 16px; list-style: none; padding: 0; margin: 24px 0; font-family: var(--mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
 .tags li::before { content: '#'; color: var(--line-2); margin-right: 2px; }
 
