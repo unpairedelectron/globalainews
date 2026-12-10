@@ -1,7 +1,7 @@
 ---
 title: "Google Doesn't Fail Deprecated Model Calls. It Reroutes Them — Into Breaking Changes"
 seoTitle: "Gemini 2.5 Deprecation: Silent Reroutes"
-description: "From today, requests to gemini-2.5-pro are rerouted to a Flash model and billed at its rates. Google lists breaking API changes in the same notice. Nothing errors."
+description: "Since 1 December, requests to gemini-2.5-pro are rerouted to a Flash model and billed at its rates. Google lists breaking API changes in the same notice. Nothing errors."
 category: "models"
 image: "/images/articles/gemini-silent-model-reroutes/hero.jpg"
 imageAlt: "Google Doesn't Fail Deprecated Model Calls. It Reroutes Them — Into Breaking Changes"
@@ -16,7 +16,7 @@ takeaways:
 ---
 ## The bottom line
 
-Yesterday we mapped [the deprecation wave at OpenAI and Anthropic](/article/ai-model-deprecations-december-2026/), where the rule is simple: on the shutdown date, requests fail. Anthropic's wording is "Requests to retired models fail." OpenAI's is "no longer accepts requests through the standard API." [4][5]
+We recently mapped [the deprecation wave at OpenAI and Anthropic](/article/ai-model-deprecations-december-2026/), where the rule is simple: on the shutdown date, requests fail. Anthropic's wording is "Requests to retired models fail." OpenAI's is "no longer accepts requests through the standard API." [4][5]
 
 **Google does something else entirely.** From **1 December 2026**, "all API requests to `gemini-2.5-pro` will automatically route to `gemini-3.8-flash` and be billed at Gemini 3.8 Flash rates". [1][2] Nothing errors. Your code keeps running. You are now on a different model, in a lower tier, at a different price.
 
@@ -24,7 +24,7 @@ If that sounds gentler, read the next sentence of Google's own notice. It lists 
 
 So a team that did nothing is not safely coasting on a substitute. It has been moved onto a model whose API contract differs, without an error to tell it so.
 
-## What changed today
+## What changed on 1 December 2026
 
 | Deprecated | Requests now go to | Billed at | Effective |
 |---|---|---|---|
@@ -65,15 +65,15 @@ Compare that with the 2.5 notices, which instead carry a list of breaking change
 
 ## What it costs
 
-Two separate price events, both verified on Google's pricing page today.
+Two separate price events. The change itself is recorded in Google's API changelog; the current rates are on the pricing page. Both were re-read on 10 December 2026.
 
-**Gemini 4 Carbon and Gemini 4 Argon introductory pricing has ended.** Per million tokens: [1]
+**Gemini 4 Carbon and Gemini 4 Argon introductory pricing has ended.** Google's changelog states that the introductory period "ended on November 30, 2026" and that "Standard paid-tier rates are now $4.00 per 1M input tokens, $20.00 per 1M output tokens (including thinking tokens), and $0.20 per 1M cached input tokens". Per million tokens: [1][2]
 
 | | Through 30 Nov 2026 | From 1 Dec 2026 |
 |---|---|---|
 | Input | $2.00 | **$4.00** |
 | Output (including thinking tokens) | $10.00 | **$20.00** |
-| Context caching | $0.10 | **$0.20** |
+| Context caching (cached input) | not published | **$0.20** |
 
 A doubling, on both models, on the same day. And on Carbon the billing base is wide: "Every token the model processes is counted and billed, including thinking tokens and internal tool system instructions and function declarations when using grounding." [1] Neither model is on the free tier.
 
@@ -103,7 +103,7 @@ So if you are on 2.5 and have not migrated, you cannot assume a new project can 
 
 ## What this means for teams in India
 
-**The silent reroute is worse for small teams, not better.** A team with a platform engineer and per-model dashboards notices a latency and cost step-change today. A three-person team sees nothing: no error, no alert, a slightly different bill at the end of the month. The cost-sensitivity that makes Indian startups careful about model choice is exactly what a reroute bypasses, because it happens without a decision.
+**The silent reroute is worse for small teams, not better.** A team with a platform engineer and per-model dashboards notices a latency and cost step-change on the day it lands. A three-person team sees nothing: no error, no alert, a slightly different bill at the end of the month. The cost-sensitivity that makes Indian startups careful about model choice is exactly what a reroute bypasses, because it happens without a decision.
 
 **The practical step is cheap.** Pin a dated model string, log which model ID actually served each response, and alert on it changing. That turns a silent substitution into an event you can see. For how token accounting drives these bills in the first place, see [why Indian languages cost more per token](/article/what-is-a-token-indian-languages-cost-more/).
 
@@ -146,11 +146,11 @@ Log the model ID from each response and alert when it changes, rather than relyi
 
 **Primary**
 
-1. Google, *Gemini API pricing* — Gemini 4 Carbon and Argon rates with their 30 November/1 December change, Gemini 3.8 Flash and 3.5 Flash-Lite rates, Gemini 2.5 Pro and Flash rates, grounding allowances and the per-search-query billing note. Accessed 1 December 2026. https://ai.google.dev/gemini-api/docs/pricing
-2. Google, *Gemini API changelog* — the deprecation and automatic-routing notices for `gemini-2.5-pro`, `gemini-2.5-flash`, `gemini-omni-1.1-flash`, `gemini-3.7-flash`, `gemini-3.5-flash` and `gemini-embedding-2-preview`, including the listed breaking API changes. Accessed 1 December 2026. https://ai.google.dev/gemini-api/docs/changelog
-3. Google, *Gemini API models* — the restriction of 2.5 access to prior users, the capacity rationale, and the status of `gemini-2.5-flash-lite`. Accessed 1 December 2026. https://ai.google.dev/gemini-api/docs/models
-4. OpenAI, *Deprecations* — the "Shutdown" lifecycle state. Accessed 1 December 2026. https://platform.openai.com/docs/deprecations
-5. Anthropic, *Model deprecations* — the "Retired" lifecycle state. Accessed 1 December 2026. https://docs.anthropic.com/en/docs/about-claude/model-deprecations
+1. Google, *Gemini API pricing* — the current Gemini 4 Carbon and Argon rates, the Gemini 3.8 Flash tiers dated "through December 31, 2026" and "starting January 1, 2027", Gemini 3.5 Flash-Lite, Gemini 2.5 Pro and Flash rates, grounding allowances and the per-search-query billing note. This page shows rates in force, not the change itself. Accessed 1 December 2026; re-read 10 December 2026. https://ai.google.dev/gemini-api/docs/pricing
+2. Google, *Gemini API changelog* — the deprecation and automatic-routing notices for `gemini-2.5-pro`, `gemini-2.5-flash`, `gemini-omni-1.1-flash`, `gemini-3.7-flash`, `gemini-3.5-flash` and `gemini-embedding-2-preview`, including the listed breaking API changes. Accessed 1 December 2026; re-read 10 December 2026. https://ai.google.dev/gemini-api/docs/changelog
+3. Google, *Gemini API models* — the restriction of 2.5 access to prior users, the capacity rationale, and the status of `gemini-2.5-flash-lite`. Accessed 1 December 2026; re-read 10 December 2026. https://ai.google.dev/gemini-api/docs/models
+4. OpenAI, *Deprecations* — the "Shutdown" lifecycle state. Re-read 10 December 2026. https://developers.openai.com/api/docs/deprecations
+5. Anthropic, *Model deprecations* — the "Retired" lifecycle state. Re-read 10 December 2026. https://platform.claude.com/docs/en/about-claude/model-deprecations
 
 ## Methodology note
 
