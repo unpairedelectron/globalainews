@@ -1,27 +1,45 @@
 ---
 title: "ChatGPT vs Claude vs Gemini vs Copilot: AI Assistants Compared (2026)"
 seoTitle: "ChatGPT vs Claude vs Gemini vs Copilot (2026)"
-description: "Compare documented workflows in ChatGPT, Claude, Gemini and Microsoft Copilot. A source-led guide, not a performance ranking."
+description: "ChatGPT, Claude, Gemini and Copilot compared on documented workflows. Access depends on plan, age, country and programme tier, not on a shared score."
 category: "guides"
 image: "/images/articles/ai-assistants-compared/hero.jpg"
 imageAlt: "ChatGPT vs Claude vs Gemini vs Copilot: AI Assistants Compared (2026)"
 tags: ["Comparison","Buyer’s guide"]
 date: "2026-10-14"
-updated: "2026-11-29"
+updated: "2026-12-10"
 takeaways: ["Compare the documented workflow and account conditions, not brand-level claims.","The cited material is vendor documentation, not an independent quality, safety or productivity test.","Test citations, connected-file permissions and human review time on representative tasks.","Verify availability, language support and contractual data controls in the intended region."]
 type: "guide"
 ---
+## The bottom line
+
+Compare the workflow a vendor documents, then check who is allowed to use it. ChatGPT, Claude, Gemini and Copilot are not ranked here. On 10 December 2026 Gemini’s image rules and Copilot’s Autopilot label were not the same as in the 29 November check below. [1][4][5]
+
 This guide compares product surfaces and workflows documented by the vendors: research, file and image handling, and integration with work tools. It does not rank answer quality. We have not run a common benchmark across plans, accounts or regions.
 
 > Criteria: user-facing work surfaces, vendor-documented capabilities, and access conditions. Feature availability and usage limits can vary by plan, account type, country and product release.
 
+## Update: 10 December 2026
+
+The four vendor pages were fetched again. Claude’s image article is unchanged: it is still dated 16 March 2026 and still says Claude “doesn’t generate photos or illustrations the way image-generation tools do”, and that diagrams, charts and interactive visuals are “generated using HTML and SVG”. The features collection still lists web search, research, file upload and editing, projects, skills and custom visuals, and the index is longer than the 41 articles noted on 29 November. [2][3]
+
+**Google’s image page no longer matches the 29 November summary.** It does not, on this fetch, name Nano Banana 2 or Nano Banana Pro, or say that you must be 18 to generate and to edit. It says: to generate images “you must be 13 (or the applicable age in your country) or over”; to edit images “you must be 18 or over”; and “To use Nano Banana 3, you must be 18 or over. If you’re under 18, you can generate images with older Nano Banana models.” It calls Nano Banana 3 “our best and most precise image model yet”. The GIF country list is unchanged: “you must be in Australia, Canada, France, Germany, Japan, Korea, the UK, or the US”. India is still not on that list. [4]
+
+**Microsoft’s Copilot page still leads with Home, Copilot Code and Autopilot, and it now uses two labels for Autopilot.** Home is “bringing Chat and Cowork together” and “available in Microsoft Frontier”. Copilot Code is “Available in Microsoft Frontier”. One Autopilot block says “Available in Private Preview”. A later block says “Rolling out in Microsoft Frontier”. The app list now includes Teams with Word, Excel, PowerPoint and Outlook. [5]
+
+**OpenAI’s capabilities page still documents Search, deep research, image input and generation, file and audio uploads, and data analysis.** It also documents voice, memory, projects, scheduled tasks and custom GPTs. The audio note is still there: “audio understanding and transcription performance may vary across languages”. This fetch does not establish which of those extra surfaces were added after 29 November. [1]
+
+If an assistant can take actions, test [prompt injection](/article/what-is-prompt-injection/) on the content it reads, and name the product as an [AI agent](/article/what-is-an-ai-agent/) when it can call tools. The 29 November notes below are the record of that check, not the current Gemini image rules.
+
 ## Update: 29 November 2026
 
-All four vendor pages were re-fetched today. All four still resolve; two had changed materially since this guide was published on 14 October.
+The notes in this section describe the pages as fetched on 29 November. For Gemini’s image rules and Copilot’s Autopilot label, use the 10 December update above.
+
+All four vendor pages were re-fetched that day. All four still resolve; two had changed materially since this guide was published on 14 October.
 
 **Microsoft has rewritten its Copilot page around agents.** It now leads with a Home view "bringing Chat and Cowork together", Copilot Code, and Autopilot — "your always-on personal agent with its own identity, memory, and access to tools", which Microsoft says is "cloud-hosted" and "keeps work moving in the background". The access conditions matter as much as the features: Microsoft states the Home view and Copilot Code are "available in Microsoft Frontier" and that Autopilot is "Available in Private Preview". Reading the page without those labels would badly overstate what a normal subscription gets you.
 
-**Google now documents two image models rather than one.** Nano Banana 2 is "selected when you make an image request with the Gemini model set to Flash or Pro", while Nano Banana Pro — which Google says has "the highest level of world knowledge, advanced text and language capabilities" — requires a Google AI plan. The page also sets out access conditions this guide previously summarised only in general terms: you "must be 18 or over" to generate *and* edit images, and 13 or over to generate.
+**As of 29 November, Google documented two image models.** Nano Banana 2 was "selected when you make an image request with the Gemini model set to Flash or Pro", while Nano Banana Pro — which Google then said had "the highest level of world knowledge, advanced text and language capabilities" — required a Google AI plan. The page that day said you "must be 18 or over" to generate *and* edit images, and 13 or over to generate. The 10 December fetch above replaces this bullet.
 
 **Anthropic's wording on images is narrower than our earlier paraphrase.** We previously wrote that Claude does not produce "raster" photos or illustrations. That word was ours, not Anthropic's. Its help centre, in an article dated 16 March 2026, says Claude "doesn't generate photos or illustrations the way image-generation tools do" and instead builds "diagrams, charts, and interactive visuals" that are "generated using HTML and SVG". We have replaced the paraphrase with the vendor's own wording and the mechanism, which is the part that actually tells you what you can and cannot use it for. Anthropic's features collection has also grown to 41 articles, adding surfaces that did not appear in October.
 
@@ -33,10 +51,10 @@ The overall direction is worth naming: every one of the four now documents agent
 
 | Product | What the vendor documents | Limitation | Source |
 |---|---|---|---|
-| **ChatGPT** | OpenAI documents Search for timely, source-backed answers; Deep Research for multi-step research with cited outputs; and image input, generation and natural-language edits. | The overview is a vendor description; tools, limits and access can differ by plan and account. | [OpenAI capabilities overview](https://help.openai.com/en/articles/9260256-chatgpt-capabilities-overview) (Accessed 2026-11-29) |
-| **Claude** | Anthropic documents web search, file creation and editing, projects, skills and interactive visuals. On images its help centre says Claude "doesn't generate photos or illustrations the way image-generation tools do", but builds "diagrams, charts, and interactive visuals" using "HTML and SVG". | The cited help pages describe current product behavior, not a comparative quality test; the custom-visuals feature is described as beta on web and desktop. | [Claude features and capabilities](https://support.claude.com/en/collections/18031719-features-and-capabilities) and [Can Claude produce images?](https://support.claude.com/en/articles/9002504-can-claude-produce-images) (Accessed 2026-11-29) |
-| **Gemini Apps** | Google documents two image models: Nano Banana 2, selected "when you make an image request with the Gemini model set to Flash or Pro", and Nano Banana Pro, which it says has "the highest level of world knowledge, advanced text and language capabilities". | Google states you "must be 18 or over" to generate *and* edit images, and 13 or over to generate; availability is "limited to the supported languages and countries" of the app. Nano Banana Pro requires a Google AI plan. | [Gemini Apps Help](https://support.google.com/gemini/answer/14286560?hl=en) (Accessed 2026-11-29) |
-| **Microsoft Copilot** | Microsoft describes Copilot across Word, Excel, PowerPoint and Outlook, and now leads with agent surfaces: a Home view "bringing Chat and Cowork together", Copilot Code, and Autopilot, "your always-on personal agent with its own identity, memory, and access to tools". | Several of these are gated: Microsoft says the Home view and Copilot Code are "available in Microsoft Frontier" and Autopilot is "Available in Private Preview". Features depend on subscription and account eligibility. | [Microsoft Copilot](https://www.microsoft.com/en-in/microsoft-365-copilot/in-apps-for-work) (Accessed 2026-11-29) |
+| **ChatGPT** | OpenAI documents Search, Deep Research, image input and generation, file and audio uploads, and data analysis. The same page also documents voice, memory, projects, scheduled tasks and custom GPTs. [1] | The overview is a vendor description. On audio it says performance “may vary across languages”. Tools and access differ by plan and account. [1] | [1] |
+| **Claude** | The features collection lists web search, research, file creation and editing, projects, skills and interactive visuals. On images the help centre says Claude “doesn’t generate photos or illustrations the way image-generation tools do”, and builds “diagrams, charts, and interactive visuals” using “HTML and SVG”. [2][3] | Those pages describe product behavior, not a comparative quality test. Custom visuals are described as beta on web and desktop. [3] | [2][3] |
+| **Gemini Apps** | Google’s help page is about generating and editing images with Nano Banana. It calls Nano Banana 3 “our best and most precise image model yet”. [4] | To generate images, “you must be 13 (or the applicable age in your country) or over”. To edit, “you must be 18 or over”. Nano Banana 3 also requires 18; under-18 users “can generate images with older Nano Banana models”. GIFs require being in Australia, Canada, France, Germany, Japan, Korea, the UK or the US. [4] | [4] |
+| **Microsoft Copilot** | Microsoft describes Copilot in Word, Excel, PowerPoint, Outlook and Teams, and leads with a Home view “bringing Chat and Cowork together”, Copilot Code, and Autopilot, “your always-on personal agent with its own identity, memory, and access to tools”. [5] | Home and Copilot Code are “available in Microsoft Frontier”. Autopilot is described once as “Available in Private Preview” and later as “Rolling out in Microsoft Frontier”. [5] | [5] |
 
 ## Choose a workflow, not a brand
 
@@ -64,7 +82,7 @@ Score more than the final prose. Track whether the task was completed, whether f
 
 ## What it means for readers in India
 
-For teams in India, the linked Gemini help page explicitly notes that language, country, age and account restrictions can affect availability — and today's re-check found a concrete example. Google states that to create GIFs "you must be in Australia, Canada, France, Germany, Japan, Korea, the UK, or the US". India is not on that list. It is a small feature, but it shows that a documented capability is not the same as an available one here, and that the country list is the thing to read.
+For teams in India, the linked Gemini help page explicitly notes that language, country, age and account restrictions can affect availability — and the 10 December re-fetch found the same country list. Google states that to create GIFs "you must be in Australia, Canada, France, Germany, Japan, Korea, the UK, or the US". India is not on that list. It is a small feature, but it shows that a documented capability is not the same as an available one here, and that the country list is the thing to read.
 
 A second India-relevant caveat sits in OpenAI's page: on audio uploads it notes that "audio understanding and transcription performance may vary across languages". For Indian-language audio that is the caveat that matters, and it is the vendor's own. On why Indian languages behave differently in these systems, see our explainer on [why Indian languages cost more per token](/article/what-is-a-token-indian-languages-cost-more/).
 
@@ -78,4 +96,34 @@ The cited pages do not establish identical regional access, local-language quali
 
 ## How we review this guide
 
-Sources last reviewed on 2026-11-29, when all four vendor pages were re-fetched; two had changed materially. Review cadence: monthly. Product features, plans and regional availability change often—check the linked vendor documentation before making a decision. See our [editorial policy](/editorial-policy/).
+Sources last reviewed on 2026-12-10, when all four vendor pages were re-fetched. Gemini’s image rules and Copilot’s Autopilot label had changed since 29 November. Review cadence: monthly. Product features, plans and regional availability change often—check the vendor documentation before making a decision. See our [editorial policy](/editorial-policy/).
+
+## FAQ
+
+### Does this guide say which assistant is best?
+
+No. The cited pages describe workflows and access rules. They do not supply one test of accuracy, safety or productivity across the four products. [1][2][4][5]
+
+### Can Claude generate a photograph?
+
+Anthropic’s help article, dated 16 March 2026 and re-read on 10 December, says Claude “doesn’t generate photos or illustrations the way image-generation tools do”. It builds diagrams, charts and interactive visuals with HTML and SVG, and describes that feature as beta on web and desktop. [3]
+
+### Who can create images in Gemini?
+
+Google’s help page says generation requires being 13 or over, or the applicable age in your country, and editing requires being 18 or over. Nano Banana 3 also requires 18. Creating a GIF requires being in one of eight listed countries, and India is not on the list. [4]
+
+### Is Microsoft Copilot Autopilot included in a normal subscription?
+
+Not on the wording of the page fetched on 10 December. That page says Autopilot is available in private preview and, further down, rolling out in Microsoft Frontier. Home and Copilot Code are described as available in Microsoft Frontier. [5]
+
+## Sources
+
+1. OpenAI, *ChatGPT capabilities overview*, re-read 10 December 2026. https://help.openai.com/en/articles/9260256-chatgpt-capabilities-overview
+2. Anthropic, *Features and capabilities* (Claude Help Center collection), re-read 10 December 2026. https://support.claude.com/en/collections/18031719-features-and-capabilities
+3. Anthropic, *Can Claude produce images?*, help article dated 16 March 2026, re-read 10 December 2026. https://support.claude.com/en/articles/9002504-can-claude-produce-images
+4. Google, *Generate & edit images with Gemini Apps*, Gemini Apps Help, re-read 10 December 2026. https://support.google.com/gemini/answer/14286560?hl=en
+5. Microsoft, *Microsoft Copilot: AI built for work* (Microsoft 365 Copilot page for India), re-read 10 December 2026. https://www.microsoft.com/en-in/microsoft-365-copilot/in-apps-for-work
+
+## Methodology note
+
+Research and the 10 December 2026 revision were AI-assisted. The four vendor pages and Claude’s image article were fetched that day, and the quotations in the 10 December update and the table were checked against those pages. The 29 November section is kept as a dated record of the previous fetch; its Gemini image sentences are no longer a description of the current help page. This guide does not rank answer quality, and it did not run a shared benchmark. See our [editorial policy](/editorial-policy/).

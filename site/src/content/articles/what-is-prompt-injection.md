@@ -1,12 +1,13 @@
 ---
 title: "What Is Prompt Injection? Why AI Assistants Can Be Hijacked, and How to Limit the Damage"
 seoTitle: "What Is Prompt Injection? AI’s Top Risk, Explained"
-description: "Prompt injection tricks an AI model into following instructions hidden in text, web pages or files. Why it may never be fully fixed, and the design rules that limit the damage."
+description: "Prompt injection hides instructions in text an AI model reads. OWASP ranks it LLM01:2025, and UK guidance says it may never be fully fixed."
 category: "safety"
 image: "/images/articles/what-is-prompt-injection/hero.jpg"
 imageAlt: "What Is Prompt Injection? Why AI Assistants Can Be Hijacked, and How to Limit the Damage"
 tags: ["Prompt injection", "AI security", "AI agents"]
 date: "2026-11-23T07:30:00Z"
+updated: "2026-12-10"
 takeaways:
   - "Prompt injection is when text an AI model reads, typed or hidden in a web page, email or file, changes what the model does in ways its builders didn’t intend."
   - "OWASP ranks it the top risk for large language model applications (LLM01:2025)."
@@ -123,7 +124,12 @@ Agents can take actions such as sending emails, calling APIs and editing files. 
 2. UK National Cyber Security Centre (Dave Chismon), *Prompt injection is not SQL injection (it may be worse)*, 8 December 2025. https://www.ncsc.gov.uk/blog-post/prompt-injection-is-not-sql-injection
 3. Greshake et al., *Not what you’ve signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection*, arXiv:2302.12173, February 2023 (revised May 2023). https://arxiv.org/abs/2302.12173
 4. Model Context Protocol, *Specification* (version 2026-07-28), accessed 14 November 2026. https://modelcontextprotocol.io/specification/2026-07-28
+5. OWASP Gen AI Security Project, *OWASP Top 10 for LLM Applications 2026* (draft file; the document says “Publication date to be set” and “[2026 release date]”), read 10 December 2026. https://genai.owasp.org/download/56857/
 
 ## Methodology note
 
 Research and drafting for this explainer were AI-assisted, and every quote and claim was checked against the sources above on 14 November 2026. It describes general attack classes and published guidance, not any specific product’s defences. See our [editorial policy](/editorial-policy/).
+
+## Update
+
+**10 December 2026.** A file titled *OWASP Top 10 for LLM Applications 2026* still lists prompt injection as LLM01:2026, but the file itself says the publication date is to be set. This article keeps the published LLM01:2025 page as the ranking it cites. The 2025 page was not re-fetched today. [1][5]
