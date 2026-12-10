@@ -27,7 +27,7 @@ DPIIT constituted an eight-member committee on 28 April 2025 to examine whether 
 
 The paper says it is organised in two parts. The second part “will cover the copyright status of AI-generated outputs”, including whether those outputs can be protected, who should be the author, whether moral rights apply, and who is liable if an output infringes. [1]
 
-On 10 December 2026 the DPIIT publications page listing that Part I paper, published date 8 December 2025, did not list a Part II. The same page runs through documents dated 3 March 2026. [6] A search of DPIIT and PIB pages found no Part II file, so publication could not be confirmed. PIB opened comments for 30 days. [2] No later official notice of an extension or a closing date turned up.
+On 10 December 2026 the DPIIT publications page listing that Part I paper, published date 8 December 2025, did not list a Part II. That page runs through documents dated 3 March 2026. The catalogue’s newest page, which runs to a document dated 7 December 2026, did not list a Part II either. [6] A search of DPIIT and PIB pages found no Part II file. PIB opened comments for 30 days. [2] No later official notice of an extension or a closing date turned up.
 
 ## What the licence would allow
 
@@ -85,7 +85,7 @@ The working paper describes Japan’s Article 30-4 and Singapore’s computation
 
 - The percentage. The paper names no number. [1]
 - Whether any Bill will follow the majority, or Nasscom’s dissent.
-- Whether Part 2 was published somewhere this check missed. It was absent from the DPIIT page that lists Part I on 10 December 2026. [6]
+- Whether Part 2 was published somewhere this check missed. On 10 December 2026 it was absent from the DPIIT page that lists Part I and from the newest page of the same catalogue. [6]
 - Any order in the ANI case after the paper’s December 2025 account of it. [1]
 - The split each society will use. The paper’s numerical example is labelled an illustration. [1]
 
@@ -109,7 +109,7 @@ The Act does not say so. Section 52(1)(a) lists private or personal use includin
 
 ### Has Part 2 been published?
 
-It could not be confirmed. Part 1 says the second part will cover copyright in outputs, authorship, moral rights and liability for infringement. On 10 December 2026 the DPIIT page listing Part I had no Part II, and none turned up on DPIIT or PIB. [1][6]
+We found no sign of it. Part 1 says the second part will cover copyright in outputs, authorship, moral rights and liability for infringement. On 10 December 2026 neither the DPIIT page listing Part I nor the newest page of DPIIT’s publications catalogue, which runs to 7 December 2026, listed a Part II, and none turned up on DPIIT or PIB. [1][6]
 
 ### What can a startup rely on today?
 
@@ -122,8 +122,8 @@ The Copyright Act as published. If this proposal were enacted as written, lawful
 3. India Code, The Copyright Act, 1957 (Act 14 of 1957), consolidated text, sections 14, 16, 51 and 52. https://upload.indiacode.nic.in/showfile?actid=AC_CEN_9_30_00006_195714_1517807321712&filename=A1957-14.pdf&type=actfile
 4. European Union, Directive (EU) 2019/790 of 17 April 2019, Article 2(2) and Articles 3 and 4, EUR-Lex. https://eur-lex.europa.eu/eli/dir/2019/790/oj/eng
 5. United Kingdom, Copyright, Designs and Patents Act 1988, section 29A, legislation.gov.uk, as fetched on 10 December 2026 (inserted 1 June 2014). https://www.legislation.gov.uk/ukpga/1988/48/section/29A
-6. Department for Promotion of Industry and Internal Trade, publications page listing “Working Paper on Generative Artificial Intelligence and Copyright - Part I”, published date 08.12.2025, fetched 10 December 2026. https://www.dpiit.gov.in/documents/publications?page=2
+6. Department for Promotion of Industry and Internal Trade, publications page listing “Working Paper on Generative Artificial Intelligence and Copyright - Part I”, published date 08.12.2025, fetched 10 December 2026. https://www.dpiit.gov.in/documents/publications?page=2 (newest page, to 7 December 2026, also checked: https://www.dpiit.gov.in/documents/publications)
 
 ## Methodology note
 
-Research and drafting were AI-assisted, and the text was checked on 10 December 2026 against the sources below. Indian law was read from the India Code text of the Copyright Act, 1957. The EU and UK comparisons were read from EUR-Lex and legislation.gov.uk. Japan and Singapore are given only as the working paper gives them. Part 2 was checked on the DPIIT publications page that lists Part I; the newest page of that catalogue returned no document table, so a file posted only there could not be ruled out. Figures the paper borrows from other organisations were left out, because those reports were not fetched. This is an explainer, not legal advice. See our [editorial policy](/editorial-policy/).
+Research and drafting were AI-assisted, and the text was checked on 10 December 2026 against the sources below. Indian law was read from the India Code text of the Copyright Act, 1957. The EU and UK comparisons were read from EUR-Lex and legislation.gov.uk. Japan and Singapore are given only as the working paper gives them. Part 2 was checked on the DPIIT publications page that lists Part I and on the catalogue’s newest page, which runs to 7 December 2026; neither listed a Part II. Figures the paper borrows from other organisations were left out, because those reports were not fetched. This is an explainer, not legal advice. See our [editorial policy](/editorial-policy/).
