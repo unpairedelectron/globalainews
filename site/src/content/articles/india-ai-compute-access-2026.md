@@ -1,7 +1,7 @@
 ---
 title: "IndiaAI Compute in 2026: What India’s GPU Numbers Really Measure"
 seoTitle: "IndiaAI GPU Capacity 2026: What the Numbers Measure"
-description: "Official releases show a larger shared GPU pool and millions of reported GPU-hours. They still do not put commitments, live availability and measured use on one public ledger."
+description: "Official releases still show 45,000+ shared GPUs as of June 2026 and millions of GPU-hours. They do not show which of those GPUs a user can book today."
 category: "india"
 tags: ["IndiaAI","GPUs","Compute"]
 date: "2026-10-03"
@@ -16,7 +16,7 @@ The public record includes dated project allocations, a 2025 secondary installat
 
 ## Executive summary: growth is visible; access is not yet measurable
 
-India’s public AI-compute programme has moved well beyond its original announcement. The March 2024 Cabinet decision approved the IndiaAI Mission with a five-year outlay of ₹10,371.92 crore and a common compute infrastructure target of more than 10,000 GPUs. By 2025 and 2026, official releases described a larger facility, a provider network and subsidised access; the August 2026 factsheet says shared capacity exceeded 45,000 GPUs as of June. [10] [11] [12] [5]
+India’s public AI-compute programme has moved well beyond its original announcement. The March 2024 Cabinet decision approved the IndiaAI Mission with a five-year outlay of ₹10,371.92 crore and a common compute infrastructure target of more than 10,000 GPUs. By 2025 and 2026, official releases described a larger facility, a provider network and subsidised access; the August 2026 factsheet says shared capacity exceeded 45,000 GPUs as of June. [10] [11] [12] [5] How that pool was tendered is in our explainer on the [IndiaAI GPU tender](/article/indiaai-10000-gpu-tender-explained/). How it compares with renting commercial cloud is in [IndiaAI versus commercial cloud](/reports/indiaai-vs-commercial-cloud/). US rules that follow the customer rather than the country are in [the remote-compute export-controls explainer](/article/us-remote-compute-export-controls-india/).
 
 That sequence is evidence of policy activity, not a clean measure of working capacity. PIB reported 38,231 GPUs onboarded from 14 providers in March 2026; a 29 July release again said “nearly 38,000” were onboarded. The August factsheet says shared capacity exceeded 45,000 GPUs as of June. ETtech then reported access to about 30,000 against a 45,000 commitment. These are distinct, attributed stages; no public source connects them in one inventory. [3] [4] [5] [6]
 
@@ -144,7 +144,7 @@ The next credible update should replace a headline GPU total with a dated, machi
 2. ETtech, The Economic Times, *IndiaAI plan moves forward with over 17,000 GPUs successfully installed*, 2025-06-24. https://m.economictimes.com/tech/artificial-intelligence/indiaai-plan-moves-forward-with-over-17000-gpus-successfully-installed/articleshow/122031788.cms
 3. Press Information Bureau, Government of India, *Government supporting organisations and consortia to develop sovereign foundational models*, 2026-03-25. https://pib.gov.in/PressReleasePage.aspx?PRID=2245063
 4. Press Information Bureau, Ministry of Commerce and Industry, *Innovation, Startups, MSMEs and Quality Manufacturing are Pillars of India’s Future Growth*, 2026-07-29. https://www.pib.gov.in/PressReleasePage.aspx?PRID=2291450&lang=1&reg=3
-5. Press Information Bureau, Government of India, *Semiconductor and AI Revolution*, 2026-08-13. https://www.pib.gov.in/FactsheetDetails.aspx?Id=150860&lang=1&reg=48
+5. Press Information Bureau, Government of India, *Semiconductor and AI Revolution*, 2026-08-13, re-read 10 December 2026. https://www.pib.gov.in/FactsheetDetails.aspx?Id=150860&lang=1&reg=48
 6. ETtech, The Economic Times, *IndiaAI Mission likely to rewire after GPU glitch*, 2026-10-01. https://m.economictimes.com/tech/technology/indiaai-mission-likely-to-rewire-after-gpu-glitch/amp_articleshow/134600368.cms
 7. IndiaAI Compute Portal, *IndiaAI Compute Portal: provider and accelerator-category table*. https://compute.indiaai.gov.in/files/empanelled-gpus.pdf
 8. IndiaAI Compute Portal, *IndiaAI Compute Portal*. https://compute.indiaai.gov.in/
@@ -172,3 +172,5 @@ This article was first published in September–October 2026 and has been update
 **18 November 2026:** Link-health check. The IndiaAI Compute Portal source link used the `www.` hostname, which fails its TLS certificate check and so did not open for readers; it now points to the same official portal at `https://compute.indiaai.gov.in/`, which resolves correctly. No other source link needed changing and no claim in the article was affected.
 
 **8 December 2026:** Added a link to our new [India GPU price tracker](/trackers/gpu-prices/), which lists the IndiaAI Compute Portal's per-GPU-hour rates beside commercial cloud list prices. No claim in this article changed.
+
+**10 December 2026:** Re-read the 13 August 2026 PIB factsheet. It still says shared compute capacity of 45,000+ GPUs as of June 2026, 237 projects and 93.18 lakh GPU-hours by August 2026, and installed data-centre capacity of about 1,575 MW. That megawatt figure sits inside the 1.5–1.6 GW range already given above. No later official GPU total was on the page. The 10 December check was AI-assisted. [5]

@@ -1,11 +1,12 @@
 ---
 title: "Anthropic’s IPO Filing Explained: Who Owns It, and Who Really Controls the Board?"
-seoTitle: "Anthropic S-1 Explained: Who Owns and Controls Anthropic?"
-description: "Anthropic’s S-1/A gives public investors economic rights, the founders 50.1% of shareholder votes and its Long-Term Benefit Trust a board majority. We break down the share classes."
+seoTitle: "Anthropic IPO: Who Owns ANT and Who Controls It"
+description: "Anthropic's Class A IPO closed on 20 November 2026 at $83 a share. Class F holds 50.1% of general votes; the trust's Class T share picks a board majority."
 category: "business"
 tags: ["Anthropic","IPO","Corporate governance"]
-takeaways: ["Public Class A shareholders would receive economic rights, but not control of the board.","A single Class F share held by the founders’ LLC would carry 50.1% of voting power on matters put to shareholders generally.","The Long-Term Benefit Trust’s Class T share elects the Class T directors, who would form a board majority. Price, share count and offering date are still undetermined."]
+takeaways: ["Anthropic closed its Class A IPO on 20 November 2026 at $83 a share. With the underwriters’ option exercised in full, 1,127,000,000 shares were sold.","One Class F share, sold to the founders’ LLC for $7, carries 50.1% of the vote on general stockholder matters and is not convertible. It has no economic rights.","The prospectus gives the Long-Term Benefit Trust’s Class T share the election of the Class T directors, described as a board majority. Class N shares from a $26 billion placement have no vote except as the law requires."]
 date: "2026-11-07T07:30:00Z"
+updated: "2026-12-10"
 reviewer: "Aman Mishra"
 reviewedAt: "2026-11-21"
 image: "/images/articles/anthropic-s1-governance-who-controls/hero-1200x675.webp"
@@ -13,7 +14,11 @@ imageAlt: "Anthropic’s IPO Filing Explained: Who Owns It, and Who Really Contr
 ---
 ## The bottom line
 
-The 2 November Amendment No. 1 to Anthropic’s 26 October Form S-1 describes a proposed listing in which public investors could buy Class A shares with economic rights without controlling the board. The latest filing proposes two separate governance levers: a single Class F share held by the founders’ LLC would carry 50.1% of voting power on matters submitted to shareholders generally, including the election of directors other than the Class T directors; and the Long-Term Benefit Trust (LTBT), through a Class T share, would generally elect and remove the Class T directors, who together would make up a majority of the authorized board. Both special classes have no economic rights, according to the filing. These terms are proposals in a registration statement, not a completed offering. The latest filing still leaves the offering price and share count undetermined; no offering date is stated. [1][2][9]
+**Update, 10 December 2026.** Anthropic’s Class A offering has closed. The Form 8-K filed on 25 November 2026 says the IPO closed on 20 November: 1,127,000,000 Class A shares at $83.00, including the underwriters’ full option for 147,000,000 additional shares. Of those, 1,103,351,354 were sold by the company and 23,648,646 by selling stockholders. The company did not receive the selling stockholders’ proceeds. The same filing says one Class F share was issued to the founders’ LLC for $7.00. That share carries 50.1% of the vote on matters submitted to stockholders generally, including election of directors other than the Class T directors, and it is not convertible. A private placement of 313,253,007 Class N shares at the IPO price raised about $26.0 billion. Class N has no vote except as the law requires. Aggregate gross proceeds from the IPO, including shares sold by the selling stockholders, and from that placement were about $119.5 billion before discounts and expenses. Class A is registered on Nasdaq under ANT. [10][11][12]
+
+The final prospectus keeps the governance split this article described from the 2 November S-1/A. The Long-Term Benefit Trust, through Class T, elects the Class T directors, whom the prospectus describes as a majority of the board. Class F holds 50.1% of the vote on matters submitted to stockholders generally. Both special classes have no economic rights. [9][10]
+
+The sections below were written against the 2 November amendment. Where they say the price, share count or closing were still open, this update replaces them. The H1 2026 financial figures remain the ones in the original S-1. They are not a post-offering restatement. Which Claude models have since been retired is a separate question, covered in [the December deprecation calendar](/article/ai-model-deprecations-december-2026/). Anthropic’s customer rules are quoted alongside OpenAI’s in [the November usage-policies explainer](/article/openai-usage-policies-november-2026/). [1][9]
 
 **Filing update — 3 November 2026:** The S-1/A filed on 2 November retains the governance terms summarized here and adds financial statements through 30 September. The financial figures below are deliberately labeled as H1 2026 figures from the original S-1; they are not the latest nine-month totals. [9]
 
@@ -35,7 +40,7 @@ The structure separates three questions that are often collapsed into “who own
 This is a summary of proposed terms, not legal advice. See the latest S-1/A and original S-1 for the full terms, exceptions and conditions. [1][9]
 </details>
 
-The filing says the proposed offering is for Class A common stock. It also says Anthropic intends to list the shares on the Nasdaq Global Select Market under the symbol “ANT.” That is an intention, not a completed listing. The company’s own filing announcement says the number of shares and price range had not been determined. [1][2]
+The October filing said the proposed offering was for Class A common stock and that Anthropic intended to list on the Nasdaq Global Select Market under “ANT.” At that stage the company said the share count and price range had not been determined. The 18 November pricing announcement and the 20 November closing, in the update above, are what settled those terms. [1][2][12]
 
 Class A is the economic class prospective public investors are being offered. The latest S-1/A retains the proposal that special Class T and Class F shares have no economic rights. This means the Class F share’s 50.1% vote is not a statement that the founders own 50.1% of Anthropic’s economic value. Nor does it mean that public shareholders receive 49.9% of every vote: Class T has no general shareholder vote, and the filing also describes limited voting rights for Class E. The safest description is the filing’s own: Class F would hold 50.1% of the total voting power on matters submitted to shareholders generally. [1][9]
 
@@ -116,18 +121,18 @@ Customer concentration needs the same period discipline. Anthropic says its top 
 | Class T directors will be a majority of the authorized board | Stated in the S-1; retained in the S-1/A | Explain the Trust’s board role separately from ordinary votes |
 | H1 2026 revenue was $16.3 billion | Stated in the S-1 | Preserve the six-month period |
 | H1 2026 net loss was $80.7 billion | Stated in the S-1 | Pair with the $693 million operating loss and $72.4 billion fair-value change |
-| IPO price, share count and date | Price and share count remained undetermined in the company announcement; no offering date is stated in the latest filing | Do not state an offering valuation or timetable |
+| IPO price, share count and date | Closed 20 November 2026 at $83.00; 1,127,000,000 Class A shares including the full underwriters’ option | Use the 8-K for the closed deal, not the October “undetermined” announcement |
 | “The Trust will always act in the public interest” | Not established by the filing | Do not predict trustee decisions |
 
 </details>
 
-The company filed an S-1, which is a registration statement, not a final prospectus with a set price. Anthropic’s announcement said the share count and price range had not yet been determined. The company proposed the ticker ANT and Nasdaq listing venue; it did not set an offering date. No calculation from the financial tables can substitute for missing offering terms. [1][2][6]
+When this section was written, the company had filed an S-1, not a priced prospectus. The October announcement said the share count and price range had not been determined. Those gaps are now filled by the prospectus and the 8-K, not by arithmetic on the H1 financial tables. [1][2][10][11]
 
-The filings can describe formal powers, but they cannot prove how trustees, founders, directors or public investors will behave in a future conflict. They cannot show what the share price will be, whether the IPO will be completed, or whether future changes to the charter will alter the structure. Those are open questions, not gaps to fill with an estimate or an assumption. [1][9]
+The filings can describe formal powers. They still cannot prove how trustees, founders, directors or public investors will behave in a future conflict, or whether a later charter amendment will change the structure. [1][9][10]
 
 ## What this means for…
 
-**Prospective investors:** Read the capital structure as three separate layers—economic rights, ordinary shareholder votes and board selection. The filing proposes Class A as the IPO security, but it does not offer a price range or share count yet. A ticker reservation and S-1 filing do not reveal what the shares will cost or whether the offering is suitable for an individual investor.
+**Shareholders and prospective buyers:** Read the capital structure as separate layers: economic rights, ordinary stockholder votes and board selection. Class A is the listed security, priced in the offering at $83.00. Class N, sold privately at the same price, has no vote except as the law requires. The 8-K says a Class N share converts into Class A on a transfer through a registered offering or an open-market sale, or on a transfer to a buyer that is not a Class N holder or its affiliate and that will not own more than 9.99 percent of any class afterward. This article does not say whether the shares are suitable for any person. [11]
 
 **Employees:** The S-1 also describes Class E shares for employees other than co-founders, with no economic rights and voting on limited matters. That class is distinct from Class A, T and F. The summary here does not replace the plan documents or employee disclosures that would govern a specific grant. [1]
 
@@ -137,30 +142,26 @@ The filings can describe formal powers, but they cannot prove how trustees, foun
 
 ## What we don’t know yet
 
-1. What price range and number of Class A shares will Anthropic propose in a later amendment or final prospectus?
-2. When will the company seek to complete the offering, and will the proposed listing go ahead?
-3. How will the final prospectus describe any changes to Class T, Class F, Class E or the LTBT?
-4. How will the Trust and board use their powers in a real disagreement with founders or public shareholders?
-5. What will the post-offering economic ownership and voting percentages be after the final share count and any concurrent transactions?
+1. How the Trust and the board will use their powers in a real disagreement with founders or public stockholders.
+2. Whether a later charter amendment changes Class T, Class F, Class E or Class N.
+3. How economic ownership is split after conversion of Class N and any later issuance. The 8-K gives the shares sold. It does not give a lasting ownership percentage. [11]
 
 ## What to watch next
 
-- **Amended registration statements:** compare changes to the proposed share classes, board rights, financials and risk factors.
-- **Price range and share count:** report them only after a filing or company announcement supplies the terms.
-- **Final prospectus:** verify the exact class rights, exceptions, dilution and any changes to the Trust arrangement.
-- **Offering completion:** distinguish filing, pricing and closing; they are separate milestones.
-- **Financial statements:** keep fair-value changes, operating results and cash flows distinct, and preserve the stated reporting periods.
+- **Later charter amendments:** compare any change to Class T, Class F, Class E or Class N with the prospectus and the 8-K.
+- **Class N transfers:** the conversion triggers in the 8-K are the ones that would turn those shares into listed Class A.
+- **Financial statements:** keep fair-value changes, operating results and cash flows distinct, and preserve the stated reporting periods. The H1 2026 figures in this article are not a post-offering restatement.
 
 ## FAQ
 
-### Who controls Anthropic under the proposed S-1/A structure?
-The 2 November S-1/A retains separate proposed powers. The Long-Term Benefit Trust would generally elect and remove the Class T directors, who together would be a majority of the authorized board. The founders’ LLC would hold one Class F share carrying 50.1% of voting power on matters submitted to shareholders generally. The filing does not reduce control to a single owner percentage. [9]
+### Who controls Anthropic after the IPO?
+Two levers, not one owner. The prospectus says the Long-Term Benefit Trust elects the Class T directors, and that those directors are a majority of the board. The 8-K says the founders’ LLC holds one Class F share carrying 50.1% of the vote on matters submitted to stockholders generally, other than the Class T directors. [10][11]
 
 ### Do Anthropic’s founders own 50.1% of the company?
-The latest S-1/A retains the proposal that one Class F share held by the Founder LLC would carry 50.1% of total voting power on matters submitted to shareholders generally. It also retains the proposal that Class F has no economic rights. That is a voting-power figure, not a statement that the founders own 50.1% of Anthropic’s economic value. [9]
+No. The 8-K says the Class F share carries 50.1% of voting power on general stockholder matters and is not convertible. The prospectus says Class F has no economic rights. That is a vote, not 50.1% of the company’s value. [10][11]
 
 ### Is Anthropic already publicly traded?
-No. Anthropic filed a registration statement for a proposed initial public offering and said it intended to list Class A shares on Nasdaq under ANT. The company announcement said the share count and price range had not been set. A filing and intended ticker are not the same as an IPO closing or a public market listing.
+Yes. The 8-K says the Class A IPO closed on 20 November 2026 and that Class A common stock is registered on Nasdaq under ANT. The 18 November company announcement had said trading was expected to begin on 19 November and closing on 20 November, subject to customary conditions. The closing is the 8-K’s statement, not that announcement. [11][12]
 
 ### Why is the reported net loss much larger than the operating loss?
 The S-1 reports a $693 million operating loss and an $80.7 billion net loss for H1 2026. It includes a $72.4 billion fair-value change in convertible notes, derivative liabilities and SAFEs, primarily driven by an increase in the fair value of convertible promissory notes as enterprise valuation increased. A fair-value change is not the same as cash operating expense.
@@ -187,7 +188,14 @@ No. Delaware law requires a PBC’s directors to balance stockholders’ pecunia
 **Tier 1 — current amendment**
 
 9. U.S. Securities and Exchange Commission, *Anthropic, PBC — Amendment No. 1 to Form S-1*, filed 2 November 2026. https://www.sec.gov/Archives/edgar/data/2130357/000162828026068676/anthropicpbc-sx1ax1.htm
+10. U.S. Securities and Exchange Commission, *Anthropic, PBC — prospectus filed under Rule 424(b)(4)*, 19 November 2026. https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm
+11. U.S. Securities and Exchange Commission, *Anthropic, PBC — Form 8-K*, filed 25 November 2026, reporting events of 19 and 20 November 2026. https://www.sec.gov/Archives/edgar/data/2130357/000162828026075973/ant-20261119.htm
+12. Anthropic, *Anthropic prices initial public offering*, 18 November 2026. https://www.anthropic.com/news/anthropic-prices-initial-public-offering
 
 ## Methodology note
 
-Research and drafting for this article were AI-assisted; the text was reviewed against the cited sources before publication. The latest SEC filing is the primary source for proposed share rights; H1 financial figures are taken from the original S-1 and labeled by period. The company announcement is used for the intended listing. The 2023 Trust post and July 2026 draft registration statement are historical context, not substitutes for the latest S-1/A. No commercial relationship with Anthropic is reported by Global AI News. This is not investment advice.
+Research and drafting for this article were AI-assisted; the text was reviewed against the cited sources before publication. H1 financial figures are taken from the original S-1 and labeled by period. The 2023 Trust post and July 2026 draft registration statement are historical context. The 10 December 2026 update was also AI-assisted and was checked against the Rule 424(b)(4) prospectus, the 25 November 8-K and Anthropic’s 18 November pricing announcement. That update is not covered by the 21 November review named in the byline. No commercial relationship with Anthropic is reported by Global AI News. This is not investment advice.
+
+## Update
+
+**10 December 2026.** The offering this article described as unpriced and uncompleted closed on 20 November 2026. The price, share count, Class F issuance, Class N placement and Nasdaq registration above are from the 8-K and the prospectus. The H1 2026 loss figures were not restated. [10][11][12]

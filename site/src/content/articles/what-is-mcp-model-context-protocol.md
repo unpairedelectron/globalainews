@@ -1,12 +1,13 @@
 ---
 title: "What Is MCP (Model Context Protocol)? A Plain-English Guide for 2026"
 seoTitle: "What Is MCP? Model Context Protocol Explained"
-description: "MCP is the open standard that lets AI assistants such as Claude and ChatGPT connect to files, apps and tools. How it works, what changed in the 2026 spec, and how to use it safely."
+description: "MCP lets assistants such as Claude and ChatGPT connect to tools through one open standard. The current specification is still the 28 July 2026 version."
 category: "models"
 image: "/images/articles/what-is-mcp-model-context-protocol/hero.jpg"
 imageAlt: "What Is MCP (Model Context Protocol)? A Plain-English Guide for 2026"
 tags: ["MCP", "AI agents", "Explainer"]
 date: "2026-11-19T07:30:00Z"
+updated: "2026-12-10"
 takeaways:
   - "MCP (Model Context Protocol) is an open-source standard for connecting AI applications to external data, tools and workflows; its own docs call it “a USB-C port for AI applications”."
   - "Anthropic open-sourced MCP on 25 November 2024. AI assistants such as Claude and ChatGPT, and developer tools such as VS Code and Cursor, now support it."
@@ -32,7 +33,8 @@ MCP doesn’t make a model smarter. It gives the model a standard way to read co
 | Created by | David Soria Parra and Justin Spahr-Summers at Anthropic [1] |
 | Message format | JSON-RPC 2.0 [3] |
 | Transports | stdio (local) and Streamable HTTP (remote) [5] |
-| Latest spec version | 2026-07-28 [3] |
+| Latest spec version | 2026-07-28. The versioning page still calls this the current version. [3][9] |
+| Next release target | 30 March 2027 on the project’s release tracker. That date is not a published specification. [10] |
 | Earlier versions | 2024-11-05, 2025-03-26, 2025-06-18, 2025-11-25 [3] |
 | Supported by (examples) | Claude, ChatGPT, Visual Studio Code, Cursor [2] |
 
@@ -151,7 +153,13 @@ Only from sources you trust. Local servers run on your machine with your permiss
 6. Model Context Protocol, *Architecture overview* (docs, version 2026-07-28), accessed 11 November 2026. https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture
 7. Model Context Protocol, *Key Changes* (changelog for version 2026-07-28), accessed 11 November 2026. https://modelcontextprotocol.io/specification/2026-07-28/changelog
 8. Model Context Protocol, *Security Best Practices* (docs, version 2026-07-28), accessed 11 November 2026. https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices
+9. Model Context Protocol, *Versioning*, which states that the current protocol version is 2026-07-28, read 10 December 2026. https://modelcontextprotocol.io/docs/2026-07-28/learn/versioning
+10. Model Context Protocol, public release tracker, next release target 30 March 2027, read 10 December 2026. https://plan.modelcontextprotocol.io/releases
 
 ## Methodology note
 
 Research and drafting for this explainer were AI-assisted, and every factual statement was checked against the sources above on 11 November 2026. Specification details refer to MCP version 2026-07-28; earlier versions differ. See our [editorial policy](/editorial-policy/).
+
+## Update
+
+**10 December 2026.** Re-read the versioning page and the project’s release tracker. The current protocol version is still 2026-07-28. The tracker’s next release target is 30 March 2027. No specification claim in the body was changed except to record that date. [9][10]

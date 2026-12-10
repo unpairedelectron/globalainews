@@ -1,12 +1,12 @@
 ---
 title: "EU AI Act Deadlines 2026–2028: The Date-by-Date Guide After the AI Omnibus"
 seoTitle: "EU AI Act Deadlines 2026–2028: Date-by-Date Guide"
-description: "The AI Omnibus did not create one new deadline. New prohibitions apply from 2 December 2026, Annex III high-risk duties from 2 December 2027 and Annex I duties from 2 August 2028."
+description: "New AI Act prohibitions have applied since 2 December 2026. Annex III high-risk duties start on 2 December 2027, and Annex I duties start on 2 August 2028."
 category: "policy"
 tags: ["EU AI Act","Regulation","Compliance"]
 takeaways: ["Regulation (EU) 2026/1744, the AI Omnibus amendment, entered into force on 27 July 2026, but it did not move every obligation to a single date.","Specified new Article 5 prohibitions apply from 2 December 2026, which is also the transition date for some Article 50(2) marking duties.","High-risk obligations start on 2 December 2027 for Annex III systems and on 2 August 2028 for Annex I product-linked systems."]
 date: "2026-11-16T07:30:00Z"
-updated: "2026-12-03"
+updated: "2026-12-10"
 reviewer: "Aman Mishra"
 reviewedAt: "2026-12-02"
 image: "/images/articles/eu-ai-act-december-2026-deadlines/hero-1200x675.webp"
@@ -123,7 +123,7 @@ This checklist is a reporting aid, not a substitute for the regulation. It preve
 
 **Policy and compliance teams:** Maintain a provision-level calendar. Keep the December 2026 changes, Annex III date and Annex I date in separate rows, with an owner and evidence source for each classification.
 
-**Journalists:** Attribute dates to Article 113 as amended. Avoid “delayed AI Act” headlines that do not identify the provision and affected category.
+**Journalists:** Attribute dates to Article 113 as amended. Avoid “delayed AI Act” headlines that do not identify the provision and affected category. Marking duties in this regulation are a different instrument from the technical labels compared in our guide to [provenance controls](/reports/provenance-controls-compared/) and from [India’s deepfake rules for platforms](/article/india-deepfake-rules-what-platforms-must-do/).
 
 ## What we don’t know yet
 
@@ -133,7 +133,7 @@ This article therefore does not determine whether a named product is high-risk, 
 
 ## What to watch next
 
-- **Before 2 December 2026:** check for updated Commission guidance on the Article 50(2) transition and the specific Article 5 additions. A general explainer should not replace the amended text.
+- **The 2 December 2026 date has passed.** The prohibitions and the Article 50(2) transition described above are the rows to apply, not a future deadline. A general explainer should not replace the amended text. For how watermarking is being discussed outside this regulation, see [the race to watermark AI outputs](/article/quiet-race-watermark-everything-ai-makes/).
 - **For high-risk systems:** watch for the Commission’s implementation guidance, standards and any updates to the consolidated AI Act. These can clarify how the statutory requirements are applied, but they do not change the dates unless the law changes.
 - **For a specific product:** preserve a dated record of its intended purpose, market status, role in a regulated product and assessment route. Revisit that record if the system, deployment or legal text changes.
 - **For reporting:** verify the Official Journal version in force at the time of publication. A later amendment or correction could change a date or scope.
@@ -175,6 +175,10 @@ No. This is a dated explainer of the application schedule, not a legal opinion o
 ## Methodology note
 
 Research and drafting for this article were AI-assisted; the text was reviewed against the cited sources before publication. It is general legal information, not legal advice or a product-specific classification. The Official Journal and consolidated regulation control over explanatory summaries. Dates and interpretations were checked on 31 October 2026; later amendments or official guidance may change the analysis.
+
+## Update
+
+**10 December 2026.** The “before 2 December” watch item now says that date has passed, which matches the 3 December note above. The legal quotations were not re-fetched on 10 December. Links were added to the provenance guide, India’s deepfake rules and the watermarking explainer.
 
 ## Disclosure
 

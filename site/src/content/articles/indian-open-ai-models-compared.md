@@ -1,12 +1,13 @@
 ---
 title: "India's Open AI Models: What Each One Is For, and What the Licence Lets You Do"
-seoTitle: "India's Open AI Models Compared"
-description: "Sarvam, Krutrim, BharatGen and AI4Bharat all publish open weights. The licences differ far more than the models — and the download number everyone cites measures the wrong thing."
+seoTitle: "India's Open Models: What Each Licence Allows"
+description: "Sarvam, Krutrim, BharatGen and AI4Bharat publish open weights, but the licences do not match. Hugging Face's two download counts rank the models differently."
 category: "models"
 image: "/images/articles/indian-open-ai-models-compared/hero.jpg"
 imageAlt: "India's Open AI Models: What Each One Is For, and What the Licence Lets You Do"
 tags: ["India AI", "Open weights", "Licensing", "Sarvam", "BharatGen"]
 date: "2026-12-07T07:30:00Z"
+updated: "2026-12-10"
 evidence:
   - label: "Confirmed"
     items:
@@ -191,3 +192,7 @@ No. It is a noisy usage signal: it counts automated and CI/CD traffic, does not 
 ## Methodology note
 
 Research and drafting for this comparison were AI-assisted, and every figure was read from Hugging Face's model API and cards on 28 November 2026 rather than from any aggregator or press summary. Licence characterisations come from the licence texts and the cards' front-matter fields; the Krutrim clauses are quoted from LICENSE.md in the `Krutrim-2-instruct` repository. Where that licence's own definitions leave small-scale commercial use ambiguous, we say so rather than resolving it — this is not legal advice. Download counts are the platform's reported repository counts, presented with the caveats Hugging Face documents, including that the page we read does not state the period covered; they are not a like-for-like usage comparison. Funding figures, consortium membership and the IndiaAI Mission selection are quoted from the Press Information Bureau releases cited, using the ₹1,293 crore figure from the November 2025 release in preference to lower figures reported elsewhere. We benchmarked no model ourselves. See our [editorial policy](/editorial-policy/).
+
+## Update
+
+**10 December 2026.** The download counts in this comparison were not re-queried. They remain the Hugging Face API snapshot read on 7 December 2026, including the distinction between the recent `downloads` window and `downloadsAllTime`. Licences were not re-read today. The headline and description were tightened. [1]

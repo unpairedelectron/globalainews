@@ -1,12 +1,13 @@
 ---
 title: "OpenAI's New Usage Policies: What Changed on 20 November, and Who It Catches"
-seoTitle: "OpenAI Usage Policies: What Changed"
-description: "The competing-models ban already existed in OpenAI's contracts. What changed on 20 November 2026 is that it now reaches anyone supplying training ingredients, even if they train nothing."
+seoTitle: "OpenAI Usage Policies: What Changed on 20 Nov"
+description: "OpenAI's 20 November 2026 rules reach anyone who supplies training data or labels, even if they never train a model. The competing-model ban itself is older."
 category: "policy"
 image: "/images/articles/openai-usage-policies-november-2026/hero.jpg"
 imageAlt: "OpenAI's New Usage Policies: What Changed on 20 November, and Who It Catches"
 tags: ["OpenAI", "Policy", "Distillation", "Compliance"]
 date: "2026-12-08T07:30:00Z"
+updated: "2026-12-10"
 takeaways:
   - "OpenAI's usage policies took effect in a new version on 20 November 2026. The word \"train\" does not appear anywhere in the version they replaced."
   - "The ban on building a competing model is not new — it was already in the Terms of Use and the Services Agreement. What is new is how far down the supply chain it now reaches."
@@ -149,7 +150,7 @@ Mostly no, and this is easy to get wrong. The previous version already had a sec
 
 **Primary**
 
-1. OpenAI, *Usage policies*, effective 20 November 2026 (including the 2026-10-21 changelog entry). Accessed 29 November 2026; re-verified 8 December 2026. https://openai.com/policies/usage-policies/
+1. OpenAI, *Usage policies*, effective 20 November 2026 (including the 2026-10-21 changelog entry). Accessed 29 November 2026; re-verified 8 December 2026 and 10 December 2026. https://openai.com/policies/usage-policies/
 2. OpenAI, *Usage policies* — superseded version, effective 29 October 2025, used for the before/after comparison. Accessed 29 November 2026; re-verified 8 December 2026. https://openai.com/policies/usage-policies/revisions/2025-10-29/
 3. OpenAI, *OpenAI Services Agreement*, including the definition of "Permitted Exception". Accessed 29 November 2026; re-verified 8 December 2026. https://openai.com/policies/services-agreement/
 4. OpenAI, *Terms of use*. Accessed 29 November 2026; re-verified 8 December 2026. https://openai.com/policies/row-terms-of-use/
@@ -159,3 +160,7 @@ Mostly no, and this is easy to get wrong. The previous version already had a sec
 ## Methodology note
 
 Research and drafting for this article were AI-assisted, and every quoted clause was read on 29 November 2026 from the policy documents themselves, not from secondary coverage. The before/after comparison is the core of the piece and was done by fetching the superseded 29 October 2025 usage policies that OpenAI still publishes at its revisions URL, then comparing section headings and clause wording directly; the claim that the word "train" is absent from that version is the result of searching its full text. Because the subject of the article is one company's own policy, most sources are that company's documents — this is deliberate, and the Anthropic terms are included so the comparison does not rest on OpenAI's framing alone. We checked OpenAI's Terms of Use and Services Agreement specifically to test whether the competing-models prohibition was new, found that it was not, and corrected our framing accordingly rather than reporting it as a new ban. Nothing here is legal advice; where the policy's own wording is ambiguous, notably "intended as alternatives to or substitutes for", we say so instead of resolving it. See our [editorial policy](/editorial-policy/).
+
+## Update
+
+**10 December 2026.** Re-read the live usage-policies page. It is still headed “Effective: November 20, 2026”, and the training, high-stakes-actions and model-access-intermediary sentences quoted above are still on that page. The superseded 29 October 2025 text, the services agreement, the terms of use and Anthropic’s terms were not re-fetched today, so the before/after comparison is unchanged from the 8 December check. [1]
