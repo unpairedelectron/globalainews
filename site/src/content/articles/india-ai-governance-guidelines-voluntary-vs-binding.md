@@ -3,6 +3,8 @@ title: "India's AI Governance Guidelines Explained: What Is Voluntary, and What 
 seoTitle: "India AI Governance Guidelines: What Is Binding"
 description: "MeitY released India's AI Governance Guidelines on 5 November 2025. They are voluntary. Binding duties sit in the IT Rules and the DPDP Act."
 category: "india"
+image: "/images/articles/india-ai-governance-guidelines-voluntary-vs-binding/hero.jpg"
+imageAlt: "India's AI Governance Guidelines Explained: What Is Voluntary, and What Is Already Law"
 tags: ["India", "MeitY", "AI governance", "IT Rules", "DPDP Act"]
 date: "2026-12-19T07:30:00Z"
 takeaways:

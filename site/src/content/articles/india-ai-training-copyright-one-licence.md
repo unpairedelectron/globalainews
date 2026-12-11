@@ -3,6 +3,8 @@ title: "India’s AI Copyright Plan Explained: One Nation, One Licence, One Paym
 seoTitle: "India AI Copyright Plan: One Licence, One Payment"
 description: "DPIIT’s December 2025 paper proposes a mandatory blanket licence for AI training on copyrighted works, with royalties only after revenue. It is not law."
 category: "india"
+image: "/images/articles/india-ai-training-copyright-one-licence/hero.jpg"
+imageAlt: "India’s AI Copyright Plan Explained: One Nation, One Licence, One Payment"
 tags: ["Copyright", "DPIIT", "AI training", "India"]
 date: "2026-12-20T07:30:00Z"
 takeaways:
