@@ -24,7 +24,7 @@ const days = (d: string) => Math.ceil((Date.parse(`${d}T00:00:00Z`) - now) / 864
       return (
         <tr data-vendor={r.vendor} data-date={r.date} data-kind={r.dateKind}>
           <td><strong>{r.dateKind === 'not-sooner-than' ? 'Not before ' : ''}{fmt(r.date)}</strong></td>
-          <td><span class="rt-status" data-status>{r.dateKind === 'not-sooner-than' ? 'Active' : d <= 0 ? 'Gone' : `${d} days left`}</span></td>
+          <td><span class="rt-status" data-status>{r.dateKind === 'not-sooner-than' ? 'Active' : d <= 0 ? 'Gone' : d === 1 ? '1 day left' : `${d} days left`}</span></td>
           <td>{r.vendor}</td>
           <td>{r.what.map((w, i) => <>{i > 0 && ', '}<code>{w}</code></>)}<br /><span class="meta">{r.outcome}</span></td>
           <td>{r.replacement}</td>

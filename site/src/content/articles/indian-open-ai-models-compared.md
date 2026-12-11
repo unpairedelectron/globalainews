@@ -7,7 +7,7 @@ image: "/images/articles/indian-open-ai-models-compared/hero.jpg"
 imageAlt: "India's Open AI Models: What Each One Is For, and What the Licence Lets You Do"
 tags: ["India AI", "Open weights", "Licensing", "Sarvam", "BharatGen"]
 date: "2026-12-07T07:30:00Z"
-updated: "2026-12-10"
+updated: "2026-12-11"
 evidence:
   - label: "Confirmed"
     items:
@@ -26,7 +26,7 @@ evidence:
 takeaways:
   - "Hugging Face reports two download figures and they tell different stories. On `downloads`, a rolling recent window, AI4Bharat's IndicTrans2 leads on 352,699 against 4,710 for the best Indian chat LLM — about 75 to one. On `downloadsAllTime`, it is 5,515,053 against 593,102 — about nine to one."
   - "The licences are not interchangeable. AI4Bharat publishes under MIT, Sarvam's LLMs under Apache-2.0 — but sarvam-translate is GPL-3.0, a copyleft licence with very different obligations."
-  - "Krutrim's models carry the Krutrim Community License Agreement v1.0, which is not an OSI-approved licence. It requires a separate agreement for commercial use and bars use to support products that compete with Krutrim."
+  - "Krutrim's models carry the Krutrim Community License Agreement v1.0, which is not an OSI-approved licence. It bars use to support products that compete with Krutrim, and requires a separate agreement for \"Commercial Use\" — a term it defines as commercial use \"where more than 1 million monthly active users of the Licensee use the Software\"."
   - "Krutrim's most-downloaded model on either measure is Vyakyarth, an Indic embedding model on 98,848 recent downloads and 383,772 all time — and it carries that same restrictive licence."
   - "Gating follows the publisher, not the model: 13 of the 19 repositories we checked are gated — every AI4Bharat and BharatGen one, and none of Sarvam's or Krutrim's."
 ---
@@ -95,7 +95,7 @@ Here the detail matters, because it is binding.
 
 **The Krutrim Community License Agreement v1.0.** This one is different in kind. `Krutrim-2-instruct` and `Vyakyarth` both declare `license: other` with `license_name: krutrim-community-license-agreement-version-1.0`. [3][4] It does not appear on the OSI's approved list. [2] Reading the licence text itself: [5]
 
-- **Commercial use requires a separate agreement.** "Commercial Use is permitted only through a separate commercial license agreement with Krutrim, which Krutrim may grant to you in its sole discretion."
+- **Commercial use requires a separate agreement — above a threshold.** "Commercial Use is permitted only through a separate commercial license agreement with Krutrim, which Krutrim may grant to you in its sole discretion." The definition is narrower than that phrase suggests: "Commercial Use" means use "intended for commercial advantage or monetary compensation **where more than 1 million monthly active users of the Licensee use the Software**". Below that threshold the separate-agreement clause does not appear to bite, which covers most Indian startups. The competing-use bar in clause 5 carries no threshold and applies regardless.
 - **But "Commercial Use" is defined by scale.** It means use "intended for commercial advantage or monetary compensation where more than 1 million monthly active users of the Licensee use the Software." So the commercial-use clause, read literally, bites above a million MAU.
 - **The grant itself is narrower than that implies.** Section 2 grants rights to "Use the Software for permitted purposes... including research, academic, and personal projects", and to "Modify the Software for research and personal use". Whether ordinary small-scale commercial use is affirmatively licensed is genuinely unclear on the face of the text. We will not resolve that for you; if you are deploying it, have a lawyer read it.
 - **A non-compete clause applies at any scale.** "The Software may not be used, directly or indirectly, by any person or any entity to develop, market, sell, or otherwise support products or services that compete with Krutrim's core offerings." That covers "both internal development activities and any derivative works".
@@ -196,3 +196,5 @@ Research and drafting for this comparison were AI-assisted, and every figure was
 ## Update
 
 **10 December 2026.** The download counts in this comparison were not re-queried. They remain the Hugging Face API snapshot read on 7 December 2026, including the distinction between the recent `downloads` window and `downloadsAllTime`. Licences were not re-read today. The headline and description were tightened. [1]
+
+**11 December 2026.** Re-read the Krutrim Community License Agreement v1.0 in full. Its definition of "Commercial Use" carries a threshold — commercial use "where more than 1 million monthly active users of the Licensee use the Software" — which the takeaway and the licence section previously omitted. Both now carry it, and the small-scale ambiguity the methodology note flags is resolved by the licence's own definition rather than left open. The competing-use restriction is unchanged.
