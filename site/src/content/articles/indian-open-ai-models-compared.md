@@ -135,7 +135,7 @@ In other words, a low score may mean a weaker model or merely that nobody ran th
 - **Building a product on embeddings?** Check the licence before the benchmark. Vyakyarth's terms are not permissive.
 - **Working in Ayurveda, agriculture, finance or law?** BharatGen's domain models exist and nothing comparable does. Treat them as research artefacts: counts in the low hundreds mean few people have hit the bugs.
 
-On where to run any of this, see [IndiaAI compute against commercial cloud](/reports/indiaai-vs-commercial-cloud/); on when to fine-tune rather than prompt, [fine-tuning versus RAG versus prompting](/article/fine-tuning-vs-rag-vs-prompting/).
+On where to run any of this, see [IndiaAI compute against commercial cloud prices](/trackers/gpu-prices/); on when to fine-tune rather than prompt, [fine-tuning versus RAG versus prompting](/article/fine-tuning-vs-rag-vs-prompting/).
 
 ## What we don't know yet
 

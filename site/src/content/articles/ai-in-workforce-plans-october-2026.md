@@ -10,6 +10,8 @@ reviewer: "Aman Mishra"
 reviewedAt: "2026-12-05"
 image: "/images/articles/ai-in-workforce-plans-october-2026/hero-1200x675.webp"
 imageAlt: "Did AI Really Cause the Microsoft and Dutch Government Job Cuts? What the Evidence Shows"
+# 12 Dec 2026 content audit: kept for readers, outside the site's core focus, not submitted for indexing.
+noindex: true
 ---
 ## The bottom line
 

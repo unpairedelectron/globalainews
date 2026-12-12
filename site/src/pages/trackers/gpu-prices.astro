@@ -7,7 +7,7 @@ import { GPU_OFFERS, GPUS, FX, INDIAAI_CONTEXT, INDIAAI_SUBSIDY_MAX, perGpuInr, 
 import { getArticles, articlePath, absolute } from '../../lib/articles';
 
 const articles = await getArticles();
-const related = ['indiaai-10000-gpu-tender-explained', 'indiaai-vs-commercial-cloud', 'what-is-a-token-indian-languages-cost-more']
+const related = ['indiaai-10000-gpu-tender-explained', 'india-ai-compute-access-2026', 'what-is-a-token-indian-languages-cost-more']
   .map((id) => articles.find((a) => a.id === id)).filter((a) => a !== undefined);
 
 const lastChecked = GPU_OFFERS.map((o) => o.checked).sort().at(-1)!;

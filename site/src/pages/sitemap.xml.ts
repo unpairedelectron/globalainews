@@ -22,7 +22,7 @@ export async function GET() {
     ...['/trackers/model-retirements/', '/tools/', '/tools/token-cost-calculator/'].map((loc) => ({ loc, lastmod: new Date('2026-11-30') })),
     ...['/trackers/', '/trackers/india-ai/', '/trackers/ai-capex/', '/authors/', '/authors/aman-mishra/', '/authors/shiv-shakti-mishra/'].map((loc) => ({ loc, lastmod: new Date('2026-11-11') })),
     ...Object.entries(CATEGORIES).map(([key, c]) => ({ loc: c.path, lastmod: latestIn(key) })),
-    ...all.map((a) => ({ loc: articlePath(a), lastmod: lastModified(a) })),
+    ...all.filter((a) => !a.data.noindex).map((a) => ({ loc: articlePath(a), lastmod: lastModified(a) })),
     ...['/about-us/', '/editorial-policy/', '/contact-us/', '/privacy/', '/terms/', '/disclaimer/'].map((loc) => ({ loc, lastmod: new Date('2026-11-08') })),
   ];
   const body = `<?xml version="1.0" encoding="UTF-8"?>

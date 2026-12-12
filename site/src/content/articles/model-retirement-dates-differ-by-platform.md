@@ -13,6 +13,8 @@ takeaways:
   - "Google disagrees with itself. `gemini-2.5-flash-lite` carries a 20 October 2026 retirement date on Vertex AI, while the Gemini API says it \"is not deprecated and will continue to be served until further notice\"."
   - "AWS says it plainly: \"Model lifecycle dates are specific to Amazon Bedrock and may differ from dates published by model providers\"."
   - "Anthropic retired `claude-sonnet-4-5` on its own platforms on 30 November 2026. The same model is \"available as a deprecated model on Amazon Bedrock\"."
+# Paused by the 12 Dec 2026 content audit: overlaps another page. To be merged, not published as-is.
+draft: true
 ---
 ## The bottom line
 

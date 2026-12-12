@@ -13,6 +13,8 @@ takeaways:
   - "Krutrim's gate is user-based: \"Commercial Use\" means commercial use \"where more than 1 million monthly active users of the Licensee use the Software\". Below that, the separate-agreement clause does not appear to bite."
   - "Krutrim also bars using the model to \"develop, market, sell, or otherwise support products or services that compete with Krutrim's core offerings\" — with no threshold at all."
   - "Amazon's licence grants the right to \"sublicense, and/or sell\" copies, which the other custom licence here never mentions."
+# Paused by the 12 Dec 2026 content audit: overlaps another page. To be merged, not published as-is.
+draft: true
 ---
 ## The bottom line
 

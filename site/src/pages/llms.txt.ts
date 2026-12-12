@@ -13,7 +13,7 @@ export async function GET() {
     '',
   ];
   for (const [key, c] of Object.entries(CATEGORIES)) {
-    const items = all.filter((a) => a.data.category === key);
+    const items = all.filter((a) => a.data.category === key && !a.data.noindex);
     if (!items.length) continue;
     lines.push(`## ${c.name}`, '');
     for (const a of items) lines.push(`- [${a.data.title}](${absolute(articlePath(a))}): ${a.data.description}`);

@@ -14,6 +14,8 @@ takeaways:
   - "The override is triggered by words: it survives renaming the players and rescaling the payoffs, but disappears when “Cooperate” and “Defect” become neutral labels."
   - "In 48 games with random payoffs and neutral labels, no model consistently cooperated or showed general game-theory competence."
   - "In mixed groups of AI agents, the authors report that a single Nash-playing agent made cooperation collapse."
+# 12 Dec 2026 content audit: kept for readers, outside the site's core focus, not submitted for indexing.
+noindex: true
 ---
 ## The bottom line
 
