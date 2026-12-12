@@ -13,6 +13,8 @@ takeaways:
   - "Sarvam's card is the clearest on settings, publishing temperature, top_p and token limits per benchmark family — but does not say who ran the eight competitors' scores."
   - "Qwen cites third-party leaderboards per benchmark and labels its own internal benchmark, but publishes the headline results as a PNG image, so the numbers cannot be copied or checked as text."
   - "BharatGen's card could not be read at all: the file returns HTTP 401, \"Access to model … is restricted. You must have access to it and be authenticated.\""
+# Paused by the 12 Dec 2026 content audit: overlaps another page. To be merged, not published as-is.
+draft: true
 ---
 ## The bottom line
 

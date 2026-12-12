@@ -22,14 +22,20 @@ export const redirects = {
   '/article/watermarking/': '/article/quiet-race-watermark-everything-ai-makes/',
   '/article/founders/': '/article/reliability-is-the-new-ai-moat/',
   '/article/india-stack/': '/article/india-ai-compute-access-2026/',
-  '/article/infrastructure/': '/article/weekly-deep-dive-cost-of-intelligence/',
+  '/article/infrastructure/': '/infrastructure/',
 
   // Stories withdrawn or merged during the 2026 rebuild.
   '/article/indias-public-ai-stack/': '/article/india-ai-compute-access-2026/',
   '/article/public-compute-needs-public-metrics/': '/article/india-ai-compute-access-2026/',
   '/article/founders-first-million-model-calls/': '/article/reliability-is-the-new-ai-moat/',
-  '/article/new-geography-of-compute/': '/article/weekly-deep-dive-cost-of-intelligence/',
+  '/article/new-geography-of-compute/': '/infrastructure/',
   '/research/india-ai-compute-2026/': '/article/india-ai-compute-access-2026/',
+
+  // Merged by the 12 Dec 2026 content audit.
+  '/wire/bis-remote-access-rule-published/': '/article/us-remote-compute-export-controls-india/',
+  '/article/bis-remote-access-rule-published/': '/article/us-remote-compute-export-controls-india/',
+  '/reports/indiaai-vs-commercial-cloud/': '/trackers/gpu-prices/',
+  '/article/indiaai-vs-commercial-cloud/': '/trackers/gpu-prices/',
 
   // Old section and utility routes.
   '/brief/': '/latest/',

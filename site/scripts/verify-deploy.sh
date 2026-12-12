@@ -28,7 +28,7 @@ for u in / /latest/ /models/ /policy/ /india/ /infrastructure/ /safety/ /busines
   /article/study-finds-word-cues-can-override-game-theory-choices-in-llms/ /article/ai-models-antibiotic-discovery/ \
   /article/quiet-race-watermark-everything-ai-makes/ /article/small-models-serious-workflows/ \
   /reports/ai-assistants-compared/ /reports/ai-image-tools-compared/ /reports/coding-agent-benchmarks-compared/ \
-  /reports/hosted-vs-open-weight-models/ /reports/indiaai-vs-commercial-cloud/ /reports/provenance-controls-compared/ \
+  /reports/hosted-vs-open-weight-models/ /reports/provenance-controls-compared/ \
   /sitemap.xml /news-sitemap.xml /feed.xml /robots.txt /ads.txt; do
   c=$(code $u); [ "$c" = 200 ] && ok "$u 200" || bad "$u returned $c"; done
 
