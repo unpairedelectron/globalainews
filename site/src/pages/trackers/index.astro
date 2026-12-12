@@ -1,17 +1,44 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { SITE } from '../../site.config';
+
+// Ordered by what readers search for most: India GPU prices first.
+const items = [
+  { path: '/trackers/gpu-prices/', name: 'India GPU price tracker', text: 'What one hour of an H100, H200, B200, A100 or L40S costs in India: IndiaAI Compute Portal, Indian clouds and AWS or Azure India regions, with a cost calculator.' },
+  { path: '/trackers/india-ai/', name: 'India AI tracker', text: 'India’s AI rules (in force or draft), IndiaAI Mission GPU and compute figures, and Indian foundation models.' },
+  { path: '/trackers/model-retirements/', name: 'AI model retirement tracker', text: 'Every announced OpenAI and Anthropic model and API shutdown date, with days left and what to move to.' },
+  { path: '/tools/token-cost-calculator/', name: 'AI token cost calculator', text: 'Count tokens and estimate cost in English and Indian languages, with our measurement of the Indian-language token premium.' },
+  { path: '/trackers/ai-capex/', name: 'Big Tech AI capex tracker', text: '2026 capital-spending guidance from Alphabet, Amazon, Meta and Microsoft, with what each figure includes.' },
+];
+
+const jsonLd = [
+  {
+    '@type': 'CollectionPage',
+    '@id': `${SITE.url}/trackers/#page`,
+    url: `${SITE.url}/trackers/`,
+    name: 'AI trackers',
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name, url: `${SITE.url}${it.path}` })),
+    },
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Trackers', item: `${SITE.url}/trackers/` },
+    ],
+  },
+];
 ---
-<Base title={`AI Trackers: India AI, Capex and Model Retirements`} description="Source-linked trackers for India’s AI rules, compute and models, and for Big Tech’s 2026 AI capital spending, updated as new official figures appear." path="/trackers/">
+<Base title={`AI Trackers: India GPU Prices, IndiaAI and Model Shutdowns`} description="What an H100 hour costs in India, IndiaAI GPU and policy figures, OpenAI and Claude shutdown dates, and Big Tech AI capex. Every row links to its official source." path="/trackers/" jsonLd={jsonLd}>
   <div class="wrap">
     <article class="page">
       <h1>Trackers</h1>
       <p class="dek">Reference tables we keep up to date as official figures change. Every entry links to its primary source.</p>
-      <section class="person-card"><h2><a href="/trackers/india-ai/">India AI tracker</a></h2><p>India’s AI rules (in force or draft), IndiaAI Mission GPU and compute figures, and Indian foundation models.</p></section>
-      <section class="person-card"><h2><a href="/trackers/gpu-prices/">India GPU price tracker</a></h2><p>What one hour of an H100, H200, B200, A100 or L40S costs in India: IndiaAI Compute Portal, Indian clouds and AWS or Azure India regions, with a cost calculator.</p></section>
-      <section class="person-card"><h2><a href="/trackers/model-retirements/">AI model retirement tracker</a></h2><p>Every announced OpenAI and Anthropic model and API shutdown date, with days left and what to move to.</p></section>
-      <section class="person-card"><h2><a href="/tools/token-cost-calculator/">AI token cost calculator</a></h2><p>Count tokens and estimate cost in English and Indian languages, with our measurement of the Indian-language token premium.</p></section>
-      <section class="person-card"><h2><a href="/trackers/ai-capex/">Big Tech AI capex tracker</a></h2><p>2026 capital-spending guidance from Alphabet, Amazon, Meta and Microsoft, with what each figure includes.</p></section>
+      {items.map((it) => (
+        <section class="person-card"><h2><a href={it.path}>{it.name}</a></h2><p>{it.text}</p></section>
+      ))}
     </article>
   </div>
 </Base>
