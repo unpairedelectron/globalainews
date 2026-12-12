@@ -69,6 +69,15 @@ export const INDIA_AI_TRACKER: TrackerSection[] = [
         article: 'india-ai-compute-access-2026',
       },
       {
+        item: 'Provider table on the IndiaAI Compute Portal',
+        status: 'Revised',
+        date: '2026-11-03',
+        detail: 'The portal’s provider/accelerator PDF (file created 3 November 2026) lists 44,077 accelerators from 13 bidders, including non-GPU chips. The 2 September version listed 45,081 from 14; Ctrls Datacenters Ltd’s row of 1,004 is no longer there. The PDF gives no reason and does not say whether the units are installed or bookable.',
+        source: { label: 'IndiaAI Compute Portal, empanelled GPUs PDF', url: 'https://compute.indiaai.gov.in/files/empanelled-gpus.pdf' },
+        checked: '2026-12-12',
+        article: 'india-ai-compute-access-2026',
+      },
+      {
         item: 'Shared compute capacity and usage',
         status: 'Reported',
         date: '2026-08-13',
