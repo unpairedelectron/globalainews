@@ -9,7 +9,7 @@ tags: ["EU AI Act", "Regulation", "Deepfakes", "Compliance"]
 date: "2026-12-12T07:30:00Z"
 takeaways:
   - "From 2 December 2026, Article 5 prohibits AI systems that generate or manipulate intimate imagery of an identifiable person without their \"freely-given, specific, informed, unambiguous and explicit consent\", and systems that generate child sexual abuse material."
-  - "A general-purpose model is not automatically caught. Placing one on the market is prohibited only where that generation is \"the intended purpose\", or where the system's design or capabilities make it \"a reasonably foreseeable and reproducible outcome\"."
+  - "A general-purpose model is not automatically caught. Placing one on the market is prohibited only where that generation is \"the intended purpose\", or where it is \"a reasonably foreseeable and reproducible outcome\" reachable \"without requiring significant technical modification\" **and** the system lacks safeguards that \"reliably prevent\" it — a safe harbour written into the prohibition."
   - "For deployers the test is narrower still: prohibited only \"where the deployer uses the system for the purpose of\" generating such material."
   - "Article 5(1b) carves out manipulation that does not \"increase the exposure of any depicted intimate parts or alter the nature of any depicted sexually explicit activities\"."
   - "Breach of an Article 5 prohibition carries fines up to €35,000,000 or 7% of worldwide annual turnover, \"whichever is higher\" — the Act's top tier."
@@ -41,9 +41,19 @@ This is the load-bearing part, and it is why "the EU banned AI nudify apps" is a
 **Test 1 — for putting a system on the market.** Article 5(1a)(a) says placing on the market or putting into service such a system "is only prohibited where": [1]
 
 > "(i) that generation or manipulation is the intended purpose of the AI system; or
-> (ii) the system's design, training, architecture, capabilities or user-facing functionalities make that generation or manipulation a reasonably foreseeable and reproducible outcome"
+> (ii) the system's design, training, architecture, capabilities or user-facing functionalities make that generation or manipulation a reasonably foreseeable and reproducible outcome, without requiring significant technical modification, and the system does not have reasonable and adequate technical safety measures and other safeguards to reliably prevent that generation or manipulation, taking into account reasonably foreseeable misuse, and to correct observed or reported misuse"
 
 So a purpose-built tool is squarely caught by (i). A general-purpose image model is not caught by (i) at all — it is caught, if at all, by (ii), and (ii) turns on five specific attributes: design, training, architecture, capabilities, user-facing functionalities. "Reasonably foreseeable **and reproducible**" is a conjunction: a one-off jailbreak is a weaker fit than a result a user can reliably reproduce.
+
+**And limb (ii) does not stop there, which is the part most summaries drop.** It is a chain of conditions joined by "and", so every one of them has to hold before a general-purpose system is caught:
+
+1. the outcome is reasonably foreseeable **and** reproducible;
+2. it can be reached "without requiring significant technical modification"; **and**
+3. "the system does not have reasonable and adequate technical safety measures and other safeguards to reliably prevent that generation or manipulation, taking into account reasonably foreseeable misuse, and to correct observed or reported misuse".
+
+Condition 3 is a safe harbour written into the prohibition itself. A provider whose safeguards reliably prevent the output — and which are built with foreseeable misuse in mind, and which correct misuse once observed or reported — falls outside limb (ii) even if the raw model could otherwise produce the material. Condition 2 cuts the same way: if getting there requires significant technical modification, such as retraining or stripping safety layers, the system is not caught on that limb.
+
+That turns the compliance question from "could someone make our model do this?" into "do our safeguards reliably stop it, do they anticipate misuse, and do we fix misuse we are told about?" — which is a documentation and incident-response question as much as a model one.
 
 **Test 2 — for using a system.** Narrower again. Article 5(1a) provides that use of such a system "is only prohibited where the deployer uses the system for the purpose of generating or manipulating such material or performance". [1]
 
@@ -128,10 +138,10 @@ No. Marking and detectability of synthetic content is Article 50(2), a separate 
 
 **Primary — official legal text**
 
-1. European Commission AI Act Service Desk, *Article 5: Prohibited AI practices* (amended text, including points (ba) and (bb) and paragraphs 1a and 1b). Accessed 3 December 2026. https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-5
-2. European Commission AI Act Service Desk, *Article 113: Entry into force and application* — the provision stating that Article 5(1) points (ba) and (bb) and Article 5(1a) and (1b) "shall apply from 2 December 2026". Accessed 3 December 2026. https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113
-3. European Commission AI Act Service Desk, *Article 99: Penalties* — the Article 5 penalty tier and the note on upper limits and SMEs. Accessed 3 December 2026. https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-99
-4. European Commission AI Act Service Desk, *Article 2: Scope* — the third-country provisions at paragraph 1(a) and 1(c). Accessed 3 December 2026. https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-2
+1. European Commission AI Act Service Desk, *Article 5: Prohibited AI practices* (amended text, including points (ba) and (bb) and paragraphs 1a and 1b). Accessed 3 December 2026; re-verified 12 December 2026. https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-5
+2. European Commission AI Act Service Desk, *Article 113: Entry into force and application* — the provision stating that Article 5(1) points (ba) and (bb) and Article 5(1a) and (1b) "shall apply from 2 December 2026". Accessed 3 December 2026; re-verified 12 December 2026. https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113
+3. European Commission AI Act Service Desk, *Article 99: Penalties* — the Article 5 penalty tier and the note on upper limits and SMEs. Accessed 3 December 2026; re-verified 12 December 2026. https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-99
+4. European Commission AI Act Service Desk, *Article 2: Scope* — the third-country provisions at paragraph 1(a) and 1(c). Accessed 3 December 2026; re-verified 12 December 2026. https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-2
 
 ## Methodology note
 
