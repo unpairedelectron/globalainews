@@ -14,6 +14,12 @@ takeaways:
   - "AWS says it plainly: \"Model lifecycle dates are specific to Amazon Bedrock and may differ from dates published by model providers\"."
   - "Anthropic retired `claude-sonnet-4-5` on its own platforms on 30 November 2026. The same model is \"available as a deprecated model on Amazon Bedrock\"."
 # Paused by the 12 Dec 2026 content audit: overlaps another page. To be merged, not published as-is.
+# 13 Dec 2026: the core finding has been merged into /trackers/model-retirements/ as the
+# "These dates are first-party only" section (the Foundry vs OpenAI gpt-4o date gap, the AWS
+# "only the dates on the model card apply" note, and Anthropic's partner-platform scoping),
+# with every figure re-verified that day. What remains unmerged here is the Vertex AI vs
+# Gemini API contradiction over gemini-2.5-flash-lite and the four-way lifecycle-vocabulary
+# table. Do not publish this as a standalone piece without re-checking every date first.
 draft: true
 ---
 ## The bottom line
