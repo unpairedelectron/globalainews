@@ -30,6 +30,9 @@ const articles = defineCollection({
     })).optional(),
     type: z.enum(['article', 'guide', 'brief']).default('article'),
     draft: z.boolean().default(false),
+    // Keep the page live for readers and internal links, but ask search engines not to index it.
+    // It is also left out of the sitemaps and llms.txt.
+    noindex: z.boolean().default(false),
   }),
 });
 

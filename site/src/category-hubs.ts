@@ -66,7 +66,7 @@ export const HUBS: Record<CategoryKey, CategoryHub> = {
     // shows two cards. A third pick has to be a new infrastructure article;
     // 'india-ai-compute-access-2026' used to sit here and never rendered,
     // because it belongs to the india section.
-    startHere: ['hyperscaler-capex-2026-reconciled', 'weekly-deep-dive-cost-of-intelligence'],
+    startHere: ['hyperscaler-capex-2026-reconciled', 'us-remote-compute-export-controls-india'],
     coverage: [
       'Spending figures come from earnings releases, filings and calls, with the period and accounting basis stated.',
       'Energy figures distinguish data centres in general from AI specifically, and measured values from projections.',
@@ -90,7 +90,7 @@ export const HUBS: Record<CategoryKey, CategoryHub> = {
       'The business of AI moves markets and careers: company filings and IPOs, workforce changes, and the way AI is reshaping software development. This section reads the primary documents—S-1 filings, earnings releases, official workforce announcements and platform reports—and explains what they actually say.',
       'When a headline links layoffs, valuations or productivity to AI, we check whether the underlying source does.',
     ],
-    startHere: ['anthropic-s1-governance-who-controls', 'github-octoverse-2026-agents-pull-requests', 'ai-in-workforce-plans-october-2026'],
+    startHere: ['anthropic-s1-governance-who-controls', 'github-octoverse-2026-agents-pull-requests'],
     coverage: [
       'Financial figures come from filings and official releases, with periods clearly labelled.',
       'We separate what a company reports from how others interpret it.',
@@ -102,7 +102,7 @@ export const HUBS: Record<CategoryKey, CategoryHub> = {
       'AI research papers increasingly shape products, medicine and policy, but most coverage repeats the abstract. This section explains notable studies in plain English: what the researchers did, what they found, and the limits of the result.',
       'We say whether a paper is peer-reviewed or a preprint, which models and conditions were tested, and what the findings do not show.',
     ],
-    startHere: ['alphaproof-code-signal-formal-verification-explained', 'nvidia-nemotron-for-science-explained', 'study-finds-word-cues-can-override-game-theory-choices-in-llms', 'ai-models-antibiotic-discovery'],
+    startHere: ['alphaproof-code-signal-formal-verification-explained', 'nvidia-nemotron-for-science-explained', 'ai-models-antibiotic-discovery'],
     coverage: [
       'We link to the paper itself and state its review status and version.',
       'Results are described for the tested conditions only, not generalised beyond them.',

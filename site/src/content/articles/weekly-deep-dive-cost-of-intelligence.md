@@ -9,6 +9,8 @@ updated: "2026-10-05"
 image: "/images/articles/weekly-deep-dive-cost-of-intelligence/hero-1024.webp"
 imageAlt: "An abstract balance between data-centre demand and product constraints"
 takeaways: ["The IEA’s figures describe global data-centre electricity use, not an AI-only or per-request total. [@iea-energy-ai-executive-summary]","Routing and model choice should be tested against task quality and service cost.","Measure the complete path to a successful outcome rather than inferring product energy from a global forecast."]
+# 12 Dec 2026 content audit: kept for readers, outside the site's core focus, not submitted for indexing.
+noindex: true
 ---
 ## The bottom line
 
