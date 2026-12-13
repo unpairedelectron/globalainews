@@ -40,7 +40,7 @@ export const GPUS: Record<GpuKey, { name: string; blurb: string }> = {
 export const FX = {
   inrPerUsd: 93.0431,
   date: '2026-12-04',
-  source: { label: 'FBIL reference rate, INR / 1 USD, 4 Dec 2026 (latest published as of 12 Dec)', url: 'https://www.fbil.org.in/#/home' },
+  source: { label: 'FBIL reference rate, INR / 1 USD, 4 Dec 2026 (latest published as of 13 Dec)', url: 'https://www.fbil.org.in/#/home' },
 };
 
 // The IndiaAI subsidy: the portal states a maximum of 40% of compute cost, subject to approval.
@@ -51,7 +51,7 @@ const E2E = { label: 'E2E Networks rate card (pricing.json)', url: 'https://www.
 const YOTTA = { label: 'Yotta Shakti Cloud pricing', url: 'https://shakticloud.ai/pricing' };
 const AWS = { label: 'AWS EC2 price list, Asia Pacific (Mumbai), published 11 Dec 2026', url: 'https://aws.amazon.com/ec2/pricing/on-demand/' };
 const AZURE = { label: 'Azure retail prices API, Central India', url: 'https://azure.microsoft.com/en-in/pricing/details/virtual-machines/linux/' };
-const C = '2026-12-12';
+const C = '2026-12-13';
 
 export const GPU_OFFERS: GpuOffer[] = [
   // ---- H100 ----
@@ -79,7 +79,7 @@ export const GPU_OFFERS: GpuOffer[] = [
   // ---- L40S ----
   { gpu: 'l40s', provider: 'IndiaAI Compute Portal', route: 'IndiaAI', product: 'L40S.1x', variant: 'L40S 48 GB', gpus: 1, price: 67.5, currency: 'INR', term: { label: '12-month reserved', price: 45.0 }, notes: 'Eligible projects only; before subsidy; GST extra.', source: INDIAAI, checked: C },
   { gpu: 'l40s', provider: 'E2E Networks', route: 'Indian cloud', product: 'L40S', variant: 'L40S 48 GB', gpus: 1, price: 102, currency: 'INR', notes: 'GST extra.', source: E2E, checked: C },
-  { gpu: 'l40s', provider: 'Yotta Shakti Cloud', route: 'Indian cloud', product: 'VM – 1 x L40S On Demand', variant: 'L40S 48 GB', gpus: 1, price: 302, currency: 'INR', notes: 'Tax treatment not stated on the page.', source: YOTTA, checked: C },
+  { gpu: 'l40s', provider: 'Yotta Shakti Cloud', route: 'Indian cloud', product: 'VM – 1 x L40S On Demand', variant: 'L40S 48 GB', gpus: 1, price: 302, currency: 'INR', term: { label: 'Bare metal, 4 GPUs, monthly', price: 238 }, notes: 'Bare-metal rate is per GPU for a 4-GPU server. Tax treatment not stated on the page.', source: YOTTA, checked: C },
   { gpu: 'l40s', provider: 'AWS', route: 'Hyperscaler (India region)', product: 'g6e.xlarge', variant: 'L40S 48 GB', gpus: 1, price: 2.235, currency: 'USD', region: 'Mumbai (ap-south-1)', notes: 'Linux, on-demand. Taxes extra.', source: AWS, checked: C },
 ];
 
