@@ -14,6 +14,10 @@ takeaways:
   - "Qwen cites third-party leaderboards per benchmark and labels its own internal benchmark, but publishes the headline results as a PNG image, so the numbers cannot be copied or checked as text."
   - "BharatGen's card could not be read at all: the file returns HTTP 401, \"Access to model … is restricted. You must have access to it and be authenticated.\""
 # Paused by the 12 Dec 2026 content audit: overlaps another page. To be merged, not published as-is.
+# 14 Dec 2026: MERGED. The four-card disclosure comparison now lives in
+# how-to-read-an-ai-model-card as "The benchmark table: who ran it, and under what settings",
+# with all four cards re-verified that day and cited as sources 6-9 there. Nothing of substance
+# remains unmerged here. Do not publish this file; it is kept only as the working draft.
 draft: true
 ---
 ## The bottom line

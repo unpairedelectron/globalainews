@@ -5,7 +5,8 @@
 import { RETIREMENTS, SOURCES } from '../data/retirements';
 interface Props { compact?: boolean }
 const { compact = false } = Astro.props;
-const rows = [...RETIREMENTS].sort((a, b) => a.date.localeCompare(b.date));
+// Undated rows (dateKind 'to-be-announced') sort last, so the calendar stays chronological.
+const rows = [...RETIREMENTS].sort((a, b) => (a.date ? 0 : 1) - (b.date ? 0 : 1) || a.date.localeCompare(b.date));
 const fmt = (s: string) => new Date(`${s}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 const now = Date.now();
 const days = (d: string) => Math.ceil((Date.parse(`${d}T00:00:00Z`) - now) / 864e5);
@@ -19,12 +20,12 @@ const days = (d: string) => Math.ceil((Date.parse(`${d}T00:00:00Z`) - now) / 864
   )}
   <div class="prose"><table>
     <thead><tr><th>Date</th><th>Status</th><th>Vendor</th><th>What</th><th>Move to</th>{!compact && <th>Source</th>}</tr></thead>
-    <tbody>{rows.filter((r) => !compact || days(r.date) >= -1).map((r) => {
+    <tbody>{rows.filter((r) => !compact || r.dateKind === 'to-be-announced' || days(r.date) >= -1).map((r) => {
       const d = days(r.date);
       return (
         <tr data-vendor={r.vendor} data-date={r.date} data-kind={r.dateKind}>
-          <td><strong>{r.dateKind === 'not-sooner-than' ? 'Not before ' : ''}{fmt(r.date)}</strong></td>
-          <td><span class="rt-status" data-status>{r.dateKind === 'not-sooner-than' ? 'Active' : d <= 0 ? 'Gone' : d === 1 ? '1 day left' : `${d} days left`}</span></td>
+          <td><strong>{r.dateKind === 'to-be-announced' ? 'To be announced' : <>{r.dateKind === 'not-sooner-than' ? 'Not before ' : ''}{fmt(r.date)}</>}</strong></td>
+          <td><span class="rt-status" data-status>{r.dateKind === 'to-be-announced' ? 'Deprecated' : r.dateKind === 'not-sooner-than' ? 'Active' : d <= 0 ? 'Gone' : d === 1 ? '1 day left' : `${d} days left`}</span></td>
           <td>{r.vendor}</td>
           <td>{r.what.map((w, i) => <>{i > 0 && ', '}<code>{w}</code></>)}<br /><span class="meta">{r.outcome}</span></td>
           <td>{r.replacement}</td>
@@ -61,6 +62,7 @@ const days = (d: string) => Math.ceil((Date.parse(`${d}T00:00:00Z`) - now) / 864
     for (const tr of rows) {
       const s = tr.querySelector<HTMLElement>('[data-status]')!;
       const d = Math.ceil((Date.parse(`${tr.dataset.date}T00:00:00Z`) - now) / 864e5);
+      if (tr.dataset.kind === 'to-be-announced') { s.textContent = 'Deprecated'; s.className = 'rt-status soon'; continue; }
       if (tr.dataset.kind === 'not-sooner-than') { s.textContent = 'Active'; s.className = 'rt-status ok'; continue; }
       tr.dataset.past = d <= 0 ? '1' : '';
       s.textContent = d <= 0 ? 'Gone' : d === 1 ? '1 day left' : `${d} days left`;

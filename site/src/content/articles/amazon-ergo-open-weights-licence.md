@@ -65,7 +65,7 @@ So two tests must both be met before you need a conversation with Amazon: you ar
 
 **4. No reconstructing the training data.** "Licensee must not use, or facilitate others to use, Amazon Ergo to attempt to reverse engineer or reconstruct the data used to train Amazon Ergo."
 
-Note what this does *not* say. It does not prohibit using Ergo's outputs to train another model. There is no distillation ban here — the restriction is on training-data extraction, which is a different concern. Against OpenAI's enumerated prohibition on supplying "training material or signals" for a substitute model, that is a conspicuous absence.
+Note what this does *not* say. It does not prohibit using Ergo's outputs to train another model. There is no distillation ban here — the restriction is on training-data extraction, which is a different concern. Against OpenAI's enumerated prohibition — you "must not use OpenAI models or their outputs to generate, prepare, select, or supply training material or signals for models that are intended as alternatives to or substitutes for OpenAI models or services" [5] — that is a conspicuous absence.
 
 **5 and 6.** Warranty and liability disclaimers in standard form.
 
@@ -141,10 +141,11 @@ Amazon reports over 400 output tokens per second on Bedrock on Trainium3, at $1 
 
 **Primary**
 
-1. Amazon Frontier Model Research, *Introducing Amazon Ergo: A fast, cost-effective open-weights model*, 1 December 2026 — the architecture and parameter figures, context and output limits, Bedrock throughput and pricing, zero-data-retention claims, Turbo mode, the self-hosting responsibility statement, the benchmark-table key and the safety evaluation categories. Accessed 5 December 2026. https://www.aboutamazon.com/amazon-ergo
-2. *Amazon Ergo Open-Weights License*, including Exhibit A, the Acceptable Use Policy dated 1 December 2026 — the grant, the six conditions, the Model-as-a-Service revenue threshold and its carve-outs, the training-data reconstruction ban, the alignment-circumvention prohibition and the EU AI Act statements. Accessed 5 December 2026. https://huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md
-3. Amazon, *Amazon Ergo* model card on Hugging Face — the specification table, expert counts, the published precisions and the `base_model_relation: quantized` declaration. Accessed 5 December 2026. https://huggingface.co/Amazon-FMR/Ergo
-4. Hugging Face model API metadata for `Amazon-FMR/Ergo` — `gated: false`, the licence fields, and `safetensors.total` of 1,105,550,933,760. Accessed 5 December 2026. https://huggingface.co/api/models/Amazon-FMR/Ergo
+1. Amazon Frontier Model Research, *Introducing Amazon Ergo: A fast, cost-effective open-weights model*, 1 December 2026 — the architecture and parameter figures, context and output limits, Bedrock throughput and pricing, zero-data-retention claims, Turbo mode, the self-hosting responsibility statement, the benchmark-table key and the safety evaluation categories. Accessed 5 December 2026; re-verified 14 December 2026. https://www.aboutamazon.com/amazon-ergo
+2. *Amazon Ergo Open-Weights License*, including Exhibit A, the Acceptable Use Policy dated 1 December 2026 — the grant, the six conditions, the Model-as-a-Service revenue threshold and its carve-outs, the training-data reconstruction ban, the alignment-circumvention prohibition and the EU AI Act statements. Accessed 5 December 2026; re-verified 14 December 2026. https://huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md
+3. Amazon, *Amazon Ergo* model card on Hugging Face — the specification table, expert counts, the published precisions and the `base_model_relation: quantized` declaration. Accessed 5 December 2026; re-verified 14 December 2026. https://huggingface.co/Amazon-FMR/Ergo
+4. Hugging Face model API metadata for `Amazon-FMR/Ergo` — `gated: false`, the licence fields, and `safetensors.total` of 1,105,550,933,760. Accessed 5 December 2026; re-verified 14 December 2026. https://huggingface.co/api/models/Amazon-FMR/Ergo
+5. OpenAI, *Usage policies* — the prohibition on using OpenAI models or outputs to "generate, prepare, select, or supply training material or signals" for substitute models, quoted here for contrast. Read 14 December 2026. https://openai.com/policies/usage-policies/
 
 ## Methodology note
 
