@@ -7,6 +7,7 @@ image: "/images/articles/how-to-read-an-ai-model-card/hero.jpg"
 imageAlt: "How to Read an AI Model Card: The Eight Things Worth Checking Before You Use a Model"
 tags: ["Model cards", "Explainer", "AI evaluation"]
 date: "2026-11-26T07:30:00Z"
+updated: "2026-12-14"
 takeaways:
   - "A model card is a short document released with a model that states what it is for, how it was evaluated, and where it should not be used."
   - "The idea comes from a 2018 paper by Margaret Mitchell and colleagues, which proposed cards to clarify intended uses and discourage use in contexts a model doesn't suit."
@@ -74,6 +75,17 @@ Three habits help:
 2. **Check what is missing.** An absent limitations section, no training-data description or no out-of-scope list are findings in themselves.
 3. **Separate the licence from the product.** An Apache 2.0 model can be served through an API with entirely different terms. Read the licence file, not the headline. Our guide to [open weights versus open source](/article/open-weights-vs-open-source-ai/) covers the distinction.
 
+## The benchmark table: who ran it, and under what settings
+
+Most of a card's persuasive weight sits in one table, and two questions decide whether it is usable: **who ran each number**, and **under what sampling settings**. We read four current cards on 12 December 2026 and re-checked them on the 14th. Each answers one question well, a different one, and none answers both. [6][7][8][9]
+
+- **Amazon Ergo** is clearest on provenance. Its table carries a key: "† Result from an independently run public leaderboard. Unmarked cells: our runs." It also labels its own benchmark plainly, as "our internal benchmark of real engineering tasks". It publishes no sampling settings at all. [6]
+- **Sarvam-30B** is clearest on settings: "All benchmarks are evaluated with a maximum context length of 65,536 tokens", then per family, such as `temperature=1.0, top_p=1.0, max_new_tokens=65536`. It does not say who ran the eight competitors' scores in its comparison table. [8]
+- **Qwen4-35B-A3B** cites third-party leaderboards per benchmark and labels its internal benchmark ("Work360: Our built-in benchmark") — then publishes the headline results as an image, `score.png`. You cannot copy, search or diff a picture of a table. [7]
+- **BharatGen's Param-2** card cannot be read without an account at all: the file returns HTTP 401, "You must have access to it and be authenticated". [9]
+
+So: find the key before the numbers. If a table has no key, assume every unmarked cell is the vendor's own run — that is usually right and rarely stated. Check the comparison set, too: "leading open-weights models" is a narrower claim than "leading models". And a benchmark the vendor built is not evidence against competitors; it is evidence about the vendor's priorities, which is useful once it is labelled.
+
 ## Sizes, prices and what they don't tell you
 
 Cards usually lead with parameter counts and prices. Both are easy to misread.
@@ -121,7 +133,15 @@ Treat that as a gap. The annotated template expects bias, risks and limitations 
 3. Hugging Face, *Annotated Model Card* (Hub documentation), accessed 17 November 2026. https://huggingface.co/docs/hub/en/model-card-annotated
 4. Mistral AI, *Mistral Small 4 model card*, accessed 17 November 2026. https://docs.mistral.ai/models/model-cards/mistral-small-4-0-26-03
 5. ZenteiQ AiTech Innovations, *Dhīr 2B and Dhīr 5B MoE*, accessed 17 November 2026. https://zenteiq.ai/dhir/
+6. Amazon Frontier Model Research, *Amazon Ergo* model card (`README.md`) — the benchmark table key and the FMR-Bench description. Read 14 December 2026. https://huggingface.co/Amazon-FMR/Ergo/raw/main/README.md
+7. Qwen, *Qwen4-35B-A3B* model card (`README.md`) — the per-benchmark citation footnotes, the Work360 description and the results published as `score.png`. Read 14 December 2026. https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/main/README.md
+8. Sarvam AI, *Sarvam-30B* model card (`README.md`) — the Footnote section giving the context limit and per-family sampling parameters. Read 14 December 2026. https://huggingface.co/sarvamai/sarvam-30b/raw/main/README.md
+9. BharatGen, *Param2-17B-A2.4B-Thinking* model card — returned HTTP 401 to an unauthenticated request. Checked 14 December 2026. https://huggingface.co/bharatgenai/Param2-17B-A2.4B-Thinking/raw/main/README.md
 
 ## Methodology note
 
 Research and drafting for this explainer were AI-assisted, and every quote and figure was checked against the sources above on 17 November 2026. The two model cards are cited as examples of how sections are filled in, not as endorsements. See our [editorial policy](/editorial-policy/).
+
+## Update
+
+**14 December 2026.** Added a section on reading the benchmark table, built from four current model cards read on 12 December and re-verified on the 14th. The material was researched for a separate article that the 12 December content audit paused as overlapping this guide; it is merged here rather than published twice.
