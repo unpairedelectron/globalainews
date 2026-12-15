@@ -56,7 +56,7 @@ export const INDIA_AI_TRACKER: TrackerSection[] = [
         date: '2024-03-07',
         detail: 'Five-year outlay of ₹10,371.92 crore, with a common compute target of more than 10,000 GPUs.',
         source: { label: 'PIB, Cabinet approves IndiaAI Mission', url: 'https://pib.gov.in/PressReleasePage.aspx?PRID=2012355' },
-        checked: '2026-12-13',
+        checked: '2026-12-15',
         article: 'india-ai-compute-access-2026',
       },
       {
@@ -65,7 +65,7 @@ export const INDIA_AI_TRACKER: TrackerSection[] = [
         date: '2026-03-25',
         detail: '38,231 GPUs onboarded from 14 providers, according to the government. Onboarded capacity is not the same as capacity in active use.',
         source: { label: 'PIB, 25 March 2026', url: 'https://pib.gov.in/PressReleasePage.aspx?PRID=2245063' },
-        checked: '2026-12-13',
+        checked: '2026-12-15',
         article: 'india-ai-compute-access-2026',
       },
       {
@@ -74,7 +74,7 @@ export const INDIA_AI_TRACKER: TrackerSection[] = [
         date: '2026-11-03',
         detail: 'The portal’s provider/accelerator PDF (file created 3 November 2026) lists 44,077 accelerators from 13 bidders, including non-GPU chips. The 2 September version listed 45,081 from 14; Ctrls Datacenters Ltd’s row of 1,004 is no longer there. The PDF gives no reason and does not say whether the units are installed or bookable.',
         source: { label: 'IndiaAI Compute Portal, empanelled GPUs PDF', url: 'https://compute.indiaai.gov.in/files/empanelled-gpus.pdf' },
-        checked: '2026-12-13',
+        checked: '2026-12-15',
         article: 'india-ai-compute-access-2026',
       },
       {
@@ -83,7 +83,7 @@ export const INDIA_AI_TRACKER: TrackerSection[] = [
         date: '2026-08-13',
         detail: 'Shared capacity of more than 45,000 GPUs as of June 2026; 237 projects and 93.18 lakh GPU-hours reported by August. The factsheet does not define whether hours are allocated or metered.',
         source: { label: 'PIB factsheet, Semiconductor and AI Revolution', url: 'https://www.pib.gov.in/FactsheetDetails.aspx?Id=150860&lang=1&reg=48' },
-        checked: '2026-12-13',
+        checked: '2026-12-15',
         article: 'india-ai-compute-access-2026',
       },
       {
@@ -107,7 +107,7 @@ export const INDIA_AI_TRACKER: TrackerSection[] = [
         date: '2026-11-03',
         detail: 'Released by the IndiaAI Mission on 3 November. The weights are now public on Soket’s Hugging Face page under Apache 2.0, with no access request needed as of 13 December (loading needs trust_remote_code). The model card gives 26.3 billion parameters, 3.6 billion active per token, and 7.15 trillion pre- and mid-training tokens plus 1.78 trillion for fine-tuning; the government release said about 7.5 trillion.',
         source: { label: 'Soket, EKA-1 model card on Hugging Face', url: 'https://huggingface.co/soketlabs/EKA-1' },
-        checked: '2026-12-13',
+        checked: '2026-12-15',
         article: 'indiaai-eka-1-dhir-models-explained',
       },
       {
@@ -116,7 +116,7 @@ export const INDIA_AI_TRACKER: TrackerSection[] = [
         date: '2026-11-03',
         detail: 'Small models for English and ten Indian languages that ZenteiQ says run fully offline. Dhīr 5B is a mixture-of-experts model with 5.09 billion parameters, 1.79 billion active per token.',
         source: { label: 'ZenteiQ, Dhīr model page', url: 'https://zenteiq.ai/dhir/' },
-        checked: '2026-12-13',
+        checked: '2026-12-15',
         article: 'indiaai-eka-1-dhir-models-explained',
       },
     ],
