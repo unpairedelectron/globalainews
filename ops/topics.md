@@ -7,14 +7,14 @@ The newsroom picks from here when there's no stronger news story with primary so
 - [x] What is fine-tuning vs RAG vs prompting? When to use each. Query: "fine tuning vs RAG" -> `fine-tuning-vs-rag-vs-prompting` (1 Dec), which also carries the news that OpenAI's self-serve fine-tuning closes to all customers on 6 Jan 2027
 - [x] What is a token in AI, and why do Indian languages cost more? Query: "what is a token in AI" → `what-is-a-token-indian-languages-cost-more` (25 Nov)
 - [x] How to read an AI model card. Query: "AI model card explained" → `how-to-read-an-ai-model-card` (26 Nov)
-- [ ] What is an AI hallucination, and how to reduce it. Query: "AI hallucination meaning"
+- [x] What is an AI hallucination, and how to reduce it. Query: "AI hallucination meaning" -> `what-is-an-ai-hallucination` (6 Dec)
 - [ ] What is multimodal AI? Query: "multimodal AI explained"
 - [x] What is AI watermarking (SynthID, C2PA)? Query: "AI watermark explained" → covered by the expanded `quiet-race-watermark-everything-ai-makes` (14 Nov), which now includes SynthID, C2PA, and the EU and India labelling rules
-- [ ] GPU vs TPU vs NPU explained. Query: "GPU vs TPU vs NPU"
+- [x] GPU vs TPU vs NPU explained. Query: "GPU vs TPU vs NPU" -> `gpu-vs-tpu-vs-npu` (21 Dec), built on NVIDIA's, Microsoft's, Google's and Apple's own spec pages; the spine is that TOPS and FLOPS are different units and NVIDIA's own table spans 250x across precision rows
 - [ ] What is a small language model (SLM)? Query: "small language model"
 - [ ] How AI benchmarks work and why scores mislead. Query: "AI benchmarks explained"
 - [x] What is prompt injection? Query: "prompt injection explained" → `what-is-prompt-injection` (23 Nov)
-- [ ] PUE vs WUE: how data centres measure energy and water. Query: "PUE WUE data center"
+- [x] PUE vs WUE: how data centres measure energy and water. Query: "PUE WUE data center" -> `pue-wue-data-centre-metrics` (22 Dec), built on Google's and Amazon's own disclosures plus PIB's data-centre document; the spine is that Amazon calls its WUE table apples-to-apples while the one row 11x out of line is the only third-party estimate in it
 
 ## India AI (low competition, home market)
 - [ ] IndiaAI Mission explained: budget, GPUs, who can apply. Query: "IndiaAI mission"
