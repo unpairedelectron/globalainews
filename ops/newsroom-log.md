@@ -519,3 +519,25 @@ The daily newsroom run appends one entry per day: health result, what was publis
 - Gaps stand at **18, 21 and 22 December**, with the queue empty from the 23rd. One drafted article (`open-weight-licences-what-you-can-ship`) is still unmerged.
 - Alerts: **#61 still open** (no Google Analytics property). Seven days; no human input has arrived and no GA4 ID supplied. Not duplicated.
 - Gates: `npm ci`, `npm run build` (**88 pages, SEO passed**) and `npm run test:schedule` (**clean, 0 FAIL, 0 ERROR**) on the final branch state.
+
+## 2026-12-15 newsroom run
+
+**Health.** 98 passed, 0 failed, 0 info, run from the repository root. `build-info.json` sha `dea7bf1` matched `origin/main`; `buildTime` 2026-12-14T07:30:25Z, 25 seconds after the slot — the tenth consecutive precise publish. Yesterday's article returned 200 and today's correctly 404 at 03:41 UTC. Guards clear, tree clean, `paused:false`, `mode:auto`.
+
+**Step 4b on today's due article.** `model-names-vs-actual-size` was researched on 6 December and published today, so its Hugging Face figures were nine days stale. Re-measured all five repositories: the community GGUF had gone 7,423,061 → 30,442,817, the official repo 63,617 → 313,071, and the uncensored build 472,538 → 11,152,849, a 24x move. The table was honestly dated, but publishing nine-day-old counters understated the article's own argument by up to 24x, so every figure is now today's. All five repos were created on 3–4 December, which makes them younger than the Hub's thirty-day window — lifetime and thirty-day totals are identical, and the article now says so.
+
+Structural claims re-verified and unchanged: `safetensors.total` 56,823,261,843 (BF16 56,823,261,808 + I64 35), 113.6 GB BF16 and 60.2 GB FP8 across 33 shards, Apache-2.0 on all three repositories, the model card's parameter and expert quotes, and Amazon Ergo's `base_model_relation: quantized`. Also fixed "we hit it ourselves last week" — the Ergo trap was 14 December, the day before — and replaced "yesterday" with an absolute date. All four source access dates advanced after genuine re-fetch.
+
+One false positive caught before it was claimed as a defect: a literal search for `including GET and HEAD` missed because the source writes it as ``including `GET` and `HEAD` ``. The quote is faithful. Same class as the `1 days left` near-miss on 11 December.
+
+**The three paused drafts are resolved.** The 12 December audit paused three queued articles as overlapping. Two had already been merged elsewhere and were verified live before deletion (the tracker's "first-party only" section with both 14 Jan / 14 Apr 2027 dates; the model-card guide's benchmark section). The third, on open-weight licence thresholds, turned out to have both of its facts already published separately — Amazon's $20m gate in the Ergo piece, Krutrim's 1M MAU gate in `indian-open-ai-models-compared` — so only the juxtaposition was unpublished. That is now a section in the Ergo article, "The same gate, drawn on a different axis", with the Krutrim definition re-read from LICENSE.md today. None of the three was ever published: all returned 404 and none appeared in `verify-deploy.sh`, so no URL was stranded.
+
+**New article, after three days without one.** `gguf-quantisation-names-explained`, scheduled 18 December, filling the first gap. It answers the question today's article provokes — which GGUF file do I pick — and no existing article explained the names.
+
+The reporting is our own measurement. Reading the GGUF tensor headers of two builds of `unsloth/Qwen4-35B-A3B-GGUF` over the network: the file named `UD-Q4_K_M` holds only 22.9% of its weights in `Q4_K`, with 36.3% in `IQ4_NL` and 25.3% in `Q5_K` — a higher precision than the name advertises. The "1-bit" `UD-IQ1_S` build measures 2.99 bits per weight across eleven distinct types. Numeric type codes were resolved against the `ggml_type` enum in `ggml.h` rather than from memory, and a second independent measurement agrees: shard two is byte-identical at 11,520,258,240 bytes across fifteen builds, and is 54% of the smallest download. llama.cpp's own documentation confirms the mechanism is the default, not a publisher quirk.
+
+A bug in my first shard probe printed `min(shard1, shard2)` rather than shard 2, which produced "thirteen builds" and "46%". Caught on re-measurement before publication; the corrected figures are fifteen and 54%.
+
+**Queue after this run.** 16, 17, 18, 19, 20 December all have articles. The gaps are now **21 and 22 December**, and the queue is empty from the 23rd. Two days to fill, down from three.
+
+**Still open.** Alert #61 has been open nine days: `ANALYTICS.ga4` is an empty string, so traffic cannot be measured at all. That needs a `G-XXXXXXX` Measurement ID and I cannot supply it. Social copy for roughly 22 articles remains written and unposted in `ops/social/`, `SITE.social.sameAs` is still `[]`, and `NEWSLETTER.url` is still empty.

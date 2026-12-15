@@ -63,8 +63,8 @@ The newsroom picks from here when there's no stronger news story with primary so
 ## Added 2026-11-23 (weekly growth review)
 Search Console is still not connected (neither Windsor.ai nor Supermetrics is installed), so these come from the runbook's fallback: a web check of what readers are searching for around our topics. The recurring demand is practical "run it yourself" questions — local models, RAM limits, and quantisation naming.
 - [ ] How to run an open-weight model on your own machine: what actually fits in 16GB, 32GB and 64GB. Primary: model cards' stated hardware requirements (Hugging Face), llama.cpp documentation. Query: "run AI model locally laptop RAM"
-- [ ] GGUF and quantisation explained: what IQ4_NL, Q8_0 and 4-bit really mean for quality and memory. Primary: ggml/llama.cpp GGUF documentation, Hugging Face quantisation docs. Query: "GGUF quantization explained"
-- [ ] Why community quantisations out-download official checkpoints, and when to prefer the original weights. Primary: Hugging Face repository metadata, MLX and llama.cpp documentation. Query: "GGUF vs original weights quality"
+- [x] GGUF and quantisation explained: what IQ4_NL, Q8_0 and 4-bit really mean for quality and memory. Query: "GGUF quantization explained" -> `gguf-quantisation-names-explained` (18 Dec), built on llama.cpp's own bits/weight table plus our own reading of the GGUF tensor headers of two real builds: the "1-bit" UD-IQ1_S measures 2.99 bits per weight, only 22.9% of UD-Q4_K_M is actually Q4_K, and a byte-identical 10.73 GiB shard ships in fifteen different builds
+- [x] Why community quantisations out-download official checkpoints, and when to prefer the original weights. Query: "GGUF vs original weights quality" -> covered by `model-names-vs-actual-size` (15 Dec), which measures the gap at 97x for Qwen4-35B-A3B and names the provenance and behaviour costs
 
 ## Added 2026-11-26 (backlog upkeep)
 Drawn from today's primary reading of the vendor cyber-access programmes.
