@@ -29,6 +29,22 @@ const jsonLd = [
       <h2>The calendar</h2>
       <RetirementTable />
       <EmbedCode embed="/embed/model-retirements/" tracker="/trackers/model-retirements/" title="AI model retirement tracker" height={520} label="table" />
+      <h2>These dates are first-party only</h2>
+      <div class="prose">
+        <p>Everything above is the date on <strong>OpenAI's and Anthropic's own pages</strong>, which govern their own endpoints. If you call a model through Amazon Bedrock, Microsoft Foundry or Google Cloud, a different page governs and the date can differ by months.</p>
+        <p>Amazon says so in a note box: &ldquo;Model lifecycle dates are specific to Amazon Bedrock and may differ from dates published by model providers&hellip; For Amazon Bedrock usage, only the dates on the model card apply.&rdquo; Anthropic scopes its own table the same way, noting that partner-operated platforms &ldquo;set their own retirement schedules, so a model&rsquo;s lifecycle status and dates can differ&rdquo;.</p>
+        <p>The gap is real and it is not a constant you can apply. Checked on 13 December 2026:</p>
+        <table>
+          <thead><tr><th>Model version</th><th>OpenAI&rsquo;s own API</th><th>Microsoft Foundry</th></tr></thead>
+          <tbody>
+            <tr><td><code>gpt-4o</code> 2024-08-06</td><td>14 Jan 2027</td><td><strong>14 Apr 2027</strong></td></tr>
+            <tr><td><code>gpt-4o-mini</code> 2024-07-18</td><td>14 Jan 2027</td><td><strong>14 Apr 2027</strong></td></tr>
+            <tr><td><code>gpt-4o-transcribe</code> 2025-03-20</td><td>26 Feb 2027</td><td>26 Feb 2027</td></tr>
+          </tbody>
+        </table>
+        <p>Two versions move three months later on Foundry; a third lands on the same day. So record the <strong>platform</strong> next to each model ID, not just the vendor, and check that platform&rsquo;s own page. Sources: <a href="https://learn.microsoft.com/en-us/azure/ai-foundry/concepts/model-lifecycle-retirement" rel="noopener">Microsoft Foundry retirements</a>, <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle.html" rel="noopener">Amazon Bedrock model lifecycle</a>.</p>
+      </div>
+
       <h2>How much notice you get</h2>
       <div class="prose"><ul>{NOTICE_POLICY.map((p) => <li><strong>{p.vendor}:</strong> {p.rule} <a href={SOURCES[p.source].url} rel="noopener">Source</a></li>)}</ul></div>
       <h2>Same lifecycle, two vocabularies</h2>

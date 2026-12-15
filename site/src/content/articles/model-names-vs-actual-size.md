@@ -59,9 +59,9 @@ You can work the inference cost side of the same decision with our [token cost c
 
 ## The shortest repository name may already be quantised
 
-This is the trap that catches careful people, and we hit it ourselves last week.
+This is the trap that catches careful people, and we hit it ourselves while reporting on Amazon's Ergo release.
 
-Amazon published Ergo in three precisions — MXFP4, MXFP8 and BF16. The repository with the plain name, `Amazon-FMR/Ergo`, is **the MXFP4 build**: its own metadata declares `base_model: Amazon-FMR/Ergo-bf16` and `base_model_relation: quantized`. [4] If you wanted the full-precision weights you needed `Ergo-bf16`, which is not the name anyone types first. We wrote about [that licence and that trap](/article/amazon-ergo-open-weights-licence/) yesterday.
+Amazon published Ergo in three precisions — MXFP4, MXFP8 and BF16. The repository with the plain name, `Amazon-FMR/Ergo`, is **the MXFP4 build**: its own metadata declares `base_model: Amazon-FMR/Ergo-bf16` and `base_model_relation: quantized`. [4] If you wanted the full-precision weights you needed `Ergo-bf16`, which is not the name anyone types first. We wrote about [that licence and that trap](/article/amazon-ergo-open-weights-licence/) on 14 December.
 
 So before you download, check two fields on the model card's metadata: `base_model_relation`, which tells you whether this repository is a derivative, and the file list, which tells you what you are actually fetching. Neither is visible from the name.
 
@@ -71,17 +71,17 @@ Here is the number that reframes the whole question.
 
 | Repository | Downloads | Likes |
 |---|---|---|
-| `unsloth/Qwen4-35B-A3B-GGUF` (community) | **7,423,061** | 1,853 |
-| `Qwen/Qwen4-35B-A3B` (official, BF16) | 63,617 | 5,272 |
-| `Qwen/Qwen4-35B-A3B-FP8` (official) | 36,015 | 515 |
+| `unsloth/Qwen4-35B-A3B-GGUF` (community) | **30,442,817** | 3,895 |
+| `Qwen/Qwen4-35B-A3B` (official, BF16) | 313,071 | 9,660 |
+| `Qwen/Qwen4-35B-A3B-FP8` (official) | 207,607 | 1,058 |
 
-All read from the Hub's API on 6 December 2026. [2]
+All read from the Hub's API on 15 December 2026. [2] Every one of these repositories was created on 3 or 4 December, so each is younger than the thirty-day window that the Hub's default `downloads` field covers. Lifetime and thirty-day totals are identical for all five, so no repository here is flattered by a longer history than its rivals.
 
 **The counting is not like-for-like, and the difference matters.** Hugging Face's documentation explains that it counts downloads using a set of "query files", and that "GGUF files are self-contained and are not tied to a single library, so all of them are counted for downloads. This will double count downloads in the case a user performs cloning of a whole repository, but most users and interfaces download a single GGUF file for a given repo." [3] It also notes that every request, "including GET and HEAD", is counted, and that deduplicating users or excluding CI/CD traffic requires Publisher Analytics. [3]
 
 So the exact multiple is not trustworthy. The direction is: a community quantisation is being pulled far more than the model's own repositories, and that is consistent with how people actually run these models locally — one GGUF file, through a tool that expects one.
 
-Note too that likes and downloads point in opposite directions here. The official repo has the most likes (5,272) and a fraction of the downloads. Likes track attention; downloads track use.
+Note too that likes and downloads point in opposite directions here. The official repo has the most likes (9,660) and a fraction of the downloads. Likes track attention; downloads track use.
 
 ## What you give up by taking the community build
 
@@ -89,7 +89,7 @@ Not a reason to avoid them — the GGUF ecosystem is why consumer hardware can r
 
 **Provenance.** You are trusting a third party's conversion. The quantisation settings, which tensors were kept at higher precision, and whether anything else changed are that publisher's choices, and the licence travelling with the weights is still the original one — Apache-2.0 in this case, for both the official and the `unsloth` repository. [2]
 
-**Behaviour.** Among the most-downloaded variants of this model are builds whose names say plainly that safety behaviour has been removed: `AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF` at 472,538 downloads and `orcarouter/Qwen4-35B-A3B-abliterated-GGUF` at 188,804. [2] If you pull "a GGUF of Qwen4" without reading the repository name, you may be deploying a model whose refusal behaviour was deliberately stripped. That is a different product from the one Qwen evaluated.
+**Behaviour.** Among the most-downloaded variants of this model are builds whose names say plainly that safety behaviour has been removed: `AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF` at 11,152,849 downloads and `orcarouter/Qwen4-35B-A3B-abliterated-GGUF` at 447,540. [2] The uncensored build alone has been pulled roughly thirty-five times as often as Qwen's own repository. [2] If you pull "a GGUF of Qwen4" without reading the repository name, you may be deploying a model whose refusal behaviour was deliberately stripped. That is a different product from the one Qwen evaluated.
 
 ## A sizing checklist
 
@@ -145,11 +145,11 @@ Not by itself. Both the official Qwen repositories and the `unsloth` GGUF report
 
 **Primary**
 
-1. Qwen, *Qwen4-35B-A3B* model card on Hugging Face — the parameter breakdown "35B with 3B activated, plus 20B n-gram embedding and 2B MTP", the expert counts ("Number of Experts: 256", "8 Routed + 1 Shared"), and the deployment recipes. Accessed 6 December 2026. https://huggingface.co/Qwen/Qwen4-35B-A3B
-2. Hugging Face model API and file trees for `Qwen/Qwen4-35B-A3B`, `Qwen/Qwen4-35B-A3B-FP8` and `unsloth/Qwen4-35B-A3B-GGUF` — the reported parameter total of 56,823,261,843 and its BF16/I64 breakdown, the measured safetensors totals of 113.6 GB and 60.2 GB, the Apache-2.0 licence fields, and the download and like counts. Accessed 6 December 2026. https://huggingface.co/api/models/Qwen/Qwen4-35B-A3B
-3. Hugging Face, *Models Download Stats* (Hub documentation) — the query-file counting method, the GGUF handling and its double-counting caveat, the inclusion of GET and HEAD requests, and the Publisher Analytics requirement for deduplication. Accessed 6 December 2026. https://huggingface.co/docs/hub/models-download-stats
-4. Amazon, *Amazon Ergo* model card and metadata on Hugging Face — the `base_model: Amazon-FMR/Ergo-bf16` and `base_model_relation: quantized` declarations on the headline repository. Accessed 6 December 2026. https://huggingface.co/Amazon-FMR/Ergo
+1. Qwen, *Qwen4-35B-A3B* model card on Hugging Face — the parameter breakdown "35B with 3B activated, plus 20B n-gram embedding and 2B MTP", the expert counts ("Number of Experts: 256", "8 Routed + 1 Shared"), and the deployment recipes. Accessed 15 December 2026. https://huggingface.co/Qwen/Qwen4-35B-A3B
+2. Hugging Face model API and file trees for `Qwen/Qwen4-35B-A3B`, `Qwen/Qwen4-35B-A3B-FP8` and `unsloth/Qwen4-35B-A3B-GGUF` — the reported parameter total of 56,823,261,843 and its BF16/I64 breakdown, the measured safetensors totals of 113.6 GB and 60.2 GB, the Apache-2.0 licence fields, and the download and like counts. Accessed 15 December 2026. https://huggingface.co/api/models/Qwen/Qwen4-35B-A3B
+3. Hugging Face, *Models Download Stats* (Hub documentation) — the query-file counting method, the GGUF handling and its double-counting caveat, the inclusion of GET and HEAD requests, and the Publisher Analytics requirement for deduplication. Accessed 15 December 2026. https://huggingface.co/docs/hub/models-download-stats
+4. Amazon, *Amazon Ergo* model card and metadata on Hugging Face — the `base_model: Amazon-FMR/Ergo-bf16` and `base_model_relation: quantized` declarations on the headline repository. Accessed 15 December 2026. https://huggingface.co/Amazon-FMR/Ergo
 
 ## Methodology note
 
-Research and drafting for this article were AI-assisted. The size figures are not estimates: they were computed on 6 December 2026 by summing the `lfs.size` of every `.safetensors` file in each repository's file tree as the Hugging Face API reports it, which is why they are given to one decimal place in both GB and GiB. The parameter totals and dtype breakdowns are the Hub's own reported values, and the parameter composition is quoted from Qwen's model card. Where we convert parameters to bytes we are doing arithmetic and say so, rather than presenting it as a vendor figure. We deliberately do **not** give a single VRAM requirement, because peak memory depends on the serving stack, offloading, KV cache and concurrency, and we have not benchmarked any runtime; the download size is what we can state independently of all that. The download comparison is presented with Hugging Face's own counting caveats quoted, and we say explicitly that the exact multiple is not trustworthy while the direction is. We have not downloaded, audited or tested any community build, and our references to "uncensored" and "abliterated" variants describe what their repository names and download counts state, not an assessment of their contents. See our [editorial policy](/editorial-policy/).
+Research and drafting for this article were AI-assisted. The size figures are not estimates: they were computed on 15 December 2026 by summing the `lfs.size` of every `.safetensors` file in each repository's file tree as the Hugging Face API reports it, which is why they are given to one decimal place in both GB and GiB. The parameter totals and dtype breakdowns are the Hub's own reported values, and the parameter composition is quoted from Qwen's model card. Where we convert parameters to bytes we are doing arithmetic and say so, rather than presenting it as a vendor figure. We deliberately do **not** give a single VRAM requirement, because peak memory depends on the serving stack, offloading, KV cache and concurrency, and we have not benchmarked any runtime; the download size is what we can state independently of all that. The download comparison is presented with Hugging Face's own counting caveats quoted, and we say explicitly that the exact multiple is not trustworthy while the direction is. We have not downloaded, audited or tested any community build, and our references to "uncensored" and "abliterated" variants describe what their repository names and download counts state, not an assessment of their contents. See our [editorial policy](/editorial-policy/).

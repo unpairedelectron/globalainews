@@ -107,7 +107,7 @@ For how this sits beside India's other AI-adjacent obligations, see our pieces o
 
 ## What we don't know yet
 
-- **Whether any Consent Manager is registered yet.** The Board is to publish the list on its website. [1] We could not load dpbi.gov.in to check: it returned HTTP 403 to our request, which is a block on automated access rather than evidence about the portal, so we make no claim about what it currently shows.
+- **Whether any Consent Manager is registered yet.** The Board is to publish the list on its website. [1] We could not load dpbi.gov.in to check: it returned HTTP 403 to our request on 4 December 2026 and again on 13 December. That is a block on automated access rather than evidence about the portal, so we make no claim about what it shows.
 - **Who will be named a Significant Data Fiduciary.** Section 10 sets the factors but the classification is by government notification, and we have seen no notification naming AI companies. [3]
 - **What "such other measures" will require.** The Act leaves several SDF obligations to be prescribed. [3]
 - **How the May 2027 date interacts with existing processing.** The Rules provide "an eighteen-month period for phased compliance" from notification, and we do not read that as resolving how data already collected is treated. [2]
@@ -143,9 +143,9 @@ Up to ₹250 crore for failure to maintain reasonable security safeguards; up to
 
 **Primary**
 
-1. Press Information Bureau, *Consent Manager Registration Framework Comes into Effect; MeitY Secretary Launches Online Registration Portal*, 14 November 2026 (Release ID 2336151) — the 13 November 2026 commencement, the dpbi.gov.in portal, the ₹2 crore net-worth condition, and the 13 May 2027 date for the remaining provisions. Accessed 4 December 2026. https://www.pib.gov.in/PressReleasePage.aspx?PRID=2336151
-2. Press Information Bureau, *DPDP Rules, 2025 Notified: A Citizen-Centric Framework for Privacy Protection and Responsible Data Use*, 17 November 2025 — the key definitions, the eighteen-month phased compliance period, the separate purpose-specific consent notice, breach notification, Significant Data Fiduciary duties including checks on new or sensitive technologies, the penalty bands and the appellate route to TDSAT. Accessed 4 December 2026. https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251117695301.pdf
-3. Ministry of Electronics and Information Technology, *The Digital Personal Data Protection Act, 2023* (No. 22 of 2023) — section 2(g) definition of Consent Manager, section 6(7)–(10) including the burden of proof and the worked illustration on causing a processor to cease, and section 10 on Significant Data Fiduciaries. Accessed 4 December 2026. https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf
+1. Press Information Bureau, *Consent Manager Registration Framework Comes into Effect; MeitY Secretary Launches Online Registration Portal*, 14 November 2026 (Release ID 2336151) — the 13 November 2026 commencement, the dpbi.gov.in portal, the ₹2 crore net-worth condition, and the 13 May 2027 date for the remaining provisions. Accessed 4 December 2026; re-verified 13 December 2026. https://www.pib.gov.in/PressReleasePage.aspx?PRID=2336151
+2. Press Information Bureau, *DPDP Rules, 2025 Notified: A Citizen-Centric Framework for Privacy Protection and Responsible Data Use*, 17 November 2025 — the key definitions, the eighteen-month phased compliance period, the separate purpose-specific consent notice, breach notification, Significant Data Fiduciary duties including checks on new or sensitive technologies, the penalty bands and the appellate route to TDSAT. Accessed 4 December 2026; re-verified 13 December 2026. https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251117695301.pdf
+3. Ministry of Electronics and Information Technology, *The Digital Personal Data Protection Act, 2023* (No. 22 of 2023) — section 2(g) definition of Consent Manager, section 6(7)–(10) including the burden of proof and the worked illustration on causing a processor to cease, and section 10 on Significant Data Fiduciaries. Accessed 4 December 2026; re-verified 13 December 2026. https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf
 
 ## Methodology note
 

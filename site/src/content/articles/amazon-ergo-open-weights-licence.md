@@ -7,6 +7,7 @@ image: "/images/articles/amazon-ergo-open-weights-licence/hero.jpg"
 imageAlt: "Amazon's Ergo Licence Runs the Opposite Way to the Rest of the Industry"
 tags: ["Amazon", "Open weights", "Licensing", "Bedrock"]
 date: "2026-12-14T07:30:00Z"
+updated: "2026-12-15"
 takeaways:
   - "Amazon Ergo is a mixture-of-experts model with \"1.1 trillion parameters in total\" using \"only 55 billion of them for each token\", a 1M-token context window and 128K maximum output."
   - "The licence grants rights to \"use, run, deploy, copy, fine-tune or otherwise modify, merge, publish, distribute, sublicense, and/or sell\" — wording close to MIT, and the opposite of the restrictions other labs added this year."
@@ -65,11 +66,21 @@ So two tests must both be met before you need a conversation with Amazon: you ar
 
 **4. No reconstructing the training data.** "Licensee must not use, or facilitate others to use, Amazon Ergo to attempt to reverse engineer or reconstruct the data used to train Amazon Ergo."
 
-Note what this does *not* say. It does not prohibit using Ergo's outputs to train another model. There is no distillation ban here — the restriction is on training-data extraction, which is a different concern. Against OpenAI's enumerated prohibition on supplying "training material or signals" for a substitute model, that is a conspicuous absence.
+Note what this does *not* say. It does not prohibit using Ergo's outputs to train another model. There is no distillation ban here — the restriction is on training-data extraction, which is a different concern. Against OpenAI's enumerated prohibition — you "must not use OpenAI models or their outputs to generate, prepare, select, or supply training material or signals for models that are intended as alternatives to or substitutes for OpenAI models or services" [5] — that is a conspicuous absence.
 
 **5 and 6.** Warranty and liability disclaimers in standard form.
 
 The licence also splits the counterparty by geography: "Amazon" means "Amazon Media EU S.à r.l. if Licensee is located in the EEA, Switzerland, or United Kingdom, and Amazon.com Services LLC if Licensee is located anywhere else." An Indian licensee contracts with the US entity.
+
+## The same gate, drawn on a different axis
+
+Amazon's threshold is one way to write a commercial gate, not the only one. Krutrim's Community License Agreement v1.0, which covers its Indian-language models, gates on a completely different measure. It defines the term that triggers its separate-agreement requirement this way:
+
+> "Commercial Use" means any use of the Software intended for commercial advantage or monetary compensation where more than 1 million monthly active users of the Licensee use the Software. [6]
+
+So Krutrim counts **users**; Amazon counts **revenue from reselling inference**. The practical effect is that the same company can sit on opposite sides of the two gates. A consumer app with three million monthly users and modest revenue is above Krutrim's line and nowhere near Amazon's. An inference provider with forty million dollars of API revenue and a few thousand corporate customers is above Amazon's and nowhere near Krutrim's.
+
+Neither axis is the obvious right one, and that is the point worth carrying into any open-weights licence you read: "commercial use requires a separate agreement" is not a standard clause with a standard meaning. Find the definition, find the number, and work out which of your own metrics it is measuring before deciding whether it applies to you.
 
 ## Where it is not open source
 
@@ -141,11 +152,18 @@ Amazon reports over 400 output tokens per second on Bedrock on Trainium3, at $1 
 
 **Primary**
 
-1. Amazon Frontier Model Research, *Introducing Amazon Ergo: A fast, cost-effective open-weights model*, 1 December 2026 — the architecture and parameter figures, context and output limits, Bedrock throughput and pricing, zero-data-retention claims, Turbo mode, the self-hosting responsibility statement, the benchmark-table key and the safety evaluation categories. Accessed 5 December 2026. https://www.aboutamazon.com/amazon-ergo
-2. *Amazon Ergo Open-Weights License*, including Exhibit A, the Acceptable Use Policy dated 1 December 2026 — the grant, the six conditions, the Model-as-a-Service revenue threshold and its carve-outs, the training-data reconstruction ban, the alignment-circumvention prohibition and the EU AI Act statements. Accessed 5 December 2026. https://huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md
-3. Amazon, *Amazon Ergo* model card on Hugging Face — the specification table, expert counts, the published precisions and the `base_model_relation: quantized` declaration. Accessed 5 December 2026. https://huggingface.co/Amazon-FMR/Ergo
-4. Hugging Face model API metadata for `Amazon-FMR/Ergo` — `gated: false`, the licence fields, and `safetensors.total` of 1,105,550,933,760. Accessed 5 December 2026. https://huggingface.co/api/models/Amazon-FMR/Ergo
+1. Amazon Frontier Model Research, *Introducing Amazon Ergo: A fast, cost-effective open-weights model*, 1 December 2026 — the architecture and parameter figures, context and output limits, Bedrock throughput and pricing, zero-data-retention claims, Turbo mode, the self-hosting responsibility statement, the benchmark-table key and the safety evaluation categories. Accessed 5 December 2026; re-verified 14 December 2026. https://www.aboutamazon.com/amazon-ergo
+2. *Amazon Ergo Open-Weights License*, including Exhibit A, the Acceptable Use Policy dated 1 December 2026 — the grant, the six conditions, the Model-as-a-Service revenue threshold and its carve-outs, the training-data reconstruction ban, the alignment-circumvention prohibition and the EU AI Act statements. Accessed 5 December 2026; re-verified 14 December 2026. https://huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md
+3. Amazon, *Amazon Ergo* model card on Hugging Face — the specification table, expert counts, the published precisions and the `base_model_relation: quantized` declaration. Accessed 5 December 2026; re-verified 14 December 2026. https://huggingface.co/Amazon-FMR/Ergo
+4. Hugging Face model API metadata for `Amazon-FMR/Ergo` — `gated: false`, the licence fields, and `safetensors.total` of 1,105,550,933,760. Accessed 5 December 2026; re-verified 14 December 2026. https://huggingface.co/api/models/Amazon-FMR/Ergo
+5. OpenAI, *Usage policies* — the prohibition on using OpenAI models or outputs to "generate, prepare, select, or supply training material or signals" for substitute models, quoted here for contrast. Read 14 December 2026. https://openai.com/policies/usage-policies/
+
+6. *Krutrim Community License Agreement Version 1.0*, LICENSE.md — the definition of "Commercial Use" and its one-million-monthly-active-user threshold, quoted here for contrast. Accessed 15 December 2026. https://huggingface.co/krutrim-ai-labs/Krutrim-2-instruct/raw/main/LICENSE.md
 
 ## Methodology note
 
 Research and drafting for this article were AI-assisted, and every figure, date and quoted clause was read on 5 December 2026 from Amazon's own announcement, the licence text itself and the Hugging Face model card and API rather than from any roundup. We quote the licence conditions directly because the interesting content is in their scope, not in the summary word "open". Performance and cost figures are Amazon's own and are labelled as such; we also quote the key to its comparison table, which states that unmarked cells are Amazon's runs and that its headline task comparison uses its own FMR-Bench, because that is the context a reader needs. One claim circulating in secondary coverage — that this is Amazon's first internally developed open-weight model — is **not** repeated here: Amazon's announcement does not say it, and other Amazon-published model repositories predate it, so we could not verify the "first" framing and left it out. We have not read the Frontier Model Safety Report, which Amazon describes as upcoming. Nothing here is legal advice; anyone relying on the licence should read it in full. See our [editorial policy](/editorial-policy/).
+
+## Update
+
+**15 December 2026.** Added the comparison with Krutrim's Community License Agreement, whose commercial gate is defined by monthly active users rather than revenue. The licence text was read on 15 December. The material was researched for a separate article on open-weight licence thresholds that the 12 December content audit paused as overlapping this piece; the contrast is merged here rather than published twice.
