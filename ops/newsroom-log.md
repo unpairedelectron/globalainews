@@ -538,6 +538,13 @@ The reporting is our own measurement. Reading the GGUF tensor headers of two bui
 
 A bug in my first shard probe printed `min(shard1, shard2)` rather than shard 2, which produced "thirteen builds" and "46%". Caught on re-measurement before publication; the corrected figures are fifteen and 54%.
 
-**Queue after this run.** 16, 17, 18, 19, 20 December all have articles. The gaps are now **21 and 22 December**, and the queue is empty from the 23rd. Two days to fill, down from three.
+**Queue after this run.** The owner asked for the remaining gaps to be filled, so 21 and 22 December were written in the same session. The queue is now **unbroken from 15 to 22 December** with no drafts, and empty from the 23rd.
+
+- **21 Dec, `gpu-vs-tpu-vs-npu`.** Across 58 existing articles TPU appeared once and NPU never. The spine is that the headline figures are not comparable units: Microsoft defines an NPU as doing "more than 40 trillion operations per second (TOPS)" and NVIDIA quotes its own INT8 row in POPS while every float row is in FLOPS. The same rack reads 720 PFLOPS at FP8 and 2,880 TFLOPS at FP64, a 250x spread from the precision row alone. NVIDIA's NVFP4 row carries a footnoted pair whose footnote I could not find on the page, so it is quoted as published and excluded from every comparison.
+- **22 Dec, `pue-wue-data-centre-metrics`.** Zero prior coverage. Amazon states that WUE lets you make "an apples-to-apples comparison between data center operators", then publishes a table in which Google's row is eleven times Amazon's and is the only row footnoted as a third-party estimate rather than self-reported. Google separately cites the industry-average PUE as 1.56 on one page and 1.54 on another, giving 84% and 83%; both calculations are disclosed and both are right, which is the point. I did not speculate on why Google's WUE is an order of magnitude out — the piece states the gap, states who computed each row, and leaves the cause open.
+
+Both pieces were chosen to avoid the overlap the 12 December audit flagged: 15-18 December are all open-model file mechanics and 19-20 are both India policy, so neither is either. PIB's web pages returned HTTP 403, so the India figures came from the PDF the same body publishes, and the article says so rather than citing a page I could not read. One drafting error caught by the schema: `category: "hardware"` is not in the enum, corrected to `infrastructure`.
+
+A stale backlog entry was also corrected: "What is an AI hallucination" was marked unwritten but has been live since 6 December.
 
 **Still open.** Alert #61 has been open nine days: `ANALYTICS.ga4` is an empty string, so traffic cannot be measured at all. That needs a `G-XXXXXXX` Measurement ID and I cannot supply it. Social copy for roughly 22 articles remains written and unposted in `ops/social/`, `SITE.social.sameAs` is still `[]`, and `NEWSLETTER.url` is still empty.
