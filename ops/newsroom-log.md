@@ -548,3 +548,33 @@ Both pieces were chosen to avoid the overlap the 12 December audit flagged: 15-1
 A stale backlog entry was also corrected: "What is an AI hallucination" was marked unwritten but has been live since 6 December.
 
 **Still open.** Alert #61 has been open nine days: `ANALYTICS.ga4` is an empty string, so traffic cannot be measured at all. That needs a `G-XXXXXXX` Measurement ID and I cannot supply it. Social copy for roughly 22 articles remains written and unposted in `ops/social/`, `SITE.social.sameAs` is still `[]`, and `NEWSLETTER.url` is still empty.
+
+## 2026-12-16 newsroom run
+
+**Health.** 98 passed, 0 failed, 0 info, run from the repository root. `host` reads `cloudflare-workers`. Today's article was correctly 404 at 03:42 UTC ahead of its 07:30 slot.
+
+**A lagging sha that turned out to be correct.** `build-info.json` reported sha `096c9bd` and a `buildTime` of 2026-12-15T07:52:54Z while `main` was at `fdca54d`, and the Cloudflare workflow had run every fifteen minutes overnight reporting success. Two things explain it and neither is a fault. `fdca54d` touched only `ops/`, so it triggers no deploy. More useful: the workflow's first step is a gate, `Is a scheduled article due?`, and when nothing is due it marks the build, deploy and smoke-test steps `skipped` while the run still reports success. A string of green cron runs with an unchanged `buildTime` is therefore the system working. I confirmed it by reading the step list of the latest run rather than assuming, and added both explanations to runbook Step 1.2 so a future run does not go hunting for a failure that is not there.
+
+**Runbook also corrected on the expected health total.** Step 1.1 still said to expect 99 passed. It has been 98 since the 12 December content audit deleted `indiaai-vs-commercial-cloud` and removed its URL from the script. Left uncorrected, every future run would see a missing check that does not exist.
+
+**Step 4b on today's due article.** `huggingface-download-counts-explained` was written on 8 December and publishes today, so every measurement in it was eight days old. All six repositories re-measured: `bert-base-uncased` moved from 108x to **116x**, `whisper-large-v3` from 54x to 50x, `all-MiniLM-L6-v2` from 29x to 30x, and the two Qwen4 repositories remain at exactly 1x as the thesis predicts, because they are still younger than the window. The whole table, the lead paragraph, two takeaways and the "4.39 billion / 153 million" example are now today's figures.
+
+Because the measured maximum is now 116x, the headline "Differ by Up to 100x" understated its own finding, so the title now reads "More Than 100x" and the card image was regenerated to match. A pre-existing slip was also fixed: the article described repositories created on 3 December and measured on 8 December as "four days" old, which is five, and the relative phrasing is now absolute dates throughout per Step 4b rule 4.
+
+All nine quotations from the Hub documentation and `model-libraries.ts` were re-verified by literal string search and all nine still hold, as do the `ace_step_transformer/config.json`, `adapter_config.json` and `path_extension` claims.
+
+**New article, scheduled 23 December.** `openai-skydive-computer-use-safety` (2,273 words, 3 sources, all primary). The queue was six evergreen pieces deep against the runbook's target of about three news explainers a week, so this run went looking for news with primary sources.
+
+A first search returned conflicting version numbers and no primary announcement, which Step 2.3 says to reject. OpenAI's own newsroom settled it: **GPT-6.3 Astra** shipped 11 December, and **Skydive**, an agent that drives the desktop, shipped **14 December**. Skydive is the better story and it is properly sourced: the launch page plus the Skydive appendix added to the GPT-6.1 Terra system card on the same day.
+
+The spine is what the two documents say differently. The launch page's Limitations section is three sentences, all about speed, and the phrase "prompt injection" appears on it **zero times** — verified by count, not impression. The appendix carries the real numbers: eighteen red teamers over roughly 400 hours producing 31 findings, and after safeguards were updated **6 of 24 retests reproduced the harm (25%)** with 2 more partial; automated red teaming at about 130,000 A100-equivalent GPU-hours and 4,598 candidate attacks; first-tier misalignment recall of 82.1%. OpenAI published all of it, with a caveat that it is not representative of production, and the article carries the caveat next to every figure.
+
+Two further details the piece makes a point of: the privacy wording says images and video are never retained but "a text-based summary of what was on screen" may be if a safety check flags a concern, and the product ships to Pro users everywhere **except** the EEA, Switzerland and the UK, so India has it and Europe does not. OpenAI gives no reason for that and the article does not guess one.
+
+**The fact-check pass caught a defect in my own draft.** I had written that the card reports GPT-6.1 Terra at "saturated robustness on hierarchy evaluations at 99.99%". It does not: it says Terra "is similar to Astra and GPT-6.1 Sol which have" that figure. The 99.99% belongs to Astra and Sol. Corrected before the gates ran, and the replacement quotation re-verified verbatim.
+
+**Maintenance.** Backlog upkeep: three new well-sourced ideas added from today's primary reading. Also removed three orphaned files in `ops/social/` whose articles I deleted yesterday — their copy pointed at URLs now returning 404, so posting any of them would have sent readers to a dead page. `bis-remote-access-rule-published.md` was left alone: it returns 301, so it redirects rather than strands, and it predates this session.
+
+**Queue.** Unbroken 16–23 December. Empty from the 24th.
+
+**Still open.** Alert #61, now ten days: `ANALYTICS.ga4` is an empty string, so traffic cannot be measured at all. It needs a `G-XXXXXXX` Measurement ID from the owner and nothing in the repository can supply it.
