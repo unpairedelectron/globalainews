@@ -5,10 +5,33 @@ import IndiaGpuChart from '../../components/IndiaGpuChart.astro';
 import EmbedCode from '../../components/EmbedCode.astro';
 import RulesTimeline from '../../components/RulesTimeline.astro';
 import { SITE } from '../../site.config';
-import { INDIA_AI_TRACKER } from '../../data/trackers';
+import { INDIA_AI_TRACKER, INDIA_GPU_STAGES } from '../../data/trackers';
+import { GPU_OFFERS, perGpuInr } from '../../data/gpu-prices';
 import { absolute } from '../../lib/articles';
 const rows = INDIA_AI_TRACKER.flatMap((s) => s.rows);
 const lastChecked = rows.map((r) => r.checked).sort().at(-1)!;
+
+// Answer-first summary and FAQ, built from the tracker rows so they cannot drift from the tables.
+const fmtDate = (s: string) => new Date(`${s}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const list = (xs: string[]) => xs.length <= 1 ? (xs[0] ?? '') : `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}`;
+const section = (title: string) => INDIA_AI_TRACKER.find((s) => s.title === title)?.rows ?? [];
+const ruleRows = section('Rules and regulation');
+const inForce = ruleRows.filter((r) => r.status === 'In force');
+const notInForce = ruleRows.filter((r) => r.status !== 'In force');
+const modelRows = section('Indian foundation models');
+const downloadable = modelRows.filter((r) => r.status?.startsWith('Downloadable'));
+const notDownloadable = modelRows.filter((r) => !r.status?.startsWith('Downloadable'));
+const stageText = INDIA_GPU_STAGES.map((s) => `${s.value.toLocaleString('en-IN')}${s.plus ? '+' : ''} (${s.stage.toLowerCase()}, ${s.date})`);
+const h100Gov = GPU_OFFERS.find((o) => o.gpu === 'h100' && o.route === 'IndiaAI');
+const licence = (r: { status?: string }) => r.status?.match(/\(([^)]+)\)/)?.[1];
+const rs = (n: number) => `₹${Math.round(n).toLocaleString('en-IN')}`;
+
+const faq = [
+  { q: 'Does India have a law that regulates AI?', a: `Not a dedicated AI law. The AI-specific rule in force on this tracker is ${list(inForce.map((r) => `the ${r.item}, in force since ${fmtDate(r.date)}`))}. ${notInForce.length ? `Not in force: ${list(notInForce.map((r) => `the ${r.item.charAt(0).toLowerCase()}${r.item.slice(1)} (${r.status?.toLowerCase()})`))}.` : ''}` },
+  { q: 'How many GPUs does the IndiaAI Mission have?', a: `Official sources give several figures for different stages: ${list(stageText)}. They measure different things and should not be added together; no official source publishes how many GPUs a user can book today.` },
+  { q: 'Which Indian foundation models can I download?', a: downloadable.length ? `As of our last check you can download ${list(downloadable.map((r) => licence(r) ? `${r.item} under ${licence(r)}` : r.item))}.${notDownloadable.length ? ` ${list(notDownloadable.map((r) => `${r.item}: ${r.status?.toLowerCase()}`))}.` : ''} Check each licence before commercial use.` : `None of the IndiaAI-released models on this tracker had a confirmed public download at our last check.` },
+  ...(h100Gov ? [{ q: 'What does IndiaAI compute cost per hour?', a: `The IndiaAI Compute Portal lists an H100 at ${rs(perGpuInr(h100Gov))} per GPU-hour on demand, before GST and before any subsidy, for approved projects only. Our India GPU price tracker compares every GPU type with Indian clouds and AWS or Azure in India.` }] : []),
+];
 const jsonLd = [{
   '@type': 'Dataset',
   name: 'India AI Tracker: rules, public compute and foundation models',
@@ -19,7 +42,7 @@ const jsonLd = [{
   isAccessibleForFree: true,
   spatialCoverage: 'India',
   citation: [...new Set(rows.map((r) => r.source.url))],
-}];
+}, { '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }];
 ---
 <Base title="India AI Tracker: Rules, GPUs and Indian AI Models" description="Live tracker of India’s AI rules (in force vs draft), IndiaAI Mission GPU and compute figures, and Indian foundation models, with every entry linked to its official source." path="/trackers/india-ai/" jsonLd={jsonLd}>
   <div class="wrap">
@@ -28,6 +51,9 @@ const jsonLd = [{
       <h1>India AI tracker</h1>
       <p class="dek">India’s AI rules, public compute and home-grown models in one place. Every entry links to the official source, with the date we last checked it.</p>
       <p class="meta">Last checked: {new Date(`${lastChecked}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })} · Maintained by the {SITE.desk} · <a href="/contact-us/">Report an update</a></p>
+      <div class="answer-box">
+        <p><strong>The short answer:</strong> India has no dedicated AI law; {inForce.length === 1 ? 'one AI-specific rule is' : `${inForce.length} AI-specific rules are`} in force. Official IndiaAI GPU figures range from {stageText[0]} to {stageText.at(-1)}, and they are stages, not one capacity number. {downloadable.length > 0 && <>Downloadable today: {list(downloadable.map((r) => r.item))}.</>} What one GPU-hour costs is in our <a href="/trackers/gpu-prices/">India GPU price tracker</a>.</p>
+      </div>
       <h2>At a glance</h2>
       <IndiaGpuChart />
       <EmbedCode embed="/embed/india-gpu/" tracker="/trackers/india-ai/" title="India AI tracker" height={360} />
@@ -42,6 +68,14 @@ const jsonLd = [{
       <h2>How to read this tracker</h2>
       <p>Official AI figures in India describe different stages: a target, GPUs onboarded by providers, shared capacity, and hours used. They are listed separately here and should not be added together. Rules are marked as in force only when notified in the Gazette and past their start date.</p>
       <p>For what a GPU-hour actually costs through the IndiaAI Compute Portal compared with Indian clouds and AWS or Azure in India, see the <a href="/trackers/gpu-prices/">India GPU price tracker</a>.</p>
+      <h2>Frequently asked questions</h2>
+      <div class="prose">{faq.map((f) => <><h3>{f.q}</h3><p>{f.a}</p></>)}</div>
+      <p>Last checked {fmtDate(lastChecked)}. Every answer above is generated from the tables on this page.</p>
     </article>
   </div>
 </Base>
+
+<style>
+  .answer-box { margin: 20px 0 8px; padding: 18px 20px; background: var(--surface); border-left: 3px solid var(--accent); }
+  .answer-box p { margin: 0; font-size: 17px; line-height: 1.6; }
+</style>
