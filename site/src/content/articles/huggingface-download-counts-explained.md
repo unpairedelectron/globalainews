@@ -1,16 +1,16 @@
 ---
-title: "Hugging Face Reports Two Download Numbers, and They Differ by Up to 100x"
+title: "Hugging Face Reports Two Download Numbers, and They Differ by More Than 100x"
 seoTitle: "Hugging Face Downloads: Recent vs All-Time"
-description: "The API returns a recent rolling count by default and a lifetime total only if you ask. On bert-base-uncased the two differ by 108x, which breaks most popularity rankings."
+description: "The API returns a recent rolling count by default and a lifetime total only if you ask. On bert-base-uncased the two differ by 116x, which breaks most popularity rankings."
 category: "models"
 image: "/images/articles/huggingface-download-counts-explained/hero.jpg"
-imageAlt: "Hugging Face Reports Two Download Numbers, and They Differ by Up to 100x"
+imageAlt: "Hugging Face Reports Two Download Numbers, and They Differ by More Than 100x"
 tags: ["Hugging Face", "Open Weights", "Metrics", "Benchmarks"]
 date: "2026-12-16T07:30:00Z"
 takeaways:
   - "Hugging Face's model API returns `downloads`, a rolling recent count, by default. The lifetime total, `downloadsAllTime`, comes back only if you pass `?expand[]=downloadsAllTime`."
-  - "The gap is not a constant. Measured on 8 December 2026: 108x on `bert-base-uncased`, 54x on `whisper-large-v3`, 29x on `all-MiniLM-L6-v2`, and exactly 1x on a repository four days old."
-  - "That makes any ranking mixing new and old models meaningless. A four-day-old repository's two numbers are identical, because the repository is younger than the window."
+  - "The gap is not a constant. Measured on 16 December 2026: 116x on `bert-base-uncased`, 50x on `whisper-large-v3`, 30x on `all-MiniLM-L6-v2`, and exactly 1x on a repository created on 3 December."
+  - "That makes any ranking mixing new and old models meaningless. A two-week-old repository's two numbers are identical, because the repository is younger than the window."
   - "A download is an HTTP request, including `HEAD`, to one of a few designated files. Every library can override which files those are, and the overrides are public code."
   - "For GGUF repositories every file counts, which Hugging Face says \"will double count downloads in the case a user performs cloning of a whole repository\"."
 ---
@@ -20,28 +20,28 @@ If you have ever cited a Hugging Face download count — in a pitch deck, a mode
 
 The Hub's model API exposes both. `downloads` is a rolling recent count and is what you get by default. `downloadsAllTime` is the lifetime total since the repository was created, and it is returned **only** if you explicitly request it. [3]
 
-The two are not close. Measured on 8 December 2026, `google-bert/bert-base-uncased` reports 30,839,803 recent downloads and 3,320,128,658 all time — a factor of **108**. [3]
+The two are not close. Measured on 16 December 2026, `google-bert/bert-base-uncased` reports 28,785,468 recent downloads and 3,327,334,276 all time — a factor of **116**. [3]
 
 Worse, the multiplier is not stable across models, so you cannot mentally correct for it. It depends on how old the repository is and whether it is still being pulled. That is what makes "most downloaded model" lists unreliable: they almost always compare a number that means "this month" for a new model against the same field for a model that has been accumulating since 2022.
 
 ## What the two fields actually said today
 
-Every figure below came from one API call per repository on 8 December 2026, requesting both fields and `createdAt`. [3]
+Every figure below came from one API call per repository on 16 December 2026, requesting both fields and `createdAt`. [3]
 
 | Repository | `downloads` (recent) | `downloadsAllTime` | Ratio | Created |
 |---|---|---|---|---|
-| `google-bert/bert-base-uncased` | 30,839,803 | 3,320,128,658 | **108x** | 2022-03-02 |
-| `openai/whisper-large-v3` | 2,910,238 | 156,049,830 | **54x** | 2023-11-07 |
-| `sentence-transformers/all-MiniLM-L6-v2` | 152,560,676 | 4,388,332,736 | **29x** | 2022-03-02 |
-| `stabilityai/stable-diffusion-xl-base-1.0` | 4,769,080 | 136,034,071 | **29x** | 2023-07-25 |
-| `unsloth/Qwen4-35B-A3B-GGUF` | 14,430,809 | 14,430,809 | **1x** | 2026-12-03 |
-| `Qwen/Qwen4-35B-A3B` | 133,411 | 133,411 | **1x** | 2026-12-03 |
+| `google-bert/bert-base-uncased` | 28,785,468 | 3,327,334,276 | **116x** | 2022-03-02 |
+| `openai/whisper-large-v3` | 3,171,462 | 157,097,334 | **50x** | 2023-11-07 |
+| `sentence-transformers/all-MiniLM-L6-v2` | 147,356,628 | 4,425,844,584 | **30x** | 2022-03-02 |
+| `stabilityai/stable-diffusion-xl-base-1.0` | 4,690,871 | 137,325,922 | **29x** | 2023-07-25 |
+| `unsloth/Qwen4-35B-A3B-GGUF` | 31,858,394 | 31,858,394 | **1x** | 2026-12-03 |
+| `Qwen/Qwen4-35B-A3B` | 331,870 | 331,870 | **1x** | 2026-12-03 |
 
 Two things fall straight out of that table.
 
-**A new repository's two numbers are the same.** Both Qwen4-35B-A3B repositories were created on 3 December 2026, four days before measurement. Nothing has had time to age out of the recent window, so the lifetime total and the recent count are identical to the digit. Any comparison between a four-day-old model and a four-year-old one is comparing two different quantities.
+**A new repository's two numbers are the same.** Both Qwen4-35B-A3B repositories were created on 3 December 2026 and measured on 16 December, so nothing has had time to age out of the recent window and the lifetime total and the recent count are identical to the digit. Any comparison between a two-week-old repository and one created in 2022 is comparing two different quantities.
 
-**The ratio is itself a signal.** `bert-base-uncased` and `all-MiniLM-L6-v2` were created on the same day, and their ratios differ by nearly four times — 108 against 29. A high ratio means a model was downloaded enormously in the past and is pulled far less now. A low ratio means it is new, or still accelerating. BERT is a legacy workhorse; the MiniLM sentence encoder is still doing daily work at 152 million recent downloads.
+**The ratio is itself a signal.** `bert-base-uncased` and `all-MiniLM-L6-v2` were created on the same day, and their ratios differ by nearly four times — 116 against 30. A high ratio means a model was downloaded enormously in the past and is pulled far less now. A low ratio means it is new, or still accelerating. BERT is a legacy workhorse; the MiniLM sentence encoder is still doing daily work at 147 million recent downloads.
 
 ## What counts as a download
 
@@ -106,23 +106,23 @@ No, and it does not reliably mean it is widely used either. It counts `HEAD` req
 
 ### Which number should I quote?
 
-Both, with the field name. "4.39 billion all-time, 153 million in the recent window" is a defensible sentence; "4.39 billion downloads" invites the reader to assume current usage, and "153 million downloads" invites them to assume a lifetime total.
+Both, with the field name. "4.43 billion all-time, 147 million in the recent window" is a defensible sentence; "4.43 billion downloads" invites the reader to assume current usage, and "147 million downloads" invites them to assume a lifetime total.
 
 ## Sources
 
 **Primary**
 
-1. Hugging Face, *Models Download Stats* (Hub documentation) — how downloads are counted, the `GET`/`HEAD` rule, the default query files, the `countDownloads` override mechanism, the GGUF and `diffusers` special cases, and what Publisher Analytics adds. Read 8 December 2026. https://huggingface.co/docs/hub/models-download-stats
-2. Hugging Face, *Publisher Analytics* (Hub documentation) — "Toggle between “All Time” and “Last Month” views", and the granular-logs feature for unique downloaders and excluding CI/CD traffic. Read 8 December 2026. https://huggingface.co/docs/hub/publisher-analytics
-3. Hugging Face Hub model API — all download, ratio and `createdAt` figures in this article, measured with one request per repository both with and without `?expand[]=downloadsAllTime`. Read 8 December 2026. https://huggingface.co/api/models
+1. Hugging Face, *Models Download Stats* (Hub documentation) — how downloads are counted, the `GET`/`HEAD` rule, the default query files, the `countDownloads` override mechanism, the GGUF and `diffusers` special cases, and what Publisher Analytics adds. Read 16 December 2026. https://huggingface.co/docs/hub/models-download-stats
+2. Hugging Face, *Publisher Analytics* (Hub documentation) — "Toggle between “All Time” and “Last Month” views", and the granular-logs feature for unique downloaders and excluding CI/CD traffic. Read 16 December 2026. https://huggingface.co/docs/hub/publisher-analytics
+3. Hugging Face Hub model API — all download, ratio and `createdAt` figures in this article, measured with one request per repository both with and without `?expand[]=downloadsAllTime`. Read 16 December 2026. https://huggingface.co/api/models
 
 **Supporting**
 
-4. `huggingface.js`, `packages/tasks/src/model-libraries.ts` — the `countDownloads` declarations quoted here, including the `nemo`, `adapter-transformers` and ACE-Step entries. This is the file Hugging Face's own documentation links to as the definition of the per-library overrides. Read 8 December 2026. https://github.com/huggingface/huggingface.js/blob/main/packages/tasks/src/model-libraries.ts
+4. `huggingface.js`, `packages/tasks/src/model-libraries.ts` — the `countDownloads` declarations quoted here, including the `nemo`, `adapter-transformers` and ACE-Step entries. This is the file Hugging Face's own documentation links to as the definition of the per-library overrides. Read 16 December 2026. https://github.com/huggingface/huggingface.js/blob/main/packages/tasks/src/model-libraries.ts
 
 ## Methodology note
 
-Research and drafting for this article were AI-assisted and checked against the cited sources. Every download figure was measured directly from the Hub API on 8 December 2026, one call per repository, requesting `downloads`, `downloadsAllTime` and `createdAt` together; the ratios are our arithmetic on those two fields and are rounded to whole numbers in the table. We did not use any third-party leaderboard or aggregator.
+Research and drafting for this article were AI-assisted and checked against the cited sources. Every download figure was measured directly from the Hub API on 16 December 2026, one call per repository, requesting `downloads`, `downloadsAllTime` and `createdAt` together; the ratios are our arithmetic on those two fields and are rounded to whole numbers in the table. We did not use any third-party leaderboard or aggregator.
 
 Both documentation pages are rendered client-side, so their text was read from the source Markdown that Hugging Face publishes in its `hub-docs` repository, which is what those pages render; the canonical URLs are cited above. The discrepancy we report between the documentation's `nemo` example and the actual `countDownloads` declaration was found by reading both, and we describe it as the documentation simplifying its own example rather than as an error in the counting.
 
