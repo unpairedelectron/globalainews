@@ -10,12 +10,21 @@
 //      is a fallback for when an earlier pick is not published yet.
 // So order matters, and a longer list is not a longer row of cards.
 import type { CategoryKey } from './site.config';
+import { GPU_OFFERS, perGpuInr } from './data/gpu-prices';
+
+// Live H100 range for link text, computed from the tracker data so it can't go stale.
+const h100 = GPU_OFFERS.filter((o) => o.gpu === 'h100').map((o) => ({ o, inr: perGpuInr(o) })).sort((a, b) => a.inr - b.inr);
+const rupees = (x: { o: { currency: string }; inr: number }) => `${x.o.currency === 'USD' ? '≈' : ''}₹${Math.round(x.inr).toLocaleString('en-IN')}`;
+const floorNote = h100[0]?.o.route === 'IndiaAI' ? ' (IndiaAI, approved projects)' : '';
+const H100_RANGE = h100.length > 1 ? `: one H100 hour from ${rupees(h100[0])}${floorNote} to ${rupees(h100[h100.length - 1])}` : '';
+const GPU_PRICES = { label: `GPU price per hour in India${H100_RANGE}`, path: '/trackers/gpu-prices/' };
 
 export interface CategoryHub {
   intro: string[];
   startHere: string[];
   coverage: string[];
-  tracker?: { label: string; path: string };
+  // Trackers linked from the section intro, most useful first.
+  trackers?: { label: string; path: string }[];
 }
 
 export const HUBS: Record<CategoryKey, CategoryHub> = {
@@ -24,6 +33,7 @@ export const HUBS: Record<CategoryKey, CategoryHub> = {
       'A new AI model seems to launch every week, each with a benchmark chart claiming a lead. This section explains what actually changed: what the model can do, who can use it, what it costs to run, and which claims come from the company and which have been tested independently.',
       'We also explain the building blocks behind the headlines—agents, context windows, retrieval, open weights and protocols such as MCP—so you can judge the next launch yourself instead of relying on the press release.',
     ],
+    trackers: [{ label: 'AI model retirement tracker: OpenAI and Claude shutdown dates', path: '/trackers/model-retirements/' }],
     startHere: ['how-to-read-an-ai-model-card', 'what-is-an-ai-agent', 'context-window-vs-memory-vs-rag', 'what-is-mcp-model-context-protocol', 'gated-frontier-models-gemini-4-carbon'],
     coverage: [
       'Model specifications come from the developer’s own model card or release notes, and we link to them.',
@@ -48,7 +58,7 @@ export const HUBS: Record<CategoryKey, CategoryHub> = {
       'India is building its own AI capacity in public: the IndiaAI Mission’s shared GPU programme, home-grown foundation models, rules for synthetic media, and a fast-growing data-centre industry. This section follows that story closely, from the official releases and tender documents rather than the headlines.',
       'Big numbers are common in Indian AI announcements. We explain what each one measures—GPUs installed versus tendered versus allocated, models announced versus downloadable—so readers can tell progress from plans.',
     ],
-    tracker: { label: 'India AI tracker: rules, GPUs and models', path: '/trackers/india-ai/' },
+    trackers: [GPU_PRICES, { label: 'India AI tracker: rules, GPUs and models', path: '/trackers/india-ai/' }],
     startHere: ['india-ai-compute-access-2026', 'india-deepfake-rules-what-platforms-must-do', 'indiaai-eka-1-dhir-models-explained', 'india-ai-consultation-paper-what-is-law', 'indiaai-10000-gpu-tender-explained'],
     coverage: [
       'Primary sources first: Press Information Bureau releases, MeitY and IndiaAI documents, tender papers and company filings.',
@@ -61,7 +71,7 @@ export const HUBS: Record<CategoryKey, CategoryHub> = {
       'AI runs on chips, data centres and electricity, and the money flowing into them is now one of the largest investment cycles in the world. This section explains the physical economy behind AI: capital spending, compute capacity, energy and water use, and what those constraints mean for prices and products.',
       'We read company filings and energy-agency reports directly, and explain why figures from different companies or agencies often can’t simply be added together.',
     ],
-    tracker: { label: 'Big Tech AI capex tracker', path: '/trackers/ai-capex/' },
+    trackers: [{ label: 'Big Tech AI capex tracker', path: '/trackers/ai-capex/' }, GPU_PRICES],
     // Only two articles carry category 'infrastructure' so far, so this row
     // shows two cards. A third pick has to be a new infrastructure article;
     // 'india-ai-compute-access-2026' used to sit here and never rendered,

@@ -30,7 +30,9 @@ const rest = items.filter((a) => !pickIds.has(a.id));
 
     <section class="hub-intro">
       {hub.intro.map((p) => <p>{p}</p>)}
-      {hub.tracker && <p><strong>Data:</strong> <a href={hub.tracker.path}>{hub.tracker.label}</a></p>}
+      {hub.trackers && hub.trackers.length > 0 && (
+        <p><strong>Data:</strong> {hub.trackers.map((tr, i) => <>{i > 0 && ' · '}<a href={tr.path}>{tr.label}</a></>)}</p>
+      )}
     </section>
   </div>
   <aside class="hub-aside" aria-labelledby="hub-latest-h">
