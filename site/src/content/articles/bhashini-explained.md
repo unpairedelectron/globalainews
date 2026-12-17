@@ -127,7 +127,7 @@ The MeitY report and the PIB notes fetched here do not describe Bhashini as a pr
 
 It calls AIKosh "a national repository of AI datasets and models", with "more than 7,500 datasets and 273 AI models spanning 20 industries". [7] It describes BharatGen separately, as a model launched in June 2025 and "advanced through the IndiaAI Mission", supporting 22 Indian languages. [7] BharatGen is one of the models in our [comparison of India's open models](/article/indian-open-ai-models-compared/).
 
-The link we could verify on Bhashini's own site is a date. The Senior Citizen Digital Innovation Challenge, for a voice-first app called Sangath, lists "Submission of Datasets on AIKosh and Verification" on **29 January 2027**, and "Launch of the BHASHINI Sangath" on **15 December 2026**. [1]
+The link we could verify on Bhashini's own site is a hackathon. On 17 December 2026 the site listed a **Build For Lepcha and Bhutia Hackathon**, to build datasets and language tools for those two languages. Its tentative timeline opens registration on 17 December 2026 and runs "Data Collection, Preparation & Validation" from **11 to 29 January 2027**. Stage 3 of its evaluation, "Dataset Review", covers the "submission on AIKosh". [1] An earlier version of the site gave a different AIKosh date, under a senior-citizens challenge; it had been removed by 17 December 2026, so we have not used it.
 
 A news card on the same site, dated 10 February 2026, says Yotta Data Services and the division moved the platform onto Yotta's Government Community Cloud and Shakti Cloud, and that Bhashini is "now operating entirely on Indian cloud and GPU infrastructure". [1] That is the site's news card. We did not fetch a ministry order for the move.
 
@@ -170,7 +170,7 @@ Register at the dashboard named in the onboarding page. The user ID and the keys
 
 ### Is Bhashini the same thing as IndiaAI or AIKosh?
 
-No. A 23 February 2026 note describes AIKosh as a national repository of datasets and models, and BharatGen as a model advanced through the IndiaAI Mission. Bhashini is the language mission under MeitY. The connection on Bhashini's own site is a deadline: the Sangath challenge tells participants to submit datasets to AIKosh on 29 January 2027. [1][7]
+No. A 23 February 2026 note describes AIKosh as a national repository of datasets and models, and BharatGen as a model advanced through the IndiaAI Mission. Bhashini is the language mission under MeitY. The connection on Bhashini's own site is a hackathon: on 17 December 2026 its Lepcha and Bhutia hackathon reviewed datasets including their submission on AIKosh, with data collection running 11–29 January 2027. [1][7]
 
 ### Can a company charge users for a product that calls Bhashini?
 
@@ -180,7 +180,7 @@ Not on the proof-of-concept terms alone. The API documentation tells integrators
 
 **Primary**
 
-1. Digital India Bhashini Division, Bhashini homepage — registration steps, the "who can join" labels, the milestone figures, the 23-service catalog and its language lists, the ULCA description, the Sangath timeline (including the 29 January 2027 AIKosh submission), and the 10 February 2026 news card on the move to Yotta's cloud. Fetched 16 December 2026. https://bhashini.gov.in/
+1. Digital India Bhashini Division, Bhashini homepage — registration steps, the "who can join" labels, the milestone figures, the 23-service catalog and its language lists, the ULCA description, the Lepcha and Bhutia hackathon timeline and its AIKosh dataset review (checked 17 December 2026), and the 10 February 2026 news card on the move to Yotta's cloud. Fetched 16 December 2026, rechecked 17 December 2026. https://bhashini.gov.in/
 2. Digital India Bhashini Division, Bhashini services page — "36+" languages, "23+" services, and the six services highlighted there. Fetched 16 December 2026. https://bhashini.gov.in/services
 3. Digital India Bhashini Division, Bhashini terms of use — the operator, permitted use, access without login for education and research, who the platform is for, the under-18 rule, the reference to Section 9 of the Digital Personal Data Protection Act, 2023, and the statement that AI outputs are inherently probabilistic. Fetched 16 December 2026. https://bhashini.gov.in/gyankosh?fromFooter=true&tab=terms-of-use
 4. Digital India Bhashini Division, Bhashini copyright policy — reproduction with the acknowledgement "Powered by BHASHINI", and the bar on commercial exploitation without prior written authorisation. Fetched 16 December 2026. https://bhashini.gov.in/gyankosh?fromFooter=true&tab=copyright-policy
@@ -197,4 +197,4 @@ Not on the proof-of-concept terms alone. The API documentation tells integrators
 
 ## Methodology note
 
-Research and drafting for this explainer were AI-assisted, and every figure and quotation was checked against the pages above on 16 December 2026. The homepage is a JavaScript application. The milestone figures, the service catalog, the language lists, the ULCA sentence, the Sangath timeline and the 10 February 2026 cloud news card were read from the script that page loaded (`/static/js/main.497c0dcb.js`). The language counts are our count of names in each service's language list in that script. Names marked coming soon were excluded. The launch date is printed as 4.7.2022; we read it as 4 July 2022 because the report uses day-month-year form and a PIB note of 23 February 2026 says the launch was in July 2022. We did not create an account or call an API. See our [editorial policy](/editorial-policy/).
+Research and drafting for this explainer were AI-assisted, and every figure and quotation was checked against the pages above on 16 December 2026. The homepage is a JavaScript application. The milestone figures, the service catalog, the language lists, the ULCA sentence and the 10 February 2026 cloud news card were read from the script that page loaded (`/static/js/main.497c0dcb.js`). On 17 December 2026 the site loaded a newer script (`/static/js/main.4f18a801.js`); we rechecked the milestone figures and the cloud news card against it, and took the Lepcha and Bhutia hackathon timeline from it. The language counts are our count of names in each service's language list in that script. Names marked coming soon were excluded. The launch date is printed as 4.7.2022; we read it as 4 July 2022 because the report uses day-month-year form and a PIB note of 23 February 2026 says the launch was in July 2022. We did not create an account or call an API. See our [editorial policy](/editorial-policy/).
