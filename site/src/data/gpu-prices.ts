@@ -36,11 +36,19 @@ export const GPUS: Record<GpuKey, { name: string; blurb: string }> = {
   l40s: { name: 'NVIDIA L40S', blurb: '48 GB inference and graphics card; the cheapest serious option for serving models.' },
 };
 
-// FBIL reference rate (the official rupee reference rate, published by Financial Benchmarks India).
+// Exchange rate: derived from the ECB euro foreign exchange reference rates. The ECB lets anyone reuse its
+// statistics free of charge, commercially or not, if the source is quoted and the figures are not modified.
+// We store the two published rates unchanged and derive INR per USD from them (INR per EUR / USD per EUR).
+// Do not switch back to FBIL: its terms limit the free website data to non-commercial viewing.
+const ECB = { inrPerEur: 98.864, usdPerEur: 1.0711, date: '2026-12-17' };
 export const FX = {
-  inrPerUsd: 92.7148,
-  date: '2026-12-10',
-  source: { label: 'FBIL reference rate, INR / 1 USD, 10 Dec 2026 (latest published as of 17 Dec)', url: 'https://www.fbil.org.in/#/home' },
+  inrPerUsd: Math.round((ECB.inrPerEur / ECB.usdPerEur) * 100) / 100,
+  date: ECB.date,
+  ecb: ECB,
+  source: {
+    label: `ECB euro reference rates for 17 Dec 2026 (₹${ECB.inrPerEur} and $${ECB.usdPerEur} per euro). Source: ECB statistics`,
+    url: 'https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html',
+  },
 };
 
 // The IndiaAI subsidy: the portal states a maximum of 40% of compute cost, subject to approval.

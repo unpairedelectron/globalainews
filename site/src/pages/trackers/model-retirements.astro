@@ -8,7 +8,30 @@ import { getArticles, articlePath, absolute } from '../../lib/articles';
 const explainer = (await getArticles()).find((a) => a.id === 'ai-model-deprecations-december-2026');
 const lastChecked = RETIREMENTS.map((r) => r.checked).sort().at(-1)!;
 const fmt = (s: string) => new Date(`${s}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+// Answer-first summary and per-model questions, computed from the data so
+// they can never disagree with the table. Built on every deploy, so "next"
+// is relative to the build date.
+const today = new Date().toISOString().slice(0, 10);
+const dated = RETIREMENTS.filter((r) => r.dateKind === 'shutdown' && r.date);
+const upcoming = dated.filter((r) => r.date >= today).sort((a, b) => a.date.localeCompare(b.date));
+const nextDate = upcoming[0]?.date;
+const nextRows = upcoming.filter((r) => r.date === nextDate);
+const nextModels = upcoming.filter((r) => r.kind === 'model' && r.date !== nextDate).slice(0, 2);
+const ids = (r: (typeof RETIREMENTS)[number]) => r.what.filter((w) => !w.startsWith('and ')).map((w) => `<code>${w}</code>`).join(', ');
+const verb = (r: (typeof RETIREMENTS)[number]) => (r.vendor === 'Anthropic' ? 'retires' : 'shuts down');
+// Model IDs people search for by name. Only IDs present in the data produce a question.
+const ASKED = ['gpt-4o', 'gpt-4.1', 'claude-opus-4-5', 'whisper-1', 'tts-1', 'gpt-image-2'];
+const modelFaq = ASKED.flatMap((id) => {
+  const r = dated.find((x) => x.what.includes(id));
+  if (!r) return [];
+  const past = r.date < today;
+  const when = past ? `${r.vendor === 'Anthropic' ? 'was retired' : 'shut down'} on ${fmt(r.date)}` : `${verb(r)} on ${fmt(r.date)}`;
+  const notice = r.notice ? ` ${r.vendor} announced this on ${fmt(r.notice)}.` : '';
+  const repl = r.replacement && r.replacement !== '—' ? ` Its recommended replacement is ${r.replacement}.` : '';
+  return [{ q: r.vendor === 'Anthropic' ? `When is ${id} retired?` : `When does ${id} shut down?`, a: `On ${r.vendor}’s own API, ${id} ${when}.${notice}${repl} Cloud platforms that resell the model can use a different date.` }];
+});
 const faq = [
+  ...modelFaq,
   { q: 'Does “deprecated” mean a model has stopped working?', a: 'No. At both OpenAI and Anthropic a deprecated model still works until its shutdown or retirement date. It is a notice to migrate, not an outage.' },
   { q: 'Does pinning the undated model alias protect me?', a: 'No. Anthropic states that retiring claude-sonnet-4-5-20250929 also retires the undated claude-sonnet-4-5 ID. An alias hides which version you are on; it does not extend its life.' },
   { q: 'Do fine-tuned models outlive their base model?', a: 'No. OpenAI says fine-tuned versions follow the same shutdown schedule as their underlying base models.' },
@@ -26,6 +49,11 @@ const jsonLd = [
       <h1>AI model retirement tracker</h1>
       <p class="dek">When each OpenAI and Anthropic model or API feature stops working, how many days are left, and what the vendor says to move to. Read straight from the vendors’ deprecation pages.</p>
       <p class="meta">Last checked: {fmt(lastChecked)} · Maintained by the {SITE.desk} · <a href="/contact-us/">Report a change</a></p>
+      {nextRows.length > 0 && (
+        <div class="answer-box">
+          <p><strong>Next up:</strong> on {fmt(nextDate!)}, {nextRows.map((r, i) => <>{i > 0 && '; '}{r.vendor} {r.kind === 'feature' ? 'ends' : verb(r)} <Fragment set:html={ids(r)} /></>)}.{nextModels.length > 0 && <> After that: {nextModels.map((r, i) => <>{i > 0 && (i === nextModels.length - 1 ? ' and ' : ', ')}<Fragment set:html={ids(r)} /> ({fmt(r.date)})</>)}.</>} Every date below is copied from the vendor’s own deprecation page; a deprecated model keeps working until its date.</p>
+        </div>
+      )}
       <h2>The calendar</h2>
       <RetirementTable />
       <EmbedCode embed="/embed/model-retirements/" tracker="/trackers/model-retirements/" title="AI model retirement tracker" height={520} label="table" />
@@ -64,3 +92,7 @@ const jsonLd = [
     </article>
   </div>
 </Base>
+<style>
+  .answer-box { margin: 20px 0 8px; padding: 18px 20px; background: var(--surface); border-left: 3px solid var(--accent); }
+  .answer-box p { margin: 0; font-size: 17px; line-height: 1.6; }
+</style>

@@ -1,6 +1,6 @@
 ---
 // Bar chart: on-demand price of one GPU-hour, in rupees, for one GPU type.
-// IndiaAI is the single accent bar; USD prices are converted at the FBIL rate and marked "≈".
+// IndiaAI is the single accent bar; USD prices are converted at the ECB-derived rate and marked "≈".
 import { GPU_OFFERS, GPUS, perGpuInr, type GpuKey } from '../data/gpu-prices';
 interface Props { gpu: GpuKey; level?: 2 | 3; compact?: boolean }
 const { gpu, level = 3, compact = false } = Astro.props;

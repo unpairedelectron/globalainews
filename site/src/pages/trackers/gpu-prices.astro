@@ -99,7 +99,7 @@ const calcData = GPU_OFFERS.map((o) => ({
           </tr>
         )))}</tbody>
       </table></div>
-      <p class="meta">US-dollar prices are converted at ₹{FX.inrPerUsd} per dollar, the <a href={FX.source.url} rel="noopener">{FX.source.label}</a>. Instances differ in CPU, memory, storage and networking, so compare like with like before you budget.</p>
+      <p class="meta">US-dollar prices are converted at ₹{FX.inrPerUsd.toFixed(2)} per dollar, worked out from the <a href={FX.source.url} rel="noopener">{FX.source.label}</a>. Instances differ in CPU, memory, storage and networking, so compare like with like before you budget.</p>
 
       <h2>What the IndiaAI price does and does not mean</h2>
       <div class="prose">
