@@ -57,9 +57,9 @@ export const INDIAAI_SUBSIDY_MAX = 0.4;
 const INDIAAI = { label: 'IndiaAI Compute Portal price calculator (last updated 14 Nov 2026)', url: 'https://compute.indiaai.gov.in/indiaaipricecalculator' };
 const E2E = { label: 'E2E Networks rate card (pricing.json)', url: 'https://www.e2enetworks.com/pricing' };
 const YOTTA = { label: 'Yotta Shakti Cloud pricing', url: 'https://shakticloud.ai/pricing' };
-const AWS = { label: 'AWS EC2 price list, Asia Pacific (Mumbai), published 14 Dec 2026', url: 'https://aws.amazon.com/ec2/pricing/on-demand/' };
+const AWS = { label: 'AWS EC2 price list, Asia Pacific (Mumbai), published 17 Dec 2026', url: 'https://aws.amazon.com/ec2/pricing/on-demand/' };
 const AZURE = { label: 'Azure retail prices API, Central India', url: 'https://azure.microsoft.com/en-in/pricing/details/virtual-machines/linux/' };
-const C = '2026-12-15';
+const C = '2026-12-17';
 
 export const GPU_OFFERS: GpuOffer[] = [
   // ---- H100 ----
