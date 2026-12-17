@@ -72,9 +72,9 @@ export const INDIA_AI_TRACKER: TrackerSection[] = [
         item: 'Provider table on the IndiaAI Compute Portal',
         status: 'Revised',
         date: '2026-11-03',
-        detail: 'The portal’s provider/accelerator PDF (file created 3 November 2026) lists 44,077 accelerators from 13 bidders, including non-GPU chips. The 2 September version listed 45,081 from 14; Ctrls Datacenters Ltd’s row of 1,004 is no longer there. The PDF gives no reason and does not say whether the units are installed or bookable.',
+        detail: 'The portal’s provider/accelerator PDF (file created 3 November 2026) lists 44,077 accelerators from 13 bidders, including non-GPU chips. The 2 September version listed 45,081 from 14; Ctrls Datacenters Ltd’s row of 1,004 is no longer there. The PDF gives no reason and does not say whether the units are installed or bookable. On 17 December 2026 the portal still linked the PDF from its header, but the file returned HTTP 404, so the 3 November figures above could not be re-read.',
         source: { label: 'IndiaAI Compute Portal, empanelled GPUs PDF', url: 'https://compute.indiaai.gov.in/files/empanelled-gpus.pdf' },
-        checked: '2026-12-15',
+        checked: '2026-12-17',
         article: 'india-ai-compute-access-2026',
       },
       {
