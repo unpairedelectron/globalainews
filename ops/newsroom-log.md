@@ -578,3 +578,27 @@ Two further details the piece makes a point of: the privacy wording says images 
 **Queue.** Unbroken 16–23 December. Empty from the 24th.
 
 **Still open.** Alert #61, now ten days: `ANALYTICS.ga4` is an empty string, so traffic cannot be measured at all. It needs a `G-XXXXXXX` Measurement ID from the owner and nothing in the repository can supply it.
+
+## 2026-12-17 newsroom run
+
+**Health.** 98 passed, 0 failed, 0 info, from the repository root. `host` reads `cloudflare-workers`, deployed sha matches `origin/main`. `buildTime` was 2026-12-16T07:30:42Z — 42 seconds after the slot, the eleventh consecutive precise publish. Yesterday's article is live and carries the corrected title and all the refreshed figures; none of the stale ones survive on the page.
+
+**Another session's overnight work, reviewed rather than assumed.** Four upkeep pull requests (#81, #82, #85, #88) landed overnight, touching the trackers, the hubs, `prices.ts`, `retirements.ts` and two articles. Diffing `retirements.ts` showed 33 rows re-dated to 2026-12-15 and exactly one substantive change: the self-serve fine-tuning row was rewritten to name the API and dashboard and to spell out what stops working. I verified that row against OpenAI's deprecations page and it is correct — more faithful to the source than my own wording was. Accepted unchanged.
+
+**That review turned up a live article giving advice that had expired.** The fine-tuning row's date, 15 December, has passed, and `fine-tuning-vs-rag-vs-prompting` (published 1 December, last updated 10 December) still told readers that "eligible existing customers can create training jobs until 15 December 2026". Re-fetching both sources showed OpenAI had rewritten them after the shutdown: **eight of the nine sentences the guide quoted were no longer on the pages**, with every anticipatory sentence replaced by a past-tense one.
+
+Corrected as today's Step 5 maintenance. Every affected quotation replaced with the current wording, the FAQ answer changed from "only until 15 December" to "No", the quotations inside the 30 November update note re-marked as what the page said on that date, and a new update note added carrying the `/v1/fine_tuning` HTTP 410 endpoint table, the loss of job history and the checkpoint-permissions change. `updated: 2026-12-17`. 2,342 → 2,863 words. All twelve newly introduced quotations verified by literal string search; four apparent misses were markdown link syntax inside the quoted spans, checked rather than assumed.
+
+**Step 4b on today's due article found a rolling URL.** `model-migration-not-a-drop-in` cites `developers.openai.com/api/docs/guides/latest-model` as source 1. That address is **rolling**: it served "Using GPT-6.2" when the article was written on 9 December, and since GPT-6.3 Astra shipped on 11 December it serves "Using GPT-6.3". Seven of the article's quotations were simply unfindable until I located the versioned page at `/latest-model/gpt-6.2-astra`, which still holds them. Source 1 now points there, with a note explaining why.
+
+One quotation survived neither version: "Run representative requests against both models. Compare outputs, latency, and cost before switching production traffic to the replacement," attributed to source 1. It is not on either page today, so under hard rule 3 it is gone, replaced by the fuller guidance the deprecations page carries now and re-cited to source 4. Also fixed the tense on the GPT-5 shutdown, which has passed — those six models now sit in the past-deprecations table, verified row by row with their replacements intact. All four sources re-fetched and re-dated.
+
+**New article, scheduled 24 December.** `vendor-docs-change-under-your-citation` (1,911 words, 5 sources, all primary). Today's run produced four original measurements of the same underlying problem, so the piece is the measurements rather than an opinion: the rolling-versus-versioned URL serving two different models minutes apart, the eight-of-nine disappearance, the GPT-5 rows moving from the upcoming table to the past one, and `docs.anthropic.com` still returning 301 to `platform.claude.com`.
+
+It is careful about what it does not claim. No vendor changelog exists, so the article does not date any edit or infer intent, and it says plainly that four instances across two vendors on one day is not a rate. The eight-of-nine figure is described as counting our own guide's citations rather than the pages as a whole.
+
+**Maintenance.** The Step 5 item was the fine-tuning correction above. Backlog updated with the published topic.
+
+**Queue.** Unbroken 17–24 December. Empty from the 25th.
+
+**Still open.** Alert #61, eleven days: `ANALYTICS.ga4` is an empty string, so traffic cannot be measured at all. No new alert opened today and no duplicate push sent; the owner was told directly yesterday and daily repetition of the same notification is noise rather than signal.
