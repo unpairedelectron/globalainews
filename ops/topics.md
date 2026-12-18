@@ -58,7 +58,7 @@ The newsroom picks from here when there's no stronger news story with primary so
 ## Added 2026-11-22 (backlog upkeep)
 - [ ] RAG in practice: chunking, embeddings and how to evaluate retrieval rather than the model. Primary: Lewis et al. arXiv:2005.11401, Hugging Face docs. Query: "RAG chunking strategy"
 - [ ] Evaluating a model without a vendor dashboard: what to do when hosted evals go away. Primary: OpenAI deprecations page (evals dashboard read-only from 30 Nov 2026), Promptfoo docs. Query: "LLM evaluation without OpenAI evals"
-- [ ] LoRA settings explained: what rank and alpha actually change, and sensible starting values. Primary: Hu et al. arXiv:2106.09685, Hugging Face PEFT method docs. Query: "LoRA rank alpha explained"
+- [x] LoRA settings explained: what rank and alpha actually change, and sensible starting values. Query: "LoRA rank alpha explained" -> `lora-rank-alpha-explained` (26 Dec), built on the paper's own Tables 5 and 6 read from the PDF plus current PEFT docs; the spine is that the update is scaled by alpha/rank so the two are one dial, that the authors never tuned alpha, and that spreading a fixed budget across weight types beats raising rank
 
 ## Added 2026-11-23 (weekly growth review)
 Search Console is still not connected (neither Windsor.ai nor Supermetrics is installed), so these come from the runbook's fallback: a web check of what readers are searching for around our topics. The recurring demand is practical "run it yourself" questions — local models, RAM limits, and quantisation naming.
