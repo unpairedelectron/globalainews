@@ -87,7 +87,7 @@ The `UD-IQ1_S` column is the more striking one. The build people reach for when 
 
 There is a second way to see this, and it needs no header parsing at all.
 
-The Qwen4-35B-A3B GGUF repository holds 57 files across 25 quantisation directories, and most builds are split into two shards. [3] Shard one varies with the quant level, from 9.08 GiB up to 23.02 GiB. Shard two does not: it is **byte-identical — 11,520,258,240 bytes, or 10.73 GiB — in fifteen different builds**, from `UD-IQ1_S` all the way through `UD-Q4_K_XL`. [3]
+The Qwen4-35B-A3B GGUF repository holds 57 GGUF files: **23 quantisation directories**, a separate `MTP` directory for the multi-token-prediction weights, and three `mmproj` files at the repository root, which hold the multimedia projector rather than a build of the model. Most of the quantisation builds are split into two shards. [3] Shard one varies with the quant level, from 9.08 GiB up to 23.02 GiB. Shard two does not: it is **byte-identical — 11,520,258,240 bytes, or 10.73 GiB — in fifteen different builds**, from `UD-IQ1_S` all the way through `UD-Q4_K_XL`. [3]
 
 Whether you choose the "1-bit" build or the "4-bit" build, you download the same 10.73 GiB block, to the byte. The two measurements agree: roughly 21 billion weights at `IQ4_NL`'s ~4.5 bits comes to about 11 GiB, which is that shard. [3] [4]
 
@@ -149,7 +149,7 @@ Most publishers ship safetensors and leave GGUF conversion to the community, whi
 
 1. llama.cpp, `tools/quantize/README.md` — the measured bits/weight and size table for Llama-3.1-8B, the memory and disk requirements table, the `--pure`, `--imatrix`, `--token-embedding-type` and `--output-tensor-type` flag descriptions, the statement that the default policy "can retain other formats, including higher-precision embeddings or output tensors", and the prompt-processing and text-generation throughput figures. Accessed 15 December 2026. https://github.com/ggml-org/llama.cpp/blob/master/tools/quantize/README.md
 2. ggml, `include/ggml.h` — the authoritative `ggml_type` enumeration used to resolve the numeric tensor types in GGUF headers to names (`GGML_TYPE_Q4_K = 12`, `GGML_TYPE_Q5_K = 13`, `GGML_TYPE_IQ1_S = 19`, `GGML_TYPE_IQ4_NL = 20`, `GGML_TYPE_IQ4_XS = 23`, `GGML_TYPE_IQ1_M = 29`). Accessed 15 December 2026. https://github.com/ggml-org/ggml/blob/master/include/ggml.h
-3. Hugging Face repository file tree for `unsloth/Qwen4-35B-A3B-GGUF` — the 57 GGUF files across 25 quantisation directories and every file size quoted here, read from the Hub's own file metadata. Accessed 15 December 2026. https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF
+3. Hugging Face repository file tree for `unsloth/Qwen4-35B-A3B-GGUF` — the 57 GGUF files, the 23 quantisation directories alongside the `MTP` directory and the three root-level `mmproj` files, and every file size quoted here, read from the Hub's own file metadata. Accessed 15 December 2026; re-measured 18 December 2026. https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF
 4. Hugging Face, *GGUF* (Hub documentation) and the `@huggingface/gguf` remote parser it documents — used to read the tensor tables of the `UD-IQ1_S` and `UD-Q4_K_M` builds over the network. Accessed 15 December 2026. https://huggingface.co/docs/hub/gguf
 
 ## Methodology note

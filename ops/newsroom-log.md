@@ -602,3 +602,31 @@ It is careful about what it does not claim. No vendor changelog exists, so the a
 **Queue.** Unbroken 17–24 December. Empty from the 25th.
 
 **Still open.** Alert #61, eleven days: `ANALYTICS.ga4` is an empty string, so traffic cannot be measured at all. No new alert opened today and no duplicate push sent; the owner was told directly yesterday and daily repetition of the same notification is noise rather than signal.
+
+## 2026-12-18 newsroom run
+
+**Health.** 98 passed, 0 failed, 0 info, from the repository root. `host` reads `cloudflare-workers`, deployed sha matches `origin/main`. Yesterday's 07:30 publish confirmed by paging back through the workflow runs rather than by `buildTime`, which another session's 17:29 merge had overwritten: the cron dispatched at 2026-12-17T07:30:07Z on sha `d4f8ce0` and `model-migration-not-a-drop-in` is live. Twelfth consecutive precise publish.
+
+**Step 4b on today's due article found a counting error of my own.** `gguf-quantisation-names-explained` claimed the Qwen4-35B-A3B GGUF repository holds "57 files across 25 quantisation directories". Re-measuring today: 57 GGUF files is right, but there are **23** quantisation directories, plus an `MTP` directory for the multi-token-prediction weights and three `mmproj` files at the repository root that are the multimedia projector, not a build of the model at all. My original count had folded the root files into a phantom 25th directory. Corrected in the body and in source 3, three and three-quarter hours before publication.
+
+Everything else in that article re-verified and unchanged: the tensor composition of both builds to the decimal (UD-Q4_K_M still 22.9% `Q4_K`, 36.3% `IQ4_NL`, 25.3% `Q5_K`), all eight llama.cpp bits-per-weight rows, the four quoted sentences from the quantize README, the six throughput figures, all six `ggml_type` enum values, and the byte-identical 11,520,258,240-byte shard across fifteen builds.
+
+**Reviewed the overnight work again, and was wrong once.** Four more upkeep commits landed (#92, #94, #95, #96), including a new article, `bhashini-explained`, scheduled 25 December and committed "for review" but not marked draft. Spot-checking its headline counts, a rendered fetch of the Bhashini services page first showed "5 Services" against the article's "23+". That looked like a defect. Reading the full rendered text showed the page says verbatim "36+ Languages Supported 23+ Bhashini Services" — my "5 Services" was a navigation fragment. **The article's claim is correct and my suspicion was wrong.** Worth recording as a reminder that a partial render is not evidence.
+
+Two things to carry forward for whoever runs Step 4b on 24 December, when that article becomes next-due: it runs 3,660 words against the runbook's 1,200–2,500 guidance, and `bhashini.gov.in` is client-side rendered, so a plain `curl` returns a 772-byte stub and the sources can only be checked with a browser render.
+
+**No publishable news today.** A search surfaced a MeitY AI consultation paper described as "likely to release soon" and explicitly not public, which is a rumour under Step 2.3, and the only coverage was aggregators. `meity.gov.in` returned 403 to every request, which is inconclusive rather than informative. So no news explainer, and the runbook's fallback applied: the top evergreen topic with fetchable primary sources.
+
+**New article, scheduled 26 December.** `lora-rank-alpha-explained` (2,045 words, 3 sources, 2 primary). LoRA had exactly one passing mention across the whole site despite steady search demand.
+
+The spine is that rank and alpha are not two dials. The update is scaled by α/r, and the paper's authors say outright that they "simply set α to the first r we try and do not tune it", because "tuning α is roughly the same as tuning the learning rate". Both of the paper's ablation tables are reproduced from the PDF: adapting Wq and Wv scores 73.4 at r=1 and 73.5 at r=64 on WikiSQL, inside the paper's own ±0.5% band, and at a fixed 18M-parameter budget Wq alone at r=8 scores 70.4 while Wq plus Wv at r=4 scores 73.7. The practical conclusion — `target_modules` matters more than `r` — is the paper's result, not our opinion.
+
+The article also records a disagreement rather than resolving it: the paper describes a random Gaussian initialisation for A, PEFT's default is Kaiming-uniform, and both give a zero update at step one, which is the property the method depends on.
+
+Two apparent quotation failures were checked rather than acted on. The paper's α/r renders as "αr" in extracted PDF text because it is a typeset fraction — PEFT independently documents the scaling as `lora_alpha / r`, which settles it — and the nested quotes in "Lora attention dimension (the \"rank\")" are standard practice.
+
+**Maintenance.** Link health on the three oldest articles: 13 outbound source links checked, **11 returned 200 and none returned 404 or 410**. Two returned 403 — a `meity.gov.in` PDF and a `doi.org` resolver — which the runbook classes as inconclusive, so neither was touched. Replacing a link that is merely blocked to this environment would be the wrong fix.
+
+**Queue.** Unbroken 18–26 December. Empty from the 27th.
+
+**Still open.** Alert #61, twelve days: `ANALYTICS.ga4` is an empty string, so traffic cannot be measured at all. No new alert and no duplicate push; the owner has been told directly and repetition is noise.
