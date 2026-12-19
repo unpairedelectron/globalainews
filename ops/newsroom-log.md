@@ -630,3 +630,35 @@ Two apparent quotation failures were checked rather than acted on. The paper's �
 **Queue.** Unbroken 18–26 December. Empty from the 27th.
 
 **Still open.** Alert #61, twelve days: `ANALYTICS.ga4` is an empty string, so traffic cannot be measured at all. No new alert and no duplicate push; the owner has been told directly and repetition is noise.
+
+## 2026-12-19 newsroom run
+
+**Health.** 98 passed, 0 failed, 0 info, from the repository root. `host` reads `cloudflare-workers`, deployed sha matches `origin/main`, and `buildTime` was 2026-12-18T07:30:58Z — 58 seconds after the slot, the thirteenth consecutive precise publish. Yesterday's article is live and carries the corrected directory count. No overnight commits from other sessions; the runbook is unchanged since 16 December.
+
+**Step 4b on today's due article, in an environment that could not reach half its sources.** `india-ai-governance-guidelines-voluntary-vs-binding` was written on 11 December with nine Indian government sources. Re-fetching them today, five responded and four returned HTTP 403 to every attempt: both PIB release pages and both MeitY-hosted PDFs. A 403 is a refusal, not a deletion, so those four are unchecked rather than wrong, and nothing was changed on the strength of being blocked.
+
+The five that did respond carried more than expected. The Guidelines themselves are cited to `static.pib.gov.in`, which works, so most of the document quotations could be verified — 11 of 24 on the first pass, and more once I joined words broken across line ends and normalised the PDF's ligatures. Two false failures came from that alone, which is the fourth time this week a quotation check has failed on formatting rather than substance.
+
+Three real problems remained, and all three are now fixed.
+
+A sentence quoted Secretary MeitY S. Krishnan at the launch: "Our focus remains on using existing legislation wherever possible." It is sourced to a PIB page returning 403, and the phrase appears in none of the five reachable documents. He is a real, named, serving official, and I will not publish words attributed to a named person that I cannot verify on the day — so the sentence is **removed**, and the point it carried is made instead by the Guidelines' own verified text, "at this stage, a separate law to regulate AI is not needed."
+
+A quotation of the commencement wording in G.S.R. 120(E) was likewise unverifiable. But the Standing Committee report, which is reachable and already cited, records the same instrument precisely: notified "vide Gazette notification number G.S.R. 120(E), dated 10th February, 2026, which came into force on 20th February, 2026". That replaces the unverifiable quotation and adds the notification date. The fix made the article better, not thinner.
+
+The DPDP consent standard was quoted verbatim from an Act PDF that returns 403. I tried indiacode.nic.in, which answers but serves a JavaScript shell with no reachable PDF even after a browser render. The sentence now states the statutory test rather than presenting words I could not confirm. The 13 May 2027 date stays as a sourced factual claim: the reachable PIB document corroborates an eighteen-month phased-compliance period from the 14 November 2025 notification, but I did not use that arithmetic to manufacture verification of a specific day.
+
+Access dates were advanced on the five re-fetched sources only. A methodology paragraph now records which four could not be reached and what changed as a result, so a reader can see the limits of today's check rather than infer them.
+
+**New article, scheduled 27 December.** `anthropic-ai-rd-risk-uncertain` (2,083 words, 3 sources, all primary).
+
+A first news search returned only aggregators, and the MeitY consultation paper remains unpublished. But one aggregator line was checkable and turned out to matter: on 10 December Anthropic published two updates to its August Risk Report. Reading the primary documents rather than the summary changed the story in three ways. The widely repeated "can no longer confidently describe the risk as low" is the company's own gloss on a one-word change from "low" to "uncertain", with "medium" or "high" explicitly called an overstatement. The same announcement carries a **second** reassessment, of misalignment risk from "very low" to "low", which the summaries omit. And the stated cause is security rather than misbehaviour: the company does not think any frontier developer can currently stop the most sophisticated actors stealing model weights.
+
+The concrete facts are the six-week pretraining delay from November 2026 to January 2027, the experimental 14-day waiting period before a frontier model is used for capabilities research, and the restricted clusters. The article carries each caveat next to its claim: the threshold was declared on expectation before the model finished training, the delay excludes smaller-scale and post-training work, and the 14-day policy did not apply to the models this update covers. It also states plainly that this is self-assessment, self-published, with no external access to Model 7 or to the AECI methodology, and it discloses that the subject company also makes the assistant used to produce the article.
+
+**The fact-check pass caught a misquote of my own.** I had written, in quotation marks, "No frontier model developer currently has strong enough security measures". The source says the company does "not think **any** frontier model developer currently has strong enough security measures". Changing "any" to "No" turned a hedged corporate opinion into a flat assertion. Corrected before the gates ran.
+
+**Maintenance.** The Step 5 item was the correction work on today's due article above.
+
+**Queue.** Unbroken 19–27 December. Empty from the 28th.
+
+**Still open.** Alert #61, thirteen days: `ANALYTICS.ga4` is an empty string, so traffic cannot be measured at all.
