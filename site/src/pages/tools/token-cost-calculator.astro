@@ -76,6 +76,7 @@ const jsonLd = [
       <p>We ran the same passage, Articles 1–3 of the Universal Declaration of Human Rights in its official translations, through OpenAI’s tokenizers. English needed {TOKEN_GAP.find((r) => r.code === 'eng')!.o200k} tokens. Every Indian language needed more, from {f(low.ratio)} ({low.name}) to {f(top.ratio)} ({top.name}). Because API prices are per token, that multiple is roughly what you pay extra for the same content.</p>
       <TokenGapChart />
       <EmbedCode embed="/embed/token-gap/" tracker="/tools/token-cost-calculator/" title="The Indian-language token premium" height={500} />
+      <p class="meta">Free data: <a href="/datasets/indian-language-token-premium.csv" download>download CSV</a> · <a href="/datasets/indian-language-token-premium.json">JSON</a> · <a href="/datasets/">all open datasets</a> (CC BY 4.0)</p>
       <p>The older cl100k_base tokenizer (GPT-4 era) showed a much wider gap, which is why newer tokenizers matter for Indian apps; open “View data” for both. For why this happens, read <a href="/article/what-is-a-token-indian-languages-cost-more/">What is a token in AI, and why do Indian languages cost more?</a></p>
 
       <h2>FAQ</h2>

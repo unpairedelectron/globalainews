@@ -1,0 +1,34 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../site.config';
+import { DATASETS, LICENSE, credit } from '../../lib/datasets';
+import { absolute } from '../../lib/articles';
+const fmt = (s: string) => new Date(`${s}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+const jsonLd = DATASETS.map((d) => ({
+  '@type': 'Dataset', name: d.title, description: d.description, url: absolute(d.page), license: LICENSE.url,
+  creator: { '@id': `${SITE.url}/#organization` }, dateModified: d.checked, isAccessibleForFree: true, citation: d.sources,
+  distribution: [
+    { '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: absolute(`/datasets/${d.id}.csv`) },
+    { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: absolute(`/datasets/${d.id}.json`) },
+  ],
+}));
+---
+<Base title="Open AI Datasets: Model Retirements, GPU Prices, Token Costs" description="Free CSV and JSON downloads of our source-linked AI data: model shutdown dates, India GPU cloud prices, the Indian-language token premium and Big Tech capex. CC BY 4.0." path="/datasets/" jsonLd={jsonLd}>
+  <div class="wrap">
+    <article class="page tracker" style="max-width:1080px">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/trackers/">Trackers</a></li></ol></nav>
+      <h1>Open datasets</h1>
+      <p class="dek">The data behind our trackers and tools, free to download and reuse. Every row links to the primary source it was read from.</p>
+      <p class="meta">License: <a href={LICENSE.url} rel="license noopener">{LICENSE.name}</a>. Use it in articles, research, apps or slides; please credit {SITE.name} with a link to the tracker page.</p>
+      {DATASETS.map((d) => (
+        <section class="person-card">
+          <h2><a href={d.page}>{d.title}</a></h2>
+          <p>{d.description}</p>
+          <p><a class="btn" href={`/datasets/${d.id}.csv`} download>Download CSV</a> <a class="btn ghost" href={`/datasets/${d.id}.json`}>JSON</a></p>
+          <p class="meta">{d.rows.length} rows · Last checked {fmt(d.checked)} · Suggested credit: “{credit(d)}”</p>
+        </section>
+      ))}
+      <p class="meta">Spotted an error or a newer figure? <a href="/contact-us/">Tell us</a> and we will correct the data and the page together.</p>
+    </article>
+  </div>
+</Base>

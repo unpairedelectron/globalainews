@@ -19,7 +19,7 @@ export async function GET() {
     { loc: '/latest/', lastmod: newest },
     { loc: '/glossary/', lastmod: new Date('2026-11-11') },
     { loc: '/trackers/gpu-prices/', lastmod: new Date(GPU_OFFERS.map((o) => o.checked).sort().at(-1)!) },
-    ...['/trackers/model-retirements/', '/tools/', '/tools/token-cost-calculator/'].map((loc) => ({ loc, lastmod: new Date('2026-11-30') })),
+    ...['/datasets/', '/trackers/model-retirements/', '/tools/', '/tools/token-cost-calculator/'].map((loc) => ({ loc, lastmod: new Date('2026-11-30') })),
     ...['/trackers/', '/trackers/india-ai/', '/trackers/ai-capex/', '/authors/', '/authors/aman-mishra/', '/authors/shiv-shakti-mishra/'].map((loc) => ({ loc, lastmod: new Date('2026-11-11') })),
     ...Object.entries(CATEGORIES).map(([key, c]) => ({ loc: c.path, lastmod: latestIn(key) })),
     ...all.filter((a) => !a.data.noindex).map((a) => ({ loc: articlePath(a), lastmod: lastModified(a) })),
