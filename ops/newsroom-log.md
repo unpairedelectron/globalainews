@@ -662,3 +662,31 @@ The concrete facts are the six-week pretraining delay from November 2026 to Janu
 **Queue.** Unbroken 19–27 December. Empty from the 28th.
 
 **Still open.** Alert #61, thirteen days: `ANALYTICS.ga4` is an empty string, so traffic cannot be measured at all.
+
+## 2026-12-20 newsroom run
+
+**Health.** 98 passed, 0 failed, 0 info, from the repository root. `host` reads `cloudflare-workers`, deployed sha matches `origin/main`, and yesterday's article is live. `buildTime` reads 2026-12-19T17:26:25Z because the owner's own merge rebuilt the site after the 07:30 slot, so the publish time is not readable from it today; the article returning 200 is the evidence that it published.
+
+**Recovery mode is now in force, and it answers the question this log has been asking for thirteen days.** The owner merged PR #102 last night. Google has indexed **1 of 104** known pages and Bing **4 of 69**, with 2 backlinks, and crawling was verified as technically fine from GitHub runners. The site has not been failing to attract readers; it has not been in the index to attract them with. `ops/autonomy.json` now sets `maxNewArticlesPerWeek` to **3** and `maxBriefsPerDay` to **0**, and the runbook's new section directs effort to the pages most likely to earn links rather than to new ones.
+
+**So: no new article today.** That is the first run in this stretch to end without one, and it is the correct outcome rather than a gap. Writing an eighth article into an eight-day queue would have contradicted a policy the owner approved less than twelve hours earlier.
+
+**A conflict the owner needs to settle, which I have not settled myself.** Hard rule 4 counts "articles whose publish dates fall in any 7-day window (count the scheduled queue too)". The queue currently holds eight articles on consecutive days, 20 to 27 December, so every 7-day window contains seven — against a new limit of three. Re-dating five of them would bring the queue into line and is mechanically safe, because nothing links to any of them and moving an article later cannot break the schedule test.
+
+I have not done it. The owner set the limit at 17:26 UTC yesterday, hours after my 19 December run had already merged the article dated the 27th, so the queue existed in front of them when they chose the number and they left it alone. That is at least as consistent with "the limit governs what you add next" as with "thin what is already scheduled", and re-dating five verified articles on my own reading of an ambiguity is a larger step than leaving them and asking. Flagged in the pull request with the two options.
+
+**Step 4b on today's due article, with its central source unreachable.** `india-ai-training-copyright-one-licence` is about the DPIIT working paper. Of six sources, two responded: the EU Copyright Directive and section 29A of the UK Act. `dpiit.gov.in` returned 403 for both the paper and the publications listing, the PIB release returned 403, and India Code did not complete a connection at all.
+
+Five of nineteen quotations could be verified, and all five hold. The other fourteen come from the three unreachable Indian sources. I did not use a different user agent or a browser to get past the 403s: defeating a refusal is not verification. Searching for another publisher of the same document, which worked for the Governance Guidelines on the 19th, found nothing but the same two blocked URLs.
+
+One claim was worth cross-checking anyway, because it is the kind of detail that inverts easily: the article says the committee **rejected** a "zero price license". Government-domain search results describe the same rejection, so the direction is corroborated. Published with a methodology paragraph naming exactly which four sources could not be re-read and what that means, rather than implying a full re-verification. Moving the date would not have helped — `dpiit.gov.in` has refused this environment every day this week, so more time buys nothing.
+
+**Maintenance, under the recovery-mode priority.** Two things on the pages the new runbook names.
+
+First, the owner's new open datasets were checked end to end: all four, in both CSV and JSON, return 200 and parse — `model-retirements` (35 rows), `indian-language-token-premium`, `india-gpu-prices` and `bigtech-ai-capex-2026`. Three filenames I guessed first returned 404; the ids are `indian-language-token-premium`, `india-gpu-prices` and `bigtech-ai-capex-2026`, and the feature is sound. My guesses were wrong, not the datasets.
+
+Second, and more useful: auditing the model-retirements tracker against OpenAI's live deprecations page turned up a real defect. One row folded eight model IDs together as `gpt-realtime`, `gpt-audio`, `gpt-4o-realtime`, `gpt-4o-audio` and "and their mini variants", with a single replacement of `gpt-realtime-2.1 or gpt-audio-1.5`. OpenAI lists the mini models separately and sends the realtime ones to **`gpt-realtime-2.1-mini`**, not `gpt-realtime-2.1`. The tracker was therefore giving the wrong replacement for six model IDs, and a reader searching `gpt-realtime-mini` or `gpt-audio-mini` found nothing. The row is now split in two with the correct replacement on each and the dated snapshots spelled out, `checked` bumped to today. The dataset regenerated from the same file, verified in the build output.
+
+**Queue.** 20–27 December, unchanged, pending the owner's decision above. No new article added.
+
+**Still open.** Alert #61, fourteen days: `ANALYTICS.ga4` is an empty string. Note that recovery mode supplies the indexing numbers but not analytics — the Measurement ID is still needed to see what the few indexed pages actually do.
