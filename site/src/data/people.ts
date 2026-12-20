@@ -19,8 +19,8 @@ export const PEOPLE: Record<string, Person> = {
     jobTitle: 'Chief Editor',
     location: 'Pune, India',
     bio: [
-      'Aman Mishra is Chief Editor of Global AI News. He is responsible for the publication’s editorial standards and reviews articles against their cited primary sources, and the date of each review appears in the article byline.',
-      'Articles he has personally reviewed carry a “Reviewed by Aman Mishra” credit. Articles without that credit were checked under the automated process described in our editorial policy.',
+      'Aman Mishra is Chief Editor of Global AI News and the named author of its articles. He is accountable for everything published under his byline: its editorial standards, its sourcing and its corrections.',
+      'Articles are researched and drafted with AI tools and checked against their cited primary sources under the process set out in our editorial policy; each article’s methodology note says so. Where he has personally checked a piece against its sources, the byline shows the date of that check.',
     ],
     responsibilities: ['Editorial standards and corrections', 'Source and fact verification', 'Review of investigative explainers and policy analysis'],
   },

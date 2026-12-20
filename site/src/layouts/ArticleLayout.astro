@@ -25,7 +25,9 @@ const modified = lastModified(article);
 const toc = headings.filter((h) => h.depth === 2 && !/^(Sources|Methodology note|FAQ)$/i.test(h.text));
 const more = related(article, all, 3);
 const isGuide = d.type === 'guide';
-const author = d.author ? PEOPLE[d.author] : undefined;
+// Owner decision (20 Dec 2026): Aman Mishra, Chief Editor, is the named author of every article
+// unless the frontmatter names someone else. AI assistance is disclosed in each methodology note.
+const author = PEOPLE[d.author ?? 'aman-mishra'];
 const reviewer = personByName(d.reviewer);
 const citations = sourceUrls(article);
 const bodyText = (article.body ?? '').split(/^## Sources/m)[0];
@@ -93,7 +95,7 @@ const jsonLd = [
       <p class="dek">{d.description}</p>
       <div class="byline">
         <span>By <strong>{author ? <a href={`/authors/${author.slug}/`} style="color:inherit">{author.name}</a> : <a href="/about-us/" style="color:inherit">{SITE.desk}</a>}</strong></span>
-        {reviewer ? (
+        {reviewer && reviewer === author ? (d.reviewedAt && <span class="reviewed">Source-checked <time datetime={isoIST(d.reviewedAt)}>{formatDate(d.reviewedAt)}</time></span>) : reviewer ? (
           <span class="reviewed">Reviewed by <strong><a href={`/authors/${reviewer.slug}/`} style="color:inherit">{reviewer.name}</a></strong> · {reviewer.jobTitle}{d.reviewedAt && <> · <time datetime={isoIST(d.reviewedAt)}>{formatDate(d.reviewedAt)}</time></>}</span>
         ) : d.reviewer && <span>Reviewed by <strong>{d.reviewer}</strong></span>}
         <span>Published <time datetime={isoIST(d.date)}>{formatIST(d.date)}</time></span>
