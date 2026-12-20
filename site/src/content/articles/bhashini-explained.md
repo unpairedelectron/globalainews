@@ -6,7 +6,7 @@ category: "india"
 image: "/images/articles/bhashini-explained/hero.jpg"
 imageAlt: "Bhashini Explained: What India's Language Platform Offers, Who Can Use It, and What It Costs"
 tags: ["Bhashini", "MeitY", "Indian languages", "APIs"]
-date: "2026-12-25T07:30:00Z"
+date: "2027-01-10T07:30:00Z"
 takeaways:
   - "The Digital India Bhashini Division runs Bhashini as the National Language Translation Mission under MeitY. The ministry's 2024–25 annual report dates the Prime Minister's launch to 4 July 2022."
   - "On 16 December 2026 the Bhashini site listed 36+ languages, 23+ language services and 350+ AI models. A government note on 9 February 2026 said voice works in 22 languages and text services in 36."

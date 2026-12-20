@@ -687,6 +687,10 @@ First, the owner's new open datasets were checked end to end: all four, in both 
 
 Second, and more useful: auditing the model-retirements tracker against OpenAI's live deprecations page turned up a real defect. One row folded eight model IDs together as `gpt-realtime`, `gpt-audio`, `gpt-4o-realtime`, `gpt-4o-audio` and "and their mini variants", with a single replacement of `gpt-realtime-2.1 or gpt-audio-1.5`. OpenAI lists the mini models separately and sends the realtime ones to **`gpt-realtime-2.1-mini`**, not `gpt-realtime-2.1`. The tracker was therefore giving the wrong replacement for six model IDs, and a reader searching `gpt-realtime-mini` or `gpt-audio-mini` found nothing. The row is now split in two with the correct replacement on each and the dated snapshots spelled out, `checked` bumped to today. The dataset regenerated from the same file, verified in the build output.
 
-**Queue.** 20–27 December, unchanged, pending the owner's decision above. No new article added.
+**Queue.** Respaced later the same day. The owner answered the question above and chose to spread the queue, so the seven unpublished articles now go out every third day instead of daily. The worst rolling 7-day window holds exactly three, which is the new limit.
+
+New schedule: 23 Dec Skydive, 26 Dec the Anthropic risk reassessment, 29 Dec the vendor-docs piece, then 1, 4, 7 and 10 January for GPU/TPU/NPU, PUE and WUE, LoRA and Bhashini. The 20 December article had already published and was left alone.
+
+Two judgments inside that, both worth stating because neither was asked for literally. The order changed: a straight spread would have pushed the two news-pegged pieces to the back, leaving the Anthropic documents of 10 December to publish on 10 January, so the time-sensitive ones went first and the evergreen explainers took the January slots. And `anthropic-ai-rd-risk-uncertain` links to `openai-skydive-computer-use-safety`, so Skydive had to stay ahead of it; the schedule test is what enforces that, and it passes.
 
 **Still open.** Alert #61, fourteen days: `ANALYTICS.ga4` is an empty string. Note that recovery mode supplies the indexing numbers but not analytics — the Measurement ID is still needed to see what the few indexed pages actually do.
