@@ -694,3 +694,31 @@ New schedule: 23 Dec Skydive, 26 Dec the Anthropic risk reassessment, 29 Dec the
 Two judgments inside that, both worth stating because neither was asked for literally. The order changed: a straight spread would have pushed the two news-pegged pieces to the back, leaving the Anthropic documents of 10 December to publish on 10 January, so the time-sensitive ones went first and the evergreen explainers took the January slots. And `anthropic-ai-rd-risk-uncertain` links to `openai-skydive-computer-use-safety`, so Skydive had to stay ahead of it; the schedule test is what enforces that, and it passes.
 
 **Still open.** Alert #61, fourteen days: `ANALYTICS.ga4` is an empty string. Note that recovery mode supplies the indexing numbers but not analytics — the Measurement ID is still needed to see what the few indexed pages actually do.
+
+## 2026-12-21 newsroom run
+
+**Health.** 98 passed, 0 failed, 0 info, from the repository root. `host` reads `cloudflare-workers` and the deployed sha matches `origin/main`. No article was due today, which is the new schedule working rather than a gap: under the respacing agreed yesterday the next is Skydive on the 23rd.
+
+**Step 4b on the next due article.** `openai-skydive-computer-use-safety` re-verified against all three sources. **27 of 27 quotations hold**, and the claim the piece rests on — that "prompt injection" appears nowhere on the launch page — is still true by count.
+
+Two apparent failures were formatting again, checked rather than acted on. "the GPT-6 model family" missed because the page writes GPT‑6 with a non-breaking hyphen, U+2011, and the change-log quotation missed on the space before the colon that the HTML extraction inserts. That is the fifth formatting false positive this week, after backticks, markdown links, a typeset fraction and PDF ligatures. The lesson is consistent enough to state: a failed literal match is a question, not a finding.
+
+**Monday tracker re-read.** Both vendors' deprecation pages re-read in full.
+
+OpenAI's page has changed since 17 December — about 1.2 KB longer — but **no model row and no date moved**. The three additions are all guidance, and one of them belongs on the tracker: the listed text-to-speech replacement "can't run on `/v1/audio/speech`" and needs the Realtime API, with OpenAI warning that the generated speech "may not match your text word for word". Our row said simply "Shut down → gpt-realtime-2.1-mini", which would have sent a reader into a rewrite they had not budgeted for. The row now records the endpoint change and the caveat.
+
+Anthropic's page lists 47 rows. Six active models were missing from the tracker — the Fable and Mythos families, with floors of 9 June 2027 (`claude-fable-5`, `claude-mythos-5`), 1 September 2027 (`-5-1`) and 9 November 2027 (`-5-2`). All six added as `not-sooner-than` rows. Six retired rows are also absent, and correctly so: every one is more than 90 days past its date, which the runbook says to remove rather than carry.
+
+Tracker now holds 42 rows, all `checked` today where touched, and the open dataset regenerates from the same file.
+
+**Recovery-mode Monday task.** The runbook asks for the owner-reported indexed counts if any were shared — none were shared since yesterday's, so the standing figures remain Google 1 of 104 and Bing 4 of 69 — and for one outreach item drafted into `ops/outreach/`.
+
+Added item 6 to the December pack: a Reddit or Hacker News post on the migration trap rather than the shutdown calendar, which item 3 already covers. Its two examples both come from today's reading: the text-to-speech replacement that needs a different API, and the realtime *mini* models that go to `gpt-realtime-2.1-mini` rather than to the full-size replacement a hurried reader would pin. It carries the note about `model_not_found` not confirming retirement, and a short answer for "why should I trust your table". Marked to post at least a week apart from item 3.
+
+**Weekly review, adapted.** The usual Monday step is to check which of our topics are trending and refresh the matching articles. With 1 of 104 pages indexed that is not actionable — a trending topic cannot help a page that is not in the index — and the recovery section replaces it with the tracker and outreach work above, which is what this run did. Three topics added to the backlog instead, all drawn from sources actually fetched this week and all tool- or tracker-adjacent as recovery mode asks: automating shutdown-date checks in CI, India's BIS data-centre standards, and reading a GGUF header before running the file.
+
+**The week in summary.** Seven runs, 15–21 December. Six articles written and one correction run; the queue respaced from daily to every third day at the owner's instruction. Step 4b found a defect on five of the seven days: stale download figures, a wrong directory count of my own, a rolling URL that had moved under its citation, an unverifiable quotation attributed to a named official, and a misquote of mine that turned a hedged claim into a flat one. The pattern worth carrying forward is that nearly every defect was in something already written and already verified once.
+
+**Queue.** 23 and 26 December, then 29 December and 1, 4, 7 and 10 January. No new article today; adding one would have broken the three-a-week window.
+
+**Still open.** Alert #61, fifteen days: `ANALYTICS.ga4` is an empty string. Recovery mode supplies indexing counts but not analytics, so what the indexed pages do is still unmeasurable.

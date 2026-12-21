@@ -85,3 +85,24 @@ Track what you send in the table below, so the newsroom doesn't repeat a pitch.
 
 | Date | Where | Item | Link / result |
 |---|---|---|---|
+
+## 6. Reddit r/OpenAI (or HN comment thread): the replacement is not always a drop-in
+
+*Drafted 21 December 2026. Both examples read from OpenAI's own deprecations page that day. Distinct from item 3: that one is the calendar, this one is the migration trap, so post them at least a week apart.*
+
+Title: **PSA: OpenAI's "recommended replacement" for a deprecated model is sometimes a different API**
+
+> Everyone plans for the shutdown date. Fewer people check what the replacement actually is. Two examples from OpenAI's own deprecations page, both live right now:
+>
+> **1. The text-to-speech models (6 Jan).** `tts-1`, `tts-1-hd` and `gpt-4o-mini-tts` are listed as replaced by `gpt-realtime-2.1-mini`. But OpenAI's page adds that the replacement "can't run on `/v1/audio/speech`" — you have to move to the Realtime API. It also warns that the generated speech "may not match your text word for word", and that if you need an exact reading you should compare the recording against the source text. That is not a model swap, it is a rewrite plus a QA step.
+>
+> **2. The realtime/audio family (20 Jan).** The full-size models go to `gpt-realtime-2.1` and `gpt-audio-1.5`. The *mini* models do not: `gpt-realtime-mini` and `gpt-4o-mini-realtime` go to `gpt-realtime-2.1-mini`. If you read the row quickly and pin the full-size replacement, you have quietly changed your cost and latency profile.
+>
+> The general point: budget for a re-test, not a rename. Parameters get dropped, endpoints move, and the output is not guaranteed to be identical.
+>
+> Dates and recommended replacements for every announced OpenAI and Anthropic shutdown, each row linked to its source: https://www.globalainews.in/trackers/model-retirements/
+> CSV and JSON under CC BY if you want to wire it into CI: https://www.globalainews.in/datasets/
+>
+> One more thing from the same page that is worth knowing: a `model_not_found` error on its own does not confirm retirement — OpenAI says to check model availability before you stop retrying an ID.
+
+**If asked "why should I trust your table":** every row links to the vendor page it came from, and the CSV carries the same source column. We re-read both vendors' deprecation pages every Monday and correct what has moved.
