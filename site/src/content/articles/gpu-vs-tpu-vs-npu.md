@@ -6,7 +6,7 @@ category: "infrastructure"
 image: "/images/articles/gpu-vs-tpu-vs-npu/hero.jpg"
 imageAlt: "GPU vs TPU vs NPU: Why the Headline Numbers Cannot Be Compared"
 tags: ["Hardware", "GPU", "NPU", "Inference"]
-date: "2026-12-21T07:30:00Z"
+date: "2027-01-01T07:30:00Z"
 takeaways:
   - "TOPS and FLOPS are not the same unit. Microsoft defines an NPU as doing \"more than 40 trillion operations per second (TOPS)\" — operations, not floating-point operations."
   - "The same NVIDIA rack is published at 720 PFLOPS and at 2,880 TFLOPS in the same table. The 250x gap is entirely which precision row you read."

@@ -6,7 +6,7 @@ category: "guides"
 image: "/images/articles/vendor-docs-change-under-your-citation/hero.jpg"
 imageAlt: "The Vendor Doc You Cited Last Week Says Something Else Today"
 tags: ["Documentation", "OpenAI", "Anthropic", "Research"]
-date: "2026-12-24T07:30:00Z"
+date: "2026-12-29T07:30:00Z"
 takeaways:
   - "OpenAI's `/api/docs/guides/latest-model` is a rolling URL. On 17 December it served \"Using GPT-6.3\"; the versioned `/latest-model/gpt-6.2-astra` still served \"Using GPT-6.2\" on the same day."
   - "After self-serve fine-tuning shut down on 15 December, OpenAI rewrote both affected pages. Eight of nine sentences one of our guides quoted were no longer findable on them two days later."
