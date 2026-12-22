@@ -8,6 +8,7 @@ import { SITE } from '../../site.config';
 import { INDIA_AI_TRACKER, INDIA_GPU_STAGES } from '../../data/trackers';
 import { GPU_OFFERS, perGpuInr } from '../../data/gpu-prices';
 import { absolute } from '../../lib/articles';
+import { trackerBreadcrumb } from '../../lib/datasets';
 const rows = INDIA_AI_TRACKER.flatMap((s) => s.rows);
 const lastChecked = rows.map((r) => r.checked).sort().at(-1)!;
 
@@ -42,7 +43,7 @@ const jsonLd = [{
   isAccessibleForFree: true,
   spatialCoverage: 'India',
   citation: [...new Set(rows.map((r) => r.source.url))],
-}, { '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }];
+}, { '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }, trackerBreadcrumb('India AI tracker', '/trackers/india-ai/')];
 ---
 <Base title="India AI Tracker: Rules, GPUs and Indian AI Models" description="Live tracker of India’s AI rules (in force vs draft), IndiaAI Mission GPU and compute figures, and Indian foundation models, with every entry linked to its official source." path="/trackers/india-ai/" jsonLd={jsonLd}>
   <div class="wrap">

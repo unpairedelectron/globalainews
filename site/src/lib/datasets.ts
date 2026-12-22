@@ -91,3 +91,18 @@ export function toJson(d: Dataset) {
     columns: d.columns, rows: d.rows,
   };
 }
+
+// Schema.org helpers for the tracker pages, so each tracker's Dataset markup
+// points at the same downloadable files and licence as /datasets/.
+export const distribution = (id: string) => [
+  { '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: `${SITE.url}/datasets/${id}.csv` },
+  { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: `${SITE.url}/datasets/${id}.json` },
+];
+export const trackerBreadcrumb = (name: string, path: string) => ({
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+    { '@type': 'ListItem', position: 2, name: 'Trackers', item: `${SITE.url}/trackers/` },
+    { '@type': 'ListItem', position: 3, name, item: `${SITE.url}${path}` },
+  ],
+});

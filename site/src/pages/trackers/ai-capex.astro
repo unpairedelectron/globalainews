@@ -5,6 +5,7 @@ import CapexChart from '../../components/CapexChart.astro';
 import EmbedCode from '../../components/EmbedCode.astro';
 import { CAPEX_TRACKER } from '../../data/trackers';
 import { getArticles, articlePath, absolute } from '../../lib/articles';
+import { LICENSE, distribution, trackerBreadcrumb } from '../../lib/datasets';
 const explainer = (await getArticles()).find((a) => a.id === 'hyperscaler-capex-2026-reconciled');
 const lastChecked = CAPEX_TRACKER.map((r) => r.checked).sort().at(-1)!;
 const fmt = (s: string) => new Date(`${s}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
@@ -13,11 +14,12 @@ const jsonLd = [{
   name: 'Big Tech AI Capex Tracker 2026',
   description: '2026 capital-expenditure guidance from Alphabet, Amazon, Meta and Microsoft, with the accounting basis of each figure and links to company filings and calls.',
   url: absolute('/trackers/ai-capex/'),
-  creator: { '@type': 'Organization', '@id': `${SITE.url}/#organization`, name: SITE.name, url: `${SITE.url}/` }, license: `${SITE.url}/terms/`,
+  creator: { '@type': 'Organization', '@id': `${SITE.url}/#organization`, name: SITE.name, url: `${SITE.url}/` }, license: LICENSE.url,
   dateModified: lastChecked,
   isAccessibleForFree: true,
   citation: CAPEX_TRACKER.map((r) => r.source.url),
-}];
+  distribution: distribution('bigtech-ai-capex-2026'),
+}, trackerBreadcrumb('Big Tech AI capex tracker', '/trackers/ai-capex/')];
 ---
 <Base title="Big Tech AI Capex Tracker 2026: Meta, Google, Microsoft, Amazon" description="2026 capital-spending guidance from Alphabet, Amazon, Meta and Microsoft side by side, with the accounting basis of each figure and links to the earnings releases and calls." path="/trackers/ai-capex/" jsonLd={jsonLd}>
   <div class="wrap">
