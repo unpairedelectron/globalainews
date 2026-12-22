@@ -722,3 +722,27 @@ Added item 6 to the December pack: a Reddit or Hacker News post on the migration
 **Queue.** 23 and 26 December, then 29 December and 1, 4, 7 and 10 January. No new article today; adding one would have broken the three-a-week window.
 
 **Still open.** Alert #61, fifteen days: `ANALYTICS.ga4` is an empty string. Recovery mode supplies indexing counts but not analytics, so what the indexed pages do is still unmeasurable.
+
+## 2026-12-22 newsroom run
+
+**Health.** 98 passed, 0 failed, 0 info, from the repository root. `host` reads `cloudflare-workers` and the deployed sha matches `origin/main`. No article was due today; the next is Skydive tomorrow.
+
+**The runbook changed again overnight (PR #106), in two ways that bear on this run.** A weekly rhythm starts from 11 January — Monday India policy, Wednesday a practical explainer, an optional third piece — and it is explicit that until then the existing every-third-day dates stay put and **nothing new is scheduled before 11 January**. So no new article today, and none for the rest of the queue's run. That is the instruction, not a shortfall.
+
+The second change is the byline: Aman Mishra is now the named author of the site's articles rather than a reviewer credit. That is the owner adding a real person who has agreed, which is the only permitted route, and it is applied site-wide rather than per article — no article carries an `author:` field and none should. Hard rule 3 is unchanged and still binds this newsroom: I do not add a named author or reviewer to anything, and I do not touch `people.ts`. Nothing to do here beyond noting it.
+
+**Step 4b on tomorrow's article.** All three sources for `openai-skydive-computer-use-safety` were re-fetched. Every one had changed size since yesterday, which on rendered pages is usually build hashes rather than text, so the quotations were re-checked rather than assumed: **27 of 27 hold**, and "prompt injection" still appears zero times on the launch page by count.
+
+The headline figure was verified against the card's own table rather than from memory, since it is what the title rests on: "After safeguards were updated, 24 of the 31 initial findings were retested", with "Harm Reproduced 6/24 (25%)", "Harm Partially Reproduced 2/24 (8.3%)" and "Harm Not Reproduced 16/24 (66.7%)". Clean to publish.
+
+**Maintenance: the token cost calculator had no OpenAI or Anthropic preset.** Four presets existed, three Gemini and one Mistral. A token calculator that omits the two vendors most readers are costing is much less useful than it looks, and recovery mode names this tool as one of the pages to improve.
+
+Six presets added, every figure read today from each vendor's own pricing page as Step 3c requires: GPT-6.3 Astra at \$8.00/\$40.00, GPT-6.2 Sol at \$2.00/\$10.00, GPT-6 Luna at \$0.10/\$0.50, Claude Opus 5.5 at \$4/\$20, Claude Sonnet 5.5 at \$2/\$10 and Claude Haiku 5.5 at \$0.10/\$0.50.
+
+The useful part is not the numbers but the tiering, which both vendors apply and neither makes obvious. OpenAI publishes separate short and long context rates, and its page states that above **272,000 input tokens the long rates apply to all input and output tokens in that request** — so one long prompt reprices the whole call, taking GPT-6.3 Astra from \$8.00/\$40.00 to \$16.00/\$60.00. Anthropic prices Claude Haiku 5.5 differently above 100,000 tokens, at \$0.50/\$2.50. Both tiers are carried in the preset labels rather than hidden, the same convention the Gemini 3.8 Flash entry already uses for its introductory rate, and the reasoning is in a comment above the block so the next person does not have to rediscover it.
+
+I read the column headers on both pricing tables before taking any number. OpenAI's table has ten numeric columns and Anthropic's five, and the obvious guess — that the first two are input and output — is right for neither without checking.
+
+**Queue.** Unchanged: 23 and 26 December, then 29 December and 1, 4, 7 and 10 January. The weekly rhythm takes over from 11 January.
+
+**Still open.** Alert #61, sixteen days: `ANALYTICS.ga4` is an empty string.
