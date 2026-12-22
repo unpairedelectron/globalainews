@@ -36,7 +36,9 @@ self.addEventListener('fetch', (e) => {
   // Pages: network first, fall back to the cached copy, then the offline page.
   if (req.mode === 'navigate') {
     e.respondWith(
+      // One retry: a brief drop in the connection should not end at the offline page.
       fetch(req)
+        .catch(() => new Promise((r) => setTimeout(r, 900)).then(() => fetch(req.url, { credentials: 'same-origin' })))
         .then((res) => {
           if (res.ok) {
             const copy = res.clone();

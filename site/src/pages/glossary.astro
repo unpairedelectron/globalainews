@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import PageBand from '../components/PageBand.astro';
 import { SITE } from '../site.config';
 import { TERMS } from '../glossary';
 import { getArticles, articlePath, absolute } from '../lib/articles';
@@ -30,9 +31,8 @@ const jsonLd = [{
 ---
 <Base title={`AI Glossary: ${terms.length} AI Terms Explained Simply`} description={`Plain-English definitions of ${terms.length} AI terms, from agents and tokens to RAG, MCP, hallucination and open weights, with links to our full explainers.`} path="/glossary/" jsonLd={jsonLd}>
   <div class="wrap">
+    <PageBand title="AI glossary" dek={`${terms.length} AI terms explained in plain English, from agents and tokens to RAG, MCP and open weights. Where we’ve written a full explainer, the term links to it.`} script="Punjabi" cat="guides" />
     <article class="page glossary">
-      <h1>AI glossary</h1>
-      <p class="dek">{terms.length} AI terms explained in plain English, from agents and tokens to RAG, MCP and open weights. Where we’ve written a full explainer, the term links to it.</p>
       <nav class="az" aria-label="Jump to letter">{letters.map((l) => <a href={`#letter-${l}`}>{l}</a>)}</nav>
       {letters.map((L) => (
         <section aria-labelledby={`letter-${L}`}>

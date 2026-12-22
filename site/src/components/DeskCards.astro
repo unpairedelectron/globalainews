@@ -1,0 +1,46 @@
+---
+// The trackers and tools, each led by one live number from its own data.
+import { GPU_OFFERS, perGpuInr } from '../data/gpu-prices';
+import { INDIA_GPU_STAGES, CAPEX_TRACKER } from '../data/trackers';
+import { RETIREMENTS } from '../data/retirements';
+interface Props { only?: string[] }
+const { only } = Astro.props;
+const h100 = GPU_OFFERS.filter((o) => o.gpu === 'h100').map((o) => perGpuInr(o)).sort((a, b) => a - b);
+const today = Date.now();
+const coming = RETIREMENTS.filter((r) => r.kind === 'model' && r.dateKind === 'shutdown' && Date.parse(`${r.date}T00:00:00Z`) > today).sort((a, b) => a.date.localeCompare(b.date));
+const day = coming[0] && new Date(`${coming[0].date}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+const gpu = INDIA_GPU_STAGES.at(-1)!, capex = [...CAPEX_TRACKER].sort((a, b) => b.max - a.max)[0];
+const cards = [
+  { path: '/trackers/gpu-prices/', name: 'India GPU price tracker', fig: `₹${Math.round(h100[0])}`, unit: 'an hour', cap: 'lowest H100 price in India, for approved projects', text: 'What one hour of an H100, H200, B200, A100, RTX PRO 6000 or L40S costs: IndiaAI portal, Indian clouds, AWS and Azure, with a cost calculator.', cat: 'india' },
+  { path: '/trackers/india-ai/', name: 'India AI tracker', fig: `${gpu.value.toLocaleString('en-IN')}+`, unit: 'GPUs', cap: 'shared capacity, June 2026', text: 'Which AI rules are in force and which are drafts, IndiaAI Mission compute figures, and Indian foundation models.', cat: 'india' },
+  { path: '/trackers/model-retirements/', name: 'AI model retirement tracker', fig: day ?? 'None', unit: '', cap: day ? `next shutdown: ${coming[0].what[0]}` : 'no shutdown dates announced', text: 'Every announced OpenAI and Anthropic shutdown date, with days left and what to move to.', cat: 'models' },
+  { path: '/tools/token-cost-calculator/', name: 'AI token cost calculator', fig: '25 vs 13', unit: 'tokens', cap: 'the same sentence in Hindi and English', text: 'Count tokens and estimate the cost of any text, in English and Indian languages.', cat: 'models' },
+  { path: '/trackers/ai-capex/', name: 'Big Tech AI capex tracker', fig: `$${capex.max}`, unit: 'billion', cap: `${capex.company}’s 2026 guidance, the largest`, text: 'Capital-spending guidance from Alphabet, Amazon, Meta and Microsoft, with what each figure includes.', cat: 'infrastructure' },
+  { path: '/datasets/', name: 'Open datasets', fig: 'CSV', unit: 'and JSON', cap: 'free to download and reuse', text: 'The data behind the trackers, ready for your own charts and analysis.', cat: 'guides' },
+].filter((c) => !only || only.includes(c.path));
+---
+<ul class="desk-cards">
+  {cards.map((c) => (
+    <li data-cat={c.cat}>
+      <p class="fig">{c.fig} <span>{c.unit}</span></p>
+      <p class="cap">{c.cap}</p>
+      <h2><a href={c.path}>{c.name}</a></h2>
+      <p>{c.text}</p>
+    </li>
+  ))}
+</ul>
+<style>
+  .desk-cards { list-style: none; margin: 0; padding: 40px 0 52px; display: grid; gap: 40px 44px; }
+  @media (min-width: 640px) { .desk-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1000px) { .desk-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  li { position: relative; padding-top: 16px; border-top: 2px solid var(--ink); }
+  li:hover { border-top-color: var(--sec); }
+  p { margin: 0; font-size: 15.5px; line-height: 1.55; color: var(--ink-2); }
+  .fig { font-family: var(--serif); font-weight: 700; font-size: clamp(42px, 4.4vw, 56px); line-height: 1; letter-spacing: -.02em; color: var(--sec); font-variant-numeric: lining-nums; }
+  .fig span { font-size: 21px; letter-spacing: 0; color: var(--ink-2); font-weight: 600; }
+  .cap { margin: 6px 0 20px; font-size: 14px; }
+  h2 { font-family: var(--serif); font-weight: 700; font-size: 25px; line-height: 1.2; margin: 0 0 6px; }
+  h2 a { color: var(--ink); text-decoration: none; }
+  h2 a::after { content: ''; position: absolute; inset: 0; }
+  li:hover h2 a { color: var(--sec); }
+</style>

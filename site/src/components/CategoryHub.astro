@@ -2,8 +2,6 @@
 import ArticleCard from './ArticleCard.astro';
 import ArticleList from './ArticleList.astro';
 import SceneStage from './SceneStage.astro';
-import { STAGES } from '../data/stages';
-import HubMasthead from './HubMasthead.astro';
 import IndiaMap from './IndiaMap.astro';
 import AdSlot from './AdSlot.astro';
 import { HUBS } from '../category-hubs';
@@ -14,7 +12,7 @@ import { articlePath, category, formatDate, hasCardImage, type Article } from '.
 interface Props { categoryKey: CategoryKey; items: Article[]; elsewhere?: Article[] }
 const { categoryKey, items, elsewhere = [] } = Astro.props;
 const isIndia = categoryKey === 'india';
-const newest = [...items, ...elsewhere].sort((a, b) => b.data.date.getTime() - a.data.date.getTime()).slice(0, categoryKey === 'safety' ? 3 : 4);
+const newest = [...items, ...elsewhere].sort((a, b) => b.data.date.getTime() - a.data.date.getTime()).slice(0, 3);
 const cat = CATEGORIES[categoryKey];
 const hub = HUBS[categoryKey];
 // A pick may also be a story filed elsewhere that belongs on this page.
@@ -24,7 +22,7 @@ const pickIds = new Set(picks.map((a) => a.id));
 const rest = items.filter((a) => !pickIds.has(a.id));
 const also = elsewhere.filter((a) => !pickIds.has(a.id));
 ---
-{STAGES[categoryKey] ? <SceneStage categoryKey={categoryKey} /> : <HubMasthead categoryKey={categoryKey} />}
+<SceneStage stage={categoryKey} />
 
 <div class="hub-top" data-cat={categoryKey}>
   <section class="hub-intro">

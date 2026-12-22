@@ -97,6 +97,16 @@ test('the small-models apex chain, favicon and bare /article/ land in one hop', 
   for (const [url, expected] of cases) assert.equal(await oneHop(url), expected, url);
 });
 
+test('punctuation picked up by a pasted link is dropped, only when a real page is left', async () => {
+  for (const junk of [')', ').', '**', ',', '%22', '%20', '%E2%80%9D', '%3E', ')/']) {
+    assert.equal(await oneHop(`https://www.globalainews.in/glossary/${junk}`), 'https://www.globalainews.in/glossary/', junk);
+  }
+  assert.equal(await oneHop('https://www.globalainews.in/glossary)'), 'https://www.globalainews.in/glossary/');
+  for (const path of ['/no-such-page/)', '/)', '/no-such-page)']) {
+    assert.equal((await handle(new Request(`https://www.globalainews.in${path}`), env)).status, 404, path);
+  }
+});
+
 test('canonical urls are not redirected', async () => {
   for (const url of [
     `${WWW}/`,
