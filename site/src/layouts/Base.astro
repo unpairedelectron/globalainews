@@ -169,6 +169,7 @@ const navKeys = (['india', ...NAV.filter((k) => k !== 'india')] as CategoryKey[]
             {hasWire && <li><a href="/wire/" aria-current={current === '/wire/' ? 'page' : undefined}>Wire</a></li>}
           </ul>
         </nav>
+        <script is:inline>(function(){var n=document.querySelector('.nav'),a=n&&n.querySelector('[aria-current=page]');if(a&&n.scrollWidth>n.clientWidth)n.scrollLeft=a.getBoundingClientRect().left-n.getBoundingClientRect().left-n.clientWidth/2+a.offsetWidth/2;})()</script>
       </div>
     </header>
     <script is:inline>(function(){var e=document.querySelector('[data-today]');if(!e)return;try{e.textContent=new Intl.DateTimeFormat('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Kolkata'}).format(new Date());}catch(x){}})()</script>

@@ -1,40 +1,22 @@
 ---
-// Header of the Chips & Infrastructure page: a 3D model of a data hall that readers can step
-// through. The still image shows first and stays if 3D is unavailable; three.js loads after the
-// page is ready and only when the model is on screen. Numbers come from our own trackers.
-import { CATEGORIES } from '../site.config';
-import { GPU_OFFERS, perGpuInr } from '../data/gpu-prices';
-import { CAPEX_TRACKER } from '../data/trackers';
-const cat = CATEGORIES.infrastructure;
-const h100 = GPU_OFFERS.filter((o) => o.gpu === 'h100').map((o) => perGpuInr(o)).sort((a, b) => a - b);
-const inr = (n: number) => `₹${Math.round(n).toLocaleString('en-IN')}`;
-const top = [...CAPEX_TRACKER].sort((a, b) => b.max - a.max)[0];
-const steps = [
-  { name: 'Hall', head: 'It starts with a building', text: `Racks of chips, a grid connection and a cooling plant. ${top.company} alone guides to ${top.guidance.replace(/^~/, 'about ')} of capital spending for 2026.`, link: ['Big Tech capex tracker', '/trackers/ai-capex/'] },
-  { name: 'Server', head: 'Eight GPUs share one server', text: `That is a common layout for AI work. Renting a single H100 GPU in India costs from ${inr(h100[0])} to about ${inr(h100.at(-1)!)} an hour.`, link: ['India GPU prices', '/trackers/gpu-prices/'] },
-  { name: 'Chip', head: 'Inside, it is multiplication', text: 'The grid is really multiplying two small matrices, in your browser, now. Taller cells hold larger totals.', count: true },
-  { name: 'Heat', head: 'The power leaves as heat', text: 'Warm water goes out to the coolers and cool water returns. The IEA projects data-centre electricity use will rise from 415 TWh in 2024 to about 945 TWh by 2030.', link: ['Why that matters for products', '/article/weekly-deep-dive-cost-of-intelligence/'] },
-];
-const labels = [
-  { t: 'Power in', at: [-6.5, 4.0, 3.9], s: '0' },
-  { t: 'Racks', at: [-0.8, 3.15, -2.7], s: '0' },
-  { t: 'One GPU, enlarged', at: [2.2, -0.75, 6.3], s: '0' },
-  { t: 'Heat out', at: [6.3, 3.5, -2.2], s: '0' },
-  { t: 'Eight GPUs', at: [-2.35, 1.75, 1.2], s: '1' },
-  { t: 'Compute', at: [3.35, 1.2, 4.0], s: '2' },
-  { t: 'Memory', at: [2.18, 0.85, 4.9], s: '2' },
-  { t: 'Coolers', at: [6.3, 3.4, -1.6], s: '3' },
-  { t: 'Warm water out', at: [4.8, 1.0, -0.2], s: '3' },
-];
+// 3D header for a section page: a model readers can step through. The still image shows first and
+// stays if 3D is unavailable; three.js loads after the page is ready and only when the model is on
+// screen. Text lives in src/data/stages.ts, scenes in src/scripts/*-scene.js.
+import { CATEGORIES, type CategoryKey } from '../site.config';
+import { STAGES } from '../data/stages';
+interface Props { categoryKey: CategoryKey }
+const { categoryKey } = Astro.props;
+const cat = CATEGORIES[categoryKey];
+const { scene, alt, hint, steps, labels } = STAGES[categoryKey]!;
 ---
-<header class="stage" data-cat="infrastructure">
-  <div class="stage-view" role="img" aria-label="Simplified 3D model of a data centre: power arrives from a pylon, racks of servers work, one chip is enlarged, and pipes carry heat to coolers.">
+<header class="stage" data-cat={categoryKey} data-scene={scene}>
+  <div class="stage-view" role="img" aria-label={alt}>
     <picture>
-      <source srcset="/images/compute/hall-dark.webp" media="(prefers-color-scheme: dark)" />
-      <img src="/images/compute/hall-light.webp" alt="" width="1000" height="800" fetchpriority="high" />
+      <source srcset={`/images/stage/${scene}-dark.webp`} media="(prefers-color-scheme: dark)" />
+      <img src={`/images/stage/${scene}-light.webp`} alt="" width="1000" height="800" fetchpriority="high" />
     </picture>
     <canvas></canvas>
-    {labels.map((l) => <span class="stage-label" data-at={l.at.join()} data-steps={l.s} aria-hidden="true">{l.t}</span>)}
+    {labels.map((l) => <span class="stage-label" data-at={l.at.join()} data-steps={l.on.join()} aria-hidden="true">{l.t}</span>)}
   </div>
   <div class="stage-text">
     <h1>{cat.name}</h1>
@@ -48,20 +30,25 @@ const labels = [
         <div hidden={i > 0}>
           <h2>{s.head}</h2>
           <p>{s.text}{s.link && <> <a href={s.link[1]}>{s.link[0]}</a></>}</p>
-          {s.count && <p class="stage-count" aria-live="off"><b data-count>0</b> multiplications so far</p>}
+          {s.counts && <p class="stage-count" aria-live="off">{s.counts.map((c) => <span><b data-count={c.key}>0</b> {c.label}</span>)}</p>}
         </div>
       ))}
     </div>
-    <p class="stage-hint">Simplified model, not a real site.<span> Drag to turn it.</span></p>
+    <p class="stage-hint">{hint}<span> Drag to turn it.</span></p>
   </div>
 </header>
 <script>
+  const SCENES: Record<string, () => Promise<any>> = {
+    compute: () => import('../scripts/compute-scene.js'),
+    models: () => import('../scripts/models-scene.js'),
+    safety: () => import('../scripts/safety-scene.js'),
+  };
   const stage = document.querySelector<HTMLElement>('.stage')!;
   const canvas = stage.querySelector('canvas')!;
   const buttons = [...stage.querySelectorAll<HTMLButtonElement>('.stage-steps button:not(.stage-pause)')];
   const notes = [...stage.querySelectorAll<HTMLElement>('.stage-notes > div')];
   const pause = stage.querySelector<HTMLButtonElement>('.stage-pause')!;
-  const count = stage.querySelector<HTMLElement>('[data-count]')!;
+  const onCount = (values: Record<string, number>) => { for (const el of stage.querySelectorAll<HTMLElement>('[data-count]')) { const n = values[el.dataset.count!]; if (n !== undefined) el.textContent = n.toLocaleString('en-IN'); } };
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const saving = (navigator as any).connection?.saveData === true;
   let scene: any, step = 0, paused = still;
@@ -80,14 +67,14 @@ const labels = [
     if (loading) return;
     loading = true;
     try {
-      const { startComputeScene } = await import('../scripts/compute-scene.js');
+      const { start } = await SCENES[stage.dataset.scene!]();
       const labels = [...stage.querySelectorAll<HTMLElement>('.stage-label')].map((el) => ({ el, at: el.dataset.at!.split(',').map(Number), steps: el.dataset.steps!.split(',').map(Number) }));
-      scene = startComputeScene(canvas, { labels, still, anyGpu: location.hash === '#media', onCount: (n: number) => { count.textContent = n.toLocaleString('en-IN'); } });
+      scene = start(canvas, { labels, still, anyGpu: location.hash === '#media', onCount });
       stage.classList.add('is-live');
       if (step) scene.go(step);
       pause.hidden = false; pause.textContent = paused ? 'Play' : 'Pause';
-      if (location.hash === '#media') (window as any).computeScene = scene;
-    } catch { /* No WebGL: the still image stays. */ }
+      if (location.hash === '#media') (window as any).stageScene = scene;
+    } catch (e) { console.warn('3D header unavailable, showing the still image:', e); }
   }
   const idle = (f: () => void) => ('requestIdleCallback' in window ? requestIdleCallback(f, { timeout: 2500 }) : setTimeout(f, 600));
   if (!saving) {
@@ -116,11 +103,15 @@ const labels = [
   .stage-steps button:hover { color: var(--sec); }
   .stage-steps button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--sec); }
   .stage-steps .stage-pause { margin-left: auto; font-weight: 500; font-size: 14px; }
-  .stage-notes { min-height: 176px; padding-top: 16px; }
+  /* All notes share one cell, so the header never changes height between steps. */
+  .stage-notes { display: grid; padding-top: 16px; }
+  .stage-notes > div { grid-area: 1 / 1; }
+  .stage:not(.is-live) .stage-count { visibility: hidden; } /* counts only mean something while the model runs */
+  .stage-notes > div[hidden] { display: block !important; visibility: hidden; }
   .stage-notes h2 { font-family: var(--serif); font-size: 23px; line-height: 1.2; margin: 0 0 6px; }
   .stage-notes p { margin: 0; font-size: 15.5px; line-height: 1.6; color: var(--ink-2); }
   .stage-notes a { color: var(--ink); font-weight: 600; }
-  .stage-notes .stage-count { margin-top: 10px; color: var(--ink); }
+  .stage-notes .stage-count { display: flex; flex-wrap: wrap; gap: 0 18px; margin-top: 10px; color: var(--ink); }
   .stage-count b { font-family: var(--serif); font-size: 28px; line-height: 1.1; font-variant-numeric: lining-nums tabular-nums; margin-right: 4px; }
   :global(html:not(.js)) .stage-steps { display: none; }
   .stage-hint { margin: 8px 0 0; font-size: 13px; color: var(--ink-2); }
@@ -132,7 +123,7 @@ const labels = [
     .stage { display: flex; flex-direction: column; align-items: stretch; }
     h1 { order: 0; } .stage-dek { order: 1; font-size: 18px; margin-bottom: 16px; }
     .stage-view { order: 2; position: relative; left: auto; right: auto; margin: 0 -16px; height: clamp(290px, 62vw, 480px); }
-    .stage-steps { order: 3; } .stage-notes { order: 4; min-height: 190px; } .stage-hint { order: 5; }
+    .stage-steps { order: 3; } .stage-notes { order: 4; } .stage-hint { order: 5; }
   }
   @media (max-width: 400px) { .stage-steps { gap: 0 15px; } }
   @media (prefers-reduced-motion: reduce) { .stage-view img, canvas, .stage-label { transition: none; } }
