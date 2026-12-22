@@ -40,13 +40,13 @@ export const GPUS: Record<GpuKey, { name: string; blurb: string }> = {
 // statistics free of charge, commercially or not, if the source is quoted and the figures are not modified.
 // We store the two published rates unchanged and derive INR per USD from them (INR per EUR / USD per EUR).
 // Do not switch back to FBIL: its terms limit the free website data to non-commercial viewing.
-const ECB = { inrPerEur: 98.864, usdPerEur: 1.0711, date: '2026-12-17' };
+const ECB = { inrPerEur: 98.906, usdPerEur: 1.0707, date: '2026-12-21' };
 export const FX = {
   inrPerUsd: Math.round((ECB.inrPerEur / ECB.usdPerEur) * 100) / 100,
   date: ECB.date,
   ecb: ECB,
   source: {
-    label: `ECB euro reference rates for 17 Dec 2026 (₹${ECB.inrPerEur} and $${ECB.usdPerEur} per euro). Source: ECB statistics`,
+    label: `ECB euro reference rates for 21 Dec 2026 (₹${ECB.inrPerEur} and $${ECB.usdPerEur} per euro). Source: ECB statistics`,
     url: 'https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html',
   },
 };
@@ -57,9 +57,9 @@ export const INDIAAI_SUBSIDY_MAX = 0.4;
 const INDIAAI = { label: 'IndiaAI Compute Portal price calculator (last updated 14 Nov 2026)', url: 'https://compute.indiaai.gov.in/indiaaipricecalculator' };
 const E2E = { label: 'E2E Networks rate card (pricing.json)', url: 'https://www.e2enetworks.com/pricing' };
 const YOTTA = { label: 'Yotta Shakti Cloud pricing', url: 'https://shakticloud.ai/pricing' };
-const AWS = { label: 'AWS EC2 price list, Asia Pacific (Mumbai), published 17 Dec 2026', url: 'https://aws.amazon.com/ec2/pricing/on-demand/' };
+const AWS = { label: 'AWS EC2 price list, Asia Pacific (Mumbai), published 22 Dec 2026', url: 'https://aws.amazon.com/ec2/pricing/on-demand/' };
 const AZURE = { label: 'Azure retail prices API, Central India', url: 'https://azure.microsoft.com/en-in/pricing/details/virtual-machines/linux/' };
-const C = '2026-12-17';
+const C = '2026-12-22';
 
 export const GPU_OFFERS: GpuOffer[] = [
   // ---- H100 ----
