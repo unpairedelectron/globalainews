@@ -1,24 +1,25 @@
 ---
-// Decorative strip: the letter "a" in nine Indian scripts.
+// The letter "a" in nine Indian scripts, each named. Every letter is drawn to the same optical
+// height; the Urdu alif is a single tall stroke, so it sits mid-row rather than at the edge.
 import { LETTERFORMS } from '../data/letterforms';
-const GAP = 520;
-// The Urdu alif is a tall single stroke: draw it smaller so it sits with the others.
-const FORMS = LETTERFORMS.map((l) => { const k = l.name === 'Urdu' ? 0.72 : 1; return { ...l, k, box: l.box.map((v) => v * k) }; });
-let x = 0;
-const top = Math.min(...FORMS.map((l) => l.box[1])), bottom = Math.max(...FORMS.map((l) => l.box[1] + l.box[3]));
-const glyphs = FORMS.map((l) => { const at = x - l.box[0]; x += l.box[2] + GAP; return { ...l, at }; });
-const width = x - GAP;
+const order = ['Hindi', 'Bengali', 'Tamil', 'Telugu', 'Urdu', 'Punjabi', 'Gujarati', 'Kannada', 'Malayalam'];
+const k = (n: string) => (n === 'Urdu' ? 1.15 : n === 'Tamil' ? 1.12 : 1);
+const forms = order.map((n) => LETTERFORMS.find((l) => l.name === n)!);
 ---
-<figure class="letterforms">
-  <svg viewBox={`0 ${top} ${width} ${bottom - top}`} role="img" aria-label={`The letter “a” written in ${LETTERFORMS.map((l) => l.name).join(', ')}`}>
-    {glyphs.map((g) => <path transform={`translate(${g.at} 0) scale(${g.k} ${-g.k})`} d={g.d} />)}
-  </svg>
-  <figcaption>The letter “a” in nine Indian scripts</figcaption>
+<figure class="letterforms" role="img" aria-label={`The letter “a” written in ${order.join(', ')}`}>
+  {forms.map((l) => (
+    <span aria-hidden="true">
+      <svg viewBox={l.box.join(' ')} style={`width:calc(var(--h) * ${((l.box[2] / l.box[3]) * k(l.name)).toFixed(3)});height:calc(var(--h) * ${k(l.name)})`}><path transform="scale(1 -1)" d={l.d} /></svg>
+      <small>{l.name}</small>
+    </span>
+  ))}
 </figure>
 <style>
-  .letterforms { margin: 0 0 26px; }
-  .letterforms svg { display: block; width: 100%; height: auto; max-height: 130px; overflow: visible; }
+  .letterforms { --h: min(calc((100vw - 72px) / 13.5), 84px); display: flex; justify-content: space-between; align-items: flex-end; margin: 0 0 34px; }
+  .letterforms span { flex: none; display: flex; flex-direction: column; align-items: center; }
+  .letterforms svg { display: block; flex: none; }
   .letterforms path { fill: var(--line-2); }
-  .letterforms path:first-child { fill: var(--sec-india); }
-  .letterforms figcaption { margin-top: 10px; font-size: 12.5px; color: var(--muted); }
+  .letterforms span:first-child path { fill: var(--sec-india); }
+  .letterforms small { margin-top: 10px; font-size: 12.5px; line-height: 1.2; color: var(--muted); }
+  @media (max-width: 899px) { .letterforms small { display: none; } .letterforms { margin-bottom: 26px; } }
 </style>

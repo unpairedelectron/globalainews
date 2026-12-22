@@ -97,7 +97,8 @@ function html(c) {
   const letter = c.key && LETTERFORMS.find((l) => l.name === SECTION_SCRIPT[c.key]);
   const color = c.key && SECTION_COLORS[c.key];
   // Section cards: the section's colour and its signature letter, large, at the right.
-  const art = letter ? `<svg style="position:absolute;right:72px;top:150px;height:270px;max-width:360px" viewBox="${letter.box.join(' ')}"><path fill="${color}" transform="scale(1 -1)" d="${letter.d}"/></svg>
+  const strip = c.path === '/' ? `<div style="position:absolute;left:72px;bottom:44px;display:flex;align-items:flex-end;gap:20px">${LETTERFORMS.filter((l) => l.name !== 'Urdu').map((l) => `<svg height="${l.name === 'Tamil' ? 52 : 44}" viewBox="${l.box.join(' ')}"><path fill="${SECTION_COLORS[Object.keys(SECTION_SCRIPT).find((k) => SECTION_SCRIPT[k] === l.name)]}" transform="scale(1 -1)" d="${l.d}"/></svg>`).join('')}</div>` : '';
+  const art = strip ? strip : letter ? `<svg style="position:absolute;right:72px;top:150px;height:270px;max-width:360px" viewBox="${letter.box.join(' ')}"><path fill="${color}" transform="scale(1 -1)" d="${letter.d}"/></svg>
     <style>body{border-top-color:${color};position:relative}.kick{color:${color}}h1{max-width:640px}.sub{max-width:640px;font-size:30px}</style>` : '';
   return `<html><head><style>${css}</style></head><body>${art}<div class="kick">${esc(c.kick)}</div><h1 style="font-size:${size}px">${esc(c.title)}</h1>${body}</body></html>`;
 }

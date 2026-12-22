@@ -5,6 +5,7 @@
 import { Tiktoken } from 'js-tiktoken/lite';
 import o200k from 'js-tiktoken/ranks/o200k_base';
 import { UDHR_SAMPLES } from '../data/udhr-samples';
+import { PRICE_PRESETS } from '../data/prices';
 
 const enc = new Tiktoken(o200k);
 const firstSentence = (code: string) => UDHR_SAMPLES.find((s) => s.code === code)!.text.match(/^.*?[.।](?=\s|$)/s)![0];
@@ -34,6 +35,9 @@ const rows = [{ code: 'eng', lang: 'en', name: 'English' }, { code: 'hin', lang:
 const base = rows[0].count;
 // StoryArt.astro draws the same three counts: fail the build if they ever drift apart.
 if (rows.map((r) => r.count).join() !== '13,25,38') throw new Error('TokenOpener: token counts changed; update StoryArt.astro');
+// Dollars to send the sentence a million times: tokens x the price per million tokens.
+const price = PRICE_PRESETS.find((p) => p.id === 'gpt-6-2-sol')!;
+const checked = new Date(`${price.checked}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 let step = 0;
 ---
 <section class="opener" aria-labelledby="opener-h">
@@ -43,11 +47,11 @@ let step = 0;
     {rows.map((r) => (
       <li class={r.count > base ? 'is-more' : undefined}>
         <p class="opener-text" lang={r.lang}>{(step = 0, r.parts.map((p) => <>{p.gap}<span style={`--n:${p.n};--i:${step++}`}>{p.text}</span></>))}</p>
-        <p class="opener-count"><b>{r.count}</b> tokens <span>{r.name}{r.count > base && `, ${(r.count / base).toFixed(1)}× English`}</span></p>
+        <p class="opener-count"><span class="opener-lang">{r.name}</span><span><b>{r.count}</b> tokens</span><span><b>${(r.count * price.input).toFixed(0)}</b> per million sends</span></p>
       </li>
     ))}
   </ul>
-  <p class="opener-note">Each underline is one token, the unit AI models bill by. Text: UN Declaration of Human Rights, Article 1, official translations; OpenAI’s o200k_base tokenizer. Longer passages show a <a href="/tools/token-cost-calculator/">smaller gap</a>.</p>
+  <p class="opener-note">Each underline is one token, the unit AI models bill by. Cost is input only, at GPT-6.2 Sol’s ${price.input} per million tokens, <a href={price.source} rel="noopener">checked {checked}</a>. Text: UN Declaration of Human Rights, Article 1, official translations; counted with OpenAI’s o200k_base tokenizer, so other models will differ. Longer passages show a <a href="/tools/token-cost-calculator/">smaller gap</a>.</p>
   <a class="opener-cta" href="/tools/token-cost-calculator/">Try your own sentence</a>
 </section>
 
@@ -64,10 +68,12 @@ let step = 0;
   .opener-text[lang="te"] { font-family: 'Noto Sample Telugu', 'Noto Serif Telugu', 'Nirmala UI', serif; font-size: 21px; line-height: 2; }
   .opener-text span { --tick: var(--muted); padding-bottom: 3px; background: linear-gradient(to right, var(--tick) calc(100% - 2px), transparent 0) 0 100% / calc(100% / var(--n)) 3px repeat-x; }
   .is-more .opener-text span { --tick: var(--accent); }
-  .opener-count { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; font-size: 14px; color: var(--ink-2); }
+  .opener-count { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 14px; font-size: 14px; color: var(--ink-2); }
+  .opener .opener-count { margin-top: 6px; }
+  .opener-count .opener-lang { min-width: 58px; font-weight: 600; color: var(--ink); }
   .opener-count b { font-family: var(--serif); font-size: 30px; line-height: 1.2; font-variant-numeric: lining-nums; color: var(--ink); }
-  .is-more .opener-count b { color: var(--accent); }
-  .opener-count span { margin-left: auto; font-weight: 600; }
+  .is-more .opener-count span:last-child b { color: var(--accent); }
+  @media (max-width: 479px) { .opener-count .opener-lang { flex-basis: 100%; } }
   .opener .opener-note { margin-top: 12px; font-size: 12.5px; line-height: 1.5; color: var(--muted); }
   .opener-note a { color: inherit; }
   .opener-cta { display: inline-block; margin-top: 14px; padding: 11px 18px; background: var(--ink); color: var(--bg); font-weight: 600; font-size: 15px; text-decoration: none; }
