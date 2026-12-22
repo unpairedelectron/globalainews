@@ -2,10 +2,14 @@
 import Base from '../layouts/Base.astro';
 import SectionFigure from '../components/SectionFigure.astro';
 import Newsletter from '../components/Newsletter.astro';
+import TokenOpener from '../components/TokenOpener.astro';
+import StoryArt from '../components/StoryArt.astro';
+import Letterforms from '../components/Letterforms.astro';
 import AdSlot from '../components/AdSlot.astro';
 import { SITE, CATEGORIES, FRONT_PAGE, type CategoryKey } from '../site.config';
 import { TERMS } from '../glossary';
-import { getArticles, articlePath, category, formatDate, isoIST, readingTime, type Article } from '../lib/articles';
+import { getArticles, articlePath, category, formatDate, hasArt, isoIST, readingTime, type Article } from '../lib/articles';
+import { PEOPLE } from '../data/people';
 import { RETIREMENTS } from '../data/retirements';
 import { INDIA_GPU_STAGES, CAPEX_TRACKER } from '../data/trackers';
 
@@ -81,16 +85,18 @@ const longDate = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateStrin
     {lead && (
       <section class="front" aria-label="Top stories">
         <article class="lead-story">
-          <span class="kicker"><a href={category(lead).path} style="color:inherit;text-decoration:none">{category(lead).name}</a> · {when(lead)}</span>
+          <span class="kicker" data-cat={lead.data.category}><a href={category(lead).path} style="color:inherit;text-decoration:none">{category(lead).name}</a> · {when(lead)}</span>
           <h2><a href={articlePath(lead)}>{lead.data.title}</a></h2>
           <p class="dek">{lead.data.description}</p>
-          <ul class="lead-points">{lead.data.takeaways.slice(0, 2).map((t) => <li>{t}</li>)}</ul>
-          <p class="meta">{lead.data.author ? '' : `${SITE.desk} · `}{readingTime(lead)} min read</p>
+          <ul class:list={['lead-points', hasArt(lead) && 'has-art']}>{lead.data.takeaways.slice(0, 2).map((t) => <li>{t}</li>)}</ul>
+          <p class="meta">By {PEOPLE[lead.data.author ?? 'aman-mishra'].name} · {readingTime(lead)} min read</p>
+          {hasArt(lead) && <a class="lead-art" href={articlePath(lead)} tabindex="-1" aria-hidden="true"><StoryArt slug={lead.id} cat={lead.data.category} decorative /></a>}
         </article>
-        <div class="secondary">
+        <TokenOpener />
+        <div class="secondary secondary-row">
           {secondary.map((a) => (
             <article class="story">
-              <a class="kicker" href={category(a).path}>{category(a).name}</a>
+              <a class="kicker" data-cat={a.data.category} href={category(a).path}>{category(a).name}</a>
               <h3><a href={articlePath(a)}>{a.data.title}</a></h3>
               <p>{a.data.description}</p>
               <p class="meta"><time datetime={a.data.date.toISOString()}>{when(a)}</time> · {readingTime(a)} min read</p>
@@ -147,7 +153,7 @@ const longDate = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateStrin
                     <span class="wire-day" data-day={a.data.date.toISOString()}>{istDay(a.data.date)}</span></>}
               </div>
               <div class="wire-body">
-                <a class="kicker" href={category(a).path}>{a.data.type === 'brief' ? 'Wire · ' : ''}{category(a).name}</a>
+                <a class="kicker" data-cat={a.data.category} href={category(a).path}>{a.data.type === 'brief' ? 'Wire · ' : ''}{category(a).name}</a>
                 <h3><a href={articlePath(a)}>{a.data.title}</a></h3>
               </div>
             </li>
@@ -160,9 +166,10 @@ const longDate = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateStrin
   {india.length > 0 && (
     <section class="band" aria-labelledby="india-h">
       <div class="wrap band-inner">
+        <Letterforms />
         <div class="band-head">
           <div>
-            <span class="kicker">India, in focus</span>
+            <span class="kicker" data-cat="india">India, in focus</span>
             <h2 id="india-h">Understanding India’s position in the global AI economy</h2>
           </div>
           <p>Read from the Gazette, PIB releases and tender documents themselves: the rules, compute and models that decide what Indian teams can build. <a href={CATEGORIES.india.path}>All India coverage</a></p>
@@ -202,7 +209,7 @@ const longDate = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateStrin
         )}
         {economy.slice(1).map((a) => (
           <article class="story">
-            <a class="kicker" href={category(a).path}>{category(a).name}</a>
+            <a class="kicker" data-cat={a.data.category} href={category(a).path}>{category(a).name}</a>
             <h3><a href={articlePath(a)}>{a.data.title}</a></h3>
           </article>
         ))}

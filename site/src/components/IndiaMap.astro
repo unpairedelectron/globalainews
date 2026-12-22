@@ -1,14 +1,100 @@
 ---
-// Outline map of India with the boundary as officially depicted by the Government of India.
-// The path comes from src/data/india-map.ts (generated from Natural Earth's India point-of-view
-// boundaries). Renders nothing until that file holds a path.
+// Map of India with the boundary as officially depicted by the Government of India (Natural
+// Earth's India point-of-view boundaries, see src/data/india-map.ts), marking the cities where
+// GPU clouds and AI labs say they are (src/data/india-sites.ts), beside the sourced list.
+// Label positions are set per city so no label ever covers the boundary: keep it that way.
 import { INDIA_MAP } from '../data/india-map';
+import { INDIA_CITIES, SITES_CHECKED, project } from '../data/india-sites';
+const slug = (c: string) => `city-${c.toLowerCase().replace(/\W+/g, '-')}`;
+const cities = INDIA_CITIES.map((c) => ({ ...c, id: slug(c.city), ...project(c.lon, c.lat), cloud: c.sites.some((s) => s.kind === 'cloud'), lab: c.sites.some((s) => s.kind === 'lab') }));
+const checked = new Date(`${SITES_CHECKED}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const LAB = 'M0 -6.4 L6.4 0 L0 6.4 L-6.4 0 Z';
 ---
-{INDIA_MAP.path && (
+<section class="ai-map" data-cat="india" aria-labelledby="sites-h">
+  <header>
+    <h2 id="sites-h">Where India’s AI runs</h2>
+    <p>GPU clouds and AI labs in six cities, each linked to a source.</p>
+  </header>
   <figure class="india-map">
-    <svg viewBox={INDIA_MAP.viewBox} role="img" aria-label="Outline map of India">
-      <path d={INDIA_MAP.path} />
+    <svg viewBox={INDIA_MAP.viewBox} role="group" aria-label="Map of India. Each pin links to its city in the list.">
+      <path class="land" d={INDIA_MAP.path} />
+      {cities.map((p) => (
+        <a href={`#${p.id}`} class="pin" data-city={p.id} aria-label={p.city} transform={`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`}>
+          <circle class="pin-hit" r="11" />
+          {p.lab && <path class="pin-lab" d={LAB} />}
+          {p.cloud && <circle class="pin-cloud" r="3.3" />}
+          <text x={p.label[0]} y={p.label[1]} text-anchor={p.label[2]}>{p.city}</text>
+        </a>
+      ))}
     </svg>
-    <figcaption>Map: boundaries as depicted by the Government of India. Source: Natural Earth.</figcaption>
+    <p class="map-key" aria-hidden="true">
+      <span><svg viewBox="-8 -8 16 16"><circle class="pin-cloud" r="3.6" /></svg>GPU cloud</span>
+      <span><svg viewBox="-8 -8 16 16"><path class="pin-lab" d={LAB} /></svg>AI lab</span>
+      <span><svg viewBox="-8 -8 16 16"><path class="pin-lab" d={LAB} /><circle class="pin-cloud" r="3.3" /></svg>Both</span>
+    </p>
+    <figcaption>Boundaries as depicted by the Government of India. Source: Natural Earth.</figcaption>
   </figure>
-)}
+  <div class="map-cities">
+    {cities.map((c) => (
+      <div id={c.id} data-city={c.id}>
+        <h3>{c.city}</h3>
+        <ul>{c.sites.map((s) => (
+          <li>
+            <svg viewBox="-8 -8 16 16" role="img" aria-label={s.kind === 'cloud' ? 'GPU cloud' : 'AI lab'}>{s.kind === 'cloud' ? <circle class="pin-cloud" r="4.4" /> : <path class="pin-lab" d={LAB} />}</svg>
+            <span><a href={s.url} rel="noopener">{s.name}</a> <span class="site-note">{s.note}</span></span>
+          </li>
+        ))}</ul>
+      </div>
+    ))}
+    <p class="map-foot">Not a complete list: only places the organisation itself, the government or a public price list confirms. Pins show the city, not the building. Checked {checked}. See also the <a href="/trackers/gpu-prices/">India GPU price tracker</a>.</p>
+  </div>
+</section>
+<script>
+  // Pointing at a city, on the map or in the list, marks it in both places.
+  const all = document.querySelectorAll<HTMLElement | SVGElement>('.ai-map [data-city]');
+  const mark = (id?: string) => all.forEach((el) => el.classList.toggle('is-on', el.dataset.city === id));
+  all.forEach((el) => {
+    el.addEventListener('pointerenter', () => mark(el.dataset.city));
+    el.addEventListener('pointerleave', () => mark());
+    el.addEventListener('focusin', () => mark(el.dataset.city));
+    el.addEventListener('focusout', () => mark());
+  });
+</script>
+<style>
+  .ai-map { margin: 20px 0 44px; padding: 34px 0 38px; border-top: 2px solid var(--rule); }
+  .ai-map header { margin-bottom: 22px; }
+  .ai-map h2 { font-family: var(--serif); font-weight: 700; font-size: clamp(28px, 3.4vw, 38px); line-height: 1.1; letter-spacing: -.015em; margin: 0 0 6px; }
+  .ai-map header p { margin: 0; font-family: var(--serif); font-size: 19px; color: var(--ink-2); }
+  .india-map { margin: 0; }
+  .india-map > svg { display: block; width: 100%; max-width: 480px; height: auto; margin: 0 auto; overflow: visible; }
+  .land { fill: var(--surface); stroke: var(--ink); stroke-width: 1.1; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .pin { text-decoration: none; }
+  .pin:focus-visible { outline: none; }
+  .pin-hit { fill: transparent; transition: fill .15s; }
+  .pin.is-on .pin-hit { fill: color-mix(in srgb, var(--sec) 22%, transparent); }
+  .pin-cloud { fill: var(--sec); }
+  .pin-lab { fill: var(--surface); stroke: var(--ink); stroke-width: 1.3; }
+  .pin text { font-family: var(--sans); font-size: 10.4px; font-weight: 600; fill: var(--ink); }
+  .pin.is-on text { fill: var(--sec); }
+  .map-key { display: flex; justify-content: center; gap: 18px; margin: 14px 0 0; font-size: 13.5px; color: var(--ink-2); }
+  .map-key span { display: inline-flex; align-items: center; gap: 5px; }
+  .map-key svg { width: 18px; height: 18px; }
+  .india-map figcaption { margin-top: 8px; font-size: 12.5px; color: var(--muted); text-align: center; }
+  .map-cities { display: grid; gap: 24px 36px; align-content: start; }
+  .map-cities > div { padding-top: 10px; border-top: 1px solid var(--line-2); scroll-margin-top: 24px; transition: border-color .15s; }
+  .map-cities > .is-on, .map-cities > :target { border-top-color: var(--sec); box-shadow: inset 0 2px 0 var(--sec); }
+  .map-cities h3 { font-family: var(--serif); font-size: 22px; line-height: 1.2; margin: 0 0 8px; }
+  .map-cities ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .map-cities li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 8px; font-size: 14.5px; line-height: 1.4; }
+  .map-cities li svg { width: 18px; height: 18px; margin-top: 1px; }
+  .map-cities li a { font-weight: 600; color: var(--ink); }
+  .map-cities li a:hover { color: var(--accent); }
+  .site-note { display: block; color: var(--ink-2); }
+  .map-foot { margin: 0; font-size: 13px; line-height: 1.55; color: var(--muted); }
+  @media (min-width: 560px) { .map-cities { grid-template-columns: repeat(2, minmax(0, 1fr)); } .map-foot { grid-column: 1 / -1; } }
+  @media (min-width: 1000px) {
+    .ai-map { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 56px; }
+    .ai-map header { grid-column: 1 / -1; }
+  }
+  @media (prefers-reduced-motion: reduce) { .pin-hit, .map-cities > div { transition: none; } }
+</style>

@@ -1,6 +1,8 @@
 ---
 import ArticleCard from './ArticleCard.astro';
 import ArticleList from './ArticleList.astro';
+import HubMasthead from './HubMasthead.astro';
+import IndiaMap from './IndiaMap.astro';
 import AdSlot from './AdSlot.astro';
 import { HUBS } from '../category-hubs';
 import { CATEGORIES, type CategoryKey } from '../site.config';
@@ -18,40 +20,32 @@ const picks = hub.startHere.map((s) => bySlug.get(s)).filter((a): a is Article =
 const pickIds = new Set(picks.map((a) => a.id));
 const rest = items.filter((a) => !pickIds.has(a.id));
 ---
-<div class="hub-top has-aside">
-  <div>
-    <header class="page-head hub-head">
-      <div>
-        <span class="eyebrow">Section</span>
-        <h1>{cat.name}</h1>
-        <p>{cat.description}</p>
-      </div>
-    </header>
+<HubMasthead categoryKey={categoryKey} />
 
-    <section class="hub-intro">
-      {hub.intro.map((p) => <p>{p}</p>)}
-      {hub.trackers && hub.trackers.length > 0 && (
-        <p><strong>Data:</strong> {hub.trackers.map((tr, i) => <>{i > 0 && ' · '}<a href={tr.path}>{tr.label}</a></>)}</p>
-      )}
-    </section>
-  </div>
-  <aside class="hub-aside" aria-labelledby="hub-latest-h">
-    <SectionFigure categoryKey={categoryKey} />
-    {newest.length > 0 && (
-      <>
-        <h2 id="hub-latest-h" class="hub-aside-h">{isIndia ? 'Latest on India' : `Latest in ${cat.name}`}</h2>
-        <ol class="hub-aside-list">
-          {newest.map((a) => (
-            <li>
-              <span class="eyebrow">{formatDate(a.data.date)}{a.data.category !== categoryKey && ` · ${category(a).name}`}</span>
-              <a href={articlePath(a)}>{a.data.title}</a>
-            </li>
-          ))}
-        </ol>
-      </>
+<div class="hub-top" data-cat={categoryKey}>
+  <section class="hub-intro">
+    {hub.intro.map((p) => <p>{p}</p>)}
+    {hub.trackers && hub.trackers.length > 0 && (
+      <p><strong>Data:</strong> {hub.trackers.map((tr, i) => <>{i > 0 && ' · '}<a href={tr.path}>{tr.label}</a></>)}</p>
     )}
-  </aside>
+    <SectionFigure categoryKey={categoryKey} />
+  </section>
+  {newest.length > 0 && (
+    <section class="hub-latest" aria-labelledby="hub-latest-h">
+      <h2 id="hub-latest-h" class="hub-aside-h">{isIndia ? 'Latest on India' : `Latest in ${cat.name}`}</h2>
+      <ol class="hub-aside-list">
+        {newest.map((a) => (
+          <li>
+            <span class="eyebrow">{formatDate(a.data.date)}{a.data.category !== categoryKey && ` · ${category(a).name}`}</span>
+            <a href={articlePath(a)}>{a.data.title}</a>
+          </li>
+        ))}
+      </ol>
+    </section>
+  )}
 </div>
+
+{isIndia && <IndiaMap />}
 
 {picks.length > 0 && (
   <section class="section" aria-labelledby="start-h">

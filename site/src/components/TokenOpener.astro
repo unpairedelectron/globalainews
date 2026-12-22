@@ -1,0 +1,85 @@
+---
+// Homepage opener: one official sentence in three languages, split into the
+// tokens an AI model is billed for. Counted at build time with OpenAI's
+// o200k_base tokenizer. Each underline segment is one token.
+import { Tiktoken } from 'js-tiktoken/lite';
+import o200k from 'js-tiktoken/ranks/o200k_base';
+import { UDHR_SAMPLES } from '../data/udhr-samples';
+import { PRICE_PRESETS } from '../data/prices';
+
+const enc = new Tiktoken(o200k);
+const firstSentence = (code: string) => UDHR_SAMPLES.find((s) => s.code === code)!.text.match(/^.*?[.।](?=\s|$)/s)![0];
+
+// A token can end halfway through a letter, which cannot be drawn. Join tokens
+// until they end on a letter boundary and remember how many were joined.
+function split(text: string, lang: string) {
+  const ids = enc.encode(text);
+  const ends = new Set([...new Intl.Segmenter(lang, { granularity: 'grapheme' }).segment(text)].map((g) => g.index + g.segment.length));
+  const parts: { gap: string; text: string; n: number }[] = [];
+  let from = 0, n = 0;
+  ids.forEach((_, i) => {
+    n++;
+    const head = enc.decode(ids.slice(0, i + 1));
+    if (!text.startsWith(head) || !ends.has(head.length)) return;
+    const raw = text.slice(from, head.length);
+    if (!raw.trim()) return; // a lone space joins the next part
+    const body = raw.trimStart();
+    parts.push({ gap: raw.slice(0, raw.length - body.length), text: body, n });
+    from = head.length; n = 0;
+  });
+  if (from !== text.length) throw new Error(`TokenOpener: could not split the ${lang} sample`);
+  return { parts, count: ids.length };
+}
+const rows = [{ code: 'eng', lang: 'en', name: 'English' }, { code: 'hin', lang: 'hi', name: 'Hindi' }, { code: 'tel', lang: 'te', name: 'Telugu' }]
+  .map((r) => ({ ...r, ...split(firstSentence(r.code), r.lang) }));
+const base = rows[0].count;
+// StoryArt.astro draws the same three counts: fail the build if they ever drift apart.
+if (rows.map((r) => r.count).join() !== '13,25,38') throw new Error('TokenOpener: token counts changed; update StoryArt.astro');
+// Dollars to send the sentence a million times: tokens x the price per million tokens.
+const price = PRICE_PRESETS.find((p) => p.id === 'gpt-6-2-sol')!;
+const checked = new Date(`${price.checked}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+let step = 0;
+---
+<section class="opener" aria-labelledby="opener-h">
+  <p class="number-label">What AI charges for</p>
+  <h2 id="opener-h">One sentence. Three very different bills.</h2>
+  <ul>
+    {rows.map((r) => (
+      <li class={r.count > base ? 'is-more' : undefined}>
+        <p class="opener-text" lang={r.lang}>{(step = 0, r.parts.map((p) => <>{p.gap}<span style={`--n:${p.n};--i:${step++}`}>{p.text}</span></>))}</p>
+        <p class="opener-count"><span class="opener-lang">{r.name}</span><span><b>{r.count}</b> tokens</span><span><b>${(r.count * price.input).toFixed(0)}</b> per million sends</span></p>
+      </li>
+    ))}
+  </ul>
+  <p class="opener-note">Each underline is one token, the unit AI models bill by. Cost is input only, at GPT-6.2 Sol’s ${price.input} per million tokens, <a href={price.source} rel="noopener">checked {checked}</a>. Text: UN Declaration of Human Rights, Article 1, official translations; counted with OpenAI’s o200k_base tokenizer, so other models will differ. Longer passages show a <a href="/tools/token-cost-calculator/">smaller gap</a>.</p>
+  <a class="opener-cta" href="/tools/token-cost-calculator/">Try your own sentence</a>
+</section>
+
+<style>
+  @font-face { font-family: 'Noto Sample Hindi'; src: url('/fonts/noto-serif-devanagari-sample-600.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+  @font-face { font-family: 'Noto Sample Telugu'; src: url('/fonts/noto-serif-telugu-sample-600.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+  .opener { background: var(--surface); border-top: 3px solid var(--accent); padding: 22px 24px 24px; }
+  .opener p { margin: 0; }
+  .opener h2 { font-family: var(--serif); font-weight: 700; font-size: clamp(24px, 2.3vw, 29px); line-height: 1.12; letter-spacing: -0.015em; margin: 8px 0 4px; }
+  .opener ul { list-style: none; margin: 0; padding: 0; }
+  .opener li { padding: 14px 0 12px; border-bottom: 1px solid var(--line); }
+  .opener-text { font-family: var(--serif); font-weight: 600; font-size: 21px; line-height: 1.75; color: var(--ink); }
+  .opener-text[lang="hi"] { font-family: 'Noto Sample Hindi', 'Noto Serif Devanagari', 'Nirmala UI', serif; font-size: 22px; line-height: 1.9; }
+  .opener-text[lang="te"] { font-family: 'Noto Sample Telugu', 'Noto Serif Telugu', 'Nirmala UI', serif; font-size: 21px; line-height: 2; }
+  .opener-text span { --tick: var(--muted); padding-bottom: 3px; background: linear-gradient(to right, var(--tick) calc(100% - 2px), transparent 0) 0 100% / calc(100% / var(--n)) 3px repeat-x; }
+  .is-more .opener-text span { --tick: var(--accent); }
+  .opener-count { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 14px; font-size: 14px; color: var(--ink-2); }
+  .opener .opener-count { margin-top: 6px; }
+  .opener-count .opener-lang { min-width: 58px; font-weight: 600; color: var(--ink); }
+  .opener-count b { font-family: var(--serif); font-size: 30px; line-height: 1.2; font-variant-numeric: lining-nums; color: var(--ink); }
+  .is-more .opener-count span:last-child b { color: var(--accent); }
+  @media (max-width: 479px) { .opener-count .opener-lang { flex-basis: 100%; } }
+  .opener .opener-note { margin-top: 12px; font-size: 12.5px; line-height: 1.5; color: var(--muted); }
+  .opener-note a { color: inherit; }
+  .opener-cta { display: inline-block; margin-top: 14px; padding: 11px 18px; background: var(--ink); color: var(--bg); font-weight: 600; font-size: 15px; text-decoration: none; }
+  .opener-cta:hover { background: var(--accent); color: var(--accent-ink); }
+  @media (prefers-reduced-motion: no-preference) {
+    .opener-text span { animation: tick .3s calc(var(--i) * 45ms) backwards ease-out; }
+    @keyframes tick { from { background-size: calc(100% / var(--n)) 0; } }
+  }
+</style>

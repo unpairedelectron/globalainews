@@ -28,6 +28,9 @@ const articles = defineCollection({
       items: z.array(z.string()).min(1),
       uncertain: z.boolean().default(false),
     })).optional(),
+    // The author's own short opinion, shown under their photo. Only text they wrote themselves:
+    // never draft, paraphrase or generate it.
+    whyItMatters: z.string().min(40).max(700).optional(),
     type: z.enum(['article', 'guide', 'brief']).default('article'),
     draft: z.boolean().default(false),
     // Keep the page live for readers and internal links, but ask search engines not to index it.

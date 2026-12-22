@@ -10,12 +10,14 @@ export interface Person {
   responsibilities: string[];
   sameAs?: string[];
   image?: string;
+  mark?: 'अ'; // first letter of the name in Hindi, used as the author mark when there is no photo
 }
 
 export const PEOPLE: Record<string, Person> = {
   'aman-mishra': {
     slug: 'aman-mishra',
     name: 'Aman Mishra',
+    mark: 'अ',
     jobTitle: 'Chief Editor',
     location: 'Pune, India',
     bio: [
