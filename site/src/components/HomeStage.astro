@@ -1,0 +1,108 @@
+---
+// The top of the home page: the lead story beside a globe of the places our stories are about.
+// Each button turns the globe to a place and shows the newest story there. Shares its script and
+// scene kit with SceneStage.astro; the still image shows until (or instead of) the live globe.
+import { articlePath, category, formatDate, readingTime, type Article } from '../lib/articles';
+import { PEOPLE } from '../data/people';
+interface Props { lead: Article; stories: Article[]; below: Article[] } // below: shown right under this block
+const { lead, stories, below } = Astro.props;
+// A story belongs to the first place its title names, or failing that its tags. Not every story has one.
+const PLACES: { name: string; lat: number; lon: number; re: RegExp }[] = [
+  { name: 'India', lat: 28.61, lon: 77.21, re: /\bIndia(n|’s|'s|AI)?\b|MeitY|DPDP|Bhashini/ },
+  { name: 'Brussels', lat: 50.85, lon: 4.35, re: /\bEU\b|European/ },
+  { name: 'Washington', lat: 38.9, lon: -77.04, re: /\bUS\b|\bBIS\b/ },
+  { name: 'Bay Area', lat: 37.6, lon: -122.2, re: /OpenAI|Anthropic|Google|Gemini|DeepMind|NVIDIA|GitHub/i },
+  { name: 'Seattle', lat: 47.61, lon: -122.33, re: /Microsoft|Amazon|\bAWS\b/ },
+  { name: 'Canberra', lat: -35.28, lon: 149.13, re: /Australia/ },
+  { name: 'Bridgetown', lat: 13.1, lon: -59.62, re: /Bridgetown/ },
+];
+const placeOf = (a: Article) => PLACES.find((p) => p.re.test(a.data.title)) ?? PLACES.find((p) => a.data.tags.some((t) => p.re.test(t)));
+const found = new Map<string, Article[]>();
+for (const a of stories) { const p = placeOf(a); if (p) found.set(p.name, [...(found.get(p.name) ?? []), a]); }
+// Newest place first (stories arrive newest first). Prefer a story that is not already on show.
+const shown = new Set([lead, ...below].map((a) => a.id));
+const places = [...found].map(([name, list]) => ({ ...PLACES.find((p) => p.name === name)!, n: list.length, story: list.find((a) => !shown.has(a.id)) ?? list.find((a) => a.id !== lead.id) ?? list[0] }));
+const input = { places: places.map(({ name, lat, lon, n }) => ({ name, lat, lon, n })) };
+const total = places.reduce((s, p) => s + p.n, 0);
+---
+<section class="stage home-stage" data-scene="globe" data-input={JSON.stringify(input)} aria-label="Top story and stories by place">
+  <article class="lead" data-cat={lead.data.category}>
+    <span class="kicker"><a href={category(lead).path}>{category(lead).name}</a> · {formatDate(lead.data.date)}</span>
+    <h2><a href={articlePath(lead)}>{lead.data.title}</a></h2>
+    <p class="lead-dek">{lead.data.description}</p>
+    <ul>{lead.data.takeaways.slice(0, 1).map((t) => <li>{t}</li>)}</ul>
+    <p class="lead-meta">By {PEOPLE[lead.data.author ?? 'aman-mishra'].name} · {readingTime(lead)} min read</p>
+  </article>
+  <div class="globe">
+    <div class="stage-view" role="img" aria-label={`Globe with pins on ${places.map((p) => p.name).join(', ')}. Taller pins have more stories.`}>
+      <picture>
+        <source srcset="/images/stage/globe-dark.webp" media="(prefers-color-scheme: dark)" />
+        <img src="/images/stage/globe-light.webp" alt="" width="1000" height="800" fetchpriority="high" />
+      </picture>
+      <canvas></canvas>
+      {places.map((p) => <span class="stage-label" data-at="0,0,0" data-steps="0" aria-hidden="true">{p.name}</span>)}
+    </div>
+    <p class="globe-note">{total} stories by place, in live day and night <button type="button" class="stage-pause" hidden>Pause</button></p>
+  </div>
+  <div class="places">
+    <div class="stage-steps" role="group" aria-label="Choose a place">
+      {places.map((p, i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'}>{p.name} <span>{p.n}</span></button>)}
+    </div>
+    <div class="stage-notes" aria-live="polite">
+      {places.map((p, i) => (
+        <div hidden={i > 0} data-cat={p.story.data.category}>
+          <h3><a href={articlePath(p.story)}>{p.story.data.title}</a></h3>
+          <p>{p.story.data.description}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+<script>import '../scripts/stage';</script>
+<style>
+  .home-stage { --tint: var(--stage-tint); display: grid; gap: 0 48px; padding: 30px 0 28px; border-image: linear-gradient(var(--tint), var(--tint)) fill 0 / 0 / 0 100vmax; }
+  .lead h2 { font-family: var(--serif); font-weight: 700; font-size: clamp(35px, 4.7vw, 60px); line-height: 1.03; letter-spacing: -.022em; margin: 12px 0 18px; text-wrap: balance; }
+  .lead h2 a { color: var(--ink); text-decoration: none; }
+  .lead h2 a:hover { color: var(--accent); }
+  .kicker a { color: inherit; text-decoration: none; }
+  .lead-dek { font-family: var(--serif); font-size: 21px; line-height: 1.45; color: var(--ink-2); margin: 0 0 20px; }
+  .lead ul { list-style: none; margin: 0 0 18px; padding: 14px 0 0; border-top: 1px solid color-mix(in srgb, var(--ink) 25%, var(--tint)); }
+  .lead li { font-size: 15.5px; line-height: 1.6; color: var(--ink-2); }
+  .lead-meta { margin: 0; font-size: 14px; color: var(--ink-2); }
+  .globe { min-width: 0; }
+  .stage-view { position: relative; height: clamp(300px, 80vw, 430px); margin: 0 -16px; }
+  .stage-view img, canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .stage-view img { object-fit: contain; transition: opacity .5s; }
+  canvas { opacity: 0; transition: opacity .5s; touch-action: pan-y; cursor: grab; }
+  canvas:active { cursor: grabbing; }
+  .is-live canvas { opacity: 1; }
+  .is-live .stage-view img { opacity: 0; }
+  .stage-label { position: absolute; left: 0; top: 0; padding: 2px 7px; background: var(--surface); color: var(--ink); font-size: 13px; font-weight: 600; line-height: 1.35; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .25s; }
+  .stage-label.on { opacity: 1; }
+  .globe-note { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 10px; margin: 0; min-height: 44px; font-size: 13px; color: var(--ink-2); }
+  .stage-pause { min-height: 44px; padding: 0 6px; background: none; border: 0; font: 600 13px/1 var(--sans); color: var(--ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .places { min-width: 0; border-top: 1px solid var(--ink); }
+  .stage-steps { display: flex; gap: 0 24px; overflow-x: auto; scrollbar-width: none; }
+  .stage-steps::-webkit-scrollbar { display: none; }
+  .stage-steps button { flex: none; min-height: 48px; padding: 0; background: none; border: 0; border-top: 3px solid transparent; margin-top: -1px; font: 600 16px/1 var(--sans); color: var(--ink-2); cursor: pointer; }
+  .stage-steps button span { font-weight: 500; font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .stage-steps button:hover { color: var(--accent); }
+  .stage-steps button[aria-pressed="true"] { color: var(--ink); border-top-color: var(--accent); }
+  .stage-notes { display: grid; padding-top: 6px; }
+  .stage-notes > div { grid-area: 1 / 1; display: grid; gap: 4px 40px; align-content: start; }
+  .stage-notes > div[hidden] { display: grid !important; visibility: hidden; }
+  .stage-notes h3 { font-family: var(--serif); font-weight: 700; font-size: 23px; line-height: 1.2; margin: 0; text-wrap: balance; }
+  .stage-notes h3 a { color: var(--ink); text-decoration: none; }
+  .stage-notes h3 a:hover { color: var(--accent); }
+  .stage-notes p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--ink-2); }
+  :global(html:not(.js)) .stage-steps { display: none; }
+  @media (max-width: 759px) { .lead ul { display: none; } .lead h2 { margin: 10px 0 12px; } .lead-dek { font-size: 19px; margin-bottom: 12px; } }
+  @media (min-width: 760px) { .stage-notes > div { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } }
+  @media (min-width: 1000px) {
+    .home-stage { grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); padding: 34px 0 30px; }
+    .lead { align-self: center; padding-bottom: 20px; }
+    .stage-view { height: 500px; margin: 0 -16px 0 -30px; }
+    .places { grid-column: 1 / -1; }
+  }
+  @media (prefers-reduced-motion: reduce) { .stage-view img, canvas, .stage-label { transition: none; } }
+</style>

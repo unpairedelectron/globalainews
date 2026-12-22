@@ -1,5 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
+import SceneStage from '../../components/SceneStage.astro';
+import DeskCards from '../../components/DeskCards.astro';
 import { SITE } from '../../site.config';
 
 // Ordered by what readers search for most: India GPU prices first.
@@ -33,12 +35,7 @@ const jsonLd = [
 ---
 <Base title={`AI Trackers: India GPU Prices, IndiaAI and Model Shutdowns`} description="What an H100 hour costs in India, IndiaAI GPU and policy figures, OpenAI and Claude shutdown dates, and Big Tech AI capex. Every row links to its official source." path="/trackers/" jsonLd={jsonLd}>
   <div class="wrap">
-    <article class="page">
-      <h1>Trackers</h1>
-      <p class="dek">Reference tables we keep up to date as official figures change. Every entry links to its primary source.</p>
-      {items.map((it) => (
-        <section class="person-card"><h2><a href={it.path}>{it.name}</a></h2><p>{it.text}</p></section>
-      ))}
-    </article>
+    <SceneStage stage="desk" />
+    <DeskCards />
   </div>
 </Base>

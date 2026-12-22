@@ -2,6 +2,7 @@
 // Auto-generated weekly round-up: everything published in the last 7 days,
 // grouped by day. Rebuilt whenever content publishes.
 import Base from '../layouts/Base.astro';
+import PageBand from '../components/PageBand.astro';
 import { SITE } from '../site.config';
 import { getArticles, articlePath, category, readingTime } from '../lib/articles';
 
@@ -16,11 +17,7 @@ const thin = items.length < 3;
 ---
 <Base title={`This Week in AI, Explained | ${SITE.name}`} description="Every Global AI News story and update from the past seven days in one place, grouped by day, with the key takeaway from each." path="/this-week/" noindex={thin}>
   <div class="wrap">
-    <header class="page-head">
-      <span class="eyebrow">{range}</span>
-      <h1>This week in AI</h1>
-      <p>Everything we published in the last seven days, with the one thing to know from each story.</p>
-    </header>
+    <PageBand title="This week in AI" dek={`Everything we published from ${range}, with the one thing to know from each story.`} script="Kannada" cat="desk" />
     {items.length === 0 && <p>Nothing new in the last seven days. See the <a href="/latest/">latest stories</a>.</p>}
     {[...days].map(([day, list]) => (
       <section class="section" aria-labelledby={`d-${day.replace(/\W+/g, '-')}`}>

@@ -7,12 +7,14 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 const base = process.argv[2] ?? 'http://localhost:4321';
 mkdirSync('public/images/stage', { recursive: true });
 const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
-const PAGES = { compute: 'infrastructure', models: 'models', safety: 'safety' };
-await Promise.all(Object.entries(PAGES).map(async ([scene, path]) => { for (const colorScheme of ['light', 'dark']) {
+const PAGES = { globe: '', india: 'india', models: 'models', policy: 'policy', compute: 'infrastructure', safety: 'safety', business: 'business', guides: 'reports', research: 'research', desk: 'trackers', press: 'latest' };
+const only = process.argv.slice(3); // e.g. "globe india" to redraw just those
+const jobs = Object.entries(PAGES).filter(([s]) => !only.length || only.includes(s));
+const work = async () => { for (let job; (job = jobs.shift());) { const [scene, path] = job; for (const colorScheme of ['light', 'dark']) {
   const page = await (await browser.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 2, colorScheme })).newPage();
   await page.route('**', (r) => (r.request().url().startsWith(base) ? r.continue() : r.abort()));
-  await page.goto(`${base}/${path}/#media`);
-  await page.addStyleTag({ content: '.stage-view{width:1000px!important;height:800px!important;left:0!important;right:auto!important}' });
+  await page.goto(`${base}/${path && `${path}/`}#media`);
+  await page.addStyleTag({ content: '.stage-view{width:1000px!important;height:800px!important;left:0!important;right:auto!important;margin:0!important}' });
   await page.waitForFunction(() => window.stageScene);
   await page.waitForTimeout(300);
   const data = await page.evaluate(() => {
@@ -25,5 +27,6 @@ await Promise.all(Object.entries(PAGES).map(async ([scene, path]) => { for (cons
   const buf = Buffer.from(data.split(',')[1], 'base64');
   writeFileSync(`public/images/stage/${scene}-${colorScheme}.webp`, buf);
   console.log(scene, colorScheme, `${Math.round(buf.length / 1024)} KB`);
-} }));
+} } };
+await Promise.all([work(), work(), work()]); // three at a time
 await browser.close();

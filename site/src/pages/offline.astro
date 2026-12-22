@@ -9,4 +9,8 @@ import Base from '../layouts/Base.astro';
       <p><a class="btn" href="/">Try the home page again</a></p>
     </article>
   </div>
+  <script>
+    // Served in place of the page that failed: load that page as soon as the connection is back.
+    addEventListener('online', () => location.reload());
+  </script>
 </Base>

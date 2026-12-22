@@ -1,16 +1,42 @@
 ---
 import Base from '../layouts/Base.astro';
+import SceneStage from '../components/SceneStage.astro';
 import ArticleList from '../components/ArticleList.astro';
-import { SITE } from '../site.config';
+import { SITE, CATEGORIES, type CategoryKey } from '../site.config';
 import { getArticles } from '../lib/articles';
 const all = await getArticles();
+const press = { total: all.length, titles: all.slice(0, 8).map((a) => a.data.title) };
+const SHORT: Record<CategoryKey, string> = { models: 'Models', policy: 'Policy', india: 'India', infrastructure: 'Compute', safety: 'Safety', business: 'Business', research: 'Research', guides: 'Guides' };
+const keys = (Object.keys(CATEGORIES) as CategoryKey[]).map((k) => ({ k, n: all.filter((a) => a.data.category === k).length })).filter((x) => x.n > 0);
 ---
 <Base title={`Latest AI News and Analysis | ${SITE.name}`} description="Every Global AI News story, newest first: AI models, policy, India, chips and infrastructure, safety and the business of AI." path="/latest/">
   <div class="wrap">
-    <header class="page-head">
-      <h1>Latest stories</h1>
-      <p>Every story we have published, newest first. Each one links to the filings, papers and official documents behind it.</p>
-    </header>
+    <SceneStage stage="latest" data={press} compact />
+    <div class="filter" role="group" aria-label="Show one section">
+      <button type="button" aria-pressed="true" data-k="">All <span>{all.length}</span></button>
+      {keys.map(({ k, n }) => <button type="button" aria-pressed="false" data-k={k} data-cat={k}>{SHORT[k]} <span>{n}</span></button>)}
+    </div>
+    <p class="sr-only" role="status" data-shown></p>
     <ArticleList articles={all} level={2} adAfter={6} />
   </div>
 </Base>
+<script>
+  // Section filter: hides rows in place; the list stays complete without JavaScript.
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('.filter button')];
+  const rows = [...document.querySelectorAll<HTMLElement>('.list > li:not(.ad-li)')];
+  const status = document.querySelector<HTMLElement>('[data-shown]')!;
+  buttons.forEach((b) => b.addEventListener('click', () => {
+    buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    let n = 0;
+    rows.forEach((r) => { const show = !b.dataset.k || r.querySelector<HTMLElement>('.kicker')?.dataset.cat === b.dataset.k; r.hidden = !show; if (show) n++; });
+    status.textContent = `${n} stories shown`;
+  }));
+</script>
+<style>
+  .filter { display: flex; flex-wrap: wrap; gap: 4px 26px; padding: 26px 0 12px; border-bottom: 1px solid var(--line); }
+  .filter button { min-height: 44px; padding: 0; background: none; border: 0; border-bottom: 3px solid transparent; font: 600 15.5px/1 var(--sans); color: var(--ink-2); cursor: pointer; }
+  .filter button span { font-weight: 500; font-size: 13px; }
+  .filter button:hover { color: var(--sec, var(--accent)); }
+  .filter button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--sec, var(--accent)); }
+  :global(html:not(.js)) .filter { display: none; }
+</style>

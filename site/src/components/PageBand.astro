@@ -1,0 +1,12 @@
+---
+// Header band for data and tool pages: a tint, a title and one large letter "a" from an Indian script.
+import { LETTERFORMS } from '../data/letterforms';
+interface Props { title: string; dek: string; script: string; cat?: string }
+const { title, dek, script, cat = 'desk' } = Astro.props;
+const l = LETTERFORMS.find((f) => f.name === script)!;
+---
+<header class="hubhead" data-cat={cat}>
+  <div class="hubhead-text"><h1>{title}</h1><p>{dek}</p></div>
+  <div class:list={["hubhead-art", { wide: l.box[2] / l.box[3] > 2 }]} aria-hidden="true"><svg viewBox={l.box.join(' ')} style={`aspect-ratio:${l.box[2]}/${l.box[3]}`}><path transform="scale(1 -1)" d={l.d} /></svg></div>
+  <p class="hubhead-note">The letter “a” in {l.name}</p>
+</header>

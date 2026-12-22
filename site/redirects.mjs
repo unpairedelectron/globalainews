@@ -145,6 +145,8 @@ function publicOrigin(hostname, canonicalHost, apexHost) {
   return null;
 }
 
+const TRAILING_JUNK = /(?:[)\]}.,;:!*'_~]|%(?:20|22|27|29|2A|3E|5D|7D|60|E2%80%9[0-9A-F]|E2%80%A6))+\/?$/i;
+
 // Decide the single response for a request: redirect to the final canonical
 // URL, 410, or serve the path. `pageExists` receives a trailing-slash path
 // and reports whether that page's index.html is in the build. It is how
@@ -164,6 +166,13 @@ export async function resolveRequest(input, opts = {}) {
       path = applyRedirects(slashed);
       if (isGonePath(path)) return { type: 'gone', pathname: path };
     }
+  }
+
+  // Links pasted into chats and posts pick up the punctuation after them: "/article/x/)" or "/article/x/**".
+  // Only when nothing exists at the address, and only if the cleaned address is a real page.
+  if (opts.pageExists && TRAILING_JUNK.test(path) && !(await opts.pageExists(path.endsWith('/') ? path : `${path}/`))) {
+    const clean = `${path.replace(TRAILING_JUNK, '').replace(/\/+$/, '')}/`;
+    if (clean !== '/' && (await opts.pageExists(clean))) path = applyRedirects(clean);
   }
 
   const origin = publicOrigin(input.hostname, canonicalHost, apexHost)

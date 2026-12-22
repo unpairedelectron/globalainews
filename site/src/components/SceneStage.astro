@@ -2,14 +2,12 @@
 // 3D header for a section page: a model readers can step through. The still image shows first and
 // stays if 3D is unavailable; three.js loads after the page is ready and only when the model is on
 // screen. Text lives in src/data/stages.ts, scenes in src/scripts/*-scene.js.
-import { CATEGORIES, type CategoryKey } from '../site.config';
-import { STAGES } from '../data/stages';
-interface Props { categoryKey: CategoryKey }
-const { categoryKey } = Astro.props;
-const cat = CATEGORIES[categoryKey];
-const { scene, alt, hint, steps, labels } = STAGES[categoryKey]!;
+import { STAGES, type StageKey } from '../data/stages';
+interface Props { stage: StageKey; data?: unknown; compact?: boolean }
+const { stage, data, compact = false } = Astro.props;
+const { scene, cat, title, dek, alt, hint, steps, labels, input } = STAGES[stage];
 ---
-<header class="stage" data-cat={categoryKey} data-scene={scene}>
+<header class:list={['stage', { compact }]} data-cat={cat} data-scene={scene} data-input={JSON.stringify(data ?? input ?? {})}>
   <div class="stage-view" role="img" aria-label={alt}>
     <picture>
       <source srcset={`/images/stage/${scene}-dark.webp`} media="(prefers-color-scheme: dark)" />
@@ -19,8 +17,8 @@ const { scene, alt, hint, steps, labels } = STAGES[categoryKey]!;
     {labels.map((l) => <span class="stage-label" data-at={l.at.join()} data-steps={l.on.join()} aria-hidden="true">{l.t}</span>)}
   </div>
   <div class="stage-text">
-    <h1>{cat.name}</h1>
-    <p class="stage-dek">{cat.description}</p>
+    <h1>{title}</h1>
+    <p class="stage-dek">{dek}</p>
     <div class="stage-steps" role="group" aria-label="Parts of the model">
       {steps.map((s, i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'}>{s.name}</button>)}
       <button type="button" class="stage-pause" hidden>Pause</button>
@@ -37,53 +35,9 @@ const { scene, alt, hint, steps, labels } = STAGES[categoryKey]!;
     <p class="stage-hint">{hint}<span> Drag to turn it.</span></p>
   </div>
 </header>
-<script>
-  const SCENES: Record<string, () => Promise<any>> = {
-    compute: () => import('../scripts/compute-scene.js'),
-    models: () => import('../scripts/models-scene.js'),
-    safety: () => import('../scripts/safety-scene.js'),
-  };
-  const stage = document.querySelector<HTMLElement>('.stage')!;
-  const canvas = stage.querySelector('canvas')!;
-  const buttons = [...stage.querySelectorAll<HTMLButtonElement>('.stage-steps button:not(.stage-pause)')];
-  const notes = [...stage.querySelectorAll<HTMLElement>('.stage-notes > div')];
-  const pause = stage.querySelector<HTMLButtonElement>('.stage-pause')!;
-  const onCount = (values: Record<string, number>) => { for (const el of stage.querySelectorAll<HTMLElement>('[data-count]')) { const n = values[el.dataset.count!]; if (n !== undefined) el.textContent = n.toLocaleString('en-IN'); } };
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const saving = (navigator as any).connection?.saveData === true;
-  let scene: any, step = 0, paused = still;
-
-  const show = (n: number) => {
-    step = n;
-    buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(i === n)));
-    notes.forEach((d, i) => { d.hidden = i !== n; });
-    if (scene) scene.go(n); else load();
-  };
-  buttons.forEach((b, i) => b.addEventListener('click', () => show(i)));
-  pause.addEventListener('click', () => { paused = !paused; pause.textContent = paused ? 'Play' : 'Pause'; scene?.pause(paused); });
-
-  let loading = false;
-  async function load() {
-    if (loading) return;
-    loading = true;
-    try {
-      const { start } = await SCENES[stage.dataset.scene!]();
-      const labels = [...stage.querySelectorAll<HTMLElement>('.stage-label')].map((el) => ({ el, at: el.dataset.at!.split(',').map(Number), steps: el.dataset.steps!.split(',').map(Number) }));
-      scene = start(canvas, { labels, still, anyGpu: location.hash === '#media', onCount });
-      stage.classList.add('is-live');
-      if (step) scene.go(step);
-      pause.hidden = false; pause.textContent = paused ? 'Play' : 'Pause';
-      if (location.hash === '#media') (window as any).stageScene = scene;
-    } catch (e) { console.warn('3D header unavailable, showing the still image:', e); }
-  }
-  const idle = (f: () => void) => ('requestIdleCallback' in window ? requestIdleCallback(f, { timeout: 2500 }) : setTimeout(f, 600));
-  if (!saving) {
-    const begin = () => new IntersectionObserver((e, o) => { if (e.some((x) => x.isIntersecting)) { o.disconnect(); idle(load); } }).observe(canvas);
-    if (document.readyState === 'complete') begin(); else addEventListener('load', begin, { once: true });
-  }
-</script>
-<style>
-  .stage { --tint: color-mix(in srgb, var(--sec) 11%, var(--bg)); position: relative; min-height: 640px; display: flex; align-items: center; border-image: linear-gradient(var(--tint), var(--tint)) fill 0 / 0 / 0 100vmax; }
+<script>import '../scripts/stage';</script>
+<style>  .stage { --tint: color-mix(in srgb, var(--sec) 11%, var(--bg)); position: relative; min-height: 640px; display: flex; align-items: center; border-image: linear-gradient(var(--tint), var(--tint)) fill 0 / 0 / 0 100vmax; }
+  .stage.compact { min-height: 520px; }
   .stage-text { position: relative; width: 32%; padding: 40px 0; pointer-events: none; }
   .stage-text a, .stage-text button { pointer-events: auto; }
   h1 { font-family: var(--serif); font-weight: 700; font-size: clamp(38px, 4.4vw, 56px); line-height: 1; letter-spacing: -.025em; margin: 0 0 14px; }

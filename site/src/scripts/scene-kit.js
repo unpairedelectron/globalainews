@@ -1,6 +1,8 @@
-// Shared machinery for the 3D headers (compute, models, safety): renderer, light, theme colours,
+// Shared machinery for every 3D header: renderer, light, theme colours,
 // camera moves between views, labels, dragging, pausing and performance fallbacks.
-// A scene passes build(kit), which adds its objects and returns { advance(dt), draw(dt, t), theme(dark) }.
+// A scene passes build(kit), which adds its objects and returns { advance(dt), draw(dt, t), theme(dark) }
+// and, optionally, step(n) to react when the reader picks a view. `data` is the page's own numbers.
+// A label may be given show(), which then decides alone when it is visible.
 import {
   AmbientLight, BoxGeometry, BufferGeometry, CanvasTexture, CatmullRomCurve3, DirectionalLight, EdgesGeometry, HemisphereLight,
   LineBasicMaterial, LineSegments, Mesh, MeshBasicMaterial, MeshLambertMaterial, Object3D, PCFShadowMap, PerspectiveCamera,
@@ -10,7 +12,8 @@ import {
 const v = (a) => new Vector3(...a);
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 
-export function startScene(canvas, { views, build, labels = [], onCount = () => {}, still = false, anyGpu = false }) {
+export function startScene(canvas, { views: viewsIn, build, data = {}, labels = [], onCount = () => {}, still = false, anyGpu = false }) {
+  const views = typeof viewsIn === 'function' ? viewsIn() : viewsIn;
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'low-power',
     // Software rendering would block the page: throw instead, and the still image stays.
     failIfMajorPerformanceCaveat: !anyGpu });
@@ -53,22 +56,25 @@ export function startScene(canvas, { views, build, labels = [], onCount = () => 
     return curve;
   };
   // The tiled base every scene stands on, with a soft shadow so it sits on the page.
+  const ground = (w, d, x, y, z) => {
+    const c = document.createElement('canvas'); c.width = c.height = 128;
+    const g = c.getContext('2d'), gr = g.createRadialGradient(64, 64, 8, 64, 64, 64);
+    gr.addColorStop(0, 'rgba(0,0,0,.34)'); gr.addColorStop(0.6, 'rgba(0,0,0,.16)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
+    const m = new Mesh(new BoxGeometry(w, 0.001, d), new MeshBasicMaterial({ map: new CanvasTexture(c), transparent: true, depthWrite: false }));
+    m.position.set(x, y, z); m.renderOrder = -1; scene.add(m);
+  };
   const slab = (w, d, cx, cz) => {
     box(w, 0.3, d, mat('floor'), cx, -0.15, cz, { edges: true, cast: false });
     const pts = [], x0 = cx - w / 2, x1 = cx + w / 2, z0 = cz - d / 2, z1 = cz + d / 2;
     for (let x = Math.ceil(x0 + 0.3); x < x1; x++) pts.push(new Vector3(x, 0.004, z0), new Vector3(x, 0.004, z1));
     for (let z = Math.ceil(z0 + 0.3); z < z1; z++) pts.push(new Vector3(x0, 0.004, z), new Vector3(x1, 0.004, z));
     scene.add(new LineSegments(new BufferGeometry().setFromPoints(pts), tileLine));
-    const c = document.createElement('canvas'); c.width = c.height = 128;
-    const g = c.getContext('2d'), gr = g.createRadialGradient(64, 64, 8, 64, 64, 64);
-    gr.addColorStop(0, 'rgba(0,0,0,.34)'); gr.addColorStop(0.6, 'rgba(0,0,0,.16)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
-    g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
-    const ground = new Mesh(new BoxGeometry(w * 1.35, 0.001, d * 1.43), new MeshBasicMaterial({ map: new CanvasTexture(c), transparent: true, depthWrite: false }));
-    ground.position.set(cx + 0.3, -0.42, cz + 0.3); ground.renderOrder = -1; scene.add(ground);
+    ground(w * 1.35, d * 1.43, cx + 0.3, -0.42, cz + 0.3);
   };
   // A flat sign facing the front. set(lines) redraws only when something changed.
   const signs = [];
-  const sign = (w, h, x, y, z, { parent = scene, font = 'sans', align = 'center', px = 150 } = {}) => {
+  const sign = (w, h, x, y, z, { parent = scene, font = 'sans', align = 'center', px = 150, floor = false } = {}) => {
     const c = document.createElement('canvas'); c.width = Math.round(w * px); c.height = Math.round(h * px);
     const g = c.getContext('2d'), map = new CanvasTexture(c); map.colorSpace = SRGBColorSpace; map.anisotropy = 8;
     const mesh = new Mesh(new PlaneGeometry(w, h), new MeshBasicMaterial({ map, transparent: true }));
@@ -86,10 +92,12 @@ export function startScene(canvas, { views, build, labels = [], onCount = () => 
       map.needsUpdate = true;
     };
     signs.push(paint);
+    // floor: lie almost flat, like a caption in front of an exhibit
+    if (floor) mesh.rotation.x = -1.22;
     return { mesh, set(next) { const k = JSON.stringify(next); if (k !== key) { key = k; lines = next; paint(); } } };
   };
 
-  const made = build({ scene, mat, mats, box, tube, slab, sign, line, dummy: new Object3D(), onCount });
+  const made = build({ data, labels, still, scene, camera, ground, mat, mats, box, tube, slab, sign, line, dummy: new Object3D(), onCount });
   document.fonts?.ready.then(() => { signs.forEach((p) => p()); wake(); });
 
   const theme = () => {
@@ -120,7 +128,7 @@ export function startScene(canvas, { views, build, labels = [], onCount = () => 
   const p3 = new Vector3();
   const drawLabels = () => {
     for (const l of labels) {
-      const on = l.steps.includes(step) && move > 0.85; l.el.classList.toggle('on', on); if (!on) continue;
+      const on = l.show ? l.show(step) : l.steps.includes(step) && move > 0.85; l.el.classList.toggle('on', on); if (!on) continue;
       p3.set(...l.at).project(camera);
       const half = l.el.offsetWidth / 2 + 4;
       const x = Math.min(W - half, Math.max(half, (p3.x * 0.5 + 0.5) * W));
@@ -156,9 +164,10 @@ export function startScene(canvas, { views, build, labels = [], onCount = () => 
   canvas.addEventListener('pointermove', (e) => { if (!drag) return; yawTo = Math.max(-0.9, Math.min(0.7, drag.yaw - (e.clientX - drag.x) * 0.005)); if (e.pointerType === 'mouse') pitchTo = Math.max(-0.28, Math.min(0.35, drag.pitch + (e.clientY - drag.y) * 0.002)); wake(); });
   for (const n of ['pointerup', 'pointercancel']) canvas.addEventListener(n, () => { drag = null; });
 
+  made.step?.(0);
   resize(); frame(0); wake();
   return {
-    go(n) { from = { pos: pos.clone(), look: look.clone() }; step = n; move = 0; yawTo = 0; pitchTo = 0; wake(); },
+    go(n) { made.step?.(n); from = { pos: pos.clone(), look: look.clone() }; step = n; move = 0; yawTo = 0; pitchTo = 0; wake(); },
     pause(p) { paused = p; wake(); },
     // Used by scripts/make-stage-stills.mjs to draw the still images frame by frame.
     render(dt) { cancelAnimationFrame(raf); raf = 0; seen = false; advance(dt); frame(dt); },
