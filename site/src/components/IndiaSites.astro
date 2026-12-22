@@ -1,0 +1,17 @@
+---
+// The sourced list behind the India AI map.
+import { INDIA_CITIES, SITES_CHECKED } from '../data/india-sites';
+const checked = new Date(`${SITES_CHECKED}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+<section class="india-sites" data-cat="india" aria-labelledby="sites-h">
+  <h2 id="sites-h" class="hub-aside-h">GPU clouds and AI labs, by city</h2>
+  <div class="sites-grid">
+    {INDIA_CITIES.map((c) => (
+      <div>
+        <h3>{c.city}</h3>
+        <ul>{c.sites.map((s) => <li><span class="eyebrow">{s.kind === 'cloud' ? 'GPU cloud' : 'AI lab'}</span><a href={s.url} rel="noopener">{s.name}</a> <span class="site-note">{s.note}</span></li>)}</ul>
+      </div>
+    ))}
+  </div>
+  <p class="sites-foot">Not a complete list: only places the organisation itself, the government or a public price list confirms. Pins show the city, not the building. Checked {checked}. Prices: <a href="/trackers/gpu-prices/">India GPU price tracker</a>.</p>
+</section>

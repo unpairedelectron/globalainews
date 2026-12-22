@@ -2,6 +2,8 @@
 import Base from './Base.astro';
 import ArticleCard from '../components/ArticleCard.astro';
 import AdSlot from '../components/AdSlot.astro';
+import StoryArt from '../components/StoryArt.astro';
+import Avatar from '../components/Avatar.astro';
 import Share from '../components/Share.astro';
 import ListenButton from '../components/ListenButton.astro';
 import Newsletter from '../components/Newsletter.astro';
@@ -11,7 +13,7 @@ import { PEOPLE, personByName } from '../data/people';
 import { termsInText } from '../glossary';
 import { trackersFor } from '../data/tracker-links';
 import {
-  absolute, articlePath, category, formatDate, formatIST, hasCardImage, isoIST, lastModified, ogImage, readingTime, related, sourceUrls, wordCount,
+  absolute, articlePath, category, formatDate, formatIST, hasArt, hasCardImage, isoIST, lastModified, ogImage, readingTime, related, sourceUrls, wordCount,
   type Article,
 } from '../lib/articles';
 
@@ -85,7 +87,7 @@ const jsonLd = [
   <div class="wrap">
     <div class="article-shell">
     <article class="article">
-      <nav class="crumbs" aria-label="Breadcrumb">
+      <nav class="crumbs" data-cat={d.category} aria-label="Breadcrumb">
         <ol>
           <li><a href="/">Home</a></li>
           <li><a href={cat.path}>{cat.name}</a></li>
@@ -94,6 +96,7 @@ const jsonLd = [
       <h1>{d.title}</h1>
       <p class="dek">{d.description}</p>
       <div class="byline">
+        {author && <Avatar person={author} size={36} />}
         <span>By <strong>{author ? <a href={`/authors/${author.slug}/`} style="color:inherit">{author.name}</a> : <a href="/about-us/" style="color:inherit">{SITE.desk}</a>}</strong></span>
         {reviewer && reviewer === author ? (d.reviewedAt && <span class="reviewed">Source-checked <time datetime={isoIST(d.reviewedAt)}>{formatDate(d.reviewedAt)}</time></span>) : reviewer ? (
           <span class="reviewed">Reviewed by <strong><a href={`/authors/${reviewer.slug}/`} style="color:inherit">{reviewer.name}</a></strong> · {reviewer.jobTitle}{d.reviewedAt && <> · <time datetime={isoIST(d.reviewedAt)}>{formatDate(d.reviewedAt)}</time></>}</span>
@@ -108,7 +111,7 @@ const jsonLd = [
         <Share url={absolute(path)} title={d.title} />
       </div>
 
-      {d.image && !d.image.endsWith('/hero.jpg') && (
+      {hasArt(article) ? <StoryArt slug={article.id} cat={d.category} caption /> : d.image && !d.image.endsWith('/hero.jpg') && (
         <figure class="hero">
           <img src={d.image} alt={d.imageAlt ?? ''} width="1200" height="675" fetchpriority="high" decoding="async" />
         </figure>
@@ -118,6 +121,17 @@ const jsonLd = [
         <h2 id="takeaways-h">Key takeaways</h2>
         <ul>{d.takeaways.map((t) => <li>{t}</li>)}</ul>
       </section>
+
+      {d.whyItMatters && author && (
+        <section class="why" data-cat={d.category} aria-labelledby="why-h">
+          <Avatar person={author} size={56} />
+          <div>
+            <h2 id="why-h">Why this matters</h2>
+            <p>{d.whyItMatters}</p>
+            <p class="why-by">{author.name}, {author.jobTitle}</p>
+          </div>
+        </section>
+      )}
 
       {toc.length >= 4 && (
         <details class="toc">
@@ -172,7 +186,7 @@ const jsonLd = [
 
       {[author, reviewer].filter((p, i, arr) => p && arr.indexOf(p) === i).map((p) => p && (
         <div class="about-box person-box">
-          <img src={p.image ?? '/logo.svg'} alt="" width="44" height="44" />
+          <Avatar person={p} size={56} />
           <p><strong><a href={`/authors/${p.slug}/`}>{p.name}</a>, {p.jobTitle}{p === reviewer && p !== author ? ' (reviewer)' : ''}.</strong> {p.bio[0]}</p>
         </div>
       ))}

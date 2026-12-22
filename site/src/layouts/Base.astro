@@ -163,7 +163,7 @@ const navKeys = (['india', ...NAV.filter((k) => k !== 'india')] as CategoryKey[]
           <ul>
             <li><a href="/latest/" aria-current={current === '/latest/' ? 'page' : undefined}>Latest</a></li>
             {navKeys.map((key) => (
-              <li><a href={CATEGORIES[key].path} aria-current={current === CATEGORIES[key].path ? 'page' : undefined}>{SHORT[key]}</a></li>
+              <li><a data-cat={key} href={CATEGORIES[key].path} aria-current={current === CATEGORIES[key].path ? 'page' : undefined}>{SHORT[key]}</a></li>
             ))}
             <li><a href="/trackers/" aria-current={current.startsWith('/trackers/') ? 'page' : undefined}>Data Desk</a></li>
             {hasWire && <li><a href="/wire/" aria-current={current === '/wire/' ? 'page' : undefined}>Wire</a></li>}

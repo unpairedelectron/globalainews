@@ -1,0 +1,11 @@
+---
+// A section's signature letter: "a" in one Indian script, large, in the section's colour.
+import { LETTERFORMS, SECTION_SCRIPT } from '../data/letterforms';
+import type { CategoryKey } from '../site.config';
+interface Props { categoryKey: CategoryKey }
+const l = LETTERFORMS.find((f) => f.name === SECTION_SCRIPT[Astro.props.categoryKey])!;
+---
+<figure class="section-letter">
+  <svg viewBox={l.box.join(' ')} aria-hidden="true"><path transform="scale(1 -1)" d={l.d} /></svg>
+  <figcaption>“a” in {l.name}</figcaption>
+</figure>

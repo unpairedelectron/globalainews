@@ -14,6 +14,8 @@ import { createRequire } from 'node:module';
 import { GPU_OFFERS, perGpuInr } from '../src/data/gpu-prices.ts';
 import { CAPEX_TRACKER, INDIA_GPU_STAGES } from '../src/data/trackers.ts';
 import { CATEGORIES } from '../src/site.config.ts';
+import { LETTERFORMS, SECTION_SCRIPT } from '../src/data/letterforms.ts';
+import { SECTION_COLORS } from './section-colors.mjs';
 const { chromium } = createRequire(import.meta.url)('playwright');
 
 const OUT = 'public/images/share';
@@ -47,7 +49,7 @@ const CARDS = [
 
   // ---------- title cards ----------
   { path: '/', kick: 'Global AI News', title: 'AI news, explained with the sources', sub: 'Models, policy, chips, jobs and India’s AI push, with every claim linked to its source.' },
-  ...Object.values(CATEGORIES).map((c) => ({ path: c.path, kick: `${c.name} · Global AI News`, title: c.name, sub: c.description })),
+  ...Object.entries(CATEGORIES).map(([key, c]) => ({ key, path: c.path, kick: `${c.name} · Global AI News`, title: c.name, sub: c.description })),
   { path: '/latest/', kick: 'Global AI News', title: 'Latest AI news and analysis', sub: 'Every story, newest first, with its sources.' },
   { path: '/wire/', kick: 'The Wire', title: 'Short AI briefs, as they happen', sub: 'Quick, sourced updates on AI models, rules and infrastructure.' },
   { path: '/this-week/', kick: 'This week', title: 'This week in AI', sub: 'The week’s AI stories in one place, with their sources.' },
@@ -92,7 +94,12 @@ function html(c) {
   } else {
     body = `<div class="rule"></div><div class="sub">${esc(c.sub)}</div><div class="foot"><div></div>${brand}</div>`;
   }
-  return `<html><head><style>${css}</style></head><body><div class="kick">${esc(c.kick)}</div><h1 style="font-size:${size}px">${esc(c.title)}</h1>${body}</body></html>`;
+  const letter = c.key && LETTERFORMS.find((l) => l.name === SECTION_SCRIPT[c.key]);
+  const color = c.key && SECTION_COLORS[c.key];
+  // Section cards: the section's colour and its signature letter, large, at the right.
+  const art = letter ? `<svg style="position:absolute;right:72px;top:150px;height:270px;max-width:360px" viewBox="${letter.box.join(' ')}"><path fill="${color}" transform="scale(1 -1)" d="${letter.d}"/></svg>
+    <style>body{border-top-color:${color};position:relative}.kick{color:${color}}h1{max-width:640px}.sub{max-width:640px;font-size:30px}</style>` : '';
+  return `<html><head><style>${css}</style></head><body>${art}<div class="kick">${esc(c.kick)}</div><h1 style="font-size:${size}px">${esc(c.title)}</h1>${body}</body></html>`;
 }
 
 const only = process.argv[2];

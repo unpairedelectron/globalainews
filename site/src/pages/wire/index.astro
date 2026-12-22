@@ -17,7 +17,7 @@ const thin = briefs.length < 3;
       {briefs.map((b) => (
         <li>
           <time datetime={isoIST(b.data.date)}>{formatIST(b.data.date)}</time>
-          <a class="kicker" href={category(b).path}>{category(b).name}</a>
+          <a class="kicker" data-cat={b.data.category} href={category(b).path}>{category(b).name}</a>
           <h2><a href={articlePath(b)}>{b.data.title}</a></h2>
           <ul>{b.data.takeaways.slice(0, 3).map((t) => <li>{t}</li>)}</ul>
         </li>

@@ -31,7 +31,7 @@ const day = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en
 {k === 'india' && <IndiaMap />}
 
 {k === 'models' && (
-  <figure class="section-fig">
+  <figure data-cat={k} class="section-fig">
     <svg viewBox="0 0 300 190" role="img" aria-label={`Model IDs scheduled to shut down by month: ${months.map((m) => `${m.label} ${m.n}`).join(', ')}`}>
       <line class="fig-axis" x1="0" y1="160" x2="300" y2="160" />
       {months.map((m, i) => {
@@ -51,7 +51,7 @@ const day = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en
 )}
 
 {k === 'infrastructure' && (
-  <figure class="section-fig">
+  <figure data-cat={k} class="section-fig">
     <svg viewBox={`0 0 300 ${capex.length * 44}`} role="img" aria-label={`2026 capital spending guidance: ${capex.map((c) => `${c.company} ${c.guidance}`).join('; ')}`}>
       {capex.map((c, i) => {
         const y = i * 44;
@@ -71,7 +71,7 @@ const day = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en
 )}
 
 {k === 'policy' && (
-  <figure class="section-fig is-art">
+  <figure data-cat={k} class="section-fig is-art">
     <svg viewBox="0 0 300 220" role="img" aria-label="Illustration: a legal text with an official seal">
       <path class="fig-paper" d="M80 16 H200 L222 38 V204 H80 Z" />
       <path class="fig-line" d="M200 16 V38 H222" />
@@ -85,7 +85,7 @@ const day = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en
 )}
 
 {k === 'safety' && (
-  <figure class="section-fig is-art">
+  <figure data-cat={k} class="section-fig is-art">
     <svg viewBox="0 0 300 220" role="img" aria-label="Illustration: a padlock">
       <path class="fig-line heavy" d="M112 98 V72 a38 38 0 0 1 76 0 V98" />
       <rect class="fig-paper" x="88" y="98" width="124" height="100" />
@@ -97,7 +97,7 @@ const day = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en
 )}
 
 {k === 'business' && (
-  <figure class="section-fig is-art">
+  <figure data-cat={k} class="section-fig is-art">
     <svg viewBox="0 0 300 220" role="img" aria-label="Illustration: a laptop showing code">
       <rect class="fig-paper" x="66" y="36" width="168" height="112" />
       <rect class="fig-line thin" x="76" y="46" width="148" height="92" />
@@ -113,7 +113,7 @@ const day = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en
 )}
 
 {k === 'research' && (
-  <figure class="section-fig is-art">
+  <figure data-cat={k} class="section-fig is-art">
     <svg viewBox="0 0 300 220" role="img" aria-label="Illustration: a research paper with a figure">
       <rect class="fig-paper" x="72" y="12" width="156" height="198" />
       <line class="fig-line heavy" x1="92" y1="34" x2="208" y2="34" />
@@ -128,7 +128,7 @@ const day = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en
 )}
 
 {k === 'guides' && (
-  <figure class="section-fig is-art">
+  <figure data-cat={k} class="section-fig is-art">
     <svg viewBox="0 0 300 220" role="img" aria-label="Illustration: a compass">
       <circle class="fig-paper" cx="150" cy="110" r="92" />
       <circle class="fig-line thin" cx="150" cy="110" r="78" />

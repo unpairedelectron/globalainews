@@ -32,6 +32,8 @@ function split(text: string, lang: string) {
 const rows = [{ code: 'eng', lang: 'en', name: 'English' }, { code: 'hin', lang: 'hi', name: 'Hindi' }, { code: 'tel', lang: 'te', name: 'Telugu' }]
   .map((r) => ({ ...r, ...split(firstSentence(r.code), r.lang) }));
 const base = rows[0].count;
+// StoryArt.astro draws the same three counts: fail the build if they ever drift apart.
+if (rows.map((r) => r.count).join() !== '13,25,38') throw new Error('TokenOpener: token counts changed; update StoryArt.astro');
 let step = 0;
 ---
 <section class="opener" aria-labelledby="opener-h">

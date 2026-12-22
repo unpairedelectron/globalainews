@@ -1,4 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { STORY_ART } from '../data/story-art';
 import { CATEGORIES, SITE } from '../site.config';
 
 export type Article = CollectionEntry<'articles'>;
@@ -94,5 +95,7 @@ export function ogImage(a: Article): string {
   return img;
 }
 
-/** True when an article has its own card image (generic hero.jpg placeholders don't count). */
-export const hasCardImage = (a: Article) => Boolean(a.data.image && !a.data.image.endsWith('/hero.jpg'));
+/** True when an article has its own drawn figure (StoryArt.astro). */
+export const hasArt = (a: Article) => a.id in STORY_ART;
+/** True when an article has a drawn figure or its own card image (generic hero.jpg placeholders don't count). */
+export const hasCardImage = (a: Article) => hasArt(a) || Boolean(a.data.image && !a.data.image.endsWith('/hero.jpg'));

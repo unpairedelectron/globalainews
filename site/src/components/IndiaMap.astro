@@ -1,14 +1,26 @@
 ---
-// Outline map of India with the boundary as officially depicted by the Government of India.
-// The path comes from src/data/india-map.ts (generated from Natural Earth's India point-of-view
-// boundaries). Renders nothing until that file holds a path.
+// Map of India with the boundary as officially depicted by the Government of India (Natural
+// Earth's India point-of-view boundaries, see src/data/india-map.ts), marking the cities where
+// GPU clouds and AI labs say they are (src/data/india-sites.ts).
 import { INDIA_MAP } from '../data/india-map';
+import { INDIA_CITIES, project } from '../data/india-sites';
+const pins = INDIA_CITIES.map((c) => ({ ...c, ...project(c.lon, c.lat), cloud: c.sites.some((s) => s.kind === 'cloud'), lab: c.sites.some((s) => s.kind === 'lab') }));
 ---
-{INDIA_MAP.path && (
-  <figure class="india-map">
-    <svg viewBox={INDIA_MAP.viewBox} role="img" aria-label="Outline map of India">
-      <path d={INDIA_MAP.path} />
-    </svg>
-    <figcaption>Map: boundaries as depicted by the Government of India. Source: Natural Earth.</figcaption>
-  </figure>
-)}
+<figure class="india-map" data-cat="india">
+  <svg viewBox={INDIA_MAP.viewBox} role="img" aria-label={`Map of India marking GPU clouds and AI labs in ${INDIA_CITIES.map((c) => c.city).join(', ')}. The list below the map gives the names.`}>
+    <path class="land" d={INDIA_MAP.path} />
+    {pins.map((p) => (
+      <g transform={`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`}>
+        {p.lab && <path class="pin-lab" d="M0 -7 L7 0 L0 7 L-7 0 Z" />}
+        {p.cloud && <circle class="pin-cloud" r="3.6" />}
+        <text x={p.label === 'right' ? 11 : -11} y="4" text-anchor={p.label === 'right' ? 'start' : 'end'}>{p.city}</text>
+      </g>
+    ))}
+  </svg>
+  <p class="map-key" aria-hidden="true">
+    <span><svg viewBox="-8 -8 16 16"><circle class="pin-cloud" r="3.6" /></svg>GPU cloud</span>
+    <span><svg viewBox="-8 -8 16 16"><path class="pin-lab" d="M0 -7 L7 0 L0 7 L-7 0 Z" /></svg>AI lab</span>
+    <span><svg viewBox="-8 -8 16 16"><path class="pin-lab" d="M0 -7 L7 0 L0 7 L-7 0 Z" /><circle class="pin-cloud" r="3.6" /></svg>Both</span>
+  </p>
+  <figcaption>Boundaries as depicted by the Government of India. Source: Natural Earth.</figcaption>
+</figure>

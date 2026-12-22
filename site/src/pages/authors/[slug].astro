@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Avatar from '../../components/Avatar.astro';
 import ArticleList from '../../components/ArticleList.astro';
 import { SITE } from '../../site.config';
 import { PEOPLE, type Person } from '../../data/people';
@@ -41,6 +42,7 @@ const jsonLd = [{
   <div class="wrap">
     <article class="page">
       <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/authors/">Our team</a></li></ol></nav>
+      <Avatar person={person} size={96} />
       <h1>{person.name}</h1>
       <p class="meta">{person.jobTitle} · {person.location}</p>
       <div class="prose">

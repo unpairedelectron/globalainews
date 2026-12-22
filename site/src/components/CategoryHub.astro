@@ -1,6 +1,9 @@
 ---
 import ArticleCard from './ArticleCard.astro';
 import ArticleList from './ArticleList.astro';
+import SectionLetter from './SectionLetter.astro';
+import Letterforms from './Letterforms.astro';
+import IndiaSites from './IndiaSites.astro';
 import AdSlot from './AdSlot.astro';
 import { HUBS } from '../category-hubs';
 import { CATEGORIES, type CategoryKey } from '../site.config';
@@ -18,7 +21,8 @@ const picks = hub.startHere.map((s) => bySlug.get(s)).filter((a): a is Article =
 const pickIds = new Set(picks.map((a) => a.id));
 const rest = items.filter((a) => !pickIds.has(a.id));
 ---
-<div class="hub-top has-aside">
+{isIndia && <div class="hub-letters" data-cat="india"><Letterforms /></div>}
+<div class="hub-top has-aside" data-cat={categoryKey}>
   <div>
     <header class="page-head hub-head">
       <div>
@@ -26,6 +30,7 @@ const rest = items.filter((a) => !pickIds.has(a.id));
         <h1>{cat.name}</h1>
         <p>{cat.description}</p>
       </div>
+      {!isIndia && <SectionLetter categoryKey={categoryKey} />}
     </header>
 
     <section class="hub-intro">
@@ -39,6 +44,8 @@ const rest = items.filter((a) => !pickIds.has(a.id));
     <SectionFigure categoryKey={categoryKey} />
   </div>
 </div>
+
+{isIndia && <IndiaSites />}
 
 {newest.length > 0 && (
   <section class="hub-latest" aria-labelledby="hub-latest-h">
