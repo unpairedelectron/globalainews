@@ -6,6 +6,7 @@ import AdSlot from '../components/AdSlot.astro';
 import { SITE, CATEGORIES, FRONT_PAGE, type CategoryKey } from '../site.config';
 import { TERMS } from '../glossary';
 import { getArticles, articlePath, category, formatDate, isoIST, readingTime, type Article } from '../lib/articles';
+import { PEOPLE } from '../data/people';
 import { RETIREMENTS } from '../data/retirements';
 import { INDIA_GPU_STAGES, CAPEX_TRACKER } from '../data/trackers';
 
@@ -85,7 +86,7 @@ const longDate = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateStrin
           <h2><a href={articlePath(lead)}>{lead.data.title}</a></h2>
           <p class="dek">{lead.data.description}</p>
           <ul class="lead-points">{lead.data.takeaways.slice(0, 2).map((t) => <li>{t}</li>)}</ul>
-          <p class="meta">{lead.data.author ? '' : `${SITE.desk} · `}{readingTime(lead)} min read</p>
+          <p class="meta">By {PEOPLE[lead.data.author ?? 'aman-mishra'].name} · {readingTime(lead)} min read</p>
         </article>
         <div class="secondary">
           {secondary.map((a) => (

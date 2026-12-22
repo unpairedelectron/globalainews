@@ -35,23 +35,24 @@ const rest = items.filter((a) => !pickIds.has(a.id));
       )}
     </section>
   </div>
-  <aside class="hub-aside" aria-labelledby="hub-latest-h">
+  <div class="hub-aside">
     <SectionFigure categoryKey={categoryKey} />
-    {newest.length > 0 && (
-      <>
-        <h2 id="hub-latest-h" class="hub-aside-h">{isIndia ? 'Latest on India' : `Latest in ${cat.name}`}</h2>
-        <ol class="hub-aside-list">
-          {newest.map((a) => (
-            <li>
-              <span class="eyebrow">{formatDate(a.data.date)}{a.data.category !== categoryKey && ` · ${category(a).name}`}</span>
-              <a href={articlePath(a)}>{a.data.title}</a>
-            </li>
-          ))}
-        </ol>
-      </>
-    )}
-  </aside>
+  </div>
 </div>
+
+{newest.length > 0 && (
+  <section class="hub-latest" aria-labelledby="hub-latest-h">
+    <h2 id="hub-latest-h" class="hub-aside-h">{isIndia ? 'Latest on India' : `Latest in ${cat.name}`}</h2>
+    <ol class="hub-aside-list">
+      {newest.map((a) => (
+        <li>
+          <span class="eyebrow">{formatDate(a.data.date)}{a.data.category !== categoryKey && ` · ${category(a).name}`}</span>
+          <a href={articlePath(a)}>{a.data.title}</a>
+        </li>
+      ))}
+    </ol>
+  </section>
+)}
 
 {picks.length > 0 && (
   <section class="section" aria-labelledby="start-h">
