@@ -662,3 +662,87 @@ The concrete facts are the six-week pretraining delay from November 2026 to Janu
 **Queue.** Unbroken 19–27 December. Empty from the 28th.
 
 **Still open.** Alert #61, thirteen days: `ANALYTICS.ga4` is an empty string, so traffic cannot be measured at all.
+
+## 2026-12-20 newsroom run
+
+**Health.** 98 passed, 0 failed, 0 info, from the repository root. `host` reads `cloudflare-workers`, deployed sha matches `origin/main`, and yesterday's article is live. `buildTime` reads 2026-12-19T17:26:25Z because the owner's own merge rebuilt the site after the 07:30 slot, so the publish time is not readable from it today; the article returning 200 is the evidence that it published.
+
+**Recovery mode is now in force, and it answers the question this log has been asking for thirteen days.** The owner merged PR #102 last night. Google has indexed **1 of 104** known pages and Bing **4 of 69**, with 2 backlinks, and crawling was verified as technically fine from GitHub runners. The site has not been failing to attract readers; it has not been in the index to attract them with. `ops/autonomy.json` now sets `maxNewArticlesPerWeek` to **3** and `maxBriefsPerDay` to **0**, and the runbook's new section directs effort to the pages most likely to earn links rather than to new ones.
+
+**So: no new article today.** That is the first run in this stretch to end without one, and it is the correct outcome rather than a gap. Writing an eighth article into an eight-day queue would have contradicted a policy the owner approved less than twelve hours earlier.
+
+**A conflict the owner needs to settle, which I have not settled myself.** Hard rule 4 counts "articles whose publish dates fall in any 7-day window (count the scheduled queue too)". The queue currently holds eight articles on consecutive days, 20 to 27 December, so every 7-day window contains seven — against a new limit of three. Re-dating five of them would bring the queue into line and is mechanically safe, because nothing links to any of them and moving an article later cannot break the schedule test.
+
+I have not done it. The owner set the limit at 17:26 UTC yesterday, hours after my 19 December run had already merged the article dated the 27th, so the queue existed in front of them when they chose the number and they left it alone. That is at least as consistent with "the limit governs what you add next" as with "thin what is already scheduled", and re-dating five verified articles on my own reading of an ambiguity is a larger step than leaving them and asking. Flagged in the pull request with the two options.
+
+**Step 4b on today's due article, with its central source unreachable.** `india-ai-training-copyright-one-licence` is about the DPIIT working paper. Of six sources, two responded: the EU Copyright Directive and section 29A of the UK Act. `dpiit.gov.in` returned 403 for both the paper and the publications listing, the PIB release returned 403, and India Code did not complete a connection at all.
+
+Five of nineteen quotations could be verified, and all five hold. The other fourteen come from the three unreachable Indian sources. I did not use a different user agent or a browser to get past the 403s: defeating a refusal is not verification. Searching for another publisher of the same document, which worked for the Governance Guidelines on the 19th, found nothing but the same two blocked URLs.
+
+One claim was worth cross-checking anyway, because it is the kind of detail that inverts easily: the article says the committee **rejected** a "zero price license". Government-domain search results describe the same rejection, so the direction is corroborated. Published with a methodology paragraph naming exactly which four sources could not be re-read and what that means, rather than implying a full re-verification. Moving the date would not have helped — `dpiit.gov.in` has refused this environment every day this week, so more time buys nothing.
+
+**Maintenance, under the recovery-mode priority.** Two things on the pages the new runbook names.
+
+First, the owner's new open datasets were checked end to end: all four, in both CSV and JSON, return 200 and parse — `model-retirements` (35 rows), `indian-language-token-premium`, `india-gpu-prices` and `bigtech-ai-capex-2026`. Three filenames I guessed first returned 404; the ids are `indian-language-token-premium`, `india-gpu-prices` and `bigtech-ai-capex-2026`, and the feature is sound. My guesses were wrong, not the datasets.
+
+Second, and more useful: auditing the model-retirements tracker against OpenAI's live deprecations page turned up a real defect. One row folded eight model IDs together as `gpt-realtime`, `gpt-audio`, `gpt-4o-realtime`, `gpt-4o-audio` and "and their mini variants", with a single replacement of `gpt-realtime-2.1 or gpt-audio-1.5`. OpenAI lists the mini models separately and sends the realtime ones to **`gpt-realtime-2.1-mini`**, not `gpt-realtime-2.1`. The tracker was therefore giving the wrong replacement for six model IDs, and a reader searching `gpt-realtime-mini` or `gpt-audio-mini` found nothing. The row is now split in two with the correct replacement on each and the dated snapshots spelled out, `checked` bumped to today. The dataset regenerated from the same file, verified in the build output.
+
+**Queue.** Respaced later the same day. The owner answered the question above and chose to spread the queue, so the seven unpublished articles now go out every third day instead of daily. The worst rolling 7-day window holds exactly three, which is the new limit.
+
+New schedule: 23 Dec Skydive, 26 Dec the Anthropic risk reassessment, 29 Dec the vendor-docs piece, then 1, 4, 7 and 10 January for GPU/TPU/NPU, PUE and WUE, LoRA and Bhashini. The 20 December article had already published and was left alone.
+
+Two judgments inside that, both worth stating because neither was asked for literally. The order changed: a straight spread would have pushed the two news-pegged pieces to the back, leaving the Anthropic documents of 10 December to publish on 10 January, so the time-sensitive ones went first and the evergreen explainers took the January slots. And `anthropic-ai-rd-risk-uncertain` links to `openai-skydive-computer-use-safety`, so Skydive had to stay ahead of it; the schedule test is what enforces that, and it passes.
+
+**Still open.** Alert #61, fourteen days: `ANALYTICS.ga4` is an empty string. Note that recovery mode supplies the indexing numbers but not analytics — the Measurement ID is still needed to see what the few indexed pages actually do.
+
+## 2026-12-21 newsroom run
+
+**Health.** 98 passed, 0 failed, 0 info, from the repository root. `host` reads `cloudflare-workers` and the deployed sha matches `origin/main`. No article was due today, which is the new schedule working rather than a gap: under the respacing agreed yesterday the next is Skydive on the 23rd.
+
+**Step 4b on the next due article.** `openai-skydive-computer-use-safety` re-verified against all three sources. **27 of 27 quotations hold**, and the claim the piece rests on — that "prompt injection" appears nowhere on the launch page — is still true by count.
+
+Two apparent failures were formatting again, checked rather than acted on. "the GPT-6 model family" missed because the page writes GPT‑6 with a non-breaking hyphen, U+2011, and the change-log quotation missed on the space before the colon that the HTML extraction inserts. That is the fifth formatting false positive this week, after backticks, markdown links, a typeset fraction and PDF ligatures. The lesson is consistent enough to state: a failed literal match is a question, not a finding.
+
+**Monday tracker re-read.** Both vendors' deprecation pages re-read in full.
+
+OpenAI's page has changed since 17 December — about 1.2 KB longer — but **no model row and no date moved**. The three additions are all guidance, and one of them belongs on the tracker: the listed text-to-speech replacement "can't run on `/v1/audio/speech`" and needs the Realtime API, with OpenAI warning that the generated speech "may not match your text word for word". Our row said simply "Shut down → gpt-realtime-2.1-mini", which would have sent a reader into a rewrite they had not budgeted for. The row now records the endpoint change and the caveat.
+
+Anthropic's page lists 47 rows. Six active models were missing from the tracker — the Fable and Mythos families, with floors of 9 June 2027 (`claude-fable-5`, `claude-mythos-5`), 1 September 2027 (`-5-1`) and 9 November 2027 (`-5-2`). All six added as `not-sooner-than` rows. Six retired rows are also absent, and correctly so: every one is more than 90 days past its date, which the runbook says to remove rather than carry.
+
+Tracker now holds 42 rows, all `checked` today where touched, and the open dataset regenerates from the same file.
+
+**Recovery-mode Monday task.** The runbook asks for the owner-reported indexed counts if any were shared — none were shared since yesterday's, so the standing figures remain Google 1 of 104 and Bing 4 of 69 — and for one outreach item drafted into `ops/outreach/`.
+
+Added item 6 to the December pack: a Reddit or Hacker News post on the migration trap rather than the shutdown calendar, which item 3 already covers. Its two examples both come from today's reading: the text-to-speech replacement that needs a different API, and the realtime *mini* models that go to `gpt-realtime-2.1-mini` rather than to the full-size replacement a hurried reader would pin. It carries the note about `model_not_found` not confirming retirement, and a short answer for "why should I trust your table". Marked to post at least a week apart from item 3.
+
+**Weekly review, adapted.** The usual Monday step is to check which of our topics are trending and refresh the matching articles. With 1 of 104 pages indexed that is not actionable — a trending topic cannot help a page that is not in the index — and the recovery section replaces it with the tracker and outreach work above, which is what this run did. Three topics added to the backlog instead, all drawn from sources actually fetched this week and all tool- or tracker-adjacent as recovery mode asks: automating shutdown-date checks in CI, India's BIS data-centre standards, and reading a GGUF header before running the file.
+
+**The week in summary.** Seven runs, 15–21 December. Six articles written and one correction run; the queue respaced from daily to every third day at the owner's instruction. Step 4b found a defect on five of the seven days: stale download figures, a wrong directory count of my own, a rolling URL that had moved under its citation, an unverifiable quotation attributed to a named official, and a misquote of mine that turned a hedged claim into a flat one. The pattern worth carrying forward is that nearly every defect was in something already written and already verified once.
+
+**Queue.** 23 and 26 December, then 29 December and 1, 4, 7 and 10 January. No new article today; adding one would have broken the three-a-week window.
+
+**Still open.** Alert #61, fifteen days: `ANALYTICS.ga4` is an empty string. Recovery mode supplies indexing counts but not analytics, so what the indexed pages do is still unmeasurable.
+
+## 2026-12-22 newsroom run
+
+**Health.** 98 passed, 0 failed, 0 info, from the repository root. `host` reads `cloudflare-workers` and the deployed sha matches `origin/main`. No article was due today; the next is Skydive tomorrow.
+
+**The runbook changed again overnight (PR #106), in two ways that bear on this run.** A weekly rhythm starts from 11 January — Monday India policy, Wednesday a practical explainer, an optional third piece — and it is explicit that until then the existing every-third-day dates stay put and **nothing new is scheduled before 11 January**. So no new article today, and none for the rest of the queue's run. That is the instruction, not a shortfall.
+
+The second change is the byline: Aman Mishra is now the named author of the site's articles rather than a reviewer credit. That is the owner adding a real person who has agreed, which is the only permitted route, and it is applied site-wide rather than per article — no article carries an `author:` field and none should. Hard rule 3 is unchanged and still binds this newsroom: I do not add a named author or reviewer to anything, and I do not touch `people.ts`. Nothing to do here beyond noting it.
+
+**Step 4b on tomorrow's article.** All three sources for `openai-skydive-computer-use-safety` were re-fetched. Every one had changed size since yesterday, which on rendered pages is usually build hashes rather than text, so the quotations were re-checked rather than assumed: **27 of 27 hold**, and "prompt injection" still appears zero times on the launch page by count.
+
+The headline figure was verified against the card's own table rather than from memory, since it is what the title rests on: "After safeguards were updated, 24 of the 31 initial findings were retested", with "Harm Reproduced 6/24 (25%)", "Harm Partially Reproduced 2/24 (8.3%)" and "Harm Not Reproduced 16/24 (66.7%)". Clean to publish.
+
+**Maintenance: the token cost calculator had no OpenAI or Anthropic preset.** Four presets existed, three Gemini and one Mistral. A token calculator that omits the two vendors most readers are costing is much less useful than it looks, and recovery mode names this tool as one of the pages to improve.
+
+Six presets added, every figure read today from each vendor's own pricing page as Step 3c requires: GPT-6.3 Astra at \$8.00/\$40.00, GPT-6.2 Sol at \$2.00/\$10.00, GPT-6 Luna at \$0.10/\$0.50, Claude Opus 5.5 at \$4/\$20, Claude Sonnet 5.5 at \$2/\$10 and Claude Haiku 5.5 at \$0.10/\$0.50.
+
+The useful part is not the numbers but the tiering, which both vendors apply and neither makes obvious. OpenAI publishes separate short and long context rates, and its page states that above **272,000 input tokens the long rates apply to all input and output tokens in that request** — so one long prompt reprices the whole call, taking GPT-6.3 Astra from \$8.00/\$40.00 to \$16.00/\$60.00. Anthropic prices Claude Haiku 5.5 differently above 100,000 tokens, at \$0.50/\$2.50. Both tiers are carried in the preset labels rather than hidden, the same convention the Gemini 3.8 Flash entry already uses for its introductory rate, and the reasoning is in a comment above the block so the next person does not have to rediscover it.
+
+I read the column headers on both pricing tables before taking any number. OpenAI's table has ten numeric columns and Anthropic's five, and the obvious guess — that the first two are input and output — is right for neither without checking.
+
+**Queue.** Unchanged: 23 and 26 December, then 29 December and 1, 4, 7 and 10 January. The weekly rhythm takes over from 11 January.
+
+**Still open.** Alert #61, sixteen days: `ANALYTICS.ga4` is an empty string.

@@ -6,7 +6,7 @@ category: "guides"
 image: "/images/articles/lora-rank-alpha-explained/hero.jpg"
 imageAlt: "LoRA's Alpha Is Not a Tuning Knob: What Rank and Alpha Actually Do"
 tags: ["LoRA", "Fine-tuning", "PEFT", "Training"]
-date: "2026-12-26T07:30:00Z"
+date: "2027-01-07T07:30:00Z"
 takeaways:
   - "LoRA scales its update by α/r, so rank and alpha are not independent. Change r while holding α fixed and you have also changed the effective scale."
   - "The authors did not tune alpha. The paper says they \"simply set α to the first r we try and do not tune it\", because \"tuning α is roughly the same as tuning the learning rate\"."

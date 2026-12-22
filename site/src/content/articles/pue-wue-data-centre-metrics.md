@@ -6,7 +6,7 @@ category: "infrastructure"
 image: "/images/articles/pue-wue-data-centre-metrics/hero.jpg"
 imageAlt: "PUE and WUE: Two Numbers Data Centres Report, and Why They Don't Compare"
 tags: ["Data centres", "Energy", "Water", "India"]
-date: "2026-12-22T07:30:00Z"
+date: "2027-01-04T07:30:00Z"
 takeaways:
   - "PUE is total facility energy divided by IT equipment energy. A PUE of 1.09 means 9% overhead; the Uptime Institute's 2025 survey average was 1.54."
   - "Amazon publishes a WUE comparison table and calls it apples-to-apples. Google's row reads 1.32 against Amazon's 0.12 — eleven times higher — and is the only row marked as a third-party estimate."

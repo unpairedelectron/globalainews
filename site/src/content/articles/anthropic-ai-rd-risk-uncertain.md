@@ -6,7 +6,7 @@ category: "safety"
 image: "/images/articles/anthropic-ai-rd-risk-uncertain/hero.jpg"
 imageAlt: "Anthropic Moved Its Automated-AI-R&D Risk From \"Low\" to \"Uncertain\" and Delayed a Training Run"
 tags: ["Anthropic", "AI safety", "Responsible Scaling", "Governance"]
-date: "2026-12-27T07:30:00Z"
+date: "2026-12-26T07:30:00Z"
 takeaways:
   - "On 10 December 2026 Anthropic reassessed catastrophic risk from automated AI R&D from \"low\" to \"uncertain\", which it defines as no longer confidently low while calling \"medium\" or \"high\" an overstatement."
   - "It says the central reason is security: no frontier developer currently has measures strong enough to stop the most sophisticated actors stealing model weights."
