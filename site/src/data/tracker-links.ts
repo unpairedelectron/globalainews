@@ -16,7 +16,7 @@ const TRACKERS: (TrackerLink & { match: RegExp })[] = [
   {
     href: '/trackers/gpu-prices/',
     title: 'India GPU price tracker',
-    blurb: 'What one H100, H200, B200, A100 or L40S hour costs in India, from the IndiaAI portal to AWS Mumbai.',
+    blurb: 'What one H100, H200, B200, A100, RTX PRO 6000 or L40S hour costs in India, from the IndiaAI portal to AWS Mumbai.',
     match: /^indiaai$|compute|gpu/i,
   },
   {
