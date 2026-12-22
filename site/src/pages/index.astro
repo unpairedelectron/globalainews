@@ -2,6 +2,8 @@
 import Base from '../layouts/Base.astro';
 import SectionFigure from '../components/SectionFigure.astro';
 import Newsletter from '../components/Newsletter.astro';
+import TokenOpener from '../components/TokenOpener.astro';
+import Letterforms from '../components/Letterforms.astro';
 import AdSlot from '../components/AdSlot.astro';
 import { SITE, CATEGORIES, FRONT_PAGE, type CategoryKey } from '../site.config';
 import { TERMS } from '../glossary';
@@ -88,7 +90,8 @@ const longDate = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateStrin
           <ul class="lead-points">{lead.data.takeaways.slice(0, 2).map((t) => <li>{t}</li>)}</ul>
           <p class="meta">By {PEOPLE[lead.data.author ?? 'aman-mishra'].name} · {readingTime(lead)} min read</p>
         </article>
-        <div class="secondary">
+        <TokenOpener />
+        <div class="secondary secondary-row">
           {secondary.map((a) => (
             <article class="story">
               <a class="kicker" href={category(a).path}>{category(a).name}</a>
@@ -161,6 +164,7 @@ const longDate = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateStrin
   {india.length > 0 && (
     <section class="band" aria-labelledby="india-h">
       <div class="wrap band-inner">
+        <Letterforms />
         <div class="band-head">
           <div>
             <span class="kicker">India, in focus</span>
