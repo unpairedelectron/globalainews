@@ -5,6 +5,7 @@ import GpuPriceChart from '../../components/GpuPriceChart.astro';
 import EmbedCode from '../../components/EmbedCode.astro';
 import { GPU_OFFERS, GPUS, FX, INDIAAI_CONTEXT, INDIAAI_SUBSIDY_MAX, perGpuInr, type GpuKey } from '../../data/gpu-prices';
 import { getArticles, articlePath, absolute } from '../../lib/articles';
+import { LICENSE, distribution, trackerBreadcrumb } from '../../lib/datasets';
 
 const articles = await getArticles();
 const related = ['indiaai-10000-gpu-tender-explained', 'india-ai-compute-access-2026', 'what-is-a-token-indian-languages-cost-more']
@@ -39,12 +40,14 @@ const jsonLd = [
     description: 'On-demand and long-term prices for one GPU-hour of NVIDIA H100, H200, B200, A100 and L40S in India: IndiaAI Compute Portal rates, Indian GPU clouds and hyperscaler India regions, each linked to the provider’s published price.',
     url: absolute('/trackers/gpu-prices/'),
     creator: { '@type': 'Organization', '@id': `${SITE.url}/#organization`, name: SITE.name, url: `${SITE.url}/` },
-    license: `${SITE.url}/terms/`,
+    license: LICENSE.url,
     dateModified: lastChecked,
     isAccessibleForFree: true,
     spatialCoverage: 'India',
     citation: [...new Set(GPU_OFFERS.map((o) => o.source.url))],
+    distribution: distribution('india-gpu-prices'),
   },
+  trackerBreadcrumb('India GPU price tracker', '/trackers/gpu-prices/'),
   { '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
 ];
 
