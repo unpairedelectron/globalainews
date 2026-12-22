@@ -1,6 +1,7 @@
 ---
 import ArticleCard from './ArticleCard.astro';
 import ArticleList from './ArticleList.astro';
+import ComputeStage from './ComputeStage.astro';
 import HubMasthead from './HubMasthead.astro';
 import IndiaMap from './IndiaMap.astro';
 import AdSlot from './AdSlot.astro';
@@ -15,12 +16,14 @@ const isIndia = categoryKey === 'india';
 const newest = [...items, ...elsewhere].sort((a, b) => b.data.date.getTime() - a.data.date.getTime()).slice(0, 4);
 const cat = CATEGORIES[categoryKey];
 const hub = HUBS[categoryKey];
-const bySlug = new Map(items.map((a) => [a.id, a]));
+// A pick may also be a story filed elsewhere that belongs on this page.
+const bySlug = new Map([...items, ...elsewhere].map((a) => [a.id, a]));
 const picks = hub.startHere.map((s) => bySlug.get(s)).filter((a): a is Article => Boolean(a)).slice(0, 3);
 const pickIds = new Set(picks.map((a) => a.id));
 const rest = items.filter((a) => !pickIds.has(a.id));
+const also = elsewhere.filter((a) => !pickIds.has(a.id));
 ---
-<HubMasthead categoryKey={categoryKey} />
+{categoryKey === 'infrastructure' ? <ComputeStage /> : <HubMasthead categoryKey={categoryKey} />}
 
 <div class="hub-top" data-cat={categoryKey}>
   <section class="hub-intro">
@@ -63,10 +66,10 @@ const rest = items.filter((a) => !pickIds.has(a.id));
   </section>
 )}
 
-{elsewhere.length > 0 && (
+{also.length > 0 && (
   <section class="section" aria-labelledby="elsewhere-h">
-    <div class="section-head"><h2 id="elsewhere-h">India stories in other sections</h2></div>
-    <ArticleList articles={elsewhere} showCategory={true} />
+    <div class="section-head"><h2 id="elsewhere-h">{isIndia ? 'India' : 'Compute'} stories in other sections</h2></div>
+    <ArticleList articles={also} showCategory={true} />
   </section>
 )}
 

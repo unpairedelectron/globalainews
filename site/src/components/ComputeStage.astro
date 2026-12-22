@@ -1,0 +1,139 @@
+---
+// Header of the Chips & Infrastructure page: a 3D model of a data hall that readers can step
+// through. The still image shows first and stays if 3D is unavailable; three.js loads after the
+// page is ready and only when the model is on screen. Numbers come from our own trackers.
+import { CATEGORIES } from '../site.config';
+import { GPU_OFFERS, perGpuInr } from '../data/gpu-prices';
+import { CAPEX_TRACKER } from '../data/trackers';
+const cat = CATEGORIES.infrastructure;
+const h100 = GPU_OFFERS.filter((o) => o.gpu === 'h100').map((o) => perGpuInr(o)).sort((a, b) => a - b);
+const inr = (n: number) => `₹${Math.round(n).toLocaleString('en-IN')}`;
+const top = [...CAPEX_TRACKER].sort((a, b) => b.max - a.max)[0];
+const steps = [
+  { name: 'Hall', head: 'It starts with a building', text: `Racks of chips, a grid connection and a cooling plant. ${top.company} alone guides to ${top.guidance.replace(/^~/, 'about ')} of capital spending for 2026.`, link: ['Big Tech capex tracker', '/trackers/ai-capex/'] },
+  { name: 'Server', head: 'Eight GPUs share one server', text: `That is a common layout for AI work. Renting a single H100 GPU in India costs from ${inr(h100[0])} to about ${inr(h100.at(-1)!)} an hour.`, link: ['India GPU prices', '/trackers/gpu-prices/'] },
+  { name: 'Chip', head: 'Inside, it is multiplication', text: 'The grid is really multiplying two small matrices, in your browser, now. Taller cells hold larger totals.', count: true },
+  { name: 'Heat', head: 'The power leaves as heat', text: 'Warm water goes out to the coolers and cool water returns. The IEA projects data-centre electricity use will rise from 415 TWh in 2024 to about 945 TWh by 2030.', link: ['Why that matters for products', '/article/weekly-deep-dive-cost-of-intelligence/'] },
+];
+const labels = [
+  { t: 'Power in', at: [-6.5, 4.0, 3.9], s: '0' },
+  { t: 'Racks', at: [-0.8, 3.15, -2.7], s: '0' },
+  { t: 'One GPU, enlarged', at: [2.2, -0.75, 6.3], s: '0' },
+  { t: 'Heat out', at: [6.3, 3.5, -2.2], s: '0' },
+  { t: 'Eight GPUs', at: [-2.35, 1.75, 1.2], s: '1' },
+  { t: 'Compute', at: [3.35, 1.2, 4.0], s: '2' },
+  { t: 'Memory', at: [2.18, 0.85, 4.9], s: '2' },
+  { t: 'Coolers', at: [6.3, 3.4, -1.6], s: '3' },
+  { t: 'Warm water out', at: [4.8, 1.0, -0.2], s: '3' },
+];
+---
+<header class="stage" data-cat="infrastructure">
+  <div class="stage-view" role="img" aria-label="Simplified 3D model of a data centre: power arrives from a pylon, racks of servers work, one chip is enlarged, and pipes carry heat to coolers.">
+    <picture>
+      <source srcset="/images/compute/hall-dark.webp" media="(prefers-color-scheme: dark)" />
+      <img src="/images/compute/hall-light.webp" alt="" width="1000" height="800" fetchpriority="high" />
+    </picture>
+    <canvas></canvas>
+    {labels.map((l) => <span class="stage-label" data-at={l.at.join()} data-steps={l.s} aria-hidden="true">{l.t}</span>)}
+  </div>
+  <div class="stage-text">
+    <h1>{cat.name}</h1>
+    <p class="stage-dek">{cat.description}</p>
+    <div class="stage-steps" role="group" aria-label="Parts of the model">
+      {steps.map((s, i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'}>{s.name}</button>)}
+      <button type="button" class="stage-pause" hidden>Pause</button>
+    </div>
+    <div class="stage-notes" aria-live="polite">
+      {steps.map((s, i) => (
+        <div hidden={i > 0}>
+          <h2>{s.head}</h2>
+          <p>{s.text}{s.link && <> <a href={s.link[1]}>{s.link[0]}</a></>}</p>
+          {s.count && <p class="stage-count" aria-live="off"><b data-count>0</b> multiplications so far</p>}
+        </div>
+      ))}
+    </div>
+    <p class="stage-hint">Simplified model, not a real site.<span> Drag to turn it.</span></p>
+  </div>
+</header>
+<script>
+  const stage = document.querySelector<HTMLElement>('.stage')!;
+  const canvas = stage.querySelector('canvas')!;
+  const buttons = [...stage.querySelectorAll<HTMLButtonElement>('.stage-steps button:not(.stage-pause)')];
+  const notes = [...stage.querySelectorAll<HTMLElement>('.stage-notes > div')];
+  const pause = stage.querySelector<HTMLButtonElement>('.stage-pause')!;
+  const count = stage.querySelector<HTMLElement>('[data-count]')!;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const saving = (navigator as any).connection?.saveData === true;
+  let scene: any, step = 0, paused = still;
+
+  const show = (n: number) => {
+    step = n;
+    buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(i === n)));
+    notes.forEach((d, i) => { d.hidden = i !== n; });
+    if (scene) scene.go(n); else load();
+  };
+  buttons.forEach((b, i) => b.addEventListener('click', () => show(i)));
+  pause.addEventListener('click', () => { paused = !paused; pause.textContent = paused ? 'Play' : 'Pause'; scene?.pause(paused); });
+
+  let loading = false;
+  async function load() {
+    if (loading) return;
+    loading = true;
+    try {
+      const { startComputeScene } = await import('../scripts/compute-scene.js');
+      const labels = [...stage.querySelectorAll<HTMLElement>('.stage-label')].map((el) => ({ el, at: el.dataset.at!.split(',').map(Number), steps: el.dataset.steps!.split(',').map(Number) }));
+      scene = startComputeScene(canvas, { labels, still, anyGpu: location.hash === '#media', onCount: (n: number) => { count.textContent = n.toLocaleString('en-IN'); } });
+      stage.classList.add('is-live');
+      if (step) scene.go(step);
+      pause.hidden = false; pause.textContent = paused ? 'Play' : 'Pause';
+      if (location.hash === '#media') (window as any).computeScene = scene;
+    } catch { /* No WebGL: the still image stays. */ }
+  }
+  const idle = (f: () => void) => ('requestIdleCallback' in window ? requestIdleCallback(f, { timeout: 2500 }) : setTimeout(f, 600));
+  if (!saving) {
+    const begin = () => new IntersectionObserver((e, o) => { if (e.some((x) => x.isIntersecting)) { o.disconnect(); idle(load); } }).observe(canvas);
+    if (document.readyState === 'complete') begin(); else addEventListener('load', begin, { once: true });
+  }
+</script>
+<style>
+  .stage { --tint: color-mix(in srgb, var(--sec) 11%, var(--bg)); position: relative; min-height: 640px; display: flex; align-items: center; border-image: linear-gradient(var(--tint), var(--tint)) fill 0 / 0 / 0 100vmax; }
+  .stage-text { position: relative; width: 32%; padding: 40px 0; pointer-events: none; }
+  .stage-text a, .stage-text button { pointer-events: auto; }
+  h1 { font-family: var(--serif); font-weight: 700; font-size: clamp(38px, 4.4vw, 56px); line-height: 1; letter-spacing: -.025em; margin: 0 0 14px; }
+  .stage-dek { font-family: var(--serif); font-size: 19px; line-height: 1.45; color: var(--ink-2); margin: 0 0 26px; }
+  .stage-view { position: absolute; top: 0; bottom: 0; left: 33.5%; right: 0; margin-right: -32px; }
+  @media (min-width: 1000px) { .stage-view img, canvas { mask-image: linear-gradient(to right, transparent, #000 11%, #000 95%, transparent); } }
+  .stage-view img, canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .stage-view img { object-fit: contain; transition: opacity .5s; }
+  canvas { opacity: 0; transition: opacity .5s; touch-action: pan-y; cursor: grab; }
+  canvas:active { cursor: grabbing; }
+  .is-live canvas { opacity: 1; }
+  .is-live .stage-view img { opacity: 0; }
+  .stage-label { position: absolute; left: 0; top: 0; padding: 3px 8px; background: var(--surface); color: var(--ink); font-size: 13px; font-weight: 600; line-height: 1.35; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .25s; }
+  .stage-label.on { opacity: 1; }
+  .stage-steps { display: flex; flex-wrap: wrap; gap: 0 20px; border-bottom: 1px solid color-mix(in srgb, var(--sec) 35%, var(--tint)); }
+  .stage-steps button { min-height: 44px; padding: 0; margin-bottom: -1px; background: none; border: 0; border-bottom: 3px solid transparent; font: 600 16px/1 var(--sans); color: var(--ink-2); cursor: pointer; }
+  .stage-steps button:hover { color: var(--sec); }
+  .stage-steps button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--sec); }
+  .stage-steps .stage-pause { margin-left: auto; font-weight: 500; font-size: 14px; }
+  .stage-notes { min-height: 176px; padding-top: 16px; }
+  .stage-notes h2 { font-family: var(--serif); font-size: 23px; line-height: 1.2; margin: 0 0 6px; }
+  .stage-notes p { margin: 0; font-size: 15.5px; line-height: 1.6; color: var(--ink-2); }
+  .stage-notes a { color: var(--ink); font-weight: 600; }
+  .stage-notes .stage-count { margin-top: 10px; color: var(--ink); }
+  .stage-count b { font-family: var(--serif); font-size: 28px; line-height: 1.1; font-variant-numeric: lining-nums tabular-nums; margin-right: 4px; }
+  :global(html:not(.js)) .stage-steps { display: none; }
+  .stage-hint { margin: 8px 0 0; font-size: 13px; color: var(--ink-2); }
+  .stage-hint span { display: none; }
+  .is-live .stage-hint span { display: inline; }
+  @media (max-width: 999px) {
+    .stage { display: block; min-height: 0; padding: 24px 0 28px; }
+    .stage-text { display: contents; }
+    .stage { display: flex; flex-direction: column; align-items: stretch; }
+    h1 { order: 0; } .stage-dek { order: 1; font-size: 18px; margin-bottom: 16px; }
+    .stage-view { order: 2; position: relative; left: auto; right: auto; margin: 0 -16px; height: clamp(290px, 62vw, 480px); }
+    .stage-steps { order: 3; } .stage-notes { order: 4; min-height: 190px; } .stage-hint { order: 5; }
+  }
+  @media (max-width: 400px) { .stage-steps { gap: 0 15px; } }
+  @media (prefers-reduced-motion: reduce) { .stage-view img, canvas, .stage-label { transition: none; } }
+</style>

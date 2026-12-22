@@ -4,8 +4,9 @@
 //
 // Two constraints come from CategoryHub.astro, which resolves these slugs
 // against that section's own articles and then takes `.slice(0, 3)`:
-//   1. A pick must carry the same `category:` as the hub it sits in. A slug
-//      from another section silently resolves to nothing and renders no card.
+//   1. A pick must carry the same `category:` as the hub it sits in, or (India and
+//      compute only) be one of the related stories pages/[category] passes in.
+//      Any other slug silently resolves to nothing and renders no card.
 //   2. Only the first three picks that resolve are shown; anything after that
 //      is a fallback for when an earlier pick is not published yet.
 // So order matters, and a longer list is not a longer row of cards.
@@ -72,11 +73,7 @@ export const HUBS: Record<CategoryKey, CategoryHub> = {
       'We read company filings and energy-agency reports directly, and explain why figures from different companies or agencies often can’t simply be added together.',
     ],
     trackers: [{ label: 'Big Tech AI capex tracker', path: '/trackers/ai-capex/' }, GPU_PRICES],
-    // Only two articles carry category 'infrastructure' so far, so this row
-    // shows two cards. A third pick has to be a new infrastructure article;
-    // 'india-ai-compute-access-2026' used to sit here and never rendered,
-    // because it belongs to the india section.
-    startHere: ['hyperscaler-capex-2026-reconciled', 'us-remote-compute-export-controls-india'],
+    startHere: ['hyperscaler-capex-2026-reconciled', 'us-remote-compute-export-controls-india', 'india-ai-compute-access-2026'],
     coverage: [
       'Spending figures come from earnings releases, filings and calls, with the period and accounting basis stated.',
       'Energy figures distinguish data centres in general from AI specifically, and measured values from projections.',
