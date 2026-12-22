@@ -36,6 +36,16 @@ Read `site/CONTENT-GUIDE.md` and `PIPELINE.md` before writing.
 3. Scheduled articles publish themselves. If an article whose date has passed returns 404, check `build-info.json`; if the build is stale, fix the cause or alert.
 4. Anything you can't fix from the repo (site down, DNS or Cloudflare zone problems, an expired `CLOUDFLARE_API_TOKEN` or missing repository secret, a workflow failing for reasons outside the content, the domain, ads.txt status, or the same failure two days running): open an alert issue. You cannot deploy by hand; the fix is always to make `main` build, or for the owner to repair a credential or setting.
 
+## Recovery mode (from 2026-12-19, owner-approved)
+As of 19 Dec 2026 Google has indexed **1 of 104** known pages (66 "Discovered – currently not indexed", 31 "Crawled – currently not indexed") and Bing **4 of 69**, with 2 backlinks. No manual action exists, and crawling is technically fine (verified from GitHub runners). The domain is not trusted yet, so more pages do not help and mass AI-assisted publishing is a risk. Until the owner ends recovery mode:
+- **Publish at most 3 new articles a week** (`ops/autonomy.json`), and no wire briefs. Choose only topics that can become the best page on the web for a real query, ideally one that links to a tracker or tool.
+- **Weekly rhythm** (from the owner's revival plan, 20 Dec; **starts after the current queue ends on 10 January 2027**). Until then, leave the queue's existing every-third-day dates (23 Dec to 10 Jan, set in PR #104) as they are: do not move them to fit this rhythm, and schedule nothing new before 11 Jan. From the week of 11 Jan: **Monday** an India policy explainer (rules, schemes, ministry and court moves; 1,200–1,800 words); **Wednesday** a practical explainer for Indian developers and businesses (models, tools, costs), tied to a tracker or tool where possible; **Friday or Saturday** one more piece of either kind only if a genuinely important story needs it. Keep 3,000-word pieces for evergreen topics.
+- **Saturday "This week in AI for India"**: write it as copy for the owner, not as a site page: 5–7 of the week's stories with one line of take each, linking to our pages, saved as `ops/outreach/weekly/YYYY-MM-DD.md` and formatted to paste into the weekly email and the WhatsApp channel. (The site already has an automatic `/this-week/` page; a hand-written roundup page would duplicate it.)
+- **Spend the freed time on the existing pages most likely to earn links:** `/trackers/model-retirements/`, `/tools/token-cost-calculator/`, `/trackers/gpu-prices/`, the India AI tracker and the top explainers. Keep their data current, add what readers would cite, and tighten weak sections.
+- **Do not create new thin pages** (tag pages, short hubs, near-duplicate explainers). Prefer merging or improving.
+- **Keep the open datasets current** (`site/src/pages/datasets/`): they rebuild from the same data files, so updating a tracker updates its dataset.
+- On Mondays, record in the log the owner-reported indexed counts if any were shared, and draft one outreach item into `ops/outreach/` (a post or pitch built on a tracker or tool), for the owner to send.
+
 ## Step 2: Decide what to publish
 Skip to Step 5 if the volume limits are reached or `paused` is true.
 

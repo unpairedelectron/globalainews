@@ -77,6 +77,7 @@ const calcData = GPU_OFFERS.map((o) => ({
       <h2>Price of one GPU-hour, by GPU</h2>
       {order.map((g) => <GpuPriceChart gpu={g} />)}
       <EmbedCode embed="/embed/gpu-prices/" tracker="/trackers/gpu-prices/" title="India GPU price tracker: H100" height={330} />
+      <p class="meta">Free data: <a href="/datasets/india-gpu-prices.csv" download>download CSV</a> · <a href="/datasets/india-gpu-prices.json">JSON</a> · <a href="/datasets/">all open datasets</a> (CC BY 4.0)</p>
 
       <h2>Estimate a job’s cost</h2>
       <form class="gpu-calc" data-gpu-calc={JSON.stringify(calcData)} data-subsidy={INDIAAI_SUBSIDY_MAX} onsubmit="return false">
