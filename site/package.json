@@ -15,6 +15,7 @@
   "dependencies": {
     "@astrojs/rss": "4.0.19",
     "astro": "7.4.7",
-    "js-tiktoken": "^1.0.21"
+    "js-tiktoken": "^1.0.21",
+    "three": "0.187.0"
   }
 }

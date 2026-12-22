@@ -13,10 +13,12 @@ const { key } = Astro.props as { key: CategoryKey };
 const cat = CATEGORIES[key];
 const all = await getArticles();
 const items = all.filter((a) => a.data.category === key);
-// India stories filed under other sections (models, policy, guides…) also belong on the India page.
+// Stories filed under other sections also belong on the India page, and GPU and chip stories on the compute page.
 const INDIA_RE = /\b(india|indian|indiaai|meity|c-dac|sarvam|krutrim|bharatgen|ai4bharat|dpdp)\b/i;
-const elsewhere = key === 'india'
-  ? all.filter((a) => a.data.category !== 'india' && a.data.type !== 'brief' && (INDIA_RE.test(a.data.title) || a.data.tags.some((t) => INDIA_RE.test(t))))
+const COMPUTE_RE = /\b(gpus?|compute|chips?|semiconductors?|data centres?|export controls)\b/i;
+const re = key === 'india' ? INDIA_RE : key === 'infrastructure' ? COMPUTE_RE : null;
+const elsewhere = re
+  ? all.filter((a) => a.data.category !== key && a.data.type !== 'brief' && (re.test(a.data.title) || a.data.tags.some((t) => re.test(t))))
   : [];
 const jsonLd = [{
   '@type': 'CollectionPage', name: cat.title, url: absolute(cat.path), description: cat.description,
