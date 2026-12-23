@@ -102,5 +102,19 @@ c=$(code /build-info.json); [ "$c" = 200 ] && ok "/build-info.json 200" || info 
 echo "== J. Performance headers =="
 curl -s -D - -o /dev/null -H 'Accept-Encoding: gzip' "$BASE/" | grep -qi '^content-encoding: gzip' && ok "gzip enabled" || info "no gzip header (a proxy may compress instead)"
 
+echo "== K. Open datasets (CC BY downloads behind the trackers) =="
+c=$(code /datasets/); [ "$c" = 200 ] && ok "/datasets/ 200" || bad "/datasets/ returned $c"
+for d in model-retirements indian-language-token-premium india-gpu-prices bigtech-ai-capex-2026; do
+  c=$(code /datasets/$d.csv)
+  if [ "$c" = 200 ]; then
+    rows=$(get /datasets/$d.csv | tail -n +2 | grep -c .)
+    [ "$rows" -ge 1 ] && ok "$d.csv 200, $rows rows" || bad "$d.csv 200 but no data rows"
+  else bad "$d.csv returned $c"; fi
+  c=$(code /datasets/$d.json)
+  if [ "$c" = 200 ]; then
+    get /datasets/$d.json | grep -q '"attribution"' && ok "$d.json 200 with attribution" || bad "$d.json 200 but no attribution field"
+  else bad "$d.json returned $c"; fi
+done
+
 echo; echo "RESULT: $P passed, $F failed, $W info"
 [ $F -eq 0 ]
