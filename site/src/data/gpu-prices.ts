@@ -41,13 +41,13 @@ export const GPUS: Record<GpuKey, { name: string; blurb: string }> = {
 // statistics free of charge, commercially or not, if the source is quoted and the figures are not modified.
 // We store the two published rates unchanged and derive INR per USD from them (INR per EUR / USD per EUR).
 // Do not switch back to FBIL: its terms limit the free website data to non-commercial viewing.
-const ECB = { inrPerEur: 98.906, usdPerEur: 1.0707, date: '2026-12-21' };
+const ECB = { inrPerEur: 99.1975, usdPerEur: 1.069, date: '2026-12-22' };
 export const FX = {
   inrPerUsd: Math.round((ECB.inrPerEur / ECB.usdPerEur) * 100) / 100,
   date: ECB.date,
   ecb: ECB,
   source: {
-    label: `ECB euro reference rates for 21 Dec 2026 (₹${ECB.inrPerEur} and $${ECB.usdPerEur} per euro). Source: ECB statistics`,
+    label: `ECB euro reference rates for 22 Dec 2026 (₹${ECB.inrPerEur} and $${ECB.usdPerEur} per euro). Source: ECB statistics`,
     url: 'https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html',
   },
 };
@@ -60,7 +60,7 @@ const E2E = { label: 'E2E Networks rate card (pricing.json)', url: 'https://www.
 const YOTTA = { label: 'Yotta Shakti Cloud pricing', url: 'https://shakticloud.ai/pricing' };
 const AWS = { label: 'AWS EC2 price list, Asia Pacific (Mumbai), published 22 Dec 2026', url: 'https://aws.amazon.com/ec2/pricing/on-demand/' };
 const AZURE = { label: 'Azure retail prices API, Central India', url: 'https://azure.microsoft.com/en-in/pricing/details/virtual-machines/linux/' };
-const C = '2026-12-22';
+const C = '2026-12-23';
 
 export const GPU_OFFERS: GpuOffer[] = [
   // ---- H100 ----
@@ -86,10 +86,10 @@ export const GPU_OFFERS: GpuOffer[] = [
   { gpu: 'a100-80', provider: 'Microsoft Azure', route: 'Hyperscaler (India region)', product: 'NC24ads A100 v4', variant: 'A100 80 GB PCIe', gpus: 1, price: 5.142, currency: 'USD', region: 'Central India (Pune)', notes: 'Linux, pay-as-you-go. Taxes extra.', source: AZURE, checked: C },
 
   // ---- RTX PRO 6000 (Blackwell, 96 GB) ----
-  { gpu: 'rtx-pro-6000', provider: 'IndiaAI Compute Portal', route: 'IndiaAI', product: 'RTX.PRO.6000.1x', variant: 'RTX PRO 6000', gpus: 1, price: 114.6, currency: 'INR', term: { label: '12-month reserved', price: 99.0 }, notes: 'The portal does not state this GPU’s memory or edition. Eligible projects only; before subsidy; GST extra.', source: INDIAAI, checked: '2026-12-22' },
-  { gpu: 'rtx-pro-6000', provider: 'E2E Networks', route: 'Indian cloud', product: 'RTX PRO 6000', variant: 'RTX PRO 6000 Server Edition 96 GB', gpus: 1, price: 236.55, currency: 'INR', term: { label: 'Committed (3+ months)', price: 217.55 }, notes: 'GST extra.', source: E2E, checked: '2026-12-22' },
-  { gpu: 'rtx-pro-6000', provider: 'AWS', route: 'Hyperscaler (India region)', product: 'g7e.2xlarge', variant: 'RTX PRO 6000 Server Edition 96 GB', gpus: 1, price: 5.49303, currency: 'USD', region: 'Mumbai (ap-south-1)', notes: 'Linux, on-demand. Taxes extra.', source: { ...AWS, label: 'AWS EC2 price list, Asia Pacific (Mumbai), published 22 Dec 2026' }, checked: '2026-12-22' },
-  { gpu: 'rtx-pro-6000', provider: 'Microsoft Azure', route: 'Hyperscaler (India region)', product: 'NC144lds xl RTXPRO6000BSE v6', variant: 'RTX PRO 6000 Server Edition 96 GB', gpus: 1, price: 7.7, currency: 'USD', region: 'Central India (Pune)', notes: 'Smallest size with a whole GPU; Azure also rents quarter- and half-GPU sizes. Linux, pay-as-you-go. Taxes extra.', source: AZURE, checked: '2026-12-22' },
+  { gpu: 'rtx-pro-6000', provider: 'IndiaAI Compute Portal', route: 'IndiaAI', product: 'RTX.PRO.6000.1x', variant: 'RTX PRO 6000', gpus: 1, price: 114.6, currency: 'INR', term: { label: '12-month reserved', price: 99.0 }, notes: 'The portal does not state this GPU’s memory or edition. Eligible projects only; before subsidy; GST extra.', source: INDIAAI, checked: C },
+  { gpu: 'rtx-pro-6000', provider: 'E2E Networks', route: 'Indian cloud', product: 'RTX PRO 6000', variant: 'RTX PRO 6000 Server Edition 96 GB', gpus: 1, price: 236.55, currency: 'INR', term: { label: 'Committed (3+ months)', price: 217.55 }, notes: 'GST extra.', source: E2E, checked: C },
+  { gpu: 'rtx-pro-6000', provider: 'AWS', route: 'Hyperscaler (India region)', product: 'g7e.2xlarge', variant: 'RTX PRO 6000 Server Edition 96 GB', gpus: 1, price: 5.49303, currency: 'USD', region: 'Mumbai (ap-south-1)', notes: 'Linux, on-demand. Taxes extra.', source: { ...AWS, label: 'AWS EC2 price list, Asia Pacific (Mumbai), published 22 Dec 2026' }, checked: C },
+  { gpu: 'rtx-pro-6000', provider: 'Microsoft Azure', route: 'Hyperscaler (India region)', product: 'NC144lds xl RTXPRO6000BSE v6', variant: 'RTX PRO 6000 Server Edition 96 GB', gpus: 1, price: 7.7, currency: 'USD', region: 'Central India (Pune)', notes: 'Smallest size with a whole GPU; Azure also rents quarter- and half-GPU sizes. Linux, pay-as-you-go. Taxes extra.', source: AZURE, checked: C },
 
   // ---- L40S ----
   { gpu: 'l40s', provider: 'IndiaAI Compute Portal', route: 'IndiaAI', product: 'L40S.1x', variant: 'L40S 48 GB', gpus: 1, price: 67.5, currency: 'INR', term: { label: '12-month reserved', price: 45.0 }, notes: 'Eligible projects only; before subsidy; GST extra.', source: INDIAAI, checked: C },
