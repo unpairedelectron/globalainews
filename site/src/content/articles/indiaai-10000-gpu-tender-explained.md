@@ -1,11 +1,12 @@
 ---
 title: "India’s 10,000 AI Compute Unit Tender: What C-DAC Is Actually Buying"
-seoTitle: "C-DAC 10,000 AI Compute Unit Tender Explained"
-description: "C-DAC’s request for empanelment seeks up to 10,000 AI compute units in two stages. It is a tender requirement, not deployed capacity. Bids are now due 13 November 2026."
+seoTitle: "IndiaAI 10,000 GPU Tender (C-DAC): Deadline and Terms"
+description: "Bids for C-DAC’s tender for up to 10,000 IndiaAI compute units are now due 18 January 2027, moved from 29 October. What it buys, and what it does not."
 category: "india"
 tags: ["IndiaAI","C-DAC","GPUs","Tenders"]
-takeaways: ["C-DAC seeks providers for an initial requirement of up to 10,000 AI compute units, a term that covers GPUs, TPUs and other accelerators.","Stage 1 is technical qualification. Actual procurement happens in Stage 2 through the Government e-Marketplace, and empanelment does not guarantee an award.","A 27 October corrigendum moved the bid deadline to 13 November 2026 at 3:30 p.m. IST, with bids opening on 14 November."]
+takeaways: ["C-DAC seeks providers for an initial requirement of up to 10,000 AI compute units, a term that covers GPUs, TPUs and other accelerators.","Stage 1 is technical qualification. Actual procurement happens in Stage 2 through the Government e-Marketplace, and empanelment does not guarantee an award.","An 18 December corrigendum moved the bid deadline to 18 January 2027 at 3:30 p.m. IST, with bids opening on 19 January. The original deadline was 29 October 2026."]
 date: "2026-11-13T07:30:00Z"
+updated: "2026-12-23"
 reviewer: "Aman Mishra"
 reviewedAt: "2026-11-30"
 image: "/images/articles/indiaai-10000-gpu-tender-explained/hero-1200x675.webp"
@@ -17,7 +18,7 @@ The Centre for Development of Advanced Computing (C-DAC) has issued an RFE to em
 
 The distinction is procedural as much as numerical. Stage 1 is technical qualification and empanelment. Stage 2 is where C-DAC will procure services through the Government e-Marketplace (GeM), decide the engagement model and determine how much work each selected provider receives. Stage-1 empanelment does not guarantee an award. The five-year service period is part of the requested arrangement; it is not proof that all requested capacity will be operational for five years. [1]
 
-The bid timetable has also changed. A 27 October corrigendum moved the submission deadline to 13 November 2026 at 3:30 p.m. IST and the opening of bids to 14 November at 4 p.m. IST. The earlier 29–30 October dates in the first version of the RFE are superseded. [2]
+**Update, 23 December 2026:** the bid deadline has moved again. C-DAC’s sixth corrigendum, published on 18 December, sets bid submission for 18 January 2027 at 3:30 p.m. IST and the opening of bids for 19 January at 4 p.m. IST. Earlier versions of this article gave 13 November, which is superseded. [2] Our [India AI tracker](/trackers/india-ai/) follows the tender’s status, and the [India GPU price tracker](/trackers/gpu-prices/) shows what a GPU-hour costs today.
 
 ## What the RFE actually asks for
 
@@ -89,11 +90,23 @@ The government eProcurement record says “Show Tender Value in Public Domain: N
 
 ## The revised calendar
 
-The C-DAC RFE was published on 7 October. C-DAC’s 13 October corrigendum changed the pre-bid meeting and submission-start dates. The 27 October corrigendum then changed the submission deadline and bid-opening date. The latest amendment checked for this report supersedes the original timetable: bids are due 13 November at 3:30 p.m. IST, and opening is scheduled for 14 November at 4 p.m. IST. [1][2][5]
+The C-DAC RFE was published on 7 October 2026 with bids due on 29 October. The deadline is now 18 January 2027, 81 days later. Each step below comes from C-DAC’s own notices. [1][2][5][8][9][10][11]
 
-That distinction is important because a tender can have multiple amendments. Reporting the first deadline after a later corrigendum has changed it would describe an expired window as current. A date should be attributed to the relevant amendment, not copied from the initial RFE or an older news story. The 27 October document says all other terms and conditions remain the same; it changes the timetable rather than the scope of the capacity request. [2][5]
+| C-DAC notice | Bids due (3:30 p.m. IST) | Bids open (4 p.m. IST) |
+|---|---|---|
+| RFE, 7 October 2026 | 29 October 2026 | 30 October 2026 |
+| Corrigendum 1, 13 October | Unchanged (pre-bid meeting moved to 22 October) | Unchanged |
+| Corrigendum 2, 27 October | 13 November 2026 | 14 November 2026 |
+| Corrigendum 3, 10 November | 30 November 2026 | 1 December 2026 |
+| Corrigendum 4, 19 November | 4 December 2026 | 5 December 2026 |
+| Corrigendum 5, 8 December | 22 December 2026 | 23 December 2026 |
+| Corrigendum 6, 18 December | **18 January 2027** | **19 January 2027** |
 
-As of 31 October, the revised submission deadline is still in the future. This article does not claim that bids have closed, that any provider has qualified, or that the bid-opening outcome is known. Those developments would require a later official notice. [2][3]
+Corrigendum 5 gives the date it replaces as 9 December, not 4 December. We did not find a separate notice for that step, so it is not in the table. The notices do not give a reason for the extensions. C-DAC also issued a revised RFE in November; it still describes up to 10,000 AI compute units. [10]
+
+A tender can have multiple amendments, so a date should be attributed to the relevant one, not copied from the initial RFE or an older news story. The 18 December notice says all other terms and conditions remain the same; it changes the timetable, not the scope. [2]
+
+As of 23 December 2026, bidding is still open. This article does not claim that any provider has qualified or that the outcome is known. Those developments would require a later official notice. [2]
 
 ## The operational questions come after empanelment
 
@@ -131,7 +144,7 @@ This also limits comparisons with other national compute initiatives. The tender
 
 ## What to watch next
 
-- **The revised bid dates:** C-DAC’s corrigendum sets 13 November for submission and 14 November for opening.
+- **The revised bid dates:** C-DAC’s sixth corrigendum sets 18 January 2027 for submission and 19 January for opening. The deadline has moved before, so check C-DAC’s notices.
 - **Stage-1 results:** look for the official empanelment list and qualification status.
 - **Stage-2 GeM notices:** check award quantities, lot structure, providers and commercial terms.
 - **Deployment evidence:** distinguish a contract from a provisioned cluster and a service that is accepting users.
@@ -146,7 +159,7 @@ The RFE seeks services using up to 10,000 AI compute units, and defines a unit a
 Stage 1 is technical qualification and empanelment. The RFE says it does not seek service-level requirements or financial bids at that stage. Stage 2 is procurement of AI compute services through GeM from empanelled providers, when C-DAC will determine the engagement model, quantities and award strategy. Passing Stage 1 does not guarantee work.
 
 ### When are bids due and when will they open?
-The 27 October 2026 C-DAC corrigendum changes the dates in the original RFE. Bid submission now ends on 13 November 2026 at 3:30 p.m. IST, and bid opening is scheduled for 14 November at 4 p.m. IST. This report uses the amended dates and does not repeat the superseded 29–30 October timetable.
+Bids are due on 18 January 2027 at 3:30 p.m. IST and are scheduled to open on 19 January at 4 p.m. IST, according to C-DAC’s sixth corrigendum, published on 18 December 2026. It replaces the previous deadline of 22 December 2026. The original deadline was 29 October.
 
 ### Does the tender promise five years of service for 10,000 units?
 The RFE describes AI compute services for five years and an initial requirement of up to 10,000 AI compute units, with potential demand-based expansion. Those terms do not amount to a confirmed five-year award for every unit. Provider selection, quantities, start dates and final service terms depend on Stage-2 procurement and later agreements.
@@ -159,17 +172,21 @@ No. The RFE describes an initial requirement of up to 10,000 units but also says
 **Tier 1 — primary / official**
 
 1. C-DAC, *RFE for Empanelment of AI Service Providers for provisioning of AI Compute Services*, C-DAC/GPU/01/2026, 7 October 2026. https://cdac.in/index.aspx?id=tenders_ASP-RFE
-2. C-DAC, *Date change corrigendum*, 27 October 2026, Tender ID 2026_DIT_929273_1. https://www.cdac.in/index.aspx?id=tenders_Date-change-corrigendum_13.11.2026
+2. C-DAC, *Date change corrigendum* (no. 6), 18 December 2026, Tender ID 2026_DIT_929273_1. https://www.cdac.in/index.aspx?id=tenders_India-AI-Corrigendum_6
 3. Government of India eProcurement System, tender record 2026_DIT_929273_1. https://eprocure.gov.in/eprocure/app?component=%24DirectLink_10&page=FrontEndTenderDetails&service=direct&sp=S%2BIdfKJWM8eaSytNrGF1SYA%3D%3D
 4. IndiaAI Compute Portal, end-user registration and compute request information. https://compute.indiaai.gov.in/login
 5. C-DAC, *Date change corrigendum*, 13 October 2026. https://cdac.in/index.aspx?id=tenders_Date_Change_Corrigendum
 6. IndiaAI Compute Portal, *Eligibility criteria*. https://compute.indiaai.gov.in/eligibilitycriteria
 7. IndiaAI Compute Portal, *Price calculator*. https://compute.indiaai.gov.in/indiaaipricecalculator
+8. C-DAC, *Date change corrigendum* (no. 2), 27 October 2026. https://www.cdac.in/index.aspx?id=tenders_Date-change-corrigendum_13.11.2026
+9. C-DAC, *Date change corrigendum* (no. 3), 10 November 2026. https://www.cdac.in/index.aspx?id=tenders_DateChangeCorrigendum_13Nov26-1
+10. C-DAC, *Technical and date corrigenda with revised RFE* (no. 4), 19–20 November 2026. https://www.cdac.in/index.aspx?id=tenders_AI_Cor4_5_6
+11. C-DAC, *Date change corrigendum* (no. 5), 8 December 2026. https://www.cdac.in/index.aspx?id=tenders_AI-Date-Corrigendum_5
 
 **Tier 2 — secondary reporting**
 
-8. MediaNama, *MeitY invites AI compute providers to supply 10,000 GPUs under IndiaAI Mission*, October 2026. https://www.medianama.com/2026/10/223-meity-ai-compute-providers-gpus-indiaai-mission
+12. MediaNama, *MeitY invites AI compute providers to supply 10,000 GPUs under IndiaAI Mission*, October 2026. https://www.medianama.com/2026/10/223-meity-ai-compute-providers-gpus-indiaai-mission
 
 ## Methodology note
 
-Research and drafting for this article were AI-assisted; the text was reviewed against the cited sources before publication. Tender terms are attributed to C-DAC’s RFE and corrigendum; the IndiaAI portal is cited only for the downstream end-user request process. Secondary reporting is not used to establish award, deployment or usage. The 10,000-unit figure is not converted into a GPU inventory or budget. Companies named in this article are subjects of our reporting. See our [editorial standards](/editorial-policy/) for how we handle conflicts of interest.
+Research and drafting for this article were AI-assisted; the text was reviewed against the cited sources before publication. Tender terms are attributed to C-DAC’s RFE and corrigenda; the IndiaAI portal is cited only for the downstream end-user request process. Secondary reporting is not used to establish award, deployment or usage. The 10,000-unit figure is not converted into a GPU inventory or budget. Companies named in this article are subjects of our reporting. See our [editorial standards](/editorial-policy/) for how we handle conflicts of interest.
