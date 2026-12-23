@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import PageBand from '../../components/PageBand.astro';
 import { SITE } from '../../site.config';
 import GpuPriceChart from '../../components/GpuPriceChart.astro';
+import GpuPlanner from '../../components/GpuPlanner.astro';
 import EmbedCode from '../../components/EmbedCode.astro';
 import { GPU_OFFERS, GPUS, FX, INDIAAI_CONTEXT, INDIAAI_SUBSIDY_MAX, perGpuInr, type GpuKey } from '../../data/gpu-prices';
 import { getArticles, articlePath, absolute } from '../../lib/articles';
@@ -61,9 +62,9 @@ const jsonLd = [
 
 // Data for the cost calculator (on-demand and long-term, per GPU-hour, in rupees).
 const calcData = GPU_OFFERS.map((o) => ({
-  gpu: o.gpu, provider: o.provider, gov: o.route === 'IndiaAI', usd: o.currency === 'USD',
-  od: Math.round(perGpuInr(o) * 100) / 100,
-  lt: o.term ? Math.round(perGpuInr(o, o.term.price) * 100) / 100 : null, ltLabel: o.term?.label ?? null,
+  gpu: o.gpu, provider: o.provider, gov: o.route === 'IndiaAI', usd: o.currency === 'USD', size: o.gpus,
+  od: Math.round(perGpuInr(o) * 100) / 100, servers: o.servers ?? [],
+  lt: o.term ? Math.round(perGpuInr(o, o.term.price) * 100) / 100 : null, ltSize: o.term?.gpus ?? o.gpus, ltLabel: o.term?.label ?? null,
 }));
 ---
 <Base title="GPU Price in India per Hour: H100, H200, B200 Compared (2026)" description={`What one GPU-hour costs in India: IndiaAI Compute Portal rates against E2E, Yotta, AWS Mumbai and Azure, for H100, H200, B200, A100, RTX PRO 6000 and L40S. Checked ${fmt(lastChecked)}.`} path="/trackers/gpu-prices/" jsonLd={jsonLd}>
@@ -83,6 +84,8 @@ const calcData = GPU_OFFERS.map((o) => ({
       <EmbedCode embed="/embed/gpu-prices/" tracker="/trackers/gpu-prices/" title="India GPU price tracker: H100" height={330} />
       <p class="meta">Free data: <a href="/datasets/india-gpu-prices.csv" download>download CSV</a> · <a href="/datasets/india-gpu-prices.json">JSON</a> · <a href="/datasets/">all open datasets</a> (CC BY 4.0)</p>
 
+      <GpuPlanner rates={calcData} />
+
       <h2>Estimate a job’s cost</h2>
       <form class="gpu-calc" data-gpu-calc={JSON.stringify(calcData)} data-subsidy={INDIAAI_SUBSIDY_MAX} onsubmit="return false">
         <label>GPU <select name="gpu">{order.map((g) => <option value={g}>{GPUS[g].name}</option>)}</select></label>
@@ -94,13 +97,17 @@ const calcData = GPU_OFFERS.map((o) => ({
         <thead><tr><th>Provider</th><th>On-demand total</th><th>Longer-term total</th></tr></thead>
         <tbody><tr><td colspan="3">Turn on JavaScript to use the calculator, or use the table below.</td></tr></tbody>
       </table></div>
-      <p class="meta">GPU-hours × list price. Excludes GST, storage, networking and support. Real bills differ; ask providers for a quote before you commit.</p>
+      <p class="meta">GPU-hours × list price, for whole instances: AWS rents the H200 and B200 only in eights. Excludes GST, storage, networking and support. Real bills differ; ask providers for a quote before you commit.</p>
 
-      <h2>All prices and their sources</h2>
-      <div class="prose"><table>
+      <h2 id="prices">All prices and their sources</h2>
+      <div class="rt-filter gpu-filter" role="group" aria-label="Choose a GPU" hidden>
+        {order.map((g) => <button type="button" class="chip" data-gpu={g} aria-pressed="false">{GPUS[g].name.replace('NVIDIA ', '')}</button>)}
+        <button type="button" class="chip" data-gpu="" aria-pressed="true">All</button>
+      </div>
+      <div class="prose" data-gpu-table><table>
         <thead><tr><th>GPU</th><th>Provider</th><th>Instance</th><th>On-demand, per GPU-hour</th><th>Longer term, per GPU-hour</th><th>Notes</th><th>Source</th></tr></thead>
         <tbody>{order.flatMap((g) => GPU_OFFERS.filter((o) => o.gpu === g).map((o) => (
-          <tr>
+          <tr data-gpu={g}>
             <td>{GPUS[g].name}</td>
             <td><strong>{o.provider}</strong><br /><span class="meta">{o.route}</span></td>
             <td>{o.product}<br /><span class="meta">{o.variant}{o.gpus > 1 ? ` · ${o.gpus} GPUs` : ''}{o.region ? ` · ${o.region}` : ''}</span></td>
@@ -119,7 +126,7 @@ const calcData = GPU_OFFERS.map((o) => ({
           <li><strong>It is not self-serve.</strong> You apply through the portal and IndiaAI reviews the project before allocating compute. The commercial prices here are available to anyone with an account and quota.</li>
           <li><strong>The subsidy is a ceiling.</strong> The portal says “Max subsidy up to 40%, subject to approval from IndiaAI”. Budget on the unsubsidised rate until you have an approval.</li>
           <li><strong>The ₹65 headline is an average.</strong> {INDIAAI_CONTEXT.map((c) => <>{c.text} <a href={c.source.url} rel="noopener">{c.source.label}</a>. </>)}</li>
-          <li><strong>Check the rate card’s date.</strong> The portal’s price list shows a last-updated date of 14 November 2026. Until 8 December 2026 its calculator also showed a “Technical / Staging Environment” banner; by 9 December that banner was no longer displayed. We report the figures as published and re-check them on every update.</li>
+          <li><strong>Check the rate card’s date.</strong> The portal’s price list shows a last-updated date of 14 November 2026. Until 8 December 2026 its calculator also showed a “Technical / Staging Environment” banner; by 9 December that banner was no longer displayed, and it was still gone when we loaded the page on 23 December. We report the figures as published and re-check them on every update.</li>
           <li><strong>The same providers, two prices.</strong> E2E Networks and Yotta are among the providers on the IndiaAI portal. Their rates through the IndiaAI portal are far below the prices on their own sites, which are what anyone outside the programme pays.</li>
         </ul>
       </div>
@@ -149,16 +156,19 @@ const calcData = GPU_OFFERS.map((o) => ({
   .gpu-calc select, .gpu-calc input[type=number] { width: 100%; min-width: 0; min-height: 44px; padding: 8px 10px; border: 1px solid var(--line-2); background: var(--surface); color: var(--ink); font: inherit; border-radius: 0; }
   .gpu-calc label.check { display: flex; align-items: center; gap: 8px; min-height: 44px; color: var(--ink); }
   .gpu-calc input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--accent); }
+  .gpu-filter { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 4px; }
+  .gpu-filter .chip { cursor: pointer; font: inherit; min-height: 44px; }
+  .gpu-filter .chip[aria-pressed='true'] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
   .gpu-calc-out td:nth-child(2), .gpu-calc-out td:nth-child(3) { font-family: var(--mono); font-variant-numeric: tabular-nums; }
   .gpu-calc-out tr.is-gov td:first-child strong { color: var(--accent); }
 </style>
 
 <script>
-  type Row = { gpu: string; provider: string; gov: boolean; usd: boolean; od: number; lt: number | null; ltLabel: string | null };
+  import { hourly, hourlyLong, billed, variant, type Rate } from '../../lib/gpu-cost';
   const form = document.querySelector<HTMLFormElement>('[data-gpu-calc]');
   const body = document.querySelector<HTMLTableSectionElement>('.gpu-calc-out tbody');
   if (form && body) {
-    const data: Row[] = JSON.parse(form.dataset.gpuCalc || '[]');
+    const data: Rate[] = JSON.parse(form.dataset.gpuCalc || '[]');
     const maxSub = Number(form.dataset.subsidy) || 0;
     const rs = (n: number) => '₹' + Math.round(n).toLocaleString('en-IN');
     const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
@@ -168,16 +178,29 @@ const calcData = GPU_OFFERS.map((o) => ({
       const n = Math.max(1, Math.min(1024, Number(f.get('n')) || 1));
       const h = Math.max(1, Math.min(100000, Number(f.get('h')) || 1));
       const sub = f.get('sub') === 'on';
-      const rows = data.filter((r) => r.gpu === gpu).sort((a, b) => a.od - b.od);
+      const rows = data.filter((r) => r.gpu === gpu).sort((a, b) => hourly(a, n) - hourly(b, n));
       body.innerHTML = rows.map((r) => {
         const k = r.gov && sub ? 1 - maxSub : 1;
         const pre = r.usd ? '≈' : '';
-        const lt = r.lt == null ? '—' : `${pre}${rs(r.lt * n * h * k)}<br><span class="meta">${esc(r.ltLabel || '')}</span>`;
-        return `<tr class="${r.gov ? 'is-gov' : ''}"><td><strong>${esc(r.provider)}</strong>${r.gov && sub ? `<br><span class="meta">with ${Math.round(maxSub * 100)}% subsidy, if approved</span>` : ''}</td><td>${pre}${rs(r.od * n * h * k)}</td><td>${lt}</td></tr>`;
+        const long = hourlyLong(r, n), units = billed(r, n);
+        const lt = long == null ? '—' : `${pre}${rs(long * h * k)}<br><span class="meta">${esc(r.ltLabel || '')}</span>`;
+        return `<tr class="${r.gov ? 'is-gov' : ''}"><td><strong>${esc(r.provider)}</strong>${r.gov && sub ? `<br><span class="meta">with ${Math.round(maxSub * 100)}% subsidy, if approved</span>` : ''}${variant(r, n) ? `<br><span class="meta">as ${esc(variant(r, n)!)}</span>` : ''}</td><td>${pre}${rs(hourly(r, n) * h * k)}${units > n ? `<br><span class="meta">for ${units} GPUs, the smallest it rents</span>` : ''}</td><td>${lt}</td></tr>`;
       }).join('');
     };
     form.addEventListener('input', update);
     form.addEventListener('change', update);
     update();
+  }
+
+  // Source table: one GPU at a time, so phones are not a 9,000-pixel scroll. All rows stay in the page.
+  const bar = document.querySelector<HTMLElement>('.gpu-filter');
+  if (bar) {
+    const rows = document.querySelectorAll<HTMLElement>('[data-gpu-table] tbody tr');
+    const show = (g: string) => {
+      rows.forEach((r) => { r.hidden = !!g && r.dataset.gpu !== g; });
+      bar.querySelectorAll<HTMLElement>('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.gpu === g)));
+    };
+    bar.addEventListener('click', (e) => { const b = (e.target as HTMLElement).closest('button'); if (b) show(b.dataset.gpu!); });
+    bar.hidden = false; show('h100');
   }
 </script>

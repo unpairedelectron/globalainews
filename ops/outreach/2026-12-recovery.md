@@ -27,21 +27,26 @@ Links:
 > Paste your own text and see the cost (it runs in your browser, nothing is uploaded): https://www.globalainews.in/tools/token-cost-calculator/
 > The raw data is free under CC BY: https://www.globalainews.in/datasets/
 
-## 2. Reddit r/developersIndia: India GPU prices (flair: Resources)
+## 2. Reddit r/developersIndia: what it costs to run your own model in India (flair: Resources)
 
-Title: **I compared published H100 prices in India: IndiaAI portal ₹153/hr vs ₹379–₹902 elsewhere**
+*Rewritten 23 December 2026 around the new planner. Post only once it is live, at least a few days apart from item 3. Re-check the numbers on the page the same day: they move with list prices and the exchange rate.*
 
-> I've been tracking published, on-demand GPU prices for India, per GPU-hour, pre-tax, read from each provider's own rate card (checked 17 Dec):
+Title: **What it costs to run a 70B model yourself in India: about ₹2.9 lakh a month, and when an API is cheaper**
+
+> I run a small AI news site that tracks published GPU prices in India, and I added a planner to it. Enter a model size and it works out how many GPUs hold it, what they cost a month at each provider's list price, and how many tokens an hour you'd need before renting beats an API.
 >
-> - IndiaAI Compute Portal: ₹153/hr (eligible, approved projects only, and that's *before* the up-to-40% subsidy)
-> - E2E Networks: about ₹379/hr
-> - Yotta Shakti Cloud: about ₹596/hr
-> - AWS Mumbai: about ₹762/hr
-> - Azure Central India: about ₹902/hr
+> For a 70B model at 16-bit, running all day (list prices checked 23 Dec, before GST):
 >
-> Caveats: these are list prices, GST is extra, and USD prices are converted at the ECB reference rate. Full table with H200, B200, A100 and L40S, plus sources for every row: https://www.globalainews.in/trackers/gpu-prices/ (CSV download on the page).
+> - 4 × L40S at E2E Networks: about ₹2.94 lakh a month
+> - 2 × RTX PRO 6000 at E2E Networks: about ₹3.41 lakh
+> - 4 × H100 at E2E Networks: about ₹10.9 lakh
+> - IndiaAI portal, approved projects only: from about ₹1.65 lakh, before any subsidy
 >
-> Has anyone here actually got IndiaAI portal access approved? Curious how long it took.
+> The cheapest of those only beats GPT-6.2 Sol's API price if you push about 1.1 million tokens an hour, every hour. That's on price alone: it says nothing about quality, or whether the server can keep up.
+>
+> The method and every source are on the page: https://www.globalainews.in/trackers/gpu-prices/#run-your-own
+>
+> Has anyone here had an IndiaAI application approved? How long did it take?
 
 ## 3. Reddit r/OpenAI: which of your models stop working in January (post before 6 January)
 
