@@ -155,6 +155,8 @@ h1, h2, h3 { line-height: 1.12; letter-spacing: -0.01em; }
 .double-rule { height: 6px; border-top: 3px solid var(--rule); border-bottom: 1px solid var(--rule); }
 .nav { border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
 .nav::-webkit-scrollbar { display: none; }
+/* More sections wait to the right on a phone: fade them out instead of cutting a word in half. */
+@media (max-width: 759px) { .nav { mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); } .nav ul:first-child { width: max-content; padding-right: 36px; } }
 .nav ul { display: flex; gap: 24px; list-style: none; margin: 0; padding: 0; white-space: nowrap; }
 @media (min-width: 900px) { .nav ul { flex-wrap: wrap; gap: 4px 28px; } }
 .nav li { flex: none; }
@@ -322,7 +324,8 @@ h1, h2, h3 { line-height: 1.12; letter-spacing: -0.01em; }
 .list { list-style: none; margin: 14px 0 0; padding: 0; }
 .list > li:not(.ad-li) { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 0 16px; align-items: start; padding: 18px 0; border-bottom: 1px solid var(--line); }
 .list > li[hidden] { display: none; }
-.list .cover img { aspect-ratio: 6 / 5; }
+.list .cover img { aspect-ratio: 3 / 2; }
+.list > li > .cover { margin-top: 4px; }
 .list :is(h2, h3) { font-family: var(--serif); font-weight: 700; font-size: 20px; line-height: 1.2; letter-spacing: -.005em; margin: 2px 0 6px; }
 .list :is(h2, h3) a { color: var(--ink); text-decoration: none; }
 .list :is(h2, h3) a:hover { color: var(--accent); }
@@ -370,11 +373,13 @@ h1, h2, h3 { line-height: 1.12; letter-spacing: -0.01em; }
 /* The live 3D scene (src/scripts/covers.ts) fades in over the still picture. */
 [data-cover] canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .6s, transform .6s cubic-bezier(.2, .7, .2, 1); }
 [data-cover].is-live canvas { opacity: 1; }
+/* Its edges are soft, so the still would show through behind the moving picture. */
+.cover-pic.is-live img { opacity: 0; transition: opacity .3s .3s; }
 .cover-hero.is-small .cover-pic { aspect-ratio: 5 / 3; }
 .cover-hero-text { min-width: 0; }
 .cover-hero h1 { font-family: var(--serif); font-weight: 700; font-size: clamp(34px, 4.3vw, 58px); line-height: 1.04; letter-spacing: -.022em; margin: 10px 0 14px; text-wrap: balance; }
 .cover-hero .dek { font-size: clamp(18px, 1.6vw, 21px); line-height: 1.45; margin: 0 0 18px; }
-.cover-hero .byline { border-bottom: 0; padding-bottom: 0; }
+.cover-hero .byline { border-bottom: 0; padding-bottom: 0; gap: 4px 14px; }
 .cover-hero a { color: var(--ink); }
 .cover-hero .crumbs a { font-weight: 600; }
 .cover-hero .crumbs li + li::before { color: var(--muted); }
@@ -540,7 +545,7 @@ h1, h2, h3 { line-height: 1.12; letter-spacing: -0.01em; }
 
 /* ---------- Glossary, team, trackers ---------- */
 .glossary .az { display: flex; flex-wrap: wrap; gap: 4px; margin: 8px 0 18px; position: sticky; top: 0; z-index: 5; padding: 8px 0; background: var(--bg); border-bottom: 1px solid var(--line); }
-.glossary .az a { display: inline-flex; align-items: center; justify-content: center; min-width: 36px; min-height: 36px; text-align: center; padding: 4px 6px; font-family: var(--mono); font-size: 13px; color: var(--ink); text-decoration: none; }
+.glossary .az a { display: inline-flex; align-items: center; justify-content: center; min-width: 36px; min-height: 36px; text-align: center; padding: 4px 6px; font-family: var(--serif); font-weight: 700; font-size: 18px; color: var(--ink); text-decoration: none; }
 .glossary .az a:hover { background: var(--ink); color: var(--bg); }
 .glossary dl { margin: 0; }
 .glossary .az-letter { font-family: var(--serif); font-weight: 700; font-size: 32px; margin: 30px 0 6px; color: var(--accent); scroll-margin-top: 70px; }
@@ -731,3 +736,14 @@ body { font-kerning: normal; font-variant-ligatures: common-ligatures; }
 
 .motion-line button { margin-left: 12px; padding: 6px 0; border: 0; background: none; color: var(--ink); font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .motion-line button::after { content: ' animations'; }
+
+/* Short hyphenated words and model names stay on one line (src/middleware.ts). */
+.nb { white-space: nowrap; }
+@media (max-width: 374px) { .nb { white-space: normal; } }
+.person-card { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 0 18px; align-items: center; }
+.person-card > p { grid-column: 1 / -1; margin-top: 14px; }
+.person-name :is(h2, p) { margin: 0; }
+.person-card ~ h2 { font-family: var(--serif); font-weight: 700; font-size: 26px; }
+select { text-overflow: ellipsis; }
+@media (max-width: 420px) { .share { gap: 4px 11px; } .share span { position: absolute; clip-path: inset(50%); } }
+@media (min-width: 1000px) { .motion-btn { right: 32px; } }

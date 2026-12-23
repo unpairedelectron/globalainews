@@ -1,7 +1,7 @@
 ---
 title: "Fine-Tuning vs RAG vs Prompting: How to Choose, and Why OpenAI Is Closing Its Fine-Tuning Door"
 seoTitle: "Fine-Tuning vs RAG vs Prompting: How to Choose"
-description: "Prompting, retrieval and fine-tuning change different things. OpenAI's self-serve fine-tuning cutoff, re-checked 10 December, is still 15 December 2026."
+description: "Prompting, retrieval and fine-tuning change different things. OpenAI shut down its self-serve fine-tuning on 15 December 2026."
 category: "models"
 image: "/images/articles/fine-tuning-vs-rag-vs-prompting/hero.jpg"
 imageAlt: "Fine-Tuning vs RAG vs Prompting: How to Choose, and Why OpenAI Is Closing Its Fine-Tuning Door"

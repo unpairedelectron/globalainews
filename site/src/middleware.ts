@@ -27,8 +27,32 @@ export function labelTables(html: string): string {
   });
 }
 
+// Curly quotes everywhere, and short hyphenated words in headings ("Drop-In", "GPU-hour") and model
+// names in code never break across lines. Scripts, code and attributes are left alone.
+const PARTS = /<(script|style|pre|textarea|title|svg)\b[\s\S]*?<\/\1>|<!--[\s\S]*?-->|<[a-zA-Z\/!](?:"[^"]*"|'[^']*'|[^'">])*>|[^<]+|</g;
+const INLINE = /^<\/?(a|b|i|em|strong|span|sup|sub|small|mark|abbr|cite|q|time)\b/;
+export function typeset(html: string): string {
+  let before = '', code = 0, heading = 0;
+  return html.replace(PARTS, (part) => {
+    if (part[0] === '<') {
+      if (/^<code\b/.test(part)) code++; else if (part === '</code>') { code--; before = 'x'; }
+      else if (/^<h[1-4]\b/.test(part)) heading++; else if (/^<\/h[1-4]>/.test(part)) heading--;
+      if (!INLINE.test(part) && !/^<\/?code\b/.test(part)) before = '';
+      return part;
+    }
+    if (code) return /^[\w.\-]{6,26}$/.test(part) && part.includes('-') ? `<span class="nb">${part}</span>` : part;
+    let out = part.replace(/&#39;|&apos;|'|&quot;|&#34;|"/g, (q, i: number) => {
+      const prev = i ? part[i - 1] : before, open = !prev || /[\s(\[—–/“‘]/.test(prev);
+      return /39|apos|'/.test(q) ? (open && !/^(\d\ds?\b)/.test(part.slice(i + q.length)) ? '‘' : '’') : open ? '“' : '”';
+    });
+    before = part.at(-1)!;
+    if (heading) out = out.replace(/(?<![\w&-])(?=[\w-]{3,16}(?![\w-]))\w+(?:-\w+)+/g, '<span class="nb">$&</span>');
+    return out;
+  });
+}
+
 export const onRequest = defineMiddleware(async (_, next) => {
   const res = await next();
   if (!res.headers.get('content-type')?.includes('text/html')) return res;
-  return new Response(labelTables(await res.text()), { status: res.status, headers: res.headers });
+  return new Response(typeset(labelTables(await res.text())), { status: res.status, headers: res.headers });
 });

@@ -7,7 +7,7 @@ const { embed, tracker, title, height, label = 'chart' } = Astro.props;
 const code = `<iframe src="${SITE.url}${embed}" title="${title}" width="100%" height="${height}" style="border:0;max-width:760px" loading="lazy"></iframe>\n<p>Source: <a href="${SITE.url}${tracker}">${title} — ${SITE.name}</a></p>`;
 ---
 <details class="embed-code">
-  <summary><span aria-hidden="true">⧉</span> Use this {label} on your site or in your newsletter: free</summary>
+  <summary>Use this {label} on your site or in your newsletter: free</summary>
   <p class="meta">Paste the code below. The {label} updates automatically whenever we update the tracker. Please keep the credit link.</p>
   <pre><code>{code}</code></pre>
   <button type="button" class="btn ghost" data-copy={code}>Copy embed code</button>

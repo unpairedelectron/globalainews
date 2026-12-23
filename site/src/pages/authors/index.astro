@@ -14,8 +14,10 @@ const people = Object.values(PEOPLE);
       {people.map((p) => (
         <section class="person-card">
           <Avatar person={p} size={64} />
-          <h2><a href={`/authors/${p.slug}/`}>{p.name}</a></h2>
-          <p class="meta">{p.jobTitle} · {p.location}</p>
+          <div class="person-name">
+            <h2><a href={`/authors/${p.slug}/`}>{p.name}</a></h2>
+            <p class="meta">{p.jobTitle} · {p.location}</p>
+          </div>
           <p>{p.bio[0]}</p>
         </section>
       ))}

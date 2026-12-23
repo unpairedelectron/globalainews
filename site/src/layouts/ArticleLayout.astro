@@ -103,7 +103,7 @@ const jsonLd = [
         {reviewer && reviewer === author ? (d.reviewedAt && <span class="reviewed">Source-checked <time datetime={isoIST(d.reviewedAt)}>{formatDate(d.reviewedAt)}</time></span>) : reviewer ? (
           <span class="reviewed">Reviewed by <strong><a href={`/authors/${reviewer.slug}/`} style="color:inherit">{reviewer.name}</a></strong> · {reviewer.jobTitle}{d.reviewedAt && <> · <time datetime={isoIST(d.reviewedAt)}>{formatDate(d.reviewedAt)}</time></>}</span>
         ) : d.reviewer && <span>Reviewed by <strong>{d.reviewer}</strong></span>}
-        <span>Published <time datetime={isoIST(d.date)}>{formatIST(d.date)}</time></span>
+        <span>Published <time datetime={isoIST(d.date)}>{modified > d.date ? formatDate(d.date) : formatIST(d.date)}</time></span>
         {modified > d.date && <span>Updated <time datetime={isoIST(modified)}>{formatIST(modified)}</time></span>}
         <span>{readingTime(article)} min read</span>
       </div>

@@ -12,7 +12,7 @@ import {
 const v = (a) => new Vector3(...a);
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 
-export function startScene(canvas, { views: viewsIn, build, data = {}, labels = [], onCount = () => {}, still = false, anyGpu = false }) {
+export function startScene(canvas, { views: viewsIn, build, data = {}, labels = [], onCount = () => {}, still = false, anyGpu = false, fit = 1.24 }) {
   const views = typeof viewsIn === 'function' ? viewsIn() : viewsIn;
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'low-power',
     // Software rendering would block the page: throw instead, and the still image stays.
@@ -122,7 +122,7 @@ export function startScene(canvas, { views: viewsIn, build, data = {}, labels = 
     if (move < 1) { move = still ? 1 : Math.min(1, move + dt / 1.7); const e = ease(move); pos.lerpVectors(from.pos, v(views[step].pos), e); look.lerpVectors(from.look, v(views[step].at), e); }
     const f = 1 - Math.exp(-dt * 8); yaw += (yawTo - yaw) * f; pitchBy += (pitchTo - pitchBy) * f;
     // Step back on narrow canvases so the model always fits across.
-    const off = pos.clone().sub(look).multiplyScalar(Math.max(1, 1.24 / camera.aspect));
+    const off = pos.clone().sub(look).multiplyScalar(Math.max(1, fit / camera.aspect));
     off.applyAxisAngle(up, yaw); off.y = Math.max(0.6, off.y + pitchBy * off.length());
     camera.position.copy(look).add(off); camera.lookAt(look);
   };
