@@ -81,7 +81,7 @@ function build({ scene, mat, box, slab, sign, line, dummy, data }) {
       Object.assign(ink, dark ? { main: '#f1ece2', soft: '#c2bfb6' } : { main: '#202321', soft: '#5d5a53' });
       near.set(dark ? '#f0a25c' : '#c25a0a'); far.set(dark ? '#5a4636' : '#f0d3ba'); rings.forEach((r) => r.material.color.set(dark ? '#f0a25c' : '#b04a00'));
       return dark ? { floor: '#332d27', land: '#6b5340', pad: '#463b32', stem: '#d8d2c7', pin: '#f0a25c', coin: '#d9b566', coin2: '#c39c49' }
-        : { floor: '#f8f1e6', land: '#fffdf8', pad: '#eedfcd', stem: '#3a4541', pin: '#b04a00', coin: '#e0b95e', coin2: '#cda143' };
+        : { floor: '#f8f1e6', land: '#e2a56c', pad: '#eedfcd', stem: '#3a4541', pin: '#b04a00', coin: '#e0b95e', coin2: '#cda143' };
     },
   };
 }

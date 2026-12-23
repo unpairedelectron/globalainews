@@ -72,7 +72,7 @@ The 2026 drafts were accurate but over-hedged. Readers and Google both reward cl
 - Link to 2–4 related Global AI News articles in the body where they genuinely help, using descriptive anchor text (“our guide to EU AI Act deadlines”, not “click here”).
 - Only link to articles that are already live on (or before) your article’s publish date. `npm run test:schedule` will catch mistakes.
 - The layout already adds category links, breadcrumbs, share buttons and “Read next”.
-- No hero image? Run `node scripts/make-cards.mjs` to generate a branded hero and social card.
+- Every article needs a cover: add a scene to `src/scripts/covers/scenes.js` and run `node scripts/make-covers.mjs <slug>`. The scene also plays as live 3D on the site. Without one the story shows its section's picture.
 
 ## 6. Images
 

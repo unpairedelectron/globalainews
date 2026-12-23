@@ -114,6 +114,16 @@ const navKeys = (['india', ...NAV.filter((k) => k !== 'india')] as CategoryKey[]
     <meta name="twitter:image" content={imageUrl} />
 
     <script type="application/ld+json" set:html={JSON.stringify(graph)} />
+    {/* Page changes: the picture of the story you open (or came from) moves between the two pages. */}
+    <style is:inline>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+    <script is:inline>(function(){if(!('onpagereveal' in window))return;
+      function pic(url){var p=new URL(url).pathname,hero=location.pathname===p&&document.querySelector('.cover-hero .cover-pic');if(hero)return hero;
+        return [].find.call(document.querySelectorAll('a.cover'),function(a){var r=a.getBoundingClientRect();return a.pathname===p&&r.bottom>0&&r.top<innerHeight&&r.width})}
+      function name(el,vt){if(!el)return;el.style.viewTransitionName='story';function off(){el.style.viewTransitionName=''}vt.finished.then(off,off);vt.ready.catch(function(){})}
+      function find(from,to){return pic(location.href)||(location.href===from.url?pic(to.url):pic(from.url))}
+      addEventListener('pageswap',function(e){if(e.viewTransition&&e.activation&&e.activation.entry)name(find({url:location.href},e.activation.entry),e.viewTransition)});
+      addEventListener('pagereveal',function(e){var n=window.navigation&&navigation.activation;if(e.viewTransition&&n&&n.from&&n.from.url)name(find(n.from,{url:location.href}),e.viewTransition)});
+    })()</script>
 
     {loadAds && (
       <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADS.client}`} crossorigin="anonymous"></script>
@@ -223,7 +233,7 @@ const navKeys = (['india', ...NAV.filter((k) => k !== 'india')] as CategoryKey[]
             </ul>
           </div>
         </div>
-        <p class="copyright">© {new Date().getFullYear()} {SITE.name}. All rights reserved.</p>
+        <p class="copyright">© {new Date().getFullYear()} {SITE.name}. All rights reserved. <span class="motion-line"><button type="button" data-motion hidden>Pause</button></span></p>
       </div>
     </footer>
     <script>import '../scripts/motion.ts';</script>

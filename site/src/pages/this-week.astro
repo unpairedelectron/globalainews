@@ -2,6 +2,7 @@
 // Auto-generated weekly round-up: everything published in the last 7 days,
 // grouped by day. Rebuilt whenever content publishes.
 import Base from '../layouts/Base.astro';
+import Cover from '../components/Cover.astro';
 import PageBand from '../components/PageBand.astro';
 import { SITE } from '../site.config';
 import { getArticles, articlePath, category, readingTime } from '../lib/articles';
@@ -17,7 +18,7 @@ const thin = items.length < 3;
 ---
 <Base title={`This Week in AI, Explained | ${SITE.name}`} description="Every Global AI News story and update from the past seven days in one place, grouped by day, with the key takeaway from each." path="/this-week/" noindex={thin}>
   <div class="wrap">
-    <PageBand title="This week in AI" dek={`Everything we published from ${range}, with the one thing to know from each story.`} script="Kannada" cat="desk" />
+    <PageBand title="This week in AI" dek={`Everything we published from ${range}, with the one thing to know from each story.`} pic="this-week" />
     {items.length === 0 && <p>Nothing new in the last seven days. See the <a href="/latest/">latest stories</a>.</p>}
     {[...days].map(([day, list]) => (
       <section class="section" aria-labelledby={`d-${day.replace(/\W+/g, '-')}`}>
@@ -25,10 +26,13 @@ const thin = items.length < 3;
         <ul class="list">
           {list.map((a) => (
             <li>
+              <Cover article={a} sizes="(min-width: 1000px) 380px, (min-width: 640px) 46vw, 120px" />
+              <div class="list-text">
               <a class="kicker" data-cat={a.data.category} href={category(a).path}>{category(a).name}{a.data.type === 'brief' ? ' · Wire' : ''}</a>
               <h3><a href={articlePath(a)}>{a.data.title}</a></h3>
               <p><strong>The one thing to know:</strong> {a.data.takeaways[0]}</p>
               <p class="meta">{readingTime(a)} min read</p>
+              </div>
             </li>
           ))}
         </ul>

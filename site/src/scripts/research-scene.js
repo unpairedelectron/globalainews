@@ -58,8 +58,8 @@ function build({ scene, mat, box, slab, sign, dummy, onCount }) {
       for (const m of [piles, marks, balls]) m.instanceMatrix.needsUpdate = true; piles.instanceColor.needsUpdate = true;
       board.set([{ text: `${total.toLocaleString('en-IN')} balls`, size: 0.36, color: ink.main }]);
     },
-    theme(dark) {
-      Object.assign(ink, { main: dark ? '#f1ece2' : '#202321' });
+    theme(dark, page) {
+      Object.assign(ink, { main: page ? '#f1ece2' : '#202321' });
       low.set(dark ? '#6b7345' : '#c9d19a'); high.set(dark ? '#b9c47a' : '#6d7a22');
       return dark ? { floor: '#2b2e24', board: '#3a3f30', frame: '#6b5a40', rail: '#8b9170', peg: '#d8d2c7', mark: '#fff6df', ball: '#f0a25c' }
         : { floor: '#f4f2e6', board: '#fffdf6', frame: '#b08d5c', rail: '#b9bf98', peg: '#4d5240', mark: '#202321', ball: '#d9652b' };

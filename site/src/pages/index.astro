@@ -3,6 +3,8 @@ import Base from '../layouts/Base.astro';
 import SectionFigure from '../components/SectionFigure.astro';
 import Newsletter from '../components/Newsletter.astro';
 import TokenOpener from '../components/TokenOpener.astro';
+import Cover from '../components/Cover.astro';
+import ArticleCard from '../components/ArticleCard.astro';
 import HomeStage from '../components/HomeStage.astro';
 import Letterforms from '../components/Letterforms.astro';
 import AdSlot from '../components/AdSlot.astro';
@@ -83,15 +85,8 @@ const longDate = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateStrin
 
     {lead && <HomeStage lead={lead} stories={news} below={secondary} />}
 
-    <section class="secondary secondary-row home-more" aria-label="More top stories">
-      {secondary.map((a) => (
-        <article class="story">
-          <a class="kicker" data-cat={a.data.category} href={category(a).path}>{category(a).name}</a>
-          <h3><a href={articlePath(a)}>{a.data.title}</a></h3>
-          <p>{a.data.description}</p>
-          <p class="meta"><time datetime={a.data.date.toISOString()}>{when(a)}</time> · {readingTime(a)} min read</p>
-        </article>
-      ))}
+    <section class="grid grid-3 home-more" aria-label="More top stories">
+      {secondary.map((a) => <ArticleCard article={a} />)}
     </section>
 
     {(nextShutdown || gpu || capex) && (
@@ -144,6 +139,7 @@ const longDate = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateStrin
                 <a class="kicker" data-cat={a.data.category} href={category(a).path}>{a.data.type === 'brief' ? 'Wire · ' : ''}{category(a).name}</a>
                 <h3><a href={articlePath(a)}>{a.data.title}</a></h3>
               </div>
+              <Cover article={a} sizes="120px" />
             </li>
           ))}
         </ol>
@@ -165,16 +161,20 @@ const longDate = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateStrin
         </div>
         <div class="band-grid">
           <article class="band-feature">
-            <span class="eyebrow">{when(india[0])}</span>
+            <Cover article={india[0]} sizes="(min-width: 900px) 560px, 100vw" />
+            <span class="meta">{when(india[0])}</span>
             <h3><a href={articlePath(india[0])}>{india[0].data.title}</a></h3>
             <p>{india[0].data.description}</p>
           </article>
           {india.length > 1 && (
             <div class="band-more">
               {india.slice(1).map((a) => (
-                <article class="story">
-                  <span class="eyebrow">{when(a)}</span>
-                  <h3><a href={articlePath(a)}>{a.data.title}</a></h3>
+                <article class="row">
+                  <Cover article={a} sizes="180px" />
+                  <div>
+                    <h3><a href={articlePath(a)}>{a.data.title}</a></h3>
+                    <span class="meta">{when(a)}</span>
+                  </div>
                 </article>
               ))}
             </div>
@@ -192,14 +192,18 @@ const longDate = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateStrin
         <div class="rule-head"><h2 id="economy-h">The AI economy</h2><a href={CATEGORIES.infrastructure.path}>Compute</a></div>
         {economy[0] && (
           <>
+            <Cover article={economy[0]} sizes="(min-width: 960px) 600px, 100vw" />
             <h3 class="big"><a href={articlePath(economy[0])}>{economy[0].data.title}</a></h3>
             <p class="meta" style="margin:0 0 6px">{when(economy[0])} · {readingTime(economy[0])} min read</p>
           </>
         )}
         {economy.slice(1).map((a) => (
-          <article class="story">
-            <a class="kicker" data-cat={a.data.category} href={category(a).path}>{category(a).name}</a>
-            <h3><a href={articlePath(a)}>{a.data.title}</a></h3>
+          <article class="row">
+            <Cover article={a} sizes="180px" />
+            <div>
+              <a class="kicker" data-cat={a.data.category} href={category(a).path}>{category(a).name}</a>
+              <h3><a href={articlePath(a)}>{a.data.title}</a></h3>
+            </div>
           </article>
         ))}
       </section>
@@ -217,9 +221,9 @@ const longDate = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateStrin
       <section class="explainers" aria-labelledby="explain-h">
         <div class="rule-head"><h2 id="explain-h">Understanding AI</h2><a href="/glossary/">AI glossary</a></div>
         <div class="explainer-grid">
-          {explainers.map((a, i) => (
-            <article class="story">
-              <span class="num" aria-hidden="true">{i + 1}</span>
+          {explainers.map((a) => (
+            <article class="card">
+              <Cover article={a} sizes="(min-width: 1080px) 290px, (min-width: 720px) 50vw, 100vw" />
               <h3><a href={articlePath(a)}>{a.data.title}</a></h3>
               <p>{a.data.description}</p>
             </article>

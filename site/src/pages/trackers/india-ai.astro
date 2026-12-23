@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import PageBand from '../../components/PageBand.astro';
 import TrackerTable from '../../components/TrackerTable.astro';
 import IndiaGpuChart from '../../components/IndiaGpuChart.astro';
 import EmbedCode from '../../components/EmbedCode.astro';
@@ -47,11 +48,11 @@ const jsonLd = [{
 ---
 <Base title="India AI Tracker: Rules, GPUs and Indian AI Models" description="Live tracker of India’s AI rules (in force vs draft), IndiaAI Mission GPU and compute figures, and Indian foundation models, with every entry linked to its official source." path="/trackers/india-ai/" jsonLd={jsonLd}>
   <div class="wrap">
-    <article class="page tracker" style="max-width:1080px">
-      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/trackers/">Trackers</a></li></ol></nav>
-      <h1>India AI tracker</h1>
-      <p class="dek">India’s AI rules, public compute and home-grown models in one place. Every entry links to the official source, with the date we last checked it.</p>
-      <p class="meta">Last checked: {new Date(`${lastChecked}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })} · Maintained by the {SITE.desk} · <a href="/contact-us/">Report an update</a></p>
+    <article class="tracker">
+      <PageBand title="India AI tracker" dek="India’s AI rules, public compute and home-grown models in one place. Every entry links to the official source, with the date we last checked it." pic="india-ai" crumbs={[['Home', '/'], ['Trackers', '/trackers/']]} fig={`${INDIA_GPU_STAGES.at(-1)!.value.toLocaleString('en-IN')}${INDIA_GPU_STAGES.at(-1)!.plus ? '+' : ''}`} figText={`GPUs: ${INDIA_GPU_STAGES.at(-1)!.stage.toLowerCase()}, ${INDIA_GPU_STAGES.at(-1)!.date}`}>
+        <p class="meta">Last checked: {new Date(`${lastChecked}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })} · Maintained by the {SITE.desk} · <a href="/contact-us/">Report an update</a></p>
+      </PageBand>
+      <div class="page wide">
       <div class="answer-box">
         <p><strong>The short answer:</strong> India has no dedicated AI law; {inForce.length === 1 ? 'one AI-specific rule is' : `${inForce.length} AI-specific rules are`} in force. Official IndiaAI GPU figures range from {stageText[0]} to {stageText.at(-1)}, and they are stages, not one capacity number. {downloadable.length > 0 && <>Downloadable today: {list(downloadable.map((r) => r.item))}.</>} What one GPU-hour costs is in our <a href="/trackers/gpu-prices/">India GPU price tracker</a>.</p>
       </div>
@@ -72,11 +73,8 @@ const jsonLd = [{
       <h2>Frequently asked questions</h2>
       <div class="prose">{faq.map((f) => <><h3>{f.q}</h3><p>{f.a}</p></>)}</div>
       <p>Last checked {fmtDate(lastChecked)}. Every answer above is generated from the tables on this page.</p>
+      </div>
     </article>
   </div>
 </Base>
 
-<style>
-  .answer-box { margin: 20px 0 8px; padding: 18px 20px; background: var(--surface); border-left: 3px solid var(--accent); }
-  .answer-box p { margin: 0; font-size: 17px; line-height: 1.6; }
-</style>

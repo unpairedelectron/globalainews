@@ -6,8 +6,8 @@ import land from '../data/land.json';
 import { startScene } from './scene-kit.js';
 
 const R = 4.25, RAD = Math.PI / 180;
-const HOME = { pos: [0, 2.4, 23.4], at: [0, -0.62, 0] };
-export const start = (canvas, opts) => startScene(canvas, { ...opts, views: () => opts.data.places.map(() => HOME), build });
+const HOME = { pos: [0, 2.2, 24], at: [0, -0.85, 0] };
+export const start = (canvas, opts) => startScene(canvas, { ...opts, fit: 0.92, views: () => opts.data.places.map(() => HOME), build });
 
 const at = (lat, lon, r) => new Vector3(r * Math.cos(lat * RAD) * Math.cos(lon * RAD), r * Math.sin(lat * RAD), -r * Math.cos(lat * RAD) * Math.sin(lon * RAD));
 function sunNow() {
@@ -75,8 +75,8 @@ function build({ scene, mat, ground, data, labels }) {
       });
     },
     theme(dark) {
-      if (dark) paint('#2c3d44', '#66756e', '#10181a', '#374a52'); else paint('#dfe8e6', '#fffdf6', '#5b6661', '#cfdbd8');
-      night.uniforms.shade.value.set(dark ? '#05090c' : '#2b4258'); night.uniforms.amount.value = dark ? 0.42 : 0.34;
+      if (dark) paint('#437f99', '#efe2c4', '#2a454f', '#5490a9'); else paint('#7db3cc', '#fcf5e3', '#4a6875', '#92c1d6');
+      night.uniforms.shade.value.set(dark ? '#07141f' : '#1f3b57'); night.uniforms.amount.value = dark ? 0.46 : 0.36;
       hot.set(dark ? '#ff8177' : '#b3262d'); calm.set(dark ? '#e9c58a' : '#2f4a5e');
       return dark ? { brass: '#b3925a', foot: '#4a3b33', stem: '#c9c4b9' } : { brass: '#b88f4a', foot: '#6b4a38', stem: '#3a4541' };
     },

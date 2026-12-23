@@ -30,7 +30,8 @@ const total = places.reduce((s, p) => s + p.n, 0);
     <span class="kicker"><a href={category(lead).path}>{category(lead).name}</a> · {formatDate(lead.data.date)}</span>
     <h2><a href={articlePath(lead)}>{lead.data.title}</a></h2>
     <p class="lead-dek">{lead.data.description}</p>
-    <ul>{lead.data.takeaways.slice(0, 1).map((t) => <li>{t}</li>)}</ul>
+    {/* The first takeaway usually repeats the summary above it. */}
+    <ul>{lead.data.takeaways.slice(1, 2).map((t) => <li>{t}</li>)}</ul>
     <p class="lead-meta">By {PEOPLE[lead.data.author ?? 'aman-mishra'].name} · {readingTime(lead)} min read</p>
   </article>
   <div class="globe">
@@ -72,7 +73,7 @@ const total = places.reduce((s, p) => s + p.n, 0);
   .globe { min-width: 0; }
   .stage-view { position: relative; height: clamp(300px, 80vw, 430px); margin: 0 -16px; }
   .stage-view img, canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .stage-view img { object-fit: contain; transition: opacity .5s; }
+  .stage-view img { object-fit: cover; transition: opacity .5s; }
   canvas { opacity: 0; transition: opacity .5s; touch-action: pan-y; cursor: grab; }
   canvas:active { cursor: grabbing; }
   .is-live canvas { opacity: 1; }
@@ -101,7 +102,7 @@ const total = places.reduce((s, p) => s + p.n, 0);
   @media (min-width: 1000px) {
     .home-stage { grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); padding: 34px 0 30px; }
     .lead { align-self: center; padding-bottom: 20px; }
-    .stage-view { height: 500px; margin: 0 -16px 0 -30px; }
+    .stage-view { height: 590px; margin: 0 -16px 0 -30px; }
     .places { grid-column: 1 / -1; }
   }
   @media (prefers-reduced-motion: reduce) { .stage-view img, canvas, .stage-label { transition: none; } }

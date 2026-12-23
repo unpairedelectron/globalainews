@@ -4,7 +4,7 @@ import { SITE } from '../site.config';
 const mail = SITE.publisher.email;
 const jsonLd = [{ '@type': 'ContactPage', name: `Contact ${SITE.name}`, url: `${SITE.url}/contact-us/` }];
 ---
-<Page title="Contact us" description={`How to contact ${SITE.name} with story tips, corrections, feedback or advertising questions.`} path="/contact-us/" jsonLd={jsonLd}>
+<Page pic="contact" title="Contact us" description={`How to contact ${SITE.name} with story tips, corrections, feedback or advertising questions.`} path="/contact-us/" jsonLd={jsonLd}>
   <p>We read every message. The quickest way to reach us is email:</p>
   <p style="font-size:22px"><a href={`mailto:${mail}`}>{mail}</a></p>
 

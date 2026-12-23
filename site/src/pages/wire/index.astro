@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import PageBand from '../../components/PageBand.astro';
 import { SITE } from '../../site.config';
 import { getArticles, articlePath, category, formatIST, isoIST } from '../../lib/articles';
 const briefs = (await getArticles()).filter((a) => a.data.type === 'brief');
@@ -8,10 +9,7 @@ const thin = briefs.length < 3;
 ---
 <Base title={`AI News Wire: Short, Sourced AI Updates | ${SITE.name}`.slice(0, 65)} description="Short, source-linked updates on the day’s AI developments: what changed, why it matters, and a link to the primary announcement or filing." path="/wire/" noindex={thin}>
   <div class="wrap">
-    <header class="page-head">
-      <h1>AI news wire</h1>
-      <p>Short updates on the day’s AI developments. Each one links to the primary announcement, filing or paper, and says what changed and why it matters. For full analysis, see our <a href="/latest/">explainers</a>.</p>
-    </header>
+    <PageBand title="AI news wire" dek="Short updates on the day’s AI developments. Each one links to the primary announcement, filing or paper, and says what changed and why it matters." pic="this-week" />
     {briefs.length === 0 && <p>The wire starts with the next AI development worth reporting. Meanwhile, read the <a href="/latest/">latest stories</a>.</p>}
     <ol class="wire">
       {briefs.map((b) => (

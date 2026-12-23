@@ -1,0 +1,14 @@
+---
+// Page header: text on the picture's own background colour, which runs to both edges of the screen.
+import { type Cover } from '../lib/covers';
+interface Props { cover: Cover; small?: boolean }
+const { cover: c, small = false } = Astro.props;
+---
+<header class:list={['cover-hero', { 'is-dark': c.dark, 'is-small': small }]} style={`--field:${c.bg}`}>
+  <div class="cover-pic" data-cover={c.key} data-hero>
+    <img src={c.src} srcset={`${c.small} 600w, ${c.src} 1200w`} sizes="(min-width: 1000px) 660px, (min-width: 700px) 60vw, 100vw" width="1200" height="800" alt="Illustration" fetchpriority="high" />
+    <button type="button" class="motion-btn" data-motion hidden>Pause</button>
+  </div>
+  <div class="cover-hero-text"><slot /></div>
+</header>
+<script>import '../scripts/covers';</script>
