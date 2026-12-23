@@ -740,10 +740,10 @@ body { font-kerning: normal; font-variant-ligatures: common-ligatures; }
 /* Short hyphenated words and model names stay on one line (src/middleware.ts). */
 .nb { white-space: nowrap; }
 @media (max-width: 374px) { .nb { white-space: normal; } }
-.person-card { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 0 18px; align-items: center; }
-.person-card > p { grid-column: 1 / -1; margin-top: 14px; }
+.person-card:has(> .person-name) { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 0 18px; align-items: center; }
+.person-card:has(> .person-name) > p { grid-column: 1 / -1; margin-top: 14px; }
 .person-name :is(h2, p) { margin: 0; }
-.person-card ~ h2 { font-family: var(--serif); font-weight: 700; font-size: 26px; }
+.person-card:has(> .person-name) ~ h2 { font-family: var(--serif); font-weight: 700; font-size: 26px; }
 select { text-overflow: ellipsis; }
 @media (max-width: 420px) { .share { gap: 4px 11px; } .share span { position: absolute; clip-path: inset(50%); } }
 @media (min-width: 1000px) { .motion-btn { right: 32px; } }
