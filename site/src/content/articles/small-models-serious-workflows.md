@@ -18,7 +18,7 @@ takeaways:
 
 **Mistral Small 4 is “small” only in the work it does per word, not in its size.** It is a mixture-of-experts model with 119 billion parameters in total, but it routes each token through just 4 of its 128 experts, so only about 6.5 billion parameters do the work at any moment. [1][2][3]
 
-That makes it fast and cheap to run per token for its size. But all 119 billion parameters still have to sit in memory. The full weights on Hugging Face take about 242 GB, and Mistral’s own minimum hardware is four NVIDIA H100 systems, two H200 systems or one B200 system. [2][3][4] If you read “6.5B active” as “runs like a 6.5B model on a laptop”, you will be wrong.
+That makes it fast and cheap to run per token for its size. But all 119 billion parameters still have to sit in memory. The full weights on Hugging Face take about 242 GB, and Mistral’s own minimum hardware is four NVIDIA H100 systems, two H200 systems or one B200 system. [2][3][4] If you read “6.5B active” as “runs like a 6.5B model on a laptop”, you will be wrong. (A different way to save memory is to run the same layers twice: see [what a looped transformer is](/article/what-is-a-looped-transformer-inkling-2-mini/).)
 
 ## Key facts at a glance
 

@@ -52,7 +52,7 @@ Self-improvement was broken out of what OpenAI used to call Model Autonomy preci
 
 Here is OpenAI's definition of the bar GPT-6.2 Astra cleared: "A 'High' designation reflects our assessment that the model's impact is equivalent to giving every OpenAI researcher an additional, highly capable research engineer as an assistant, relative to their 2024 baseline." [1]
 
-Read that carefully. It is a judgement about internal productivity, expressed as an analogy, measured against a two-year-old baseline, by the company that builds and sells the model. It is not a claim that the model improves itself, and not a claim of recursive self-improvement. The category measures how much the model accelerates *human* AI research.
+Read that carefully. It is a judgement about internal productivity, expressed as an analogy, measured against a two-year-old baseline, by the company that builds and sells the model. It is not a claim that the model improves itself, and not a claim of [recursive self-improvement](/article/anthropic-pacing-the-frontier-rsi-speed-limit/). The category measures how much the model accelerates *human* AI research.
 
 OpenAI is explicit about why it watches this: "models that can help develop future AI systems could also introduce new risks to safety, like accelerating progress faster than safeguards or human oversight can adapt". [1]
 

@@ -110,7 +110,7 @@ Applied here, the answers are limited. Microsoft’s offer is voluntary and the 
 
 **Public-sector workers:** A government FTE target is not necessarily an immediate dismissal notice. Follow the detailed workforce plan, department-level implementation and formal labor processes as they are published.
 
-**Investors:** Separate costs, capital expenditure, voluntary departures and realized headcount changes. A large AI investment can coexist with workforce changes without proving one caused the other.
+**Investors:** Separate costs, [capital expenditure](/article/hyperscaler-capex-2026-reconciled/), voluntary departures and realized headcount changes. A large AI investment can coexist with workforce changes without proving one caused the other.
 
 **Policy makers:** Publish the baseline, time horizon, exemptions, implementation method and metrics used to distinguish attrition, vacancies, layoffs and productivity gains.
 

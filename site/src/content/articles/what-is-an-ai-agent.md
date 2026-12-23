@@ -47,7 +47,7 @@ This “reason, then act, then observe” pattern was popularised by the **ReAct
 
 Three ingredients turn this loop into a usable product:
 
-- **Tools** with clear descriptions, so the model knows what each one does. Open standards such as the **Model Context Protocol (MCP)** aim to let one agent connect to many tools and data sources in a consistent way. [7]
+- **Tools** with clear descriptions, so the model knows what each one does. Open standards such as the **Model Context Protocol (MCP)** aim to [let one agent connect to many tools](/article/what-is-mcp-model-context-protocol/) and data sources in a consistent way. [7]
 - **Memory or state**, so the agent can keep track of what it has already tried. Within a single task this is usually the model’s context window; across tasks it needs separate storage. Retrieval systems (RAG) can also feed it relevant documents.
 - **Stopping rules**: a step limit, a budget, or a point at which the agent must hand back to a person.
 
@@ -60,13 +60,13 @@ Agents work best when the task has **a clear goal, a way to check progress, and 
 - **Data tasks** such as cleaning a spreadsheet, writing a query and checking the result.
 - **IT and operations triage**: reading logs, suggesting a cause and drafting a fix for approval.
 
-They are weaker at long, open-ended tasks in messy environments—operating a desktop computer, navigating unfamiliar websites, or anything where a single wrong click is costly. Benchmarks such as **OSWorld**, which tests agents on real computer tasks, have shown large gaps between agents and people, even as scores improve. [6] (More in our piece on [why reliability is the real test for agents](/article/reliability-is-the-new-ai-moat/).)
+They are weaker at long, open-ended tasks in messy environments—operating a desktop computer, navigating unfamiliar websites, or anything where a single wrong click is costly. Benchmarks such as **OSWorld**, which tests agents on real computer tasks, have shown large gaps between agents and people, even as scores improve. [6] OpenAI’s own testing of [Skydive, its desktop agent](/article/openai-skydive-computer-use-safety/), shows why that matters. (More in our piece on [why reliability is the real test for agents](/article/reliability-is-the-new-ai-moat/).)
 
 ## Why agents fail
 
 - **Compounding errors.** If each step is 95% reliable, a 20-step task succeeds far less often than any single step suggests. Long tasks magnify small error rates.
 - **Getting lost.** Agents can loop, repeat a failing action or pursue a sub-goal that no longer matters.
-- **Misreading tools or pages.** A tool returns something unexpected, or a web page contains instructions the agent mistakes for the user’s. This is called **prompt injection**, and it is one of the main security risks for agents that read untrusted content.
+- **Misreading tools or pages.** A tool returns something unexpected, or a web page contains instructions the agent mistakes for the user’s. This is called **prompt injection**, and it is [one of the main security risks](/article/what-is-prompt-injection/) for agents that read untrusted content.
 - **Too much permission.** OWASP’s Top 10 for LLM applications lists **“excessive agency”**—giving a model more functionality, permissions or autonomy than it needs—as a core risk, because it turns a model mistake into real-world damage. [4]
 
 ## How to use agents safely

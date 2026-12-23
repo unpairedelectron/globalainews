@@ -20,7 +20,7 @@ takeaways:
 
 This matters because tokens are the unit of everything you care about. API prices are quoted per million tokens. Context windows are measured in tokens. Response speed is measured in tokens per second.
 
-And here is the catch for Indian users: the same meaning can take far more tokens in Hindi, Tamil or Bengali than in English. A 2023 study found that the same text translated into different languages had token counts differing "up to 15 times in some cases". [2] More tokens means a higher bill, less text fitting in the context window, and slower replies.
+And here is the catch for Indian users: the same meaning can take far more tokens in Hindi, Tamil or Bengali than in English. A 2023 study found that the same text translated into different languages had token counts differing "up to 15 times in some cases". [2] More tokens means a higher bill, less text fitting in the context window, and slower replies. You can test your own text in our [token cost calculator](/tools/token-cost-calculator/).
 
 ## Key facts at a glance
 
