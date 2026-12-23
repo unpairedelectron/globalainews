@@ -128,12 +128,18 @@ export function startScene(canvas, { views: viewsIn, build, data = {}, labels = 
   };
   const p3 = new Vector3();
   const drawLabels = () => {
+    const placed = []; // on a narrow screen a label moves up a row rather than cover its neighbour
     for (const l of labels) {
       const on = l.show ? l.show(step) : l.steps.includes(step) && move > 0.85; l.el.classList.toggle('on', on); if (!on) continue;
       p3.set(...l.at).project(camera);
       const half = l.el.offsetWidth / 2 + 4;
       const x = Math.min(W - half, Math.max(half, (p3.x * 0.5 + 0.5) * W));
-      l.el.style.transform = `translate(${x.toFixed(1)}px, ${((-p3.y * 0.5 + 0.5) * H).toFixed(1)}px) translate(-50%, -100%)`;
+      const h = l.el.offsetHeight; let y = Math.max(h, (-p3.y * 0.5 + 0.5) * H);
+      const clash = (at) => placed.find((q) => Math.abs(q.x - x) < q.half + half - 4 && Math.abs(q.y - at) < h + 3);
+      const clear = (at, dir) => { for (let hit; (hit = clash(at));) at = hit.y + dir * (h + 3); return at; };
+      const up = clear(y, -1); y = up >= h ? up : clear(y, 1);
+      placed.push({ x, y, half });
+      l.el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, -100%)`;
     }
   };
 
