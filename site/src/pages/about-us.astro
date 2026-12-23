@@ -5,9 +5,7 @@ import { getArticles } from '../lib/articles';
 const count = (await getArticles()).length;
 const jsonLd = [{ '@type': 'AboutPage', name: `About ${SITE.name}`, url: `${SITE.url}/about-us/`, about: { '@id': `${SITE.url}/#organization` } }];
 ---
-<Page title="About us" heading={`About ${SITE.name}`} description={`${SITE.name} is an independent publication that explains AI news with every claim linked to its source. Who we are, what we cover and how we work.`} path="/about-us/" jsonLd={jsonLd}>
-  <p class="dek">{SITE.tagline}</p>
-
+<Page pic="about" dek={SITE.tagline} title="About us" heading={`About ${SITE.name}`} description={`${SITE.name} is an independent publication that explains AI news with every claim linked to its source. Who we are, what we cover and how we work.`} path="/about-us/" jsonLd={jsonLd}>
   <p>{SITE.name} is an independent online publication about artificial intelligence. We cover the stories that change what people can build, buy, regulate or worry about: new AI models, laws and deadlines, chips and data centres, company filings, jobs, and India’s growing AI ecosystem.</p>
 
   <p>AI news moves fast and is full of big numbers that rarely mean what the headline suggests. A “10,000-GPU tender” is not 10,000 GPUs switched on. A benchmark score published by a company is not an independent test. “AI-led job cuts” may be a voluntary exit scheme. Our job is to separate what an announcement actually says from what people assume it says—and to show you the source so you can check it yourself.</p>

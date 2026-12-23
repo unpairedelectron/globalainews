@@ -31,7 +31,7 @@ const jsonLd = [{
 ---
 <Base title={`AI Glossary: ${terms.length} AI Terms Explained Simply`} description={`Plain-English definitions of ${terms.length} AI terms, from agents and tokens to RAG, MCP, hallucination and open weights, with links to our full explainers.`} path="/glossary/" jsonLd={jsonLd}>
   <div class="wrap">
-    <PageBand title="AI glossary" dek={`${terms.length} AI terms explained in plain English, from agents and tokens to RAG, MCP and open weights. Where we’ve written a full explainer, the term links to it.`} script="Punjabi" cat="guides" />
+    <PageBand title="AI glossary" dek={`${terms.length} AI terms explained in plain English, from agents and tokens to RAG, MCP and open weights. Where we’ve written a full explainer, the term links to it.`} pic="glossary" />
     <article class="page glossary">
       <nav class="az" aria-label="Jump to letter">{letters.map((l) => <a href={`#letter-${l}`}>{l}</a>)}</nav>
       {letters.map((L) => (

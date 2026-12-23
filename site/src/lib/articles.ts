@@ -86,16 +86,5 @@ export function related(a: Article, all: Article[], n = 4): Article[] {
     .map(({ x }) => x);
 }
 
-export function ogImage(a: Article): string {
-  const img = a.data.image ?? '/og-default.png';
-  // Prefer the dedicated 1200x630 social card when the migration produced one.
-  if (img.includes('/hero-1200x675.webp')) return img.replace('hero-1200x675.webp', 'og-1200x630.jpg'); // JPEG: LinkedIn does not reliably render WebP previews
-  if (img.includes('/hero-1024.webp')) return img.replace('hero-1024.webp', 'og.jpg');
-  if (img.endsWith('/hero.jpg')) return img.replace('hero.jpg', 'og.jpg');
-  return img;
-}
-
 /** True when an article has its own drawn figure (StoryArt.astro). */
 export const hasArt = (a: Article) => a.id in STORY_ART;
-/** True when an article has a drawn figure or its own card image (generic hero.jpg placeholders don't count). */
-export const hasCardImage = (a: Article) => hasArt(a) || Boolean(a.data.image && !a.data.image.endsWith('/hero.jpg'));

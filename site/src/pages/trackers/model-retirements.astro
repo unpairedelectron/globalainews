@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import PageBand from '../../components/PageBand.astro';
 import { SITE } from '../../site.config';
 import RetirementTable from '../../components/RetirementTable.astro';
 import EmbedCode from '../../components/EmbedCode.astro';
@@ -46,11 +47,11 @@ const jsonLd = [
 ---
 <Base title="AI Model Retirement Tracker: OpenAI and Claude Shutdown Dates" description="Every announced OpenAI and Anthropic model shutdown and retirement date in one calendar, with days left, the recommended replacement and a link to the vendor's own page." path="/trackers/model-retirements/" jsonLd={jsonLd}>
   <div class="wrap">
-    <article class="page tracker" style="max-width:1080px">
-      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/trackers/">Trackers</a></li></ol></nav>
-      <h1>AI model retirement tracker</h1>
-      <p class="dek">When each OpenAI and Anthropic model or API feature stops working, how many days are left, and what the vendor says to move to. Read straight from the vendors’ deprecation pages.</p>
-      <p class="meta">Last checked: {fmt(lastChecked)} · Maintained by the {SITE.desk} · <a href="/contact-us/">Report a change</a></p>
+    <article class="tracker">
+      <PageBand title="AI model retirement tracker" dek="When each OpenAI and Anthropic model or API feature stops working, how many days are left, and what the vendor says to move to. Read straight from the vendors’ deprecation pages." pic="model-retirements" crumbs={[['Home', '/'], ['Trackers', '/trackers/']]} fig={nextDate ? new Date(`${nextDate}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' }) : undefined} figText="is the next shutdown date">
+        <p class="meta">Last checked: {fmt(lastChecked)} · Maintained by the {SITE.desk} · <a href="/contact-us/">Report a change</a></p>
+      </PageBand>
+      <div class="page wide">
       {nextRows.length > 0 && (
         <div class="answer-box">
           <p><strong>Next up:</strong> on {fmt(nextDate!)}, {nextRows.map((r, i) => <>{i > 0 && '; '}{r.vendor} {r.kind === 'feature' ? 'ends' : verb(r)} <Fragment set:html={ids(r)} /></>)}.{nextModels.length > 0 && <> After that: {nextModels.map((r, i) => <>{i > 0 && (i === nextModels.length - 1 ? ' and ' : ', ')}<Fragment set:html={ids(r)} /> ({fmt(r.date)})</>)}.</>} Every date below is copied from the vendor’s own deprecation page; a deprecated model keeps working until its date.</p>
@@ -92,10 +93,7 @@ const jsonLd = [
       <h2>FAQ</h2>
       <div class="prose">{faq.map((f) => <><h3>{f.q}</h3><p>{f.a}</p></>)}</div>
       <p class="meta">Dates apply to each vendor’s own platform. Claude on third-party clouds and models resold by cloud platforms can follow different dates; check your platform’s page.</p>
+      </div>
     </article>
   </div>
 </Base>
-<style>
-  .answer-box { margin: 20px 0 8px; padding: 18px 20px; background: var(--surface); border-left: 3px solid var(--accent); }
-  .answer-box p { margin: 0; font-size: 17px; line-height: 1.6; }
-</style>

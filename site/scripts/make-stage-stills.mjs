@@ -15,7 +15,7 @@ const work = async () => { for (let job; (job = jobs.shift());) { const [scene, 
   await page.route('**', (r) => (r.request().url().startsWith(base) ? r.continue() : r.abort()));
   await page.goto(`${base}/${path && `${path}/`}#media`);
   await page.addStyleTag({ content: '.stage-view{width:1000px!important;height:800px!important;left:0!important;right:auto!important;margin:0!important}' });
-  await page.waitForFunction(() => window.stageScene);
+  await page.waitForFunction(() => window.stageScene, null, { timeout: 60000 });
   await page.waitForTimeout(300);
   const data = await page.evaluate(() => {
     const src = document.querySelector('.stage canvas');
@@ -28,5 +28,5 @@ const work = async () => { for (let job; (job = jobs.shift());) { const [scene, 
   writeFileSync(`public/images/stage/${scene}-${colorScheme}.webp`, buf);
   console.log(scene, colorScheme, `${Math.round(buf.length / 1024)} KB`);
 } } };
-await Promise.all([work(), work(), work()]); // three at a time
+await Promise.all([work(), work()]); // two at a time: each draws in software
 await browser.close();

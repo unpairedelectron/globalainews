@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import PageBand from '../../components/PageBand.astro';
 import { SITE } from '../../site.config';
 import { DATASETS, LICENSE, credit } from '../../lib/datasets';
 import { absolute } from '../../lib/articles';
@@ -15,11 +16,11 @@ const jsonLd = DATASETS.map((d) => ({
 ---
 <Base title="Open AI Datasets: Model Retirements, GPU Prices, Token Costs" description="Free CSV and JSON downloads of our source-linked AI data: model shutdown dates, India GPU cloud prices, the Indian-language token premium and Big Tech capex. CC BY 4.0." path="/datasets/" jsonLd={jsonLd}>
   <div class="wrap">
-    <article class="page tracker" style="max-width:1080px">
-      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/trackers/">Trackers</a></li></ol></nav>
-      <h1>Open datasets</h1>
-      <p class="dek">The data behind our trackers and tools, free to download and reuse. Every row links to the primary source it was read from.</p>
-      <p class="meta">License: <a href={LICENSE.url} rel="license noopener">{LICENSE.name}</a>. Use it in articles, research, apps or slides; please credit {SITE.name} with a link to the tracker page.</p>
+    <article class="tracker">
+      <PageBand title="Open datasets" dek="The data behind our trackers and tools, free to download and reuse. Every row links to the primary source it was read from." pic="datasets" crumbs={[['Home', '/'], ['Trackers', '/trackers/']]}>
+        <p class="meta">License: <a href={LICENSE.url} rel="license noopener">{LICENSE.name}</a>. Use it in articles, research, apps or slides; please credit {SITE.name} with a link to the tracker page.</p>
+      </PageBand>
+      <div class="page wide">
       {DATASETS.map((d) => (
         <section class="person-card">
           <h2><a href={d.page}>{d.title}</a></h2>
@@ -29,6 +30,7 @@ const jsonLd = DATASETS.map((d) => ({
         </section>
       ))}
       <p class="meta">Spotted an error or a newer figure? <a href="/contact-us/">Tell us</a> and we will correct the data and the page together.</p>
+      </div>
     </article>
   </div>
 </Base>

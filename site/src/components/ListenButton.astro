@@ -41,8 +41,8 @@ if (wrap && btn && stopBtn && label && synth && 'SpeechSynthesisUtterance' in wi
 
   const collect = () => {
     const parts: string[] = [];
-    const h1 = document.querySelector('.article h1')?.textContent;
-    const dek = document.querySelector('.article .dek')?.textContent;
+    const h1 = document.querySelector('h1')?.textContent;
+    const dek = document.querySelector('.dek')?.textContent;
     if (h1) parts.push(h1);
     if (dek) parts.push(dek);
     const prose = document.querySelector('.article .prose');

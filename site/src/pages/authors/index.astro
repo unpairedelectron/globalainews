@@ -2,14 +2,15 @@
 import Base from '../../layouts/Base.astro';
 import { SITE } from '../../site.config';
 import { PEOPLE } from '../../data/people';
+import PageBand from '../../components/PageBand.astro';
 import Avatar from '../../components/Avatar.astro';
 const people = Object.values(PEOPLE);
 ---
 <Base title={`Our Team: Editors and Publisher | ${SITE.name}`} description={`Who runs ${SITE.name}: the editor who reviews our reporting and the publisher responsible for the site, with their roles and responsibilities.`} path="/authors/">
   <div class="wrap">
-    <article class="page">
-      <h1>Our team</h1>
-      <p class="dek">{SITE.name} is a small, independent publication. These are the people accountable for what we publish.</p>
+    <article>
+      <PageBand title="Our team" dek={`${SITE.name} is a small, independent publication. These are the people accountable for what we publish.`} pic="authors" />
+      <div class="page">
       {people.map((p) => (
         <section class="person-card">
           <Avatar person={p} size={64} />
@@ -20,6 +21,7 @@ const people = Object.values(PEOPLE);
       ))}
       <h2>How articles are produced</h2>
       <p>Articles are researched and drafted with AI tools and published under the byline of our Chief Editor, Aman Mishra, who is accountable for them, following our <a href="/editorial-policy/">editorial policy</a>: primary sources, a separate claim-by-claim verification step and open corrections. Where he has personally checked a piece against its sources, the byline shows the date.</p>
+      </div>
     </article>
   </div>
 </Base>

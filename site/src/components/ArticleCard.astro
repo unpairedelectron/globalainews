@@ -1,20 +1,18 @@
 ---
-import StoryArt from './StoryArt.astro';
-import { articlePath, category, formatDate, hasArt, hasCardImage, readingTime, type Article } from '../lib/articles';
+import Cover from './Cover.astro';
+import { articlePath, category, formatDate, readingTime, type Article } from '../lib/articles';
 
-interface Props { article: Article; image?: boolean; eager?: boolean }
-const { article, image = true, eager = false } = Astro.props;
-const href = articlePath(article);
+interface Props { article: Article; eager?: boolean; big?: boolean; dek?: boolean; level?: 2 | 3 }
+const { article, eager = false, big = false, dek = true, level = 3 } = Astro.props;
 const cat = category(article);
+const H = `h${level}`;
 ---
-<article class="card">
-  {image && hasCardImage(article) && (
-    <a href={href} tabindex="-1" aria-hidden="true">
-      {hasArt(article) ? <StoryArt slug={article.id} cat={article.data.category} decorative /> : <img class="card-img" src={article.data.image} alt="" width="640" height="360" loading={eager ? 'eager' : 'lazy'} decoding="async" />}
-    </a>
-  )}
-  <a class="kicker" data-cat={article.data.category} href={cat.path}>{cat.name}</a>
-  <h3><a href={href}>{article.data.title}</a></h3>
-  <p>{article.data.description}</p>
-  <p class="meta"><time data-fresh datetime={article.data.date.toISOString()}>{formatDate(article.data.date)}</time> · {readingTime(article)} min read</p>
+<article class:list={['card', { big }]}>
+  <Cover article={article} eager={eager} sizes={big ? '(min-width: 1000px) 720px, 100vw' : undefined} />
+  <div class="card-text">
+    <a class="kicker" data-cat={article.data.category} href={cat.path}>{cat.name}</a>
+    <H><a href={articlePath(article)}>{article.data.title}</a></H>
+    {dek && <p>{article.data.description}</p>}
+    <p class="meta"><time data-fresh datetime={article.data.date.toISOString()}>{formatDate(article.data.date)}</time> · {readingTime(article)} min read</p>
+  </div>
 </article>

@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import PageBand from '../../components/PageBand.astro';
 import { SITE } from '../../site.config';
 import GpuPriceChart from '../../components/GpuPriceChart.astro';
 import EmbedCode from '../../components/EmbedCode.astro';
@@ -67,11 +68,11 @@ const calcData = GPU_OFFERS.map((o) => ({
 ---
 <Base title="GPU Price in India per Hour: H100, H200, B200 Compared (2026)" description={`What one GPU-hour costs in India: IndiaAI Compute Portal rates against E2E, Yotta, AWS Mumbai and Azure, for H100, H200, B200, A100, RTX PRO 6000 and L40S. Checked ${fmt(lastChecked)}.`} path="/trackers/gpu-prices/" jsonLd={jsonLd}>
   <div class="wrap">
-    <article class="page tracker" style="max-width:1080px">
-      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/trackers/">Trackers</a></li></ol></nav>
-      <h1>India GPU price tracker</h1>
-      <p class="dek">What one hour on an NVIDIA H100, H200, B200, A100, RTX PRO 6000 or L40S costs in India: the IndiaAI Compute Portal’s rates against Indian GPU clouds and the hyperscalers’ Indian regions. Every price links to the provider’s own published rate.</p>
-      <p class="meta">Last checked: {fmt(lastChecked)} · Maintained by the {SITE.desk} · <a href="/contact-us/">Report a price change</a></p>
+    <article class="tracker">
+      <PageBand title="India GPU price tracker" dek="What one hour on an NVIDIA H100, H200, B200, A100, RTX PRO 6000 or L40S costs in India: the IndiaAI Compute Portal’s rates against Indian GPU clouds and the hyperscalers’ Indian regions. Every price links to the provider’s own published rate." pic="gpu-prices" crumbs={[['Home', '/'], ['Trackers', '/trackers/']]} fig={rs(govInr)} figText="for one H100 hour on the IndiaAI portal, for approved projects">
+        <p class="meta">Last checked: {fmt(lastChecked)} · Maintained by the {SITE.desk} · <a href="/contact-us/">Report a price change</a></p>
+      </PageBand>
+      <div class="page wide">
 
       <div class="answer-box">
         <p><strong>The short answer:</strong> an H100 costs {rs(govInr)} per GPU-hour on the IndiaAI Compute Portal, {pct(govInr, e2eInr)}% of E2E Networks’ on-demand {rs(e2eInr)} and about {pct(govInr, awsInr)}% of AWS Mumbai’s ≈{rs(awsInr)}. The catch: IndiaAI is only for projects it approves, and an approved project can also get a subsidy of up to {INDIAAI_SUBSIDY_MAX * 100}%, which would bring the H100 to {rs(govSubsidised)}. All prices are before GST.</p>
@@ -137,13 +138,12 @@ const calcData = GPU_OFFERS.map((o) => ({
         </>
       )}
       <p class="meta">List prices change often and are not offers. This tracker is not financial or procurement advice; confirm with the provider before you commit.</p>
+      </div>
     </article>
   </div>
 </Base>
 
 <style is:global>
-  .answer-box { margin: 20px 0 8px; padding: 18px 20px; background: var(--surface); border-left: 3px solid var(--accent); }
-  .answer-box p { margin: 0; font-size: 17px; line-height: 1.6; }
   .gpu-calc { display: grid; gap: 12px 18px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); align-items: end; margin: 8px 0 14px; }
   .gpu-calc label { display: grid; gap: 4px; font-size: 14px; color: var(--muted); }
   .gpu-calc select, .gpu-calc input[type=number] { width: 100%; min-width: 0; min-height: 44px; padding: 8px 10px; border: 1px solid var(--line-2); background: var(--surface); color: var(--ink); font: inherit; border-radius: 0; }

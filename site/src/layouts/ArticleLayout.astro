@@ -1,6 +1,8 @@
 ---
 import Base from './Base.astro';
 import ArticleCard from '../components/ArticleCard.astro';
+import CoverHero from '../components/CoverHero.astro';
+import { storyCover } from '../lib/covers';
 import AdSlot from '../components/AdSlot.astro';
 import StoryArt from '../components/StoryArt.astro';
 import Avatar from '../components/Avatar.astro';
@@ -13,13 +15,14 @@ import { PEOPLE, personByName } from '../data/people';
 import { termsInText } from '../glossary';
 import { trackersFor } from '../data/tracker-links';
 import {
-  absolute, articlePath, category, formatDate, formatIST, hasArt, hasCardImage, isoIST, lastModified, ogImage, readingTime, related, sourceUrls, wordCount,
+  absolute, articlePath, category, formatDate, formatIST, hasArt, isoIST, lastModified, readingTime, related, sourceUrls, wordCount,
   type Article,
 } from '../lib/articles';
 
 interface Props { article: Article; all: Article[] }
 const { article, all } = Astro.props;
 const d = article.data;
+const pic = storyCover(article);
 const { Content, headings } = await render(article);
 const path = articlePath(article);
 const cat = category(article);
@@ -46,7 +49,7 @@ const jsonLd = [
     mainEntityOfPage: absolute(path),
     headline: d.title.length > 110 ? (d.seoTitle ?? d.title.slice(0, 110)) : d.title,
     description: d.description,
-    image: [absolute(ogImage(article)), ...(d.image ? [absolute(d.image)] : [])],
+    image: [absolute(pic.src), absolute(pic.og)],
     datePublished: isoIST(d.date),
     dateModified: isoIST(modified),
     articleSection: cat.name,
@@ -73,8 +76,8 @@ const jsonLd = [
   title={pageTitle}
   description={d.description}
   path={path}
-  image={ogImage(article)}
-  imageAlt={d.imageAlt ?? d.title}
+  image={pic.og}
+  imageAlt={`Illustration for “${d.title}”`}
   type="article"
   published={d.date}
   modified={modified}
@@ -83,11 +86,10 @@ const jsonLd = [
   jsonLd={jsonLd}
   noindex={d.noindex}
 >
-  <div class="article-page">
+  <article>
   <div class="wrap">
-    <div class="article-shell">
-    <article class="article">
-      <nav class="crumbs" data-cat={d.category} aria-label="Breadcrumb">
+    <CoverHero cover={pic}>
+      <nav class="crumbs" aria-label="Breadcrumb">
         <ol>
           <li><a href="/">Home</a></li>
           <li><a href={cat.path}>{cat.name}</a></li>
@@ -105,17 +107,19 @@ const jsonLd = [
         {modified > d.date && <span>Updated <time datetime={isoIST(modified)}>{formatIST(modified)}</time></span>}
         <span>{readingTime(article)} min read</span>
       </div>
+    </CoverHero>
+  </div>
+  <div class="article-page">
+  <div class="wrap">
+    <div class="article-shell" data-cat={d.category}>
+    <div class="article">
 
       <div class="article-tools">
         <ListenButton />
         <Share url={absolute(path)} title={d.title} />
       </div>
 
-      {hasArt(article) ? <StoryArt slug={article.id} cat={d.category} caption /> : d.image && !d.image.endsWith('/hero.jpg') && (
-        <figure class="hero">
-          <img src={d.image} alt={d.imageAlt ?? ''} width="1200" height="675" fetchpriority="high" decoding="async" />
-        </figure>
-      )}
+      {hasArt(article) && <StoryArt slug={article.id} cat={d.category} caption />}
 
       <section class="takeaways" aria-labelledby="takeaways-h">
         <h2 id="takeaways-h">Key takeaways</h2>
@@ -199,7 +203,7 @@ const jsonLd = [
       <Newsletter />
 
       <AdSlot place="end" />
-    </article>
+    </div>
     <aside class="rail" aria-label="Article sidebar">
       <div class="rail-inner">
         {toc.length >= 4 && (
@@ -214,13 +218,14 @@ const jsonLd = [
     </div>
   </div>
   </div>
+  </article>
 
   <div class="wrap">
 
     {more.length > 0 && (
       <section class="related" aria-labelledby="related-h">
         <h2 id="related-h">Read next</h2>
-        <div class="grid grid-3">{more.map((a) => <ArticleCard article={a} image={more.every(hasCardImage)} />)}</div>
+        <div class="grid grid-3">{more.map((a) => <ArticleCard article={a} />)}</div>
       </section>
     )}
   </div>

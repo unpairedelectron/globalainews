@@ -1,5 +1,6 @@
 ---
 import ArticleCard from './ArticleCard.astro';
+import Cover from './Cover.astro';
 import ArticleList from './ArticleList.astro';
 import SceneStage from './SceneStage.astro';
 import IndiaMap from './IndiaMap.astro';
@@ -7,7 +8,7 @@ import AdSlot from './AdSlot.astro';
 import { HUBS } from '../category-hubs';
 import { CATEGORIES, type CategoryKey } from '../site.config';
 import SectionFigure from './SectionFigure.astro';
-import { articlePath, category, formatDate, hasCardImage, type Article } from '../lib/articles';
+import { articlePath, category, formatDate, type Article } from '../lib/articles';
 
 interface Props { categoryKey: CategoryKey; items: Article[]; elsewhere?: Article[] }
 const { categoryKey, items, elsewhere = [] } = Astro.props;
@@ -17,34 +18,40 @@ const cat = CATEGORIES[categoryKey];
 const hub = HUBS[categoryKey];
 // A pick may also be a story filed elsewhere that belongs on this page.
 const bySlug = new Map([...items, ...elsewhere].map((a) => [a.id, a]));
-const picks = hub.startHere.map((s) => bySlug.get(s)).filter((a): a is Article => Boolean(a)).slice(0, 3);
-const pickIds = new Set(picks.map((a) => a.id));
+const newIds = new Set(newest.map((a) => a.id));
+const picks = hub.startHere.map((s) => bySlug.get(s)).filter((a): a is Article => Boolean(a) && !newIds.has(a!.id)).slice(0, 3);
+// Each story appears once on the page.
+const pickIds = new Set([...newIds, ...picks.map((a) => a.id)]);
 const rest = items.filter((a) => !pickIds.has(a.id));
 const also = elsewhere.filter((a) => !pickIds.has(a.id));
 ---
 <SceneStage stage={categoryKey} />
 
 <div class="hub-top" data-cat={categoryKey}>
-  <section class="hub-intro">
-    {hub.intro.map((p) => <p>{p}</p>)}
-    {hub.trackers && hub.trackers.length > 0 && (
-      <p><strong>Data:</strong> {hub.trackers.map((tr, i) => <>{i > 0 && ' · '}<a href={tr.path}>{tr.label}</a></>)}</p>
-    )}
-    <SectionFigure categoryKey={categoryKey} />
-  </section>
   {newest.length > 0 && (
     <section class="hub-latest" aria-labelledby="hub-latest-h">
-      <h2 id="hub-latest-h" class="hub-aside-h">{isIndia ? 'Latest on India' : `Latest in ${cat.name}`}</h2>
-      <ol class="hub-aside-list">
-        {newest.map((a) => (
-          <li>
-            <span class="eyebrow">{formatDate(a.data.date)}{a.data.category !== categoryKey && ` · ${category(a).name}`}</span>
-            <a href={articlePath(a)}>{a.data.title}</a>
-          </li>
-        ))}
-      </ol>
+      <h2 id="hub-latest-h" class="sr-only">{isIndia ? 'Latest on India' : `Latest in ${cat.name}`}</h2>
+      <ArticleCard article={newest[0]} eager big level={3} />
     </section>
   )}
+  <section class="hub-intro">
+    {newest.slice(1).map((a) => (
+      <article class="row">
+        <Cover article={a} sizes="180px" />
+        <div>
+          <h3><a href={articlePath(a)}>{a.data.title}</a></h3>
+          <span class="meta">{formatDate(a.data.date)}{a.data.category !== categoryKey && ` · ${category(a).name}`}</span>
+        </div>
+      </article>
+    ))}
+    <div class="hub-words">
+      {hub.intro.map((p) => <p>{p}</p>)}
+      {hub.trackers && hub.trackers.length > 0 && (
+        <p><strong>Data:</strong> {hub.trackers.map((tr, i) => <>{i > 0 && ' · '}<a href={tr.path}>{tr.label}</a></>)}</p>
+      )}
+    </div>
+    <SectionFigure categoryKey={categoryKey} />
+  </section>
 </div>
 
 {isIndia && <IndiaMap />}
@@ -52,7 +59,7 @@ const also = elsewhere.filter((a) => !pickIds.has(a.id));
 {picks.length > 0 && (
   <section class="section" aria-labelledby="start-h">
     <div class="section-head"><h2 id="start-h">Start here</h2></div>
-    <div class="grid grid-3">{picks.map((a, i) => <ArticleCard article={a} eager={i < 2} image={picks.every(hasCardImage)} />)}</div>
+    <div class="grid grid-3">{picks.map((a) => <ArticleCard article={a} />)}</div>
   </section>
 )}
 
@@ -60,7 +67,7 @@ const also = elsewhere.filter((a) => !pickIds.has(a.id));
 
 {rest.length > 0 && (
   <section class="section" aria-labelledby="all-h">
-    <div class="section-head"><h2 id="all-h">{picks.length ? 'All stories' : 'Latest'}</h2></div>
+    <div class="section-head"><h2 id="all-h">{picks.length ? 'More stories' : 'Latest'}</h2></div>
     <ArticleList articles={rest} showCategory={false} />
   </section>
 )}

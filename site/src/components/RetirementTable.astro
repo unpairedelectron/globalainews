@@ -5,8 +5,10 @@
 import { RETIREMENTS, SOURCES } from '../data/retirements';
 interface Props { compact?: boolean }
 const { compact = false } = Astro.props;
-// Undated rows (dateKind 'to-be-announced') sort last, so the calendar stays chronological.
-const rows = [...RETIREMENTS].sort((a, b) => (a.date ? 0 : 1) - (b.date ? 0 : 1) || a.date.localeCompare(b.date));
+// What is still to come first (soonest at the top), then undated rows, then what is already gone (latest first).
+const today = new Date().toISOString().slice(0, 10);
+const group = (r: (typeof RETIREMENTS)[number]) => (!r.date ? 1 : r.date > today || r.dateKind === 'not-sooner-than' ? 0 : 2);
+const rows = [...RETIREMENTS].sort((a, b) => group(a) - group(b) || (group(a) === 2 ? b.date.localeCompare(a.date) : a.date.localeCompare(b.date)));
 const fmt = (s: string) => new Date(`${s}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 const now = Date.now();
 const days = (d: string) => Math.ceil((Date.parse(`${d}T00:00:00Z`) - now) / 864e5);

@@ -1,0 +1,9 @@
+---
+// A story's picture on cards and lists. Decorative: the headline beside it says what the story is.
+import { storyCover } from '../lib/covers';
+import { articlePath, type Article } from '../lib/articles';
+interface Props { article: Article; sizes?: string; eager?: boolean }
+const { article, sizes = '(min-width: 1000px) 400px, (min-width: 640px) 50vw, 100vw', eager = false } = Astro.props;
+const c = storyCover(article);
+---
+<a class="cover" href={articlePath(article)} tabindex="-1" aria-hidden="true" style={`background:${c.bg}`}><img src={c.small} srcset={`${c.small} 600w, ${c.src} 1200w`} sizes={sizes} width="600" height="400" alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" /></a>

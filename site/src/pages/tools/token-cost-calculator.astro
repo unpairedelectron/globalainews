@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import PageBand from '../../components/PageBand.astro';
 import { SITE } from '../../site.config';
 import TokenGapChart from '../../components/TokenGapChart.astro';
 import EmbedCode from '../../components/EmbedCode.astro';
@@ -23,11 +24,11 @@ const jsonLd = [
 ---
 <Base title="AI Token Cost Calculator for Hindi, Tamil and More" description={`Count tokens and estimate LLM API cost for any text, in your browser. Includes our measurement of the Indian-language token premium: up to ${f(top.ratio)} English for the same passage.`} path="/tools/token-cost-calculator/" jsonLd={jsonLd}>
   <div class="wrap">
-    <article class="page tracker" style="max-width:1080px">
-      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/tools/">Tools</a></li></ol></nav>
-      <h1>AI token cost calculator</h1>
-      <p class="dek">Paste any text to count its tokens and estimate what it costs to send to an AI model. It works in Hindi, Tamil, Bengali and other Indian languages, where the same sentence can cost {f(low.ratio)} to {f(top.ratio)} as much as English.</p>
-      <p class="meta">Runs entirely in your browser: nothing you type is sent anywhere.</p>
+    <article class="tracker">
+      <PageBand title="AI token cost calculator" dek={`Paste any text to count its tokens and estimate what it costs to send to an AI model. It works in Hindi, Tamil, Bengali and other Indian languages, where the same sentence can cost ${f(low.ratio)} to ${f(top.ratio)} as much as English.`} pic="token-cost" crumbs={[['Home', '/'], ['Tools', '/tools/']]}>
+        <p class="meta">Runs entirely in your browser: nothing you type is sent anywhere.</p>
+      </PageBand>
+      <div class="page wide">
 
       <section class="calc" data-calc aria-label="Calculator">
         <label for="calc-text"><strong>Your text</strong></label>
@@ -82,6 +83,7 @@ const jsonLd = [
       <h2>FAQ</h2>
       <div class="prose">{faq.map((x) => <><h3>{x.q}</h3><p>{x.a}</p></>)}</div>
       <p class="meta">Method: token counts use the open-source tiktoken encodings (o200k_base and cl100k_base) via js-tiktoken. Texts are Articles 1–3 of the UDHR from the copyright-free Unicode translations. Other vendors’ tokenizers will give different counts.</p>
+      </div>
     </article>
   </div>
 </Base>

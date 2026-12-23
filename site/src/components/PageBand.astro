@@ -1,12 +1,14 @@
 ---
-// Header band for data and tool pages: a tint, a title and one large letter "a" from an Indian script.
-import { LETTERFORMS } from '../data/letterforms';
-interface Props { title: string; dek: string; script: string; cat?: string }
-const { title, dek, script, cat = 'desk' } = Astro.props;
-const l = LETTERFORMS.find((f) => f.name === script)!;
+// Header of the data, tool and information pages: a picture, a title and, where there is one, a live figure.
+import CoverHero from './CoverHero.astro';
+import { cover } from '../lib/covers';
+interface Props { title: string; dek?: string; pic: string; crumbs?: [string, string][]; fig?: string; figText?: string; small?: boolean }
+const { title, dek, pic, crumbs, fig, figText, small } = Astro.props;
 ---
-<header class="hubhead" data-cat={cat}>
-  <div class="hubhead-text"><h1>{title}</h1><p>{dek}</p></div>
-  <div class:list={["hubhead-art", { wide: l.box[2] / l.box[3] > 2 }]} aria-hidden="true"><svg viewBox={l.box.join(' ')} style={`aspect-ratio:${l.box[2]}/${l.box[3]}`}><path transform="scale(1 -1)" d={l.d} /></svg></div>
-  <p class="hubhead-note">The letter “a” in {l.name}</p>
-</header>
+<CoverHero cover={cover(`page-${pic}`)} small={small}>
+  {crumbs && <nav class="crumbs" aria-label="Breadcrumb"><ol>{crumbs.map(([t, h]) => <li><a href={h}>{t}</a></li>)}</ol></nav>}
+  <h1>{title}</h1>
+  {dek && <p class="dek">{dek}</p>}
+  {fig && <p class="hero-fig"><strong>{fig}</strong> <span>{figText}</span></p>}
+  <slot />
+</CoverHero>

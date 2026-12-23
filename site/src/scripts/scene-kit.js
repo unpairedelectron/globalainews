@@ -102,9 +102,10 @@ export function startScene(canvas, { views: viewsIn, build, data = {}, labels = 
 
   const theme = () => {
     const dark = getComputedStyle(document.documentElement).colorScheme === 'dark';
-    for (const [n, c] of Object.entries(made.theme(dark))) mats[n]?.color.set(c);
-    line.color.set(dark ? '#0f1415' : '#3a4541'); tileLine.color.set(dark ? '#374643' : '#ddd6c9');
-    hemi.groundColor.set(dark ? '#3a4442' : '#d9d2c4'); hemi.intensity = dark ? 1.3 : 1.6; sun.intensity = dark ? 1.6 : 1.9;
+    // The model keeps its bright materials on the dark page too, like a lit exhibit in a dim room.
+    for (const [n, c] of Object.entries(made.theme(false, dark))) mats[n]?.color.set(c);
+    line.color.set('#3a4541'); tileLine.color.set('#ddd6c9'); hemi.groundColor.set('#d9d2c4');
+    hemi.intensity = dark ? 1.35 : 1.6; sun.intensity = dark ? 1.75 : 1.9;
   };
   theme();
 
