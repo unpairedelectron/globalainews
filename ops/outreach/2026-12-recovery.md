@@ -73,9 +73,18 @@ Title: **GPT-4o and GPT-4.1 leave the API on 14 Jan, tts-1 on 6 Jan. I made a fr
 
 ## 4. Hacker News ("Show HN" on a weekday morning, US time)
 
-Title: **Show HN: How many more tokens Indian languages cost (same text, 11 languages)**
+*Rewritten 23 December 2026 around the new token view. Post only once it is live, and not between Christmas and New Year, when few people are reading.*
+
+Title: **Show HN: See how a tokenizer splits Hindi, Tamil and 8 other Indian languages**
 URL: https://www.globalainews.in/tools/token-cost-calculator/
-First comment: explain the method (UDHR Articles 1–3, tiktoken o200k_base and cl100k_base), the 1.4×–2.8× range, the limitation (other vendors' tokenizers differ), and that the data is CC BY.
+
+First comment:
+
+> API pricing is per token, so the same sentence costs more in some languages. I ran one passage (UDHR Articles 1–3, official translations) through OpenAI's o200k_base: English takes 149 tokens, Hindi 224, Tamil about 2.0× English and Punjabi 421.
+>
+> The page shows the actual split. Pieces marked red are where a single character was cut across several tokens. Switch to the older cl100k_base and the same Punjabi passage needs 1,389 tokens, with most of it red.
+>
+> You can paste your own text. Counting runs in the browser with js-tiktoken. The limitation: Anthropic, Google and Mistral use their own tokenizers, so for their models the cost figures are estimates. The data is CC BY.
 
 ## 5. Pitch email to journalists (MediaNama, Inc42, Analytics India Magazine, The Ken)
 

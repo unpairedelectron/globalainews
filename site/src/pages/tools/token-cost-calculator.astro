@@ -7,10 +7,25 @@ import EmbedCode from '../../components/EmbedCode.astro';
 import { TOKEN_GAP } from '../../lib/token-gap';
 import { UDHR_SAMPLES } from '../../data/udhr-samples';
 import { PRICE_PRESETS } from '../../data/prices';
+import { FX } from '../../data/gpu-prices';
+import { pieces, perRequest, money } from '../../lib/token-view';
+import { Tiktoken } from 'js-tiktoken/lite';
+import o200k from 'js-tiktoken/ranks/o200k_base';
 import { absolute } from '../../lib/articles';
 const top = TOKEN_GAP.at(-1)!, low = TOKEN_GAP.filter((r) => r.code !== 'eng')[0];
 const hindi = TOKEN_GAP.find((r) => r.code === 'hin')!;
 const f = (v: number) => `${v.toFixed(1)}×`;
+// The page opens on a worked Hindi example, counted here so the browser only
+// downloads a tokenizer once the reader enters text of their own.
+const enc = new Tiktoken(o200k);
+const start = UDHR_SAMPLES.find((s) => s.code === 'hin')!;
+const startPieces = pieces(enc.encode(start.text), (i) => enc.decode(i));
+const eng = TOKEN_GAP.find((r) => r.code === 'eng')!;
+const REPLY = 500, REQS = 10000;
+const vendor = (id: string) => (id.startsWith('gpt') ? 'OpenAI' : id.startsWith('claude') ? 'Anthropic' : id.startsWith('gemini') ? 'Google' : 'Mistral');
+const models = PRICE_PRESETS.map((m) => ({ ...m, vendor: vendor(m.id), name: m.label.split(' (')[0], note: m.label.match(/\((.*)\)/)?.[1] ?? '', per: perRequest(m, hindi.o200k, REPLY) })).sort((a, b) => a.per - b.per);
+const priceDate = PRICE_PRESETS.map((m) => m.checked).sort()[0];
+const fmt = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 const faq = [
   { q: 'Why does Hindi or Tamil text use more tokens than English?', a: `Tokenizers are built mostly from English-heavy training text, so English words are often a single token while words in Indian scripts are split into several pieces. In our test the same passage needed ${f(hindi.ratio)} as many tokens in Hindi and up to ${f(top.ratio)} in ${top.name}.` },
   { q: 'Does this calculator work for Claude, Gemini or Mistral?', a: 'It counts tokens with OpenAI’s published o200k_base tokenizer. Other vendors use their own tokenizers, so for them treat the count as an estimate; the cost maths is the same once you enter their price.' },
@@ -30,47 +45,62 @@ const jsonLd = [
       </PageBand>
       <div class="page wide">
 
-      <section class="calc" data-calc aria-label="Calculator">
+      <section class="calc" data-calc data-start={start.code} data-tokens={hindi.o200k} data-eng={`${eng.o200k}|${eng.cl100k}`} aria-label="Calculator">
         <label for="calc-text"><strong>Your text</strong></label>
         <div class="calc-samples" role="group" aria-label="Load a sample">
           <span class="meta">Try a sample:</span>
-          {UDHR_SAMPLES.map((s) => <button type="button" class="chip" data-sample={s.code}>{s.name}</button>)}
+          {UDHR_SAMPLES.map((s) => <button type="button" class="chip" data-sample={s.code} aria-pressed={String(s.code === start.code)}>{s.name}</button>)}
+          <button type="button" class="chip" data-clear>Clear</button>
         </div>
-        <textarea id="calc-text" rows="8" placeholder="Paste a prompt, a document or a chat message…" data-text></textarea>
-        <div class="calc-row">
-          <label>Tokenizer
-            <select data-enc>
-              <option value="o200k">o200k_base (GPT-4o and later OpenAI models)</option>
-              <option value="cl100k">cl100k_base (GPT-4, GPT-3.5)</option>
-            </select>
-          </label>
-        </div>
+        <textarea id="calc-text" rows="6" placeholder="Paste a prompt, a document or a chat message…" autocomplete="off" data-text set:text={start.text} />
         <div class="stats calc-stats" aria-live="polite">
-          <div class="stat"><div class="stat-value" data-out="tokens">0</div><div class="stat-label">tokens</div></div>
-          <div class="stat"><div class="stat-value" data-out="chars">0</div><div class="stat-label">characters</div></div>
-          <div class="stat"><div class="stat-value" data-out="words">0</div><div class="stat-label">words</div></div>
-          <div class="stat"><div class="stat-value" data-out="cpt">–</div><div class="stat-label">characters per token</div></div>
+          <div class="stat"><div class="stat-value" data-out="tokens">{hindi.o200k}</div><div class="stat-label">tokens</div></div>
+          <div class="stat"><div class="stat-value" data-out="words">{start.text.trim().split(/\s+/).length}</div><div class="stat-label">words</div></div>
+          <div class="stat"><div class="stat-value" data-out="chars">{hindi.chars}</div><div class="stat-label">characters</div></div>
+          <div class="stat"><div class="stat-value" data-out="cpt">{(hindi.chars / hindi.o200k).toFixed(1)}</div><div class="stat-label">characters per token</div></div>
         </div>
+        <p class="calc-say" data-say>The same passage takes {eng.o200k} tokens in English, so Hindi costs {f(hindi.ratio)} as much to send.</p>
 
-        <h2>Cost</h2>
+        <h2>How the tokenizer splits it</h2>
+        <p class="meta">Each shaded block is one token. <span class="tk-split">Red</span> marks a piece that took two or more tokens because a character was split.</p>
+        <div class="tk" data-tk tabindex="0" role="group" aria-label="Your text, split into tokens">{startPieces.map((x, i) => <span class={x.n > 1 ? 'tk-split' : i % 2 ? 'tk-b' : 'tk-a'}>{x.text}</span>)}</div>
+        <p class="meta" data-more hidden></p>
+        <label class="calc-enc">Tokenizer
+          <select data-enc>
+            <option value="o200k">o200k_base (GPT-4o and later OpenAI models)</option>
+            <option value="cl100k">cl100k_base (GPT-4, GPT-3.5)</option>
+          </select>
+        </label>
+
+        <h2>What it costs on each model</h2>
         <div class="calc-grid">
-          <label>Price preset
-            <select data-preset>
-              <option value="">Custom</option>
-              {PRICE_PRESETS.map((p) => <option value={p.id} data-price-in={p.input} data-price-out={p.output}>{p.label} (checked {p.checked})</option>)}
-            </select>
-          </label>
-          <label>Input price, US$ per 1M tokens <input type="number" min="0" step="0.01" value={PRICE_PRESETS[0].input} data-in /></label>
-          <label>Output price, US$ per 1M tokens <input type="number" min="0" step="0.01" value={PRICE_PRESETS[0].output} data-outp /></label>
-          <label>Reply length, tokens per request <input type="number" min="0" step="50" value="500" data-reply /></label>
-          <label>Requests per month <input type="number" min="0" step="1000" value="10000" data-reqs /></label>
-          <label>₹ per US$ (optional) <input type="number" min="0" step="0.01" placeholder="Today’s rate" data-fx /></label>
+          <label>Reply length, tokens <input type="number" min="0" step="50" value={REPLY} inputmode="numeric" data-reply /></label>
+          <label>Requests a month <input type="number" min="0" step="1000" value={REQS} inputmode="numeric" data-reqs /></label>
+          <label>Show costs in <select data-cur><option value="inr">Rupees (₹)</option><option value="usd">US dollars ($)</option></select></label>
         </div>
-        <div class="stats calc-stats" aria-live="polite">
-          <div class="stat"><div class="stat-value" data-out="per">–</div><div class="stat-label">per request</div></div>
-          <div class="stat"><div class="stat-value" data-out="month">–</div><div class="stat-label">per month</div></div>
-        </div>
-        <p class="meta">Prices change often: check the vendor’s pricing page before you budget. Presets list the date we last checked them ({PRICE_PRESETS.map((p, i) => <>{i > 0 && ', '}<a href={p.source} rel="noopener">{p.label}</a></>)}). Reply tokens depend on the reply language too.</p>
+        <ul class="calc-models" data-models>
+          {models.map((m) => (
+            <li data-in={m.input} data-outp={m.output}>
+              <span class="who"><a href={m.source} rel="noopener">{m.name}</a><span class="meta">{m.vendor}{m.note && `, ${m.note}`}</span></span>
+              <span><b data-month>{money(m.per * REQS, FX.inrPerUsd)}</b><span class="meta">a month</span></span>
+              <span><b data-per>{money(m.per, FX.inrPerUsd)}</b><span class="meta">a request</span></span>
+            </li>
+          ))}
+          <li data-own hidden>
+            <span class="who">Your price</span>
+            <span><b data-month></b><span class="meta">a month</span></span>
+            <span><b data-per></b><span class="meta">a request</span></span>
+          </li>
+        </ul>
+        <details class="calc-own">
+          <summary>Use another price or exchange rate</summary>
+          <div class="calc-grid">
+            <label>Input, US$ per 1M tokens <input type="number" min="0" step="0.01" inputmode="decimal" data-own-in /></label>
+            <label>Output, US$ per 1M tokens <input type="number" min="0" step="0.01" inputmode="decimal" data-own-out /></label>
+            <label>₹ per US$ <input type="number" min="1" step="0.01" value={FX.inrPerUsd} inputmode="decimal" data-fx /></label>
+          </div>
+        </details>
+        <p class="meta">Vendor list prices, last checked {fmt(priceDate)}, before tax and without caching or batch discounts. Token counts are for OpenAI’s tokenizer; Anthropic, Google and Mistral use their own, so treat their rows as estimates. Rupees at ₹{FX.inrPerUsd.toFixed(2)} per US$, from <a href={FX.source.url} rel="noopener">ECB reference rates for {fmt(FX.date)}</a>.</p>
       </section>
 
       <h2>The Indian-language token premium</h2>
@@ -93,7 +123,7 @@ const jsonLd = [
   .calc textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; padding: 12px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--bg); color: var(--ink); resize: vertical; margin-top: 8px; }
   .calc-samples { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; }
   .calc-samples .chip { cursor: pointer; font: inherit; font-size: 13.5px; }
-  .calc-row, .calc-grid { display: grid; gap: 12px; margin: 14px 0; }
+  .calc-grid { display: grid; gap: 12px; margin: 14px 0; }
   .calc-grid { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
   .calc label { min-width: 0; display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: var(--muted); }
   .calc select, .calc input { width: 100%; min-width: 0; max-width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 0; padding: 8px 10px; }
@@ -101,17 +131,48 @@ const jsonLd = [
   .calc-stats .stat-value { font-family: var(--serif); font-weight: 700; font-size: clamp(30px, 3.4vw, 42px); line-height: 1.1; letter-spacing: -0.02em; font-variant-numeric: lining-nums tabular-nums; overflow-wrap: anywhere; }
   .calc-stats .stat:first-child .stat-value { color: var(--accent); }
   .calc-stats .stat-label { font-size: 13.5px; color: var(--muted); }
-  .calc h2 { margin-top: 24px; }
+  .calc h2 { margin-top: 36px; }
+  .calc-samples .chip { min-height: 40px; }
+  .calc-samples .chip[aria-pressed='true'] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .calc-say { font-family: var(--serif); font-weight: 700; font-size: clamp(19px, 2vw, 23px); line-height: 1.35; margin: 16px 0 0; }
+  .calc-enc { margin-top: 16px; max-width: 460px; }
+  .tk { font-size: 18px; line-height: 1.95; max-height: 330px; overflow-y: auto; margin-top: 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .calc :global(.tk-a) { background: color-mix(in srgb, var(--ink) 8%, transparent); }
+  .calc :global(.tk-b) { background: color-mix(in srgb, var(--ink) 20%, transparent); }
+  .calc :global(.tk-split) { background: var(--accent); color: var(--accent-ink); }
+  .calc p .tk-split { padding: 1px 5px; }
+  .calc-models { list-style: none; margin: 18px 0 0; padding: 0; }
+  .calc-models li { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr); gap: 2px 20px; align-items: baseline; margin: 0; padding: 12px 0; border-top: 1px solid var(--line); }
+  .calc-models li[hidden] { display: none; }
+  .calc-models .who { font-weight: 600; font-size: 16px; }
+  .calc-models .meta { display: block; margin: 0; font-weight: 400; }
+  .calc-models b { font-family: var(--mono); font-weight: 500; font-size: 16px; font-variant-numeric: tabular-nums; }
+  .calc-own { margin: 8px 0 12px; font-size: 15px; }
+  .calc-own summary { cursor: pointer; font-weight: 600; padding: 10px 0; }
+  .calc-models a { color: inherit; text-decoration-color: var(--line-2); }
+  .calc-models a:hover { color: var(--accent); }
+  @media (max-width: 560px) {
+    .calc-models li { grid-template-columns: minmax(0, 1fr) auto; gap: 0 14px; }
+    .calc-models .who { grid-row: span 2; }
+    .calc-models span:not(.who, .meta) { text-align: right; }
+    .calc-models span:not(.who, .meta) .meta { display: inline; margin-left: 6px; }
+    .calc-models b { font-size: 15px; }
+    .calc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; }
+  }
 </style>
 
 <script>
   import { UDHR_SAMPLES } from '../../data/udhr-samples';
+  import { pieces, perRequest, money } from '../../lib/token-view';
   const root = document.querySelector<HTMLElement>('[data-calc]')!;
   const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
-  const text = $<HTMLTextAreaElement>('[data-text]');
+  const text = $<HTMLTextAreaElement>('[data-text]'), encSel = $<HTMLSelectElement>('[data-enc]'), list = $('[data-models]');
   const out = (k: string, v: string) => { $(`[data-out="${k}"]`).textContent = v; };
+  const num = (s: string) => Math.max(0, parseFloat($<HTMLInputElement>(s).value) || 0);
+  const SHOWN = 1500; // pieces drawn; a long document would slow the page
   const encoders: Record<string, any> = {};
-  let tokens = 0;
+  let tokens = Number(root.dataset.tokens), sample = root.dataset.start ?? '';
+
   async function encoder(name: string) {
     if (!encoders[name]) {
       const { Tiktoken } = await import('js-tiktoken/lite');
@@ -120,46 +181,48 @@ const jsonLd = [
     }
     return encoders[name];
   }
-  const num = (s: string) => { const v = parseFloat($<HTMLInputElement>(s).value); return Number.isFinite(v) && v > 0 ? v : 0; };
-  const money = (usd: number) => {
-    const fx = num('[data-fx]');
-    const d = usd === 0 ? '0' : usd < 0.01 ? usd.toPrecision(2) : usd.toFixed(2);
-    return fx ? `₹${(usd * fx < 1 ? (usd * fx).toPrecision(2) : (usd * fx).toFixed(2))}` : `$${d}`;
-  };
   function cost() {
-    const per = (tokens * num('[data-in]') + num('[data-reply]') * num('[data-outp]')) / 1e6;
-    out('per', tokens ? money(per) : '–');
-    out('month', tokens ? money(per * num('[data-reqs]')) : '–');
+    const fx = $<HTMLSelectElement>('[data-cur]').value === 'inr' ? num('[data-fx]') || 1 : null;
+    const own = $('[data-own]'), a = num('[data-own-in]'), b = num('[data-own-out]');
+    own.hidden = !(a || b); own.dataset.in = String(a); own.dataset.outp = String(b);
+    const rows = [...list.children].map((li) => ({ li: li as HTMLElement, per: perRequest({ input: Number((li as HTMLElement).dataset.in), output: Number((li as HTMLElement).dataset.outp) }, tokens, num('[data-reply]')) }));
+    for (const { li, per } of rows) {
+      li.querySelector('[data-per]')!.textContent = tokens ? money(per, fx) : '–';
+      li.querySelector('[data-month]')!.textContent = tokens ? money(per * num('[data-reqs]'), fx) : '–';
+    }
+    const sorted = [...rows].sort((x, y) => x.per - y.per);
+    if (sorted.some((r, i) => r.li !== rows[i].li)) list.append(...sorted.map((r) => r.li)); // keep focus unless the order changed
   }
-  let pending = 0;
+  function say() {
+    const s = UDHR_SAMPLES.find((x) => x.code === sample), eng = Number(root.dataset.eng!.split('|')[encSel.value === 'o200k' ? 0 : 1]);
+    $('[data-say]').textContent = !s ? '' : s.code === 'eng' ? `This is the English baseline: ${eng} tokens. Pick another language to compare.` : `The same passage takes ${eng} tokens in English, so ${s.name} costs ${(tokens / eng).toFixed(1)}× as much to send.`;
+    root.querySelectorAll('[data-sample]').forEach((b) => b.setAttribute('aria-pressed', String((b as HTMLElement).dataset.sample === sample)));
+  }
+  let run = 0;
   async function count() {
-    const t = text.value, id = ++pending;
+    const t = text.value, id = ++run, more = $('[data-more]');
     const chars = [...t].length;
     out('chars', chars.toLocaleString('en-IN'));
     out('words', (t.trim() ? t.trim().split(/\s+/).length : 0).toLocaleString('en-IN'));
-    if (!t) { tokens = 0; out('tokens', '0'); out('cpt', '–'); cost(); return; }
+    if (!t) { tokens = 0; out('tokens', '0'); out('cpt', '–'); $('[data-tk]').replaceChildren(); more.hidden = true; say(); cost(); return; }
     out('tokens', '…');
-    const enc = await encoder($<HTMLSelectElement>('[data-enc]').value);
-    if (id !== pending) return;
-    tokens = enc.encode(t).length;
+    let ids: number[], enc: any;
+    try { enc = await encoder(encSel.value); if (id !== run) return; ids = enc.encode(t, [], []); }
+    catch { if (id === run) { out('tokens', '–'); $('[data-say]').textContent = 'The tokenizer did not load. Check your connection and try again.'; } return; }
+    tokens = ids.length;
     out('tokens', tokens.toLocaleString('en-IN'));
-    out('cpt', tokens ? (chars / tokens).toFixed(1) : '–');
-    cost();
+    out('cpt', (chars / tokens).toFixed(1));
+    const ps = pieces(ids.slice(0, SHOWN), (x) => enc.decode(x));
+    $('[data-tk]').replaceChildren(...ps.map((x, i) => { const e = document.createElement('span'); e.className = x.n > 1 ? 'tk-split' : i % 2 ? 'tk-b' : 'tk-a'; e.textContent = x.text; return e; }));
+    more.hidden = tokens <= SHOWN; more.textContent = `Showing the first ${SHOWN.toLocaleString('en-IN')} tokens.`;
+    say(); cost();
   }
   let timer: number | undefined;
-  text.addEventListener('input', () => { clearTimeout(timer); timer = window.setTimeout(count, 150); });
-  $('[data-enc]').addEventListener('change', count);
+  text.addEventListener('input', () => { sample = ''; clearTimeout(timer); timer = window.setTimeout(count, 200); });
+  encSel.addEventListener('change', count);
   root.querySelectorAll<HTMLButtonElement>('[data-sample]').forEach((b) => b.addEventListener('click', () => {
-    text.value = UDHR_SAMPLES.find((s) => s.code === b.dataset.sample)!.text; count();
+    sample = b.dataset.sample!; text.value = UDHR_SAMPLES.find((s) => s.code === sample)!.text; count();
   }));
-  $<HTMLSelectElement>('[data-preset]').addEventListener('change', (e) => {
-    const o = (e.target as HTMLSelectElement).selectedOptions[0];
-    if (o.dataset.priceIn) { $<HTMLInputElement>('[data-in]').value = o.dataset.priceIn; $<HTMLInputElement>('[data-outp]').value = o.dataset.priceOut!; }
-    cost();
-  });
-  root.querySelectorAll('[data-in],[data-outp],[data-reply],[data-reqs],[data-fx]').forEach((el) => el.addEventListener('input', () => {
-    if (el.matches('[data-in],[data-outp]')) $<HTMLSelectElement>('[data-preset]').value = '';
-    cost();
-  }));
-  $<HTMLSelectElement>('[data-preset]').value = 'mistral-small-4';
+  $('[data-clear]').addEventListener('click', () => { sample = ''; text.value = ''; count(); text.focus(); });
+  root.querySelectorAll('[data-reply],[data-reqs],[data-cur],[data-own-in],[data-own-out],[data-fx]').forEach((el) => el.addEventListener('input', cost));
 </script>
