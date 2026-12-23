@@ -1,0 +1,47 @@
+---
+// India's AI rules sorted by the question readers ask: is this law yet?
+import type { TrackerRow } from '../data/trackers';
+import { getArticles, articlePath } from '../lib/articles';
+interface Props { rows: TrackerRow[] }
+const { rows } = Astro.props;
+const published = new Map((await getArticles()).map((a) => [a.id, a]));
+const fmt = (s: string) => new Date(`${s}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+const groups = [
+  { key: 'law', name: 'In force', say: 'You must follow this now.' },
+  { key: 'phased', name: 'Law, starting in stages', say: 'Passed, with the main duties on a fixed date.' },
+  { key: 'not-law', name: 'Not law', say: 'Voluntary, proposed or replaced. Useful to know, not binding.' },
+] as const;
+---
+<div class="rb">
+  {groups.map((g) => { const mine = rows.filter((r) => r.force === g.key); return mine.length > 0 && (
+    <section class={`rb-${g.key}`}>
+      <div class="rb-head"><h3>{g.name}</h3><p>{g.say}</p></div>
+      <ul>
+        {mine.map((r) => { const a = r.article ? published.get(r.article) : undefined; return (
+          <li>
+            <h4>{r.item}</h4>
+            {r.status !== g.name && <p class="rb-status">{r.status}</p>}
+            {r.who && <p><strong>Who it affects:</strong> {r.who}</p>}
+            <p>{r.detail}</p>
+            <p class="meta"><a href={r.source.url} rel="noopener">{r.source.label}</a> · Checked {fmt(r.checked)}{a && <> · <a href={articlePath(a)}>Read our explainer</a></>}</p>
+          </li>
+        ); })}
+      </ul>
+    </section>
+  ); })}
+</div>
+
+<style>
+  .rb > section { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 8px 40px; padding: 24px 0; border-top: 2px solid var(--ink); }
+  .rb h3 { margin: 0; font-family: var(--serif); font-size: 24px; line-height: 1.2; }
+  .rb-law h3 { color: var(--accent); }
+  .rb-head p { margin: 8px 0 0; font-size: 15px; color: var(--muted); }
+  .rb ul { list-style: none; margin: 0; padding: 0; }
+  .rb li { margin: 0; padding: 20px 0; border-top: 1px solid var(--line); }
+  .rb li:first-child { border-top: 0; padding-top: 0; }
+  .rb h4 { margin: 0; font-size: 18px; line-height: 1.35; }
+  .rb li p { margin: 6px 0 0; font-size: 16px; line-height: 1.6; max-width: 44em; }
+  .rb li .rb-status { font-weight: 600; font-size: 15px; }
+  .rb li .meta { font-size: 13.5px; margin-top: 10px; }
+  @media (max-width: 800px) { .rb > section { grid-template-columns: minmax(0, 1fr); gap: 18px; } }
+</style>

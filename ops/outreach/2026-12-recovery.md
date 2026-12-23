@@ -126,3 +126,17 @@ Title: **PSA: OpenAI's "recommended replacement" for a deprecated model is somet
 > One more thing from the same page that is worth knowing: a `model_not_found` error on its own does not confirm retirement — OpenAI says to check model availability before you stop retrying an ID.
 
 **If asked "why should I trust your table":** every row links to the vendor page it came from, and the CSV carries the same source column. We re-read both vendors' deprecation pages every Monday and correct what has moved.
+
+## 7. LinkedIn (your personal profile): which AI rules actually bind you in India
+
+*Drafted 23 December 2026. Post only once the new India AI tracker is live. Good for early January.*
+
+> Which AI rules do you actually have to follow in India today? Fewer than most people think, and one big date is coming.
+>
+> In force: the deepfake rules (IT Rules amendment, since 20 February 2026). They cover platforms and tools that make or share synthetic audio, images or video.
+>
+> Coming on 13 May 2027: the main duties under the DPDP Act. It isn't an AI law, but it applies to any AI product that processes personal data.
+>
+> Not law: the India AI Governance Guidelines (voluntary) and the plan for a single copyright licence for AI training (a proposal).
+>
+> We keep the list up to date, with the official source for each: https://www.globalainews.in/trackers/india-ai/

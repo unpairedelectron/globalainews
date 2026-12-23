@@ -3,31 +3,71 @@
 export interface TrackerRow {
   item: string;
   status?: string;
-  date: string; // date of the event or document (YYYY-MM-DD)
+  date: string; // date of the event or document (YYYY-MM-DD); empty when the source gives none
   detail: string;
   source: { label: string; url: string };
   checked: string; // YYYY-MM-DD the source was last checked
   article?: string;
+  force?: 'law' | 'phased' | 'not-law'; // rules only: is it binding?
+  who?: string; // rules only: who has to act, in plain words
 }
+
+export interface NextDate { date: string; what: string; detail: string; source: { label: string; url: string } }
 
 export interface TrackerSection { title: string; intro?: string; rows: TrackerRow[] }
 
 export const INDIA_AI_TRACKER: TrackerSection[] = [
   {
     title: 'Rules and regulation',
-    intro: 'What is legally in force for AI in India today, and what has only been proposed or announced.',
+    intro: 'What binds you today, what is coming, and what is only advice or a proposal.',
     rows: [
       {
         item: 'IT Rules amendment on synthetically generated information',
+        force: 'law',
+        who: 'Platforms, and AI tools that make or share synthetic audio, images or video.',
         status: 'In force',
         date: '2026-02-20',
-        detail: 'Notified on 10 February 2026 (G.S.R. 120(E)) and in force from 20 February. Adds due-diligence duties for intermediaries on specified synthetic audio, visual and audiovisual content.',
+        detail: 'India’s deepfake rules. Notified on 10 February 2026 and in force from 20 February. Specified unlawful synthetic content must be blocked and the rest prominently labelled. Unlawful content must come down within three hours of a court order or a reasoned written government intimation.',
         source: { label: 'Gazette of India, G.S.R. 120(E)', url: 'https://egazette.gov.in/WriteReadData/2026/269993.pdf' },
         checked: '2026-12-23',
-        article: 'india-ai-consultation-paper-what-is-law',
+        article: 'india-deepfake-rules-what-platforms-must-do',
+      },
+      {
+        item: 'Digital Personal Data Protection (DPDP) Act and Rules',
+        force: 'phased',
+        who: 'Any AI product that processes people’s digital personal data, including from outside India if it serves people here.',
+        status: 'Main duties start 13 May 2027',
+        date: '2026-11-13',
+        detail: 'Not an AI law, but it covers AI that uses personal data. The Rules were notified on 14 November 2025, and Consent Manager registration opened on 13 November 2026. People’s rights, companies’ obligations and the Board’s penalty powers are scheduled for 13 May 2027.',
+        source: { label: 'PIB, 14 November 2026', url: 'https://www.pib.gov.in/PressReleasePage.aspx?PRID=2336151' },
+        checked: '2026-12-23',
+        article: 'dpdp-act-ai-teams-consent-withdrawal',
+      },
+      {
+        item: 'India AI Governance Guidelines',
+        force: 'not-law',
+        who: 'Anyone building or deploying AI in India, as guidance.',
+        status: 'Voluntary',
+        date: '2025-11-05',
+        detail: 'Released by MeitY on 5 November 2025. They ask for transparency reports and a way to handle complaints, and say a separate AI law “is not needed” at this stage.',
+        source: { label: 'MeitY, India AI Governance Guidelines (PDF)', url: 'https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc2025115685601.pdf' },
+        checked: '2026-12-19',
+        article: 'india-ai-governance-guidelines-voluntary-vs-binding',
+      },
+      {
+        item: 'Copyright licence for AI training',
+        force: 'not-law',
+        who: 'AI developers who train on copyrighted work, and the people who own it.',
+        status: 'Proposal, needs a change to the Copyright Act',
+        date: '2025-12-08',
+        detail: 'A DPIIT working paper proposes one mandatory licence for training on copyrighted works, with royalties paid only once a system earns revenue. When we checked on 10 December 2026, we found no sign of its second part.',
+        source: { label: 'DPIIT working paper, Part 1', url: 'https://www.dpiit.gov.in/static/uploads/2025/12/ff266bbeed10c48e3479c941484f3525.pdf' },
+        checked: '2026-12-10',
+        article: 'india-ai-training-copyright-one-licence',
       },
       {
         item: 'Draft amendment on synthetic information (2025)',
+        force: 'not-law',
         status: 'Superseded draft',
         date: '2025-10-22',
         detail: 'MeitY’s October 2025 draft, which proposed a fixed 10% marking formula. The final February 2026 rules use different wording.',
@@ -37,6 +77,7 @@ export const INDIA_AI_TRACKER: TrackerSection[] = [
       },
       {
         item: 'Broader AI governance consultation paper',
+        force: 'not-law',
         status: 'Announced, not published',
         date: '2026-10-08',
         detail: 'The IT minister said a consultation paper would be floated within a month. When we checked on 23 December, MeitY’s What’s New page did not list it; a consultation paper would not itself be binding law.',
@@ -98,8 +139,8 @@ export const INDIA_AI_TRACKER: TrackerSection[] = [
     ],
   },
   {
-    title: 'Indian foundation models',
-    intro: 'Models released under the IndiaAI Mission, and whether you can actually download them.',
+    title: 'Indian AI models you can download',
+    intro: 'Open-weight models from Indian labs, and what each licence allows. Read the licence itself before commercial use.',
     rows: [
       {
         item: 'EKA-1 (Soket)',
@@ -119,8 +160,41 @@ export const INDIA_AI_TRACKER: TrackerSection[] = [
         checked: '2026-12-23',
         article: 'indiaai-eka-1-dhir-models-explained',
       },
+      {
+        item: 'Sarvam 30B and Sarvam 105B',
+        status: 'Downloadable (Apache 2.0)',
+        date: '2026-03-03',
+        detail: 'General chat models with 32 billion and 106 billion parameters. No access request needed. Sarvam’s separate translation model uses GPL-3.0, which has stricter sharing terms.',
+        source: { label: 'Sarvam, model page on Hugging Face', url: 'https://huggingface.co/sarvamai/sarvam-105b' },
+        checked: '2026-12-23',
+        article: 'indian-open-ai-models-compared',
+      },
+      {
+        item: 'Param2 17B Thinking (BharatGen)',
+        status: 'Downloadable after sign-in (Apache 2.0)',
+        date: '2026-02-16',
+        detail: 'Reasoning model from the government-funded group led by IIT Bombay, supporting all 22 Scheduled Indian languages. You must sign in to Hugging Face and share your contact details; approval is automatic.',
+        source: { label: 'BharatGen, model page on Hugging Face', url: 'https://huggingface.co/bharatgenai/Param2-17B-A2.4B-Thinking' },
+        checked: '2026-12-23',
+        article: 'indian-open-ai-models-compared',
+      },
+      {
+        item: 'Krutrim-2 Instruct (Ola Krutrim)',
+        status: 'Downloadable (its own licence)',
+        date: '2025-02-02',
+        detail: 'Not an open-source licence. Products that compete with Krutrim are barred at any size, and commercial use above 1 million monthly users needs a separate agreement.',
+        source: { label: 'Krutrim Community License Agreement v1.0', url: 'https://huggingface.co/krutrim-ai-labs/Krutrim-2-instruct/raw/main/LICENSE.md' },
+        checked: '2026-12-23',
+        article: 'indian-open-ai-models-compared',
+      },
     ],
   },
+];
+
+// Dated events still ahead. Past ones drop off the page by themselves.
+export const INDIA_NEXT_DATES: NextDate[] = [
+  { date: '2027-01-18', what: 'Bids close for up to 10,000 more AI compute units.', detail: 'C-DAC has moved this deadline before. Bids are due at 3:30 p.m. IST and open the next day.', source: { label: 'C-DAC corrigendum 6', url: 'https://www.cdac.in/index.aspx?id=tenders_India-AI-Corrigendum_6' } },
+  { date: '2027-05-13', what: 'The main DPDP duties begin.', detail: 'People gain rights over their data, companies’ obligations start, and the Data Protection Board can investigate and fine.', source: { label: 'PIB, 14 November 2026', url: 'https://www.pib.gov.in/PressReleasePage.aspx?PRID=2336151' } },
 ];
 
 export interface CapexRow {

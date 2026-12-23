@@ -104,7 +104,7 @@ curl -s -D - -o /dev/null -H 'Accept-Encoding: gzip' "$BASE/" | grep -qi '^conte
 
 echo "== K. Open datasets (CC BY downloads behind the trackers) =="
 c=$(code /datasets/); [ "$c" = 200 ] && ok "/datasets/ 200" || bad "/datasets/ returned $c"
-for d in model-retirements indian-language-token-premium india-gpu-prices bigtech-ai-capex-2026; do
+for d in model-retirements indian-language-token-premium india-gpu-prices india-ai-tracker bigtech-ai-capex-2026; do
   c=$(code /datasets/$d.csv)
   if [ "$c" = 200 ]; then
     rows=$(get /datasets/$d.csv | tail -n +2 | grep -c .)
