@@ -9,6 +9,7 @@ const fmt = (s: string) => new Date(`${s}T00:00:00Z`).toLocaleDateString('en-GB'
 const groups = [
   { key: 'law', name: 'In force', say: 'You must follow this now.' },
   { key: 'phased', name: 'Law, starting in stages', say: 'Passed, with the main duties on a fixed date.' },
+  { key: 'court', name: 'Before the courts', say: 'A first ruling exists, but it could change on appeal.' },
   { key: 'not-law', name: 'Not law', say: 'Voluntary, proposed or replaced. Useful to know, not binding.' },
 ] as const;
 ---
