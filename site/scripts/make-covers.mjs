@@ -1,4 +1,4 @@
-// Draws the 3D cover of every story from scripts/covers/scenes.js:
+// Draws the 3D cover of every story from src/scripts/covers/scenes.js:
 //   node scripts/make-covers.mjs                 stories and pages that have no picture yet
 //   node scripts/make-covers.mjs slug [slug...]  redraw these
 //   node scripts/make-covers.mjs --all           redraw everything (several minutes)
@@ -23,7 +23,7 @@ const FLOORS = {
 const dir = 'src/content/articles';
 const stories = fs.readdirSync(dir).filter((f) => f.endsWith('.md')).map((f) => ({ slug: f.slice(0, -3), cat: fs.readFileSync(path.join(dir, f), 'utf8').match(/^category:\s*"?(\w+)/m)[1] }));
 // Pages other than stories, and one picture per section for a story that has no scene yet.
-const scenes = fs.readFileSync('scripts/covers/scenes.js', 'utf8');
+const scenes = fs.readFileSync('src/scripts/covers/scenes.js', 'utf8');
 const extra = [...[...scenes.matchAll(/^  '(page-[a-z0-9-]+)': \['(\w+)'/gm)].map((m) => ({ slug: m[1], cat: m[2] })), ...Object.keys(FLOORS).filter((c) => c !== 'desk').map((cat) => ({ slug: `section-${cat}`, cat }))];
 const jobs = [...stories, ...extra].filter((s) => (want.length ? want.includes(s.slug) : all || !fs.existsSync(`${OUT}/${s.slug}.webp`)));
 fs.mkdirSync(OUT, { recursive: true });
@@ -35,12 +35,12 @@ const work = async () => {
   await page.route('http://covers.local/**', (r) => { const p = new URL(r.request().url()).pathname.slice(1); return p ? r.fulfill({ body: fs.readFileSync(p), contentType: TYPES[p.split('.').pop()] ?? 'text/plain' }) : r.fulfill({ contentType: 'text/html', body: `<style>@font-face{font-family:Inter4;src:url(/public/fonts/inter-latin-wght.woff2);font-weight:100 900}@font-face{font-family:Serif4;src:url(/public/fonts/source-serif-4-latin-wght.woff2);font-weight:200 900}</style><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>` }); });
   await page.goto('http://covers.local/');
   const v = INDIA_MAP.viewBox.split(' ').map(Number);
-  await page.evaluate(async ({ L, I, LAND }) => { window.LETTERS = L; window.INDIA = I; window.LAND = LAND; await Promise.all(['700 40px Inter4', '700 40px Serif4'].map((f) => document.fonts.load(f))); const [a, b] = await Promise.all([import('/scripts/covers/studio.js'), import('/scripts/covers/scenes.js')]); window.studio = { ...a, ...b }; }, { L: LETTERFORMS, I: { path: INDIA_MAP.path, w: v[2] }, LAND: JSON.parse(fs.readFileSync('src/data/land.json', 'utf8')) });
+  await page.evaluate(async ({ L, I, LAND }) => { await Promise.all(['700 40px Inter4', '700 40px Serif4'].map((f) => document.fonts.load(f))); const [a, b] = await Promise.all([import('/src/scripts/covers/studio.js'), import('/src/scripts/covers/scenes.js')]); Object.assign(a.lib, { LETTERS: L, INDIA: I, LAND }); window.studio = { ...a, ...b }; }, { L: LETTERFORMS, I: { path: INDIA_MAP.path, w: v[2] }, LAND: JSON.parse(fs.readFileSync('src/data/land.json', 'utf8')) });
   for (let job; (job = jobs.shift());) {
     try {
       const files = await page.evaluate(async ({ slug, cat, floors, draft }) => {
         const { SCENES, PAGES, DEFAULTS, shoot } = window.studio, [shade, build, view] = PAGES[slug]?.slice(1) ?? SCENES[slug] ?? DEFAULTS[cat];
-        const big = await shoot(build(), { floor: floors[shade], w: draft ? 480 : 1200, h: draft ? 320 : 800, n: draft ? 14 : 64, view });
+        const big = await shoot(build, { floor: floors[shade], w: draft ? 480 : 1200, h: draft ? 320 : 800, n: draft ? 14 : 64, view });
         const crop = (w, h, type, q) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; const s = Math.max(w / big.width, h / big.height); g.drawImage(big, (w - big.width * s) / 2, (h - big.height * s) / 2, big.width * s, big.height * s); return c.toDataURL(type, q).split(',')[1]; };
         return draft ? { '.webp': crop(480, 320, 'image/webp', 0.85) } : { '.webp': crop(1200, 800, 'image/webp', 0.84), '-600.webp': crop(600, 400, 'image/webp', 0.82), '-og.jpg': crop(1200, 630, 'image/jpeg', 0.86) };
       }, { ...job, floors: FLOORS[job.cat], draft });
