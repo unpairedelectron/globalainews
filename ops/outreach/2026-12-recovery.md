@@ -43,11 +43,18 @@ Title: **I compared published H100 prices in India: IndiaAI portal ₹153/hr vs 
 >
 > Has anyone here actually got IndiaAI portal access approved? Curious how long it took.
 
-## 3. Reddit r/OpenAI or r/LocalLLaMA: upcoming model shutdowns
+## 3. Reddit r/OpenAI: which of your models stop working in January (post before 6 January)
 
-Title: **Calendar of upcoming OpenAI and Claude model shutdowns (GPT-4o and GPT-4.1 go on 14 Jan)**
+*Rewritten 23 December 2026 around the new checker and calendar feed. Post only once both are live. Check the subreddit's self-promotion rules first.*
 
-> I keep getting caught out by deprecations, so I put every announced date into one table, read from the vendors' own deprecation pages:
+Title: **GPT-4o and GPT-4.1 leave the API on 14 Jan, tts-1 on 6 Jan. I made a free checker: paste your code, see what breaks**
+
+> I run a small AI news site. We keep a table of OpenAI and Anthropic shutdown dates, read from their own deprecation pages, and I've added two things to it:
+>
+> - **A checker.** Paste code or a config file and it lists every model ID that has a shutdown date, how many days are left, and the vendor's recommended replacement. It runs in your browser and nothing is uploaded.
+> - **A calendar feed.** Subscribe in Google, Apple or Outlook and the dates show up as events.
+>
+> Next up:
 >
 > - 6 Jan: tts-1, tts-1-hd, gpt-4o-mini-tts
 > - 14 Jan: gpt-4o, gpt-4o-mini, gpt-4.1, gpt-4.1-mini
@@ -55,10 +62,9 @@ Title: **Calendar of upcoming OpenAI and Claude model shutdowns (GPT-4o and GPT-
 > - 22 Jan: claude-opus-4-5
 > - 26 Feb: whisper-1 and the gpt-4o transcribe models
 >
-> Each row has the recommended replacement and a link to the source: https://www.globalainews.in/trackers/model-retirements/
-> CSV/JSON if you want to wire it into a check: https://www.globalainews.in/datasets/
+> https://www.globalainews.in/trackers/model-retirements/#check
 >
-> Tip: OpenAI's `GET /v1/models` returns a `shutdown_date` field, so you can automate this. Anthropic has no equivalent field.
+> These are the vendors' own API dates. Azure and Bedrock can differ. If I've missed one, tell me and I'll add it.
 
 ## 4. Hacker News ("Show HN" on a weekday morning, US time)
 

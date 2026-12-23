@@ -1,0 +1,95 @@
+---
+// "Is your code affected?": paste code or config, see which model IDs in it have
+// a shutdown date. Everything runs in the reader's browser.
+---
+<section class="mc" data-mc>
+  <h2 id="check">Is your code affected?</h2>
+  <p>Paste code, a config file or a list of model IDs. We’ll show what stops working, when, and what to move to.</p>
+  <label class="mc-label" for="mc-text">Your code or model list</label>
+  <textarea id="mc-text" rows="6" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder={'model: "gpt-4o-mini"'} data-mc-text></textarea>
+  <div class="mc-tools">
+    <button type="button" class="btn ghost" data-mc-example>Try an example</button>
+    <button type="button" class="btn ghost" data-mc-pick>Open files</button>
+    <button type="button" class="btn ghost" data-mc-clear hidden>Clear</button>
+    <input type="file" multiple hidden data-mc-files aria-label="Open files to check" />
+    <span class="meta">Checked in your browser. Nothing is uploaded.</span>
+  </div>
+  <p class="mc-sum" role="status" data-mc-sum></p>
+  <ul class="mc-list" data-mc-list></ul>
+  <p class="meta" data-mc-note hidden>“Not in our table” means we have no date for it. It may be current, or it may have been retired before 30 November 2026, when this table starts. We list OpenAI and Anthropic only.</p>
+</section>
+
+<style is:global>
+  .mc { margin: 40px 0; padding-top: 24px; border-top: 2px solid var(--ink); }
+  .mc h2 { margin-top: 0; }
+  .mc-label { display: block; font-weight: 600; font-size: 15px; margin: 16px 0 6px; }
+  .mc textarea { display: block; width: 100%; box-sizing: border-box; padding: 12px; border: 1px solid var(--line-2); border-radius: 0; background: var(--surface); color: var(--ink); font: 16px/1.5 var(--mono); resize: vertical; }
+  .mc-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; }
+  .mc-tools .btn { font-family: inherit; cursor: pointer; }
+  .mc-sum { margin: 20px 0 0; font-family: var(--serif); font-weight: 700; font-size: 22px; line-height: 1.3; }
+  .mc-sum:empty { display: none; }
+  .mc-list { list-style: none; margin: 12px 0 0; padding: 0; }
+  .mc-list li { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 2px 16px; align-items: baseline; margin: 0; padding: 14px 0; border-top: 1px solid var(--line); }
+  .mc-list .rt-status { justify-self: start; }
+  .mc-list code { overflow-wrap: anywhere; font-size: 15px; }
+  .mc-list p { grid-column: 2; margin: 0; font-size: 15px; line-height: 1.5; color: var(--muted); }
+  @media (max-width: 560px) { .mc-list li { grid-template-columns: minmax(0, 1fr); gap: 6px; } .mc-list p { grid-column: 1; } }
+</style>
+
+<script>
+  import { RETIREMENTS } from '../data/retirements';
+  import { scan } from '../lib/model-scan';
+  const root = document.querySelector<HTMLElement>('[data-mc]');
+  if (root) {
+    const $ = <T extends HTMLElement>(n: string) => root.querySelector<T>(`[data-mc-${n}]`)!;
+    const box = $<HTMLTextAreaElement>('text'), files = $<HTMLInputElement>('files');
+    const fmt = (s: string) => new Date(`${s}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+    const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`;
+    const run = () => {
+      const hits = scan(box.value, RETIREMENTS);
+      let gone = 0, dated = 0, models = 0;
+      $('list').replaceChildren(...hits.map(({ id, row, via, cloud }) => {
+        const li = document.createElement('li'), tag = document.createElement('span'), code = document.createElement('code');
+        const d = row?.date ? Math.ceil((Date.parse(`${row.date}T00:00:00Z`) - Date.now()) / 864e5) : 0;
+        const ends = row?.dateKind === 'shutdown', left = ends && d > 0;
+        models++; if (left) dated++; else if (ends) gone++;
+        code.textContent = id;
+        tag.textContent = !row ? 'Not in our table' : left ? `${plural(d, 'day')} left` : ends ? 'Gone' : row.dateKind === 'to-be-announced' ? 'Deprecated' : 'Active';
+        tag.className = 'rt-status ' + (!row ? '' : left ? (d <= 30 ? 'soon' : '') : ends ? 'soon' : row.dateKind === 'to-be-announced' ? 'soon' : 'ok');
+        const say: string[] = [];
+        if (row) {
+          say.push(ends ? `${left ? 'Stops' : 'Stopped'} working ${fmt(row.date)}.` : row.date ? `Won’t be retired before ${fmt(row.date)}.` : 'Shutdown date to be announced.');
+          if (ends && row.replacement !== '—') say.push(`Replacement: ${row.replacement}.`);
+          if (via) say.push(`Matched to ${via}, so check the exact version on ${row.vendor}’s page.`);
+          if (cloud) say.push('This looks like a cloud platform ID. Your platform’s own date applies, and it can differ.');
+        }
+        li.append(tag, code);
+        if (say.length) { const p = document.createElement('p'); 
+          for (const part of say.join(' ').split(/((?:gpt|claude)-[\w.-]*\w)/)) { // keep model names on one line
+            if (/^(gpt|claude)-/.test(part)) { const b = document.createElement('span'); b.className = 'nb'; b.textContent = part; p.append(b); } else p.append(part);
+          }
+          li.append(p); }
+        return li;
+      }));
+      const parts = [gone && `${gone} already gone`, dated && `${dated} with a shutdown date`].filter(Boolean);
+      $('sum').textContent = !box.value.trim() ? '' : !models ? 'No OpenAI or Anthropic model IDs found.' : `${plural(models, 'ID')} found: ${parts.join(', ') || 'none with a shutdown date in our table'}.`;
+      $('note').hidden = !hits.some((h) => !h.row);
+      $('clear').hidden = !box.value;
+    };
+    let timer = 0;
+    box.addEventListener('input', () => { clearTimeout(timer); timer = window.setTimeout(run, 150); });
+    $('example').addEventListener('click', () => {
+      box.value = 'CHAT_MODEL=gpt-4o-mini\nVOICE_MODEL=tts-1\nTRANSCRIBE_MODEL=whisper-1\nREVIEW_MODEL=claude-opus-4-5-20251101\nBATCH_MODEL=gpt-5-mini\nAGENT_MODEL=claude-sonnet-5-6';
+      run();
+    });
+    $('clear').addEventListener('click', () => { box.value = ''; run(); box.focus(); });
+    $('pick').addEventListener('click', () => files.click());
+    files.addEventListener('change', async () => {
+      const list = [...(files.files ?? [])].filter((f) => f.size < 2e6);
+      const text = (await Promise.all(list.map((f) => f.text()))).join('\n');
+      files.value = '';
+      if (text) { box.value = text; run(); }
+    });
+    if (box.value) run(); // the browser restored text after Back
+  }
+</script>

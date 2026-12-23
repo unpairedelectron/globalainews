@@ -25,7 +25,7 @@ const jsonLd = DATASETS.map((d) => ({
         <section class="person-card">
           <h2><a href={d.page}>{d.title}</a></h2>
           <p>{d.description}</p>
-          <p><a class="btn" href={`/datasets/${d.id}.csv`} download>Download CSV</a> <a class="btn ghost" href={`/datasets/${d.id}.json`}>JSON</a></p>
+          <p><a class="btn" href={`/datasets/${d.id}.csv`} download>Download CSV</a> <a class="btn ghost" href={`/datasets/${d.id}.json`}>JSON</a>{d.id === 'model-retirements' && <> <a class="btn ghost" href="/datasets/model-retirements.ics" download>Calendar</a></>}</p>
           <p class="meta">{d.rows.length} rows · Last checked {fmt(d.checked)} · Suggested credit: “{credit(d)}”</p>
         </section>
       ))}

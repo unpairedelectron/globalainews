@@ -3,10 +3,12 @@ import Base from '../../layouts/Base.astro';
 import PageBand from '../../components/PageBand.astro';
 import { SITE } from '../../site.config';
 import RetirementTable from '../../components/RetirementTable.astro';
+import ModelCheck from '../../components/ModelCheck.astro';
 import EmbedCode from '../../components/EmbedCode.astro';
 import { RETIREMENTS, SOURCES, NOTICE_POLICY } from '../../data/retirements';
 import { getArticles, articlePath, absolute } from '../../lib/articles';
 import { LICENSE, distribution, trackerBreadcrumb } from '../../lib/datasets';
+const feed = `${SITE.url.replace(/^https?:/, 'webcal:')}/datasets/model-retirements.ics`;
 const explainer = (await getArticles()).find((a) => a.id === 'ai-model-deprecations-december-2026');
 const lastChecked = RETIREMENTS.map((r) => r.checked).sort().at(-1)!;
 const fmt = (s: string) => new Date(`${s}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
@@ -37,7 +39,7 @@ const faq = [
   { q: 'Does “deprecated” mean a model has stopped working?', a: 'No. At both OpenAI and Anthropic a deprecated model still works until its shutdown or retirement date. It is a notice to migrate, not an outage.' },
   { q: 'Does pinning the undated model alias protect me?', a: 'No. Anthropic states that retiring claude-sonnet-4-5-20250929 also retires the undated claude-sonnet-4-5 ID. An alias hides which version you are on; it does not extend its life.' },
   { q: 'Do fine-tuned models outlive their base model?', a: 'No. OpenAI says fine-tuned versions follow the same shutdown schedule as their underlying base models.' },
-  { q: 'How can I check shutdown dates automatically?', a: 'For OpenAI, call GET /v1/models and read each model’s optional shutdown_date field. Anthropic has no equivalent field; it notifies affected customers by email and in its documentation.' },
+  { q: 'How can I check shutdown dates automatically?', a: 'For OpenAI, call GET /v1/models and read each model’s optional shutdown_date field. Anthropic has no equivalent field; it notifies affected customers by email and in its documentation. You can also subscribe to this page’s calendar feed, which carries the dates for both vendors.' },
 ];
 const jsonLd = [
   { '@type': 'Dataset', name: 'AI Model Retirement Tracker', description: 'Dated shutdown and retirement calendar for OpenAI and Anthropic models and API features, with the vendor-recommended replacement for each.', url: absolute('/trackers/model-retirements/'), creator: { '@type': 'Organization', '@id': `${SITE.url}/#organization`, name: SITE.name, url: `${SITE.url}/` }, license: LICENSE.url, dateModified: lastChecked, isAccessibleForFree: true, citation: Object.values(SOURCES).map((s) => s.url), distribution: distribution('model-retirements') },
@@ -57,8 +59,12 @@ const jsonLd = [
           <p><strong>Next up:</strong> on {fmt(nextDate!)}, {nextRows.map((r, i) => <>{i > 0 && '; '}{r.vendor} {r.kind === 'feature' ? 'ends' : verb(r)} <Fragment set:html={ids(r)} /></>)}.{nextModels.length > 0 && <> After that: {nextModels.map((r, i) => <>{i > 0 && (i === nextModels.length - 1 ? ' and ' : ', ')}<Fragment set:html={ids(r)} /> ({fmt(r.date)})</>)}.</>} Every date below is copied from the vendor’s own deprecation page; a deprecated model keeps working until its date.</p>
         </div>
       )}
+      <ModelCheck />
       <h2>The calendar</h2>
       <RetirementTable />
+      <h2 id="subscribe">Get these dates in your calendar</h2>
+      <p>Subscribe once and every shutdown date appears in your calendar. When a vendor moves a date and we update the table, your calendar follows.</p>
+      <p class="mc-tools"><a class="btn" href={`https://calendar.google.com/calendar/r?cid=${encodeURIComponent(feed)}`} rel="noopener">Add to Google Calendar</a> <a class="btn ghost" href={feed}>Apple or Outlook</a> <a class="btn ghost" href="/datasets/model-retirements.ics" download>Download .ics</a></p>
       <EmbedCode embed="/embed/model-retirements/" tracker="/trackers/model-retirements/" title="AI model retirement tracker" height={520} label="table" />
       <p class="meta">Free data: <a href="/datasets/model-retirements.csv" download>download CSV</a> · <a href="/datasets/model-retirements.json">JSON</a> · <a href="/datasets/">all open datasets</a> (CC BY 4.0)</p>
       <h2>These dates are first-party only</h2>

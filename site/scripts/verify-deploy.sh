@@ -115,6 +115,8 @@ for d in model-retirements indian-language-token-premium india-gpu-prices bigtec
     get /datasets/$d.json | grep -q '"attribution"' && ok "$d.json 200 with attribution" || bad "$d.json 200 but no attribution field"
   else bad "$d.json returned $c"; fi
 done
+n=$(get /datasets/model-retirements.ics | grep -c '^BEGIN:VEVENT')
+[ "$n" -ge 1 ] && ok "model-retirements.ics calendar feed, $n events" || bad "model-retirements.ics has no events"
 
 echo; echo "RESULT: $P passed, $F failed, $W info"
 [ $F -eq 0 ]
