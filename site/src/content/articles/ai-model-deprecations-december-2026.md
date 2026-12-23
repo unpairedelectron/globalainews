@@ -115,6 +115,8 @@ Two things, neither of them about cost.
 
 **Deprecation risk is an argument for weights you hold.** A model you run yourself does not get retired by someone else's calendar. That is a real advantage of open-weight models, and the reason it is worth knowing which Indian open models exist and what their licences permit — which we mapped in [India's open AI models](/article/indian-open-ai-models-compared/). The trade-off is that you inherit the maintenance you were previously renting.
 
+Once you have picked a replacement, check [what actually breaks when you switch](/article/model-migration-not-a-drop-in/). Google works differently: it [reroutes some old model names instead of failing them](/article/gemini-silent-model-reroutes/). For the current dates in one place, use our [model retirement tracker](/trackers/model-retirements/).
+
 For how to read what a model actually is before you commit to it, see our guide to [reading a model card](/article/how-to-read-an-ai-model-card/). For the policy rules that now govern building on these APIs, see [what changed in OpenAI's usage policies](/article/openai-usage-policies-november-2026/).
 
 ## What we don't know yet

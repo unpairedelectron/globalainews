@@ -8,9 +8,9 @@ export const PRICE_PRESETS = [
   // standing rates. Gemini 3.8 Flash is still on an introductory rate that
   // Google says rises to $1.50/$7.50 on 2027-01-01, so its label carries the
   // end date rather than letting a stale number look current.
-  { id: 'gemini-4-carbon', label: 'Gemini 4 Carbon', input: 4.0, output: 20.0, source: 'https://ai.google.dev/gemini-api/docs/pricing', checked: '2026-12-23' },
-  { id: 'gemini-3-8-flash', label: 'Gemini 3.8 Flash (rate to 31 Dec 2026)', input: 0.75, output: 3.75, source: 'https://ai.google.dev/gemini-api/docs/pricing', checked: '2026-12-23' },
-  { id: 'gemini-3-5-flash-lite', label: 'Gemini 3.5 Flash-Lite', input: 0.3, output: 2.5, source: 'https://ai.google.dev/gemini-api/docs/pricing', checked: '2026-12-23' },
+  { id: 'gemini-4-carbon', label: 'Gemini 4 Carbon', input: 4.0, output: 20.0, source: 'https://aistudio.google.com/docs/pricing', checked: '2026-12-23' },
+  { id: 'gemini-3-8-flash', label: 'Gemini 3.8 Flash (rate to 31 Dec 2026)', input: 0.75, output: 3.75, source: 'https://aistudio.google.com/docs/pricing', checked: '2026-12-23' },
+  { id: 'gemini-3-5-flash-lite', label: 'Gemini 3.5 Flash-Lite', input: 0.3, output: 2.5, source: 'https://aistudio.google.com/docs/pricing', checked: '2026-12-23' },
   // Added 2026-12-22, read from each vendor's own pricing page that day. The calculator had no
   // OpenAI or Anthropic preset at all, which left out the two vendors readers ask about most.
   // Both vendors price by prompt length, so the labels carry the tier rather than letting one

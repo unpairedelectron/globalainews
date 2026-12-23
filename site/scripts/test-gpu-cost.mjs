@@ -1,0 +1,21 @@
+// Run: node scripts/test-gpu-cost.mjs
+import assert from 'node:assert/strict';
+import { billed, hourly, hourlyLong, variant, memoryGb, gpusFor, breakEven } from '../src/lib/gpu-cost.ts';
+const r = { gpu: 'x', provider: 'p', gov: false, usd: false, size: 1, od: 100, servers: [], lt: 80, ltSize: 1, ltLabel: 'y' };
+assert.equal(hourly(r, 3), 300);
+assert.equal(billed({ ...r, size: 8 }, 1), 8, 'an 8-GPU instance is billed whole');
+assert.equal(hourly({ ...r, size: 8 }, 9), 1600);
+const s = { ...r, servers: [{ gpus: 2, price: 250, term: 190, as: 'NVL' }, { gpus: 8, price: 900, term: 700 }] };
+assert.equal(hourly(s, 1), 100);
+assert.equal(hourly(s, 2), 250);
+assert.equal(hourly(s, 11), 900 + 250 + 100);
+assert.equal(hourlyLong(s, 11), 700 + 190 + 80);
+assert.equal(variant(s, 2), 'NVL');
+assert.equal(variant(s, 8), undefined);
+assert.equal(hourlyLong({ ...r, ltSize: 8 }, 1), 640);
+assert.equal(memoryGb(70, 16), 168);
+assert.equal(gpusFor(168, 80), 4, '3 GPUs would do, but models split across 1, 2, 4 or 8');
+assert.equal(gpusFor(80, 80), 1);
+assert.equal(gpusFor(1000, 80), null);
+assert.equal(breakEven(100, 1, 1, 100), 1e6);
+console.log('gpu-cost: all checks passed');

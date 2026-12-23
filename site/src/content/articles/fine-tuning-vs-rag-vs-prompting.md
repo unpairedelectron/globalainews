@@ -125,7 +125,7 @@ And in practice these combine. A fine-tuned small model with a retrieval step an
 
 **Indian startups and developers.** If fine-tuning was in your plan via OpenAI, that plan needs revisiting now rather than in January. The open-weight plus LoRA route is more work but removes the vendor-timeline risk entirely, and it runs on hardware you can rent domestically — our coverage of the [IndiaAI GPU tender](/article/indiaai-10000-gpu-tender-explained/) sets out that capacity.
 
-**Teams already running fine-tuned OpenAI models.** Check which base model yours sits on against the shutdown dates, and plan the migration. Inference continuing "until the base models are deprecated" is a shorter promise than it sounds. [2][3]
+**Teams already running fine-tuned OpenAI models.** Check which base model yours sits on against the [shutdown dates](/trackers/model-retirements/), and [plan the migration](/article/model-migration-not-a-drop-in/). Inference continuing "until the base models are deprecated" is a shorter promise than it sounds. [2][3]
 
 **Anyone writing an AI roadmap.** The lesson generalises beyond this one wind-down: a capability you rent can be withdrawn on the provider's schedule. Weigh that against the convenience.
 

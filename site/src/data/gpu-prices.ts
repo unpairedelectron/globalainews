@@ -21,20 +21,23 @@ export interface GpuOffer {
   gpus: number;         // GPUs in the instance the price refers to
   price: number;        // per instance per hour, on-demand
   currency: 'INR' | 'USD';
-  term?: { label: string; price: number }; // cheapest published longer-term rate, per instance per hour
+  // Bigger servers whose listed price is not simply the 1-GPU price times the GPUs. Price per server-hour;
+  // `as` names the variant when the cheapest listing is a different one.
+  servers?: { gpus: number; price: number; term: number; as?: string }[];
+  term?: { label: string; price: number; gpus?: number }; // cheapest published longer-term rate, per instance per hour; gpus: smallest number sold on that term
   region?: string;
   notes?: string;
   source: { label: string; url: string };
   checked: string;      // YYYY-MM-DD
 }
 
-export const GPUS: Record<GpuKey, { name: string; blurb: string }> = {
-  h100: { name: 'NVIDIA H100', blurb: 'The workhorse for training and serving large models; 80 GB (SXM) or 94 GB (NVL).' },
-  h200: { name: 'NVIDIA H200', blurb: 'H100 with 141 GB of faster memory; fits bigger models per GPU.' },
-  b200: { name: 'NVIDIA B200', blurb: 'Blackwell generation; the newest GPU most Indian providers list.' },
-  'a100-80': { name: 'NVIDIA A100 80 GB', blurb: 'Previous generation; still common for fine-tuning and inference.' },
-  'rtx-pro-6000': { name: 'NVIDIA RTX PRO 6000', blurb: '96 GB Blackwell card for inference and graphics; double the L40S’s memory.' },
-  l40s: { name: 'NVIDIA L40S', blurb: '48 GB inference and graphics card; the cheapest serious option for serving models.' },
+export const GPUS: Record<GpuKey, { name: string; gb: number; blurb: string }> = {
+  h100: { name: 'NVIDIA H100', gb: 80, blurb: 'The workhorse for training and serving large models; 80 GB (SXM) or 94 GB (NVL).' },
+  h200: { name: 'NVIDIA H200', gb: 141, blurb: 'H100 with 141 GB of faster memory; fits bigger models per GPU.' },
+  b200: { name: 'NVIDIA B200', gb: 180, blurb: 'Blackwell generation; the newest GPU most Indian providers list.' },
+  'a100-80': { name: 'NVIDIA A100 80 GB', gb: 80, blurb: 'Previous generation; still common for fine-tuning and inference.' },
+  'rtx-pro-6000': { name: 'NVIDIA RTX PRO 6000', gb: 96, blurb: '96 GB Blackwell card for inference and graphics; double the L40S’s memory.' },
+  l40s: { name: 'NVIDIA L40S', gb: 48, blurb: '48 GB inference and graphics card; the cheapest serious option for serving models.' },
 };
 
 // Exchange rate: derived from the ECB euro foreign exchange reference rates. The ECB lets anyone reuse its
@@ -66,12 +69,12 @@ export const GPU_OFFERS: GpuOffer[] = [
   // ---- H100 ----
   { gpu: 'h100', provider: 'IndiaAI Compute Portal', route: 'IndiaAI', product: 'H100SXM.1x', variant: 'H100 SXM 80 GB', gpus: 1, price: 153.0, currency: 'INR', term: { label: '12-month reserved', price: 117.0 }, notes: 'Eligible, approved projects only. Before the subsidy of up to 40%. GST extra.', source: INDIAAI, checked: C },
   { gpu: 'h100', provider: 'E2E Networks', route: 'Indian cloud', product: 'H100', variant: 'H100 80 GB', gpus: 1, price: 379.05, currency: 'INR', term: { label: 'Committed (3+ months)', price: 347.7 }, notes: 'Spot (interruptible) ₹70/hr. GST extra.', source: E2E, checked: C },
-  { gpu: 'h100', provider: 'Yotta Shakti Cloud', route: 'Indian cloud', product: 'VM – 1 x H100 On Demand', variant: 'H100 SXM 80 GB', gpus: 1, price: 596, currency: 'INR', term: { label: 'Bare metal, 8 GPUs, monthly', price: 428 }, notes: 'Bare-metal rate is per GPU for an 8-GPU server. Tax treatment not stated on the page.', source: YOTTA, checked: C },
+  { gpu: 'h100', provider: 'Yotta Shakti Cloud', route: 'Indian cloud', product: 'VM – 1 x H100 On Demand', variant: 'H100 SXM 80 GB', gpus: 1, price: 596, currency: 'INR', term: { label: 'Bare metal, 8 GPUs, monthly', price: 428, gpus: 8 }, notes: 'Bare-metal rate is per GPU for an 8-GPU server. Tax treatment not stated on the page.', source: YOTTA, checked: C },
   { gpu: 'h100', provider: 'AWS', route: 'Hyperscaler (India region)', product: 'p5.4xlarge', variant: 'H100 80 GB', gpus: 1, price: 8.256, currency: 'USD', region: 'Mumbai (ap-south-1)', notes: 'Linux, on-demand. Taxes extra.', source: AWS, checked: C },
   { gpu: 'h100', provider: 'Microsoft Azure', route: 'Hyperscaler (India region)', product: 'NC40ads H100 v5', variant: 'H100 NVL 94 GB', gpus: 1, price: 9.772, currency: 'USD', region: 'Central India (Pune)', notes: 'Linux, pay-as-you-go. A different H100 variant (NVL). Taxes extra.', source: AZURE, checked: C },
 
   // ---- H200 ----
-  { gpu: 'h200', provider: 'IndiaAI Compute Portal', route: 'IndiaAI', product: 'H200SXM.1x', variant: 'H200 SXM 141 GB', gpus: 1, price: 140.0, currency: 'INR', term: { label: '12-month reserved', price: 100.0 }, notes: 'The portal also lists 2- and 4-GPU H200 SXM instances at ₹255 per GPU-hour. Eligible projects only; before subsidy; GST extra.', source: INDIAAI, checked: C },
+  { gpu: 'h200', provider: 'IndiaAI Compute Portal', route: 'IndiaAI', product: 'H200SXM.1x', variant: 'H200 SXM 141 GB', gpus: 1, price: 140.0, servers: [{ gpus: 2, price: 292.75, term: 276.18, as: 'H200 NVL' }, { gpus: 4, price: 585.5, term: 552.36, as: 'H200 NVL' }, { gpus: 8, price: 1125, term: 785 }], currency: 'INR', term: { label: '12-month reserved', price: 100.0 }, notes: 'Two- and four-GPU H200 SXM servers are listed at ₹255 per GPU-hour; the H200 NVL is about ₹146 per GPU-hour in every size. Eligible projects only; before subsidy; GST extra.', source: INDIAAI, checked: C },
   { gpu: 'h200', provider: 'E2E Networks', route: 'Indian cloud', product: 'H200', variant: 'H200 141 GB', gpus: 1, price: 502.55, currency: 'INR', term: { label: 'Committed (3+ months)', price: 462.65 }, notes: 'Spot ₹88/hr. GST extra.', source: E2E, checked: C },
   { gpu: 'h200', provider: 'AWS', route: 'Hyperscaler (India region)', product: 'p5en.48xlarge', variant: 'H200 141 GB', gpus: 8, price: 75.9552, currency: 'USD', region: 'Mumbai (ap-south-1)', notes: 'Sold as an 8-GPU instance only. Linux, on-demand. Taxes extra.', source: AWS, checked: C },
 
@@ -92,9 +95,9 @@ export const GPU_OFFERS: GpuOffer[] = [
   { gpu: 'rtx-pro-6000', provider: 'Microsoft Azure', route: 'Hyperscaler (India region)', product: 'NC144lds xl RTXPRO6000BSE v6', variant: 'RTX PRO 6000 Server Edition 96 GB', gpus: 1, price: 7.7, currency: 'USD', region: 'Central India (Pune)', notes: 'Smallest size with a whole GPU; Azure also rents quarter- and half-GPU sizes. Linux, pay-as-you-go. Taxes extra.', source: AZURE, checked: C },
 
   // ---- L40S ----
-  { gpu: 'l40s', provider: 'IndiaAI Compute Portal', route: 'IndiaAI', product: 'L40S.1x', variant: 'L40S 48 GB', gpus: 1, price: 67.5, currency: 'INR', term: { label: '12-month reserved', price: 45.0 }, notes: 'Eligible projects only; before subsidy; GST extra.', source: INDIAAI, checked: C },
+  { gpu: 'l40s', provider: 'IndiaAI Compute Portal', route: 'IndiaAI', product: 'L40S.1x', variant: 'L40S 48 GB', gpus: 1, price: 67.5, servers: [{ gpus: 4, price: 306, term: 180 }], currency: 'INR', term: { label: '12-month reserved', price: 45.0 }, notes: 'A four-GPU server is listed at ₹76.50 per GPU-hour. Eligible projects only; before subsidy; GST extra.', source: INDIAAI, checked: C },
   { gpu: 'l40s', provider: 'E2E Networks', route: 'Indian cloud', product: 'L40S', variant: 'L40S 48 GB', gpus: 1, price: 102, currency: 'INR', notes: 'GST extra.', source: E2E, checked: C },
-  { gpu: 'l40s', provider: 'Yotta Shakti Cloud', route: 'Indian cloud', product: 'VM – 1 x L40S On Demand', variant: 'L40S 48 GB', gpus: 1, price: 302, currency: 'INR', term: { label: 'Bare metal, 4 GPUs, monthly', price: 238 }, notes: 'Bare-metal rate is per GPU for a 4-GPU server. Tax treatment not stated on the page.', source: YOTTA, checked: C },
+  { gpu: 'l40s', provider: 'Yotta Shakti Cloud', route: 'Indian cloud', product: 'VM – 1 x L40S On Demand', variant: 'L40S 48 GB', gpus: 1, price: 302, currency: 'INR', term: { label: 'Bare metal, 4 GPUs, monthly', price: 238, gpus: 4 }, notes: 'Bare-metal rate is per GPU for a 4-GPU server. Tax treatment not stated on the page.', source: YOTTA, checked: C },
   { gpu: 'l40s', provider: 'AWS', route: 'Hyperscaler (India region)', product: 'g6e.xlarge', variant: 'L40S 48 GB', gpus: 1, price: 2.235, currency: 'USD', region: 'Mumbai (ap-south-1)', notes: 'Linux, on-demand. Taxes extra.', source: AWS, checked: C },
 ];
 

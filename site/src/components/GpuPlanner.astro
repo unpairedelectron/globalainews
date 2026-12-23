@@ -1,0 +1,92 @@
+---
+// "What would it cost to run your own model?": model size in, monthly cost in
+// India out, with the point where renting beats paying for an API.
+import { GPUS, FX } from '../data/gpu-prices';
+import { PRICE_PRESETS } from '../data/prices';
+import type { Rate } from '../lib/gpu-cost';
+interface Props { rates: Rate[] }
+const { rates } = Astro.props;
+const data = { rates, fx: FX.inrPerUsd, gpus: Object.entries(GPUS).map(([id, g]) => ({ id, name: g.name.replace('NVIDIA ', ''), gb: g.gb })) };
+---
+<section class="gp" data-gp={JSON.stringify(data)}>
+  <h2 id="run-your-own">What would it cost to run your own model?</h2>
+  <p>Enter the size of an open model. We’ll work out how many GPUs hold it, what they cost a month in India, and how busy they must be to beat an API.</p>
+  <form class="gpu-calc" onsubmit="return false">
+    <label>Model size, billion parameters <input name="b" type="number" min="1" max="2000" step="any" value="70" inputmode="decimal" /></label>
+    <label>Precision <select name="bits"><option value="16">16-bit (full quality)</option><option value="8">8-bit (half the memory)</option><option value="4">4-bit (a quarter)</option></select></label>
+    <label>Hours a day <input name="h" type="number" min="1" max="24" value="24" inputmode="numeric" /></label>
+    <label>Compare with <select name="api">{PRICE_PRESETS.map((p) => <option value={`${p.input}|${p.output}`} selected={p.id === 'gpt-6-2-sol'}>{p.label}</option>)}</select></label>
+  </form>
+  <div aria-live="polite">
+    <p class="gp-sum" data-gp-sum>Turn on JavaScript to use this planner.</p>
+    <p data-gp-api></p>
+  </div>
+  <ul class="gp-list" data-gp-list></ul>
+  <details class="gp-how">
+    <summary>How we work this out</summary>
+    <ul>
+      <li><strong>Memory:</strong> parameters × bytes per parameter, plus 20% for the cache and working memory. Long prompts and many users at once need more.</li>
+      <li><strong>GPUs:</strong> one server with 1, 2, 4 or 8 GPUs, because serving software splits a model evenly.</li>
+      <li><strong>Price:</strong> on-demand list price from the table below, before tax. If a provider only rents eight at a time, we count eight. A month is 30 days.</li>
+      <li><strong>Break-even:</strong> the token volume at which the API bill equals the server’s hourly cost, with three input tokens for each output token and no caching or batch discounts. It says nothing about which model answers better, or whether one server can process that many tokens. Test that first.</li>
+    </ul>
+  </details>
+</section>
+
+<style is:global>
+  .gp { margin: 48px 0; padding-top: 24px; border-top: 2px solid var(--ink); }
+  .gp h2 { margin-top: 0; }
+  .gp-sum { margin: 22px 0 8px; font-family: var(--serif); font-weight: 700; font-size: clamp(21px, 2.4vw, 27px); line-height: 1.3; max-width: 34em; }
+  .gp-list { list-style: none; margin: 20px 0 0; padding: 0; }
+  .gp-list li { display: grid; grid-template-columns: 190px minmax(0, 1fr) minmax(0, 1fr); gap: 2px 20px; align-items: baseline; margin: 0; padding: 14px 0; border-top: 1px solid var(--line); font-size: 15px; }
+  .gp-list strong { font-size: 17px; }
+  .gp-list .num { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 16px; }
+  .gp-list li.best strong { color: var(--accent); }
+  .gp-list .meta { display: block; margin: 0; }
+  .gp-how { margin-top: 16px; font-size: 15px; }
+  .gp-how summary { cursor: pointer; font-weight: 600; padding: 10px 0; }
+  @media (max-width: 640px) { .gp-list li { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .gp-list strong { grid-column: 1 / -1; } }
+</style>
+
+<script>
+  import { hourly, billed, memoryGb, gpusFor, breakEven, variant, type Rate } from '../lib/gpu-cost';
+  const root = document.querySelector<HTMLElement>('[data-gp]');
+  if (root) {
+    const { rates, fx, gpus } = JSON.parse(root.dataset.gp!) as { rates: Rate[]; fx: number; gpus: { id: string; name: string; gb: number }[] };
+    const form = root.querySelector('form')!, $ = (n: string) => root.querySelector<HTMLElement>(`[data-gp-${n}]`)!;
+    const rs = (n: number, usd = false) => `${usd ? '≈' : ''}₹${Math.round(n).toLocaleString('en-IN')}`;
+    const count = (n: number) => (n >= 1e6 ? `${(n / 1e6).toLocaleString('en-IN', { maximumFractionDigits: n < 1e7 ? 1 : 0 })} million` : Math.round(n / 1000) * 1000 >= 1000 ? (Math.round(n / 1000) * 1000).toLocaleString('en-IN') : Math.round(n).toLocaleString('en-IN'));
+    const el = (tag: string, cls: string, text: string) => { const e = document.createElement(tag); if (cls) e.className = cls; e.textContent = text; return e; };
+    const num = (v: FormDataEntryValue | null, lo: number, hi: number, or: number) => Math.min(hi, Math.max(lo, Number(v) || or));
+    const update = () => {
+      const f = new FormData(form), size = num(f.get('b'), 0.1, 2000, 70), hours = num(f.get('h'), 1, 24, 24) * 30;
+      const gb = memoryGb(size, Number(f.get('bits')));
+      const plans = gpus.flatMap((g) => {
+        const n = gpusFor(gb, g.gb); if (!n) return [];
+        const at = (gov: boolean) => rates.filter((r) => r.gpu === g.id && r.gov === gov).sort((a, b) => hourly(a, n) - hourly(b, n))[0];
+        const open = at(false); return open ? [{ g, n, open, gov: at(true) }] : [];
+      }).sort((a, b) => hourly(a.open, a.n) - hourly(b.open, b.n));
+      const best = plans[0];
+      if (!best) {
+        $('sum').textContent = `This model needs about ${Math.round(gb).toLocaleString('en-IN')} GB, more than eight of any GPU we track can hold.`;
+        $('api').textContent = 'Try a lower precision, or plan for several servers.'; $('list').replaceChildren(); return;
+      }
+      const cost = hourly(best.open, best.n);
+      $('sum').textContent = `About ${Math.round(gb).toLocaleString('en-IN')} GB of memory. The cheapest option we track is ${best.n}\u00a0×\u00a0${best.g.name.replaceAll(' ', '\u00a0')} at ${best.open.provider}: ${rs(cost * hours, best.open.usd)} a month.`;
+      const api = form.elements.namedItem('api') as HTMLSelectElement, [i, o] = api.value.split('|').map(Number);
+      const t = breakEven(cost, i, o, fx);
+      $('api').textContent = `${api.selectedOptions[0].text.replace(/ \(.*/, '')} costs the same once you use about ${count(t)} tokens an hour, or ${Math.round(t / 3600).toLocaleString('en-IN')} a second, for every hour the server runs. Below that, the API is cheaper.`;
+      $('list').replaceChildren(...plans.map((p) => {
+        const li = document.createElement('li'); if (p === best) li.className = 'best';
+        const cell = (label: string, r?: Rate) => {
+          const d = document.createElement('div');
+          d.append(el('span', 'num', r ? rs(hourly(r, p.n) * hours, r.usd) : '—'), el('span', 'meta', label + (r && billed(r, p.n) > p.n ? `, sold in ${r.size}s` : '') + (r && variant(r, p.n) ? `, as ${variant(r, p.n)}` : '')));
+          return d;
+        };
+        li.append(el('strong', '', `${p.n} × ${p.g.name}`), cell(`a month at ${p.open.provider}`, p.open), cell('on IndiaAI, if approved', p.gov));
+        return li;
+      }));
+    };
+    form.addEventListener('input', update); form.addEventListener('change', update); update();
+  }
+</script>

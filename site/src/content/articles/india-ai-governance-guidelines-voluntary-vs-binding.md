@@ -21,7 +21,7 @@ takeaways:
 
 MeitY unveiled them on 5 November 2025 under the IndiaAI Mission. The text says voluntary measures are not legally binding, and that “at this stage, a separate law to regulate AI is not needed.” [2]
 
-Enforceable duties sit in other instruments. The IT Rules amendment on synthetically generated information came into force on 20 February 2026. [4] The DPDP Act is a statute with a phased start: Consent Manager registration from 13 November 2026, and Data Fiduciary obligations and penalty powers scheduled for 13 May 2027. [6][7][8]
+[Enforceable duties](/trackers/india-ai/) sit in other instruments. The IT Rules amendment on synthetically generated information came into force on 20 February 2026. [4] The DPDP Act is a statute with a phased start: Consent Manager registration from 13 November 2026, and Data Fiduciary obligations and penalty powers scheduled for 13 May 2027. [6][7][8]
 
 The document carries a foreword by S. Krishnan, Secretary MeitY, and its own text makes the same point the launch coverage did: “at this stage, a separate law to regulate AI is not needed.” [2]
 
@@ -90,7 +90,7 @@ Section 3 covers digital personal data processed in India, and processing outsid
 
 ## Gaps the guidelines leave open
 
-Three items are later work, not duties in this PDF. The committee wants the IT Act amended so developers and deployers fit definitions such as “intermediary,” with graded liability by function, risk and due diligence. [2] On copyright, it says section 52’s fair-dealing exceptions are for private, non-commercial use and do not extend to organisational research, so they may not cover modern training. A DPIIT committee set up in April 2025 may look at text and data mining. No amendment is announced. [2] On provenance, watermarks and C2PA are discussed, with the risk they can be bypassed. The label that binds is Rule 3(3). [2][4]
+Three items are later work, not duties in this PDF. The committee wants the IT Act amended so developers and deployers fit definitions such as “intermediary,” with graded liability by function, risk and due diligence. [2] On copyright, it says section 52’s fair-dealing exceptions are for private, non-commercial use and do not extend to organisational research, so they may not cover modern training. [A DPIIT committee](/article/india-ai-training-copyright-one-licence/) set up in April 2025 may look at text and data mining. No amendment is announced. [2] On provenance, watermarks and C2PA are discussed, with the risk they can be bypassed. The label that binds is Rule 3(3). [2][4]
 
 ## What this means if you build or study AI in India
 

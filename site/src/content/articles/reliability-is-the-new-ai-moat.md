@@ -33,7 +33,7 @@ That is real progress. But 66.3% still means about one failed attempt in three, 
 
 ## What OSWorld measures
 
-OSWorld puts an agent in front of a real operating system and asks it to complete an open-ended task: editing a spreadsheet, changing a setting, moving data between applications. Each task has its own starting setup and an evaluation script that checks the end result. [2]
+OSWorld puts an agent in front of a real operating system and asks it to complete an open-ended task: editing a spreadsheet, changing a setting, moving data between applications. Each task has its own starting setup and an evaluation script that checks the end result. [2] For a product that already works this way, see [OpenAI’s Skydive and what its red team found](/article/openai-skydive-computer-use-safety/).
 
 When the benchmark launched in April 2024, the best model succeeded on 12.24% of tasks, while people managed 72.36%. The authors said the models struggled mainly with “GUI grounding and operational knowledge”, that is, finding the right thing on screen and knowing how software works. [2]
 

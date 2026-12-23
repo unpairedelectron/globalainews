@@ -37,7 +37,7 @@ Researchers from Stanford and elsewhere tested how well models use information s
 
 **What this means in practice:** pasting a 300-page report into a prompt and asking a question will often work, but not reliably. If accuracy matters, put the key material near the start or end, ask the model to quote the passage it relied on, and check it.
 
-Long contexts also cost more. Most providers charge per token, and longer inputs take longer to process.
+Long contexts also cost more. Most providers [charge per token](/tools/token-cost-calculator/), and longer inputs take longer to process.
 
 ## Memory: what the app saves for you
 
@@ -58,7 +58,7 @@ How it works:
 2. When a question arrives, the system **retrieves** the most relevant chunks.
 3. Those chunks are inserted into the prompt, and the model **generates** an answer based on them—ideally citing which chunk it used.
 
-RAG’s strengths are that it can cover far more material than any context window, stays current when documents change, and makes answers traceable to a source. Its weak point is retrieval: if the search step fetches the wrong passages, the model answers from the wrong material, often confidently.
+RAG’s strengths are that it can cover far more material than any context window, stays current when documents change, and makes answers traceable to a source. Its weak point is retrieval: if the search step fetches the wrong passages, the model answers from the wrong material, [often confidently](/article/what-is-an-ai-hallucination/).
 
 ## Which one do you need?
 

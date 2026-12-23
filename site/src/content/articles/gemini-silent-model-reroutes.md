@@ -7,6 +7,7 @@ image: "/images/articles/gemini-silent-model-reroutes/hero.jpg"
 imageAlt: "Google Doesn't Fail Deprecated Model Calls. It Reroutes Them — Into Breaking Changes"
 tags: ["Gemini", "Deprecations", "API", "Pricing"]
 date: "2026-12-10T07:30:00Z"
+updated: "2026-12-23"
 takeaways:
   - "OpenAI and Anthropic fail requests to retired models. Google reroutes them: from 1 December 2026, calls to gemini-2.5-pro \"automatically route to gemini-3.8-flash and be billed at Gemini 3.8 Flash rates\"."
   - "The reroute is not a drop-in. Google's own notice lists breaking changes: function calling and thought_signature validation, thinking_level replacing thinking_budget, and removed sampling parameters and prefilled model turns."
@@ -74,6 +75,8 @@ Two separate price events. The change itself is recorded in Google's API changel
 | Input | $2.00 | **$4.00** |
 | Output (including thinking tokens) | $10.00 | **$20.00** |
 | Context caching (cached input) | not published | **$0.20** |
+
+Argon itself is now gone as a separate model. Since 15 December, requests to `gemini-4-argon` from existing projects go to `gemini-4-carbon` at the same rates, and new projects cannot call it. Google warns that Carbon “can spend more thinking tokens on complex tasks”, which can raise both cost and waiting time. [2]
 
 A doubling, on both models, on the same day. And on Carbon the billing base is wide: "Every token the model processes is counted and billed, including thinking tokens and internal tool system instructions and function declarations when using grounding." [1] Neither model is on the free tier.
 
@@ -147,7 +150,7 @@ Log the model ID from each response and alert when it changes, rather than relyi
 **Primary**
 
 1. Google, *Gemini API pricing* — the current Gemini 4 Carbon and Argon rates, the Gemini 3.8 Flash tiers dated "through December 31, 2026" and "starting January 1, 2027", Gemini 3.5 Flash-Lite, Gemini 2.5 Pro and Flash rates, grounding allowances and the per-search-query billing note. This page shows rates in force, not the change itself. Accessed 1 December 2026; re-read 10 December 2026. https://ai.google.dev/gemini-api/docs/pricing
-2. Google, *Gemini API changelog* — the deprecation and automatic-routing notices for `gemini-2.5-pro`, `gemini-2.5-flash`, `gemini-omni-1.1-flash`, `gemini-3.7-flash`, `gemini-3.5-flash` and `gemini-embedding-2-preview`, including the listed breaking API changes. Accessed 1 December 2026; re-read 10 December 2026. https://ai.google.dev/gemini-api/docs/changelog
+2. Google, *Gemini API changelog* — the deprecation and automatic-routing notices for `gemini-2.5-pro`, `gemini-2.5-flash`, `gemini-omni-1.1-flash`, `gemini-3.7-flash`, `gemini-3.5-flash` and `gemini-embedding-2-preview`, including the listed breaking API changes. The Argon routing notice of 15 December was read on 23 December 2026. Accessed 1 December 2026; re-read 10 December 2026. https://aistudio.google.com/docs/changelog
 3. Google, *Gemini API models* — the restriction of 2.5 access to prior users, the capacity rationale, and the status of `gemini-2.5-flash-lite`. Accessed 1 December 2026; re-read 10 December 2026. https://ai.google.dev/gemini-api/docs/models
 4. OpenAI, *Deprecations* — the "Shutdown" lifecycle state. Re-read 10 December 2026. https://developers.openai.com/api/docs/deprecations
 5. Anthropic, *Model deprecations* — the "Retired" lifecycle state. Re-read 10 December 2026. https://platform.claude.com/docs/en/about-claude/model-deprecations

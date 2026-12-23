@@ -79,7 +79,7 @@ All read from the Hub's API on 15 December 2026. [2] Every one of these reposito
 
 **The counting is not like-for-like, and the difference matters.** Hugging Face's documentation explains that it counts downloads using a set of "query files", and that "GGUF files are self-contained and are not tied to a single library, so all of them are counted for downloads. This will double count downloads in the case a user performs cloning of a whole repository, but most users and interfaces download a single GGUF file for a given repo." [3] It also notes that every request, "including GET and HEAD", is counted, and that deduplicating users or excluding CI/CD traffic requires Publisher Analytics. [3]
 
-So the exact multiple is not trustworthy. The direction is: a community quantisation is being pulled far more than the model's own repositories, and that is consistent with how people actually run these models locally — one GGUF file, through a tool that expects one.
+So the exact multiple is not trustworthy. The direction is: a community quantisation is being pulled far more than the model's own repositories, and that is consistent with how people actually run these models locally — one [GGUF file](/article/gguf-quantisation-names-explained/), through a tool that expects one.
 
 Note too that likes and downloads point in opposite directions here. The official repo has the most likes (9,660) and a fraction of the downloads. Likes track attention; downloads track use.
 
@@ -111,7 +111,7 @@ It also strengthens a point we made when mapping [India's open AI models](/artic
 ## What we don't know yet
 
 - **How much VRAM a given runtime needs.** We measured download size, which is runtime-independent. Peak memory depends on the serving stack, offloading, quantisation at load time, KV cache and concurrency.
-- **What the community builds changed.** We report their licences and download counts, not an audit of their conversion settings or behaviour. We have not tested any of them.
+- **What the community builds changed.** We report their licences and [download counts](/article/huggingface-download-counts-explained/), not an audit of their conversion settings or behaviour. We have not tested any of them.
 - **Whether the download comparison would survive deduplication.** Hugging Face says that requires Publisher Analytics, which we do not have. [3]
 - **Quality cost of each precision.** Qwen publishes both BF16 and FP8 without, as far as we found, a published quality comparison between them. We make no claim about the gap.
 

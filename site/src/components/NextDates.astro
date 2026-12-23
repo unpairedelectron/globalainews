@@ -1,0 +1,38 @@
+---
+// Dated events still to come. Built with each deploy; the day counts are refreshed in the browser.
+import type { NextDate } from '../data/trackers';
+interface Props { dates: NextDate[] }
+const today = new Date().toISOString().slice(0, 10);
+const dates = Astro.props.dates.filter((d) => d.date >= today).sort((a, b) => a.date.localeCompare(b.date));
+const fmt = (s: string) => new Date(`${s}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+const days = (s: string) => Math.round((Date.parse(s) - Date.parse(today)) / 864e5);
+const say = (n: number) => (n === 0 ? 'today' : n === 1 ? 'tomorrow' : `in ${n} days`);
+---
+{dates.length > 0 && (
+  <ol class="nd">
+    {dates.map((d) => (
+      <li data-date={d.date}>
+        <div><time datetime={d.date}>{fmt(d.date)}</time><span class="meta" data-in>{say(days(d.date))}</span></div>
+        <p><strong>{d.what}</strong> {d.detail} <a href={d.source.url} rel="noopener">{d.source.label}</a></p>
+      </li>
+    ))}
+  </ol>
+)}
+
+<style>
+  .nd { list-style: none; margin: 16px 0 0; padding: 0; }
+  .nd li { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 6px 40px; margin: 0; padding: 18px 0; border-top: 1px solid var(--line); }
+  .nd time { display: block; font-family: var(--serif); font-weight: 700; font-size: 26px; line-height: 1.2; }
+  .nd .meta { font-size: 15px; }
+  .nd p { margin: 0; max-width: 44em; }
+  @media (max-width: 800px) { .nd li { grid-template-columns: minmax(0, 1fr); } .nd li div { display: flex; align-items: baseline; gap: 12px; } }
+</style>
+
+<script>
+  const now = new Date(), today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  document.querySelectorAll<HTMLElement>('.nd li').forEach((li) => {
+    const n = Math.round((Date.parse(li.dataset.date!) - today) / 864e5);
+    if (n < 0) li.remove();
+    else li.querySelector('[data-in]')!.textContent = n === 0 ? 'today' : n === 1 ? 'tomorrow' : `in ${n} days`;
+  });
+</script>

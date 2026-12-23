@@ -4,12 +4,13 @@ import PageBand from '../../components/PageBand.astro';
 import TrackerTable from '../../components/TrackerTable.astro';
 import IndiaGpuChart from '../../components/IndiaGpuChart.astro';
 import EmbedCode from '../../components/EmbedCode.astro';
-import RulesTimeline from '../../components/RulesTimeline.astro';
+import RulesBoard from '../../components/RulesBoard.astro';
+import NextDates from '../../components/NextDates.astro';
 import { SITE } from '../../site.config';
-import { INDIA_AI_TRACKER, INDIA_GPU_STAGES } from '../../data/trackers';
+import { INDIA_AI_TRACKER, INDIA_GPU_STAGES, INDIA_NEXT_DATES } from '../../data/trackers';
 import { GPU_OFFERS, perGpuInr } from '../../data/gpu-prices';
 import { absolute } from '../../lib/articles';
-import { trackerBreadcrumb } from '../../lib/datasets';
+import { LICENSE, distribution, trackerBreadcrumb } from '../../lib/datasets';
 const rows = INDIA_AI_TRACKER.flatMap((s) => s.rows);
 const lastChecked = rows.map((r) => r.checked).sort().at(-1)!;
 
@@ -18,9 +19,11 @@ const fmtDate = (s: string) => new Date(`${s}T00:00:00Z`).toLocaleDateString('en
 const list = (xs: string[]) => xs.length <= 1 ? (xs[0] ?? '') : `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}`;
 const section = (title: string) => INDIA_AI_TRACKER.find((s) => s.title === title)?.rows ?? [];
 const ruleRows = section('Rules and regulation');
-const inForce = ruleRows.filter((r) => r.status === 'In force');
-const notInForce = ruleRows.filter((r) => r.status !== 'In force');
-const modelRows = section('Indian foundation models');
+const inForce = ruleRows.filter((r) => r.force === 'law');
+const phased = ruleRows.filter((r) => r.force === 'phased');
+const notLaw = ruleRows.filter((r) => r.force === 'not-law');
+const lower = (s?: string) => (s ? s.charAt(0).toLowerCase() + s.slice(1) : '');
+const modelRows = section('Indian AI models you can download');
 const downloadable = modelRows.filter((r) => r.status?.startsWith('Downloadable'));
 const notDownloadable = modelRows.filter((r) => !r.status?.startsWith('Downloadable'));
 const stageText = INDIA_GPU_STAGES.map((s) => `${s.value.toLocaleString('en-IN')}${s.plus ? '+' : ''} (${s.stage.toLowerCase()}, ${s.date})`);
@@ -29,24 +32,25 @@ const licence = (r: { status?: string }) => r.status?.match(/\(([^)]+)\)/)?.[1];
 const rs = (n: number) => `₹${Math.round(n).toLocaleString('en-IN')}`;
 
 const faq = [
-  { q: 'Does India have a law that regulates AI?', a: `Not a dedicated AI law. The AI-specific rule in force on this tracker is ${list(inForce.map((r) => `the ${r.item}, in force since ${fmtDate(r.date)}`))}. ${notInForce.length ? `Not in force: ${list(notInForce.map((r) => `the ${r.item.charAt(0).toLowerCase()}${r.item.slice(1)} (${r.status?.toLowerCase()})`))}.` : ''}` },
+  { q: 'Does India have a law that regulates AI?', a: `Not a dedicated AI law. The AI-specific rule in force on this tracker is ${list(inForce.map((r) => `the ${r.item}, in force since ${fmtDate(r.date)}`))}. ${phased.map((r) => `The ${r.item} also apply to AI that uses personal data; the ${lower(r.status)}.`).join(' ')} ${notLaw.length ? `Not binding: ${list(notLaw.map((r) => `the ${/^(Draft|Broader|Copyright)/.test(r.item) ? lower(r.item) : r.item} (${lower(r.status)})`))}.` : ''}` },
+  { q: 'What does the DPDP Act mean for AI products?', a: `If your product processes people’s digital personal data, the Act applies to it, whether or not it uses AI. Consent Manager registration opened on 13 November 2026. The obligations on companies, people’s rights and the Data Protection Board’s penalty powers are scheduled to start on 13 May 2027.` },
   { q: 'How many GPUs does the IndiaAI Mission have?', a: `Official sources give several figures for different stages: ${list(stageText)}. They measure different things and should not be added together; no official source publishes how many GPUs a user can book today.` },
-  { q: 'Which Indian foundation models can I download?', a: downloadable.length ? `As of our last check you can download ${list(downloadable.map((r) => licence(r) ? `${r.item} under ${licence(r)}` : r.item))}.${notDownloadable.length ? ` ${list(notDownloadable.map((r) => `${r.item}: ${r.status?.toLowerCase()}`))}.` : ''} Check each licence before commercial use.` : `None of the IndiaAI-released models on this tracker had a confirmed public download at our last check.` },
+  { q: 'Which Indian AI models can I download?', a: downloadable.length ? `As of our last check you can download ${list(downloadable.map((r) => licence(r) ? `${r.item} under ${licence(r)}` : r.item))}.${notDownloadable.length ? ` ${list(notDownloadable.map((r) => `${r.item}: ${r.status?.toLowerCase()}`))}.` : ''} Check each licence before commercial use.` : `None of the models on this tracker had a confirmed public download at our last check.` },
   ...(h100Gov ? [{ q: 'What does IndiaAI compute cost per hour?', a: `The IndiaAI Compute Portal lists an H100 at ${rs(perGpuInr(h100Gov))} per GPU-hour on demand, before GST and before any subsidy, for approved projects only. Our India GPU price tracker compares every GPU type with Indian clouds and AWS or Azure in India.` }] : []),
 ];
 const jsonLd = [{
   '@type': 'Dataset',
   name: 'India AI Tracker: rules, public compute and foundation models',
-  description: 'Status of India’s AI rules, IndiaAI Mission compute figures and Indian foundation models, each linked to its primary source.',
+  description: 'Status of India’s AI rules, IndiaAI Mission compute figures and Indian open-weight models, each linked to its primary source.',
   url: absolute('/trackers/india-ai/'),
-  creator: { '@type': 'Organization', '@id': `${SITE.url}/#organization`, name: SITE.name, url: `${SITE.url}/` }, license: `${SITE.url}/terms/`,
+  creator: { '@type': 'Organization', '@id': `${SITE.url}/#organization`, name: SITE.name, url: `${SITE.url}/` }, license: LICENSE.url, distribution: distribution('india-ai-tracker'),
   dateModified: lastChecked,
   isAccessibleForFree: true,
   spatialCoverage: 'India',
   citation: [...new Set(rows.map((r) => r.source.url))],
 }, { '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }, trackerBreadcrumb('India AI tracker', '/trackers/india-ai/')];
 ---
-<Base title="India AI Tracker: Rules, GPUs and Indian AI Models" description="Live tracker of India’s AI rules (in force vs draft), IndiaAI Mission GPU and compute figures, and Indian foundation models, with every entry linked to its official source." path="/trackers/india-ai/" jsonLd={jsonLd}>
+<Base title="India AI Tracker: Rules, GPUs and Indian AI Models" description="Which AI rules bind you in India today, which start in 2027 and which are only proposals. Plus IndiaAI GPU figures and Indian AI models, each linked to its source." path="/trackers/india-ai/" jsonLd={jsonLd}>
   <div class="wrap">
     <article class="tracker">
       <PageBand title="India AI tracker" dek="India’s AI rules, public compute and home-grown models in one place. Every entry links to the official source, with the date we last checked it." pic="india-ai" crumbs={[['Home', '/'], ['Trackers', '/trackers/']]} fig={`${INDIA_GPU_STAGES.at(-1)!.value.toLocaleString('en-IN')}${INDIA_GPU_STAGES.at(-1)!.plus ? '+' : ''}`} figText={`GPUs: ${INDIA_GPU_STAGES.at(-1)!.stage.toLowerCase()}, ${INDIA_GPU_STAGES.at(-1)!.date}`}>
@@ -54,25 +58,30 @@ const jsonLd = [{
       </PageBand>
       <div class="page wide">
       <div class="answer-box">
-        <p><strong>The short answer:</strong> India has no dedicated AI law; {inForce.length === 1 ? 'one AI-specific rule is' : `${inForce.length} AI-specific rules are`} in force. Official IndiaAI GPU figures range from {stageText[0]} to {stageText.at(-1)}, and they are stages, not one capacity number. {downloadable.length > 0 && <>Downloadable today: {list(downloadable.map((r) => r.item))}.</>} What one GPU-hour costs is in our <a href="/trackers/gpu-prices/">India GPU price tracker</a>.</p>
+        <p><strong>The short answer:</strong> India has no dedicated AI law; {inForce.length === 1 ? 'one AI-specific rule is' : `${inForce.length} AI-specific rules are`} in force, on deepfakes and other synthetic media. Data protection duties that also cover AI start on 13 May 2027. Official IndiaAI GPU figures range from {stageText[0]} to {stageText.at(-1)}, and they are stages, not one capacity number. {downloadable.length > 0 && <>There are {['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'][downloadable.length] ?? downloadable.length} Indian model families here you can download.</>} What one GPU-hour costs is in our <a href="/trackers/gpu-prices/">India GPU price tracker</a>.</p>
       </div>
-      <h2>At a glance</h2>
+      <h2 id="next">What’s coming next</h2>
+      <NextDates dates={INDIA_NEXT_DATES} />
+      <h2 id="rules">Rules: what is law, and what isn’t</h2>
+      <p>{INDIA_AI_TRACKER[0].intro}</p>
+      <RulesBoard rows={ruleRows} />
+      <h2>India’s shared GPUs</h2>
       <IndiaGpuChart />
       <EmbedCode embed="/embed/india-gpu/" tracker="/trackers/india-ai/" title="India AI tracker" height={360} />
-      <RulesTimeline />
-      {INDIA_AI_TRACKER.map((s) => (
+      {INDIA_AI_TRACKER.filter((s) => s.rows !== ruleRows).map((s) => (
         <section>
           <h2>{s.title}</h2>
           {s.intro && <p>{s.intro}</p>}
           <TrackerTable rows={s.rows} />
         </section>
       ))}
+      <p class="meta">Free data: <a href="/datasets/india-ai-tracker.csv" download>download CSV</a> · <a href="/datasets/india-ai-tracker.json">JSON</a> · <a href="/datasets/">all open datasets</a> (CC BY 4.0)</p>
       <h2>How to read this tracker</h2>
       <p>Official AI figures in India describe different stages: a target, GPUs onboarded by providers, shared capacity, and hours used. They are listed separately here and should not be added together. Rules are marked as in force only when notified in the Gazette and past their start date.</p>
       <p>For what a GPU-hour actually costs through the IndiaAI Compute Portal compared with Indian clouds and AWS or Azure in India, see the <a href="/trackers/gpu-prices/">India GPU price tracker</a>.</p>
       <h2>Frequently asked questions</h2>
       <div class="prose">{faq.map((f) => <><h3>{f.q}</h3><p>{f.a}</p></>)}</div>
-      <p>Last checked {fmtDate(lastChecked)}. Every answer above is generated from the tables on this page.</p>
+      <p>Last checked {fmtDate(lastChecked)}. The answers above are built from the entries on this page. This is general information, not legal advice.</p>
       </div>
     </article>
   </div>

@@ -4,7 +4,7 @@
 import { SITE } from '../site.config';
 import { RETIREMENTS, SOURCES as RT_SOURCES } from '../data/retirements';
 import { GPU_OFFERS, GPUS, FX, perGpu, perGpuInr } from '../data/gpu-prices';
-import { CAPEX_TRACKER } from '../data/trackers';
+import { CAPEX_TRACKER, INDIA_AI_TRACKER } from '../data/trackers';
 import { TOKEN_GAP } from './token-gap';
 
 export interface Dataset {
@@ -60,6 +60,19 @@ export const DATASETS: Dataset[] = [
     })),
     sources: [...new Set(GPU_OFFERS.map((o) => o.source.url)), FX.source.url],
     checked: latest(GPU_OFFERS.map((o) => o.checked)),
+  },
+  {
+    id: 'india-ai-tracker',
+    title: 'India AI rules, public compute and models',
+    description: 'Status of India’s AI rules (in force, phased or not law), IndiaAI Mission compute figures and Indian open-weight models, one row each.',
+    page: '/trackers/india-ai/',
+    columns: ['section', 'item', 'status', 'binding', 'date', 'who_it_affects', 'detail', 'source_url', 'checked'],
+    rows: INDIA_AI_TRACKER.flatMap((s) => s.rows.map((r) => ({
+      section: s.title, item: r.item, status: r.status ?? '', binding: r.force ?? '', date: r.date, who_it_affects: r.who ?? '',
+      detail: r.detail, source_url: r.source.url, checked: r.checked,
+    }))),
+    sources: [...new Set(INDIA_AI_TRACKER.flatMap((s) => s.rows.map((r) => r.source.url)))],
+    checked: latest(INDIA_AI_TRACKER.flatMap((s) => s.rows.map((r) => r.checked))),
   },
   {
     id: 'bigtech-ai-capex-2026',

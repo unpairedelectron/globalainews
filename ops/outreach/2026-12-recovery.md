@@ -27,27 +27,39 @@ Links:
 > Paste your own text and see the cost (it runs in your browser, nothing is uploaded): https://www.globalainews.in/tools/token-cost-calculator/
 > The raw data is free under CC BY: https://www.globalainews.in/datasets/
 
-## 2. Reddit r/developersIndia: India GPU prices (flair: Resources)
+## 2. Reddit r/developersIndia: what it costs to run your own model in India (flair: Resources)
 
-Title: **I compared published H100 prices in India: IndiaAI portal ₹153/hr vs ₹379–₹902 elsewhere**
+*Rewritten 23 December 2026 around the new planner. Post only once it is live, at least a few days apart from item 3. Re-check the numbers on the page the same day: they move with list prices and the exchange rate.*
 
-> I've been tracking published, on-demand GPU prices for India, per GPU-hour, pre-tax, read from each provider's own rate card (checked 17 Dec):
+Title: **What it costs to run a 70B model yourself in India: about ₹2.9 lakh a month, and when an API is cheaper**
+
+> I run a small AI news site that tracks published GPU prices in India, and I added a planner to it. Enter a model size and it works out how many GPUs hold it, what they cost a month at each provider's list price, and how many tokens an hour you'd need before renting beats an API.
 >
-> - IndiaAI Compute Portal: ₹153/hr (eligible, approved projects only, and that's *before* the up-to-40% subsidy)
-> - E2E Networks: about ₹379/hr
-> - Yotta Shakti Cloud: about ₹596/hr
-> - AWS Mumbai: about ₹762/hr
-> - Azure Central India: about ₹902/hr
+> For a 70B model at 16-bit, running all day (list prices checked 23 Dec, before GST):
 >
-> Caveats: these are list prices, GST is extra, and USD prices are converted at the ECB reference rate. Full table with H200, B200, A100 and L40S, plus sources for every row: https://www.globalainews.in/trackers/gpu-prices/ (CSV download on the page).
+> - 4 × L40S at E2E Networks: about ₹2.94 lakh a month
+> - 2 × RTX PRO 6000 at E2E Networks: about ₹3.41 lakh
+> - 4 × H100 at E2E Networks: about ₹10.9 lakh
+> - IndiaAI portal, approved projects only: from about ₹1.65 lakh, before any subsidy
 >
-> Has anyone here actually got IndiaAI portal access approved? Curious how long it took.
+> The cheapest of those only beats GPT-6.2 Sol's API price if you push about 1.1 million tokens an hour, every hour. That's on price alone: it says nothing about quality, or whether the server can keep up.
+>
+> The method and every source are on the page: https://www.globalainews.in/trackers/gpu-prices/#run-your-own
+>
+> Has anyone here had an IndiaAI application approved? How long did it take?
 
-## 3. Reddit r/OpenAI or r/LocalLLaMA: upcoming model shutdowns
+## 3. Reddit r/OpenAI: which of your models stop working in January (post before 6 January)
 
-Title: **Calendar of upcoming OpenAI and Claude model shutdowns (GPT-4o and GPT-4.1 go on 14 Jan)**
+*Rewritten 23 December 2026 around the new checker and calendar feed. Post only once both are live. Check the subreddit's self-promotion rules first.*
 
-> I keep getting caught out by deprecations, so I put every announced date into one table, read from the vendors' own deprecation pages:
+Title: **GPT-4o and GPT-4.1 leave the API on 14 Jan, tts-1 on 6 Jan. I made a free checker: paste your code, see what breaks**
+
+> I run a small AI news site. We keep a table of OpenAI and Anthropic shutdown dates, read from their own deprecation pages, and I've added two things to it:
+>
+> - **A checker.** Paste code or a config file and it lists every model ID that has a shutdown date, how many days are left, and the vendor's recommended replacement. It runs in your browser and nothing is uploaded.
+> - **A calendar feed.** Subscribe in Google, Apple or Outlook and the dates show up as events.
+>
+> Next up:
 >
 > - 6 Jan: tts-1, tts-1-hd, gpt-4o-mini-tts
 > - 14 Jan: gpt-4o, gpt-4o-mini, gpt-4.1, gpt-4.1-mini
@@ -55,16 +67,24 @@ Title: **Calendar of upcoming OpenAI and Claude model shutdowns (GPT-4o and GPT-
 > - 22 Jan: claude-opus-4-5
 > - 26 Feb: whisper-1 and the gpt-4o transcribe models
 >
-> Each row has the recommended replacement and a link to the source: https://www.globalainews.in/trackers/model-retirements/
-> CSV/JSON if you want to wire it into a check: https://www.globalainews.in/datasets/
+> https://www.globalainews.in/trackers/model-retirements/#check
 >
-> Tip: OpenAI's `GET /v1/models` returns a `shutdown_date` field, so you can automate this. Anthropic has no equivalent field.
+> These are the vendors' own API dates. Azure and Bedrock can differ. If I've missed one, tell me and I'll add it.
 
 ## 4. Hacker News ("Show HN" on a weekday morning, US time)
 
-Title: **Show HN: How many more tokens Indian languages cost (same text, 11 languages)**
+*Rewritten 23 December 2026 around the new token view. Post only once it is live, and not between Christmas and New Year, when few people are reading.*
+
+Title: **Show HN: See how a tokenizer splits Hindi, Tamil and 8 other Indian languages**
 URL: https://www.globalainews.in/tools/token-cost-calculator/
-First comment: explain the method (UDHR Articles 1–3, tiktoken o200k_base and cl100k_base), the 1.4×–2.8× range, the limitation (other vendors' tokenizers differ), and that the data is CC BY.
+
+First comment:
+
+> API pricing is per token, so the same sentence costs more in some languages. I ran one passage (UDHR Articles 1–3, official translations) through OpenAI's o200k_base: English takes 149 tokens, Hindi 224, Tamil about 2.0× English and Punjabi 421.
+>
+> The page shows the actual split. Pieces marked red are where a single character was cut across several tokens. Switch to the older cl100k_base and the same Punjabi passage needs 1,389 tokens, with most of it red.
+>
+> You can paste your own text. Counting runs in the browser with js-tiktoken. The limitation: Anthropic, Google and Mistral use their own tokenizers, so for their models the cost figures are estimates. The data is CC BY.
 
 ## 5. Pitch email to journalists (MediaNama, Inc42, Analytics India Magazine, The Ken)
 
@@ -106,3 +126,17 @@ Title: **PSA: OpenAI's "recommended replacement" for a deprecated model is somet
 > One more thing from the same page that is worth knowing: a `model_not_found` error on its own does not confirm retirement — OpenAI says to check model availability before you stop retrying an ID.
 
 **If asked "why should I trust your table":** every row links to the vendor page it came from, and the CSV carries the same source column. We re-read both vendors' deprecation pages every Monday and correct what has moved.
+
+## 7. LinkedIn (your personal profile): which AI rules actually bind you in India
+
+*Drafted 23 December 2026. Post only once the new India AI tracker is live. Good for early January.*
+
+> Which AI rules do you actually have to follow in India today? Fewer than most people think, and one big date is coming.
+>
+> In force: the deepfake rules (IT Rules amendment, since 20 February 2026). They cover platforms and tools that make or share synthetic audio, images or video.
+>
+> Coming on 13 May 2027: the main duties under the DPDP Act. It isn't an AI law, but it applies to any AI product that processes personal data.
+>
+> Not law: the India AI Governance Guidelines (voluntary) and the plan for a single copyright licence for AI training (a proposal).
+>
+> We keep the list up to date, with the official source for each: https://www.globalainews.in/trackers/india-ai/

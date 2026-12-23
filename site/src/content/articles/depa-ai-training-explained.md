@@ -36,7 +36,7 @@ It is not yet a law or a working national system. The handbook is marked “Draf
 
 ## What problem is DEPA trying to solve?
 
-Good AI needs large amounts of high-quality data, and India’s most valuable datasets sit with hospitals, banks and government agencies. They are reluctant to share it. The handbook says the DPDP Act “rightly imposes strict obligations on handling personal data, making institutions cautious about any form of sharing”. [2] Businesses also worry about leaking commercially sensitive information, such as customer lists and transaction patterns, even when personal details are removed. [2]
+Good AI needs large amounts of high-quality data, and India’s most valuable datasets sit with hospitals, banks and government agencies. They are reluctant to share it. The handbook says the [DPDP Act](/article/dpdp-act-ai-teams-consent-withdrawal/) “rightly imposes strict obligations on handling personal data, making institutions cautious about any form of sharing”. [2] Businesses also worry about leaking commercially sensitive information, such as customer lists and transaction patterns, even when personal details are removed. [2]
 
 The DPDP Act itself, passed on 11 August 2023, does make room for some of this work. Section 17(2)(b) exempts processing that is “necessary for research, archiving or statistical purposes”, provided the data is not used to take any decision about a specific person and follows standards “as may be prescribed”. [3] DEPA is designed to sit alongside that law, not replace it. [2]
 

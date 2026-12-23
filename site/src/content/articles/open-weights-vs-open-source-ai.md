@@ -65,7 +65,7 @@ Restrictions are not necessarily bad—many aim to prevent harmful uses—but th
 - You must check whether the licence allows your commercial use, whether you can redistribute a fine-tuned version, and what attribution or naming rules apply.
 
 **For researchers and auditors**
-- Without training data or detailed documentation, it is hard to check for bias, contamination of benchmark results or copyrighted material.
+- Without training data or detailed documentation, it is hard to check for bias, contamination of benchmark results or copyrighted material. (India has a [proposal to license that material](/article/india-ai-training-copyright-one-licence/), which is not law.)
 
 **For compliance**
 - The EU AI Act gives certain general-purpose AI models released under a **free and open-source licence**, with their parameters publicly available, an exemption from some documentation obligations—though not from copyright-policy and training-data-summary duties, and not if the model is classified as posing systemic risk. [5] Whether a given licence qualifies is a legal question, which is another reason to read the licence closely. Our [India AI rules explainer](/article/india-ai-consultation-paper-what-is-law/) covers a different approach: rules for synthetic media rather than for models.
@@ -74,7 +74,7 @@ Restrictions are not necessarily bad—many aim to prevent harmful uses—but th
 
 1. **Read the licence file** in the model repository, not just the announcement.
 2. **Check commercial use**, user-count thresholds and any field-of-use restrictions.
-3. **Check redistribution rules** for fine-tuned or quantised versions.
+3. **Check redistribution rules** for fine-tuned or [quantised versions](/article/gguf-quantisation-names-explained/).
 4. **Look for a model card** describing training data, evaluation and known limitations.
 5. **Confirm the hardware fit**: total parameters determine memory needs more than “active” parameters do.
 6. **Keep a record** of the exact model version and licence you deployed.
