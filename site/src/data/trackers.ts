@@ -8,7 +8,7 @@ export interface TrackerRow {
   source: { label: string; url: string };
   checked: string; // YYYY-MM-DD the source was last checked
   article?: string;
-  force?: 'law' | 'phased' | 'not-law'; // rules only: is it binding?
+  force?: 'law' | 'phased' | 'court' | 'not-law'; // rules only: is it binding?
   who?: string; // rules only: who has to act, in plain words
 }
 
@@ -42,6 +42,17 @@ export const INDIA_AI_TRACKER: TrackerSection[] = [
         source: { label: 'PIB, 14 November 2026', url: 'https://www.pib.gov.in/PressReleasePage.aspx?PRID=2336151' },
         checked: '2026-12-23',
         article: 'dpdp-act-ai-teams-consent-withdrawal',
+      },
+      {
+        item: 'AI training and copyright: ANI v OpenAI',
+        force: 'court',
+        who: 'AI developers who train on published work, and the publishers and artists who own it.',
+        status: 'Interim ruling, under appeal',
+        date: '2026-07-24',
+        detail: 'The Delhi High Court refused to stop OpenAI training on ANI’s news reports. It found, provisionally, that storing them for training is fair dealing under the Copyright Act. ANI has appealed, and the next hearing is listed for 15 March 2027.',
+        source: { label: 'MediaNama, updated 18 December 2026', url: 'https://www.medianama.com/2026/12/223-delhi-hc-intervenors-ani-appeal-openai-fair-dealing/' },
+        checked: '2026-12-23',
+        article: 'india-ai-training-copyright-one-licence',
       },
       {
         item: 'India AI Governance Guidelines',
@@ -78,10 +89,10 @@ export const INDIA_AI_TRACKER: TrackerSection[] = [
       {
         item: 'Broader AI governance consultation paper',
         force: 'not-law',
-        status: 'Announced, not published',
-        date: '2026-10-08',
-        detail: 'The IT minister said a consultation paper would be floated within a month. When we checked on 23 December, MeitY’s What’s New page did not list it; a consultation paper would not itself be binding law.',
-        source: { label: 'News on AIR, 8 October 2026', url: 'https://newsonair.gov.in/ai-regulation-consultation-paper-to-be-floated-within-a-month-ashwini-vaishnaw/' },
+        status: 'Reported draft, not published',
+        date: '2026-12-11',
+        detail: 'ThePrint reported on 11 December that a 26-page draft exists, with 15 principles for a future AI law and 34 questions. The ministry’s secretary said a final version was days away. We found no official release by 23 December. A consultation paper would not itself be law.',
+        source: { label: 'Elets, 13 December 2026, citing ThePrint', url: 'https://cio.eletsonline.com/artificial-intelligence/draft-ai-regulation-framework-meity/77244/' },
         checked: '2026-12-23',
         article: 'india-ai-consultation-paper-what-is-law',
       },
@@ -194,6 +205,7 @@ export const INDIA_AI_TRACKER: TrackerSection[] = [
 // Dated events still ahead. Past ones drop off the page by themselves.
 export const INDIA_NEXT_DATES: NextDate[] = [
   { date: '2027-01-18', what: 'Bids close for up to 10,000 more AI compute units.', detail: 'C-DAC has moved this deadline before. Bids are due at 3:30 p.m. IST and open the next day.', source: { label: 'C-DAC corrigendum 6', url: 'https://www.cdac.in/index.aspx?id=tenders_India-AI-Corrigendum_6' } },
+  { date: '2027-03-15', what: 'ANI’s appeal against OpenAI is listed at the Delhi High Court.', detail: 'It will review the first ruling, which found that training ChatGPT on ANI’s reports is fair dealing.', source: { label: 'MediaNama, updated 18 December 2026', url: 'https://www.medianama.com/2026/12/223-delhi-hc-intervenors-ani-appeal-openai-fair-dealing/' } },
   { date: '2027-05-13', what: 'The main DPDP duties begin.', detail: 'People gain rights over their data, companies’ obligations start, and the Data Protection Board can investigate and fine.', source: { label: 'PIB, 14 November 2026', url: 'https://www.pib.gov.in/PressReleasePage.aspx?PRID=2336151' } },
 ];
 

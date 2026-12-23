@@ -10,7 +10,8 @@ get(){ curl -s "$BASE$1"; }
 
 echo "== A. Repository (run inside the Replit workspace) =="
 if [ -d .git ]; then
-  for c in 2679976 70629ad; do git merge-base --is-ancestor $c HEAD 2>/dev/null && ok "commit $c is in HEAD" || bad "commit $c missing from HEAD"; done
+  # A shallow clone has no old history, so these two checks can only fail there.
+  [ "$(git rev-parse --is-shallow-repository)" = true ] || for c in 2679976 70629ad; do git merge-base --is-ancestor $c HEAD 2>/dev/null && ok "commit $c is in HEAD" || bad "commit $c missing from HEAD"; done
   n=$(ls site/src/content/articles/*.md 2>/dev/null | wc -l); [ "$n" -ge 23 ] && ok "$n article files" || bad "article files: $n (expected at least 23)"
   for f in site/server.mjs site/redirects.mjs site/src/site.config.ts site/package-lock.json SITE-OVERHAUL.md DEPLOY-ON-REPLIT.md; do [ -f "$f" ] && ok "file $f" || bad "missing $f"; done
   A=artifacts/global-ai-news/.replit-artifact/artifact.toml

@@ -7,7 +7,9 @@ image: "/images/articles/india-ai-training-copyright-one-licence/hero.jpg"
 imageAlt: "India’s AI Copyright Plan Explained: One Nation, One Licence, One Payment"
 tags: ["Copyright", "DPIIT", "AI training", "India"]
 date: "2026-12-20T07:30:00Z"
+updated: "2026-12-23"
 takeaways:
+  - "A Delhi High Court judge found on 24 July 2026, provisionally, that storing ANI's news reports to train ChatGPT is fair dealing. ANI has appealed, and the next hearing is listed for 15 March 2027."
   - "On 8 December 2025 DPIIT published Part 1 of a working paper, and on 9 December 2025 the Press Information Bureau announced it. The paper proposes a mandatory blanket licence for training generative AI on lawfully accessed copyrighted works."
   - "The paper says rightsholders will not have the option to withhold works from that training. Royalties would be a government-set share of gross global revenue, excluding taxes, payable only after commercialisation, and the paper sets no percentage."
   - "A new non-profit, which the paper proposes to call the Copyright Royalties Collective for AI Training (CRCAT), would collect the money. Only people who register their works would be eligible for a share."
@@ -21,7 +23,9 @@ takeaways:
 
 The proposal is a mandatory blanket licence. A developer who already has lawful access to a work could train on it without a further deal with the rightsholder. The paper says rightsholders “will not have the option to withhold their works”. A government-set share of revenue would be paid once the system is commercialised, through one collecting body. The percentage is not in the paper. [1][2]
 
-An amendment to the Copyright Act, 1957 would be required before any of this applied. Part 1 is a consultation paper. The same split, between binding rules and a text that is still only a proposal, is the one in our [explainer of India’s AI rules](/article/india-ai-consultation-paper-what-is-law/) and our [explainer of the AI Governance Guidelines](/article/india-ai-governance-guidelines-voluntary-vs-binding/).
+**For now, the only court ruling favours AI developers, and it is under appeal.** On 24 July 2026 the Delhi High Court refused to stop OpenAI training on ANI’s news reports. It found, at an interim stage, that storing the articles for training is fair dealing. ANI has appealed, and the next hearing is listed for 15 March 2027. [7][8]
+
+An amendment to the Copyright Act, 1957 would be required before any of the DPIIT plan applied. Part 1 is a consultation paper. The same split, between binding rules and a text that is still only a proposal, is the one in our [explainer of India’s AI rules](/article/india-ai-consultation-paper-what-is-law/) and our [explainer of the AI Governance Guidelines](/article/india-ai-governance-guidelines-voluntary-vs-binding/).
 
 ## What was published, and what Part 2 is
 
@@ -57,7 +61,19 @@ Section 14 is the exclusive right, subject to the Act, to do or authorise listed
 
 Section 52(1)(a) is a fair dealing with any work, “not being a computer programme”, for private or personal use, including research; for criticism or review; or for reporting current events and current affairs, including a public lecture. Storing the work electronically for those purposes is covered. The Act never uses the words “text and data mining”, and it never mentions training a model. The computer-programme clauses cover use of a lawful copy, a backup, interoperability study, and a personal non-commercial copy. Section 52(1)(i) lets a teacher or a pupil reproduce a work in the course of instruction. [3]
 
-The paper says it “does not attempt to resolve” whether training infringes or whether fair dealing applies. A developer relying on section 52(1)(a) must show the training is for a purpose that clause lists. The paper records ANI Media Pvt. Ltd. v. OpenAI Inc. as pending before the Delhi High Court at the interim stage. [1] This article has not re-read the court file. Training on sensitive institutional data, a different proposal, is covered in our [explainer of DEPA for AI training](/article/depa-ai-training-explained/).
+The paper says it “does not attempt to resolve” whether training infringes or whether fair dealing applies. A developer relying on section 52(1)(a) must show the training is for a purpose that clause lists. The paper records ANI Media’s case against OpenAI as pending. [1] There has since been a ruling, covered next. Training on sensitive institutional data, a different proposal, is covered in our [explainer of DEPA for AI training](/article/depa-ai-training-explained/).
+
+## What the Delhi High Court has said so far
+
+News agency ANI sued OpenAI in 2024 for training ChatGPT on its articles. On 24 July 2026 Justice Amit Bansal refused the interim order ANI had asked for. His findings are provisional, and the full case has still to be tried. [7][9]
+
+- **Training.** Storing ANI’s articles to train the models was, on a first view, fair dealing under section 52(1)(a). The judge treated training as a form of research, and held that a commercial company can rely on the exception. [7]
+- **Outputs.** The ChatGPT answers ANI showed were not substantially similar to its articles. The court left open whether memorised copying could be proved at trial. [7]
+- **Servers abroad.** Training on US servers did not put OpenAI beyond Indian copyright law. [7]
+
+ANI appealed. On 8 December 2026 a two-judge bench allowed other parties to be heard, including news publishers and music labels, and listed the appeal for 15 March 2027. [8] The ruling has critics: one copyright lawyer argues that the judge’s “public interest” test has no clear limits. [9]
+
+The ruling and the DPIIT plan point in different directions. The court’s first view is that training needs no licence. The plan would make a paid licence compulsory. A new law, or the appeal, could change the position.
 
 ## How this differs from mining exceptions elsewhere
 
@@ -88,7 +104,7 @@ The working paper describes Japan’s Article 30-4 and Singapore’s computation
 - The percentage. The paper names no number. [1]
 - Whether any Bill will follow the majority, or Nasscom’s dissent.
 - Whether Part 2 was published somewhere this check missed. On 10 December 2026 it was absent from the DPIIT page that lists Part I and from the newest page of the same catalogue. [6]
-- Any order in the ANI case after the paper’s December 2025 account of it. [1]
+- Whether the July 2026 ruling will survive ANI’s appeal, listed for 15 March 2027. [8]
 - The split each society will use. The paper’s numerical example is labelled an illustration. [1]
 
 ## FAQ
@@ -107,7 +123,7 @@ The developer would pay CRCAT a government-set share of gross global revenue, ex
 
 ### Does section 52 already allow AI training?
 
-The Act does not say so. Section 52(1)(a) lists private or personal use including research, criticism or review, and news reporting, and it excludes computer programmes. The working paper requires a developer to fit training into one of those purposes, and it leaves the question open. [1][3]
+The Act does not mention AI training. On 24 July 2026 the Delhi High Court found, provisionally, that storing news articles to train ChatGPT is fair dealing under section 52(1)(a). That ruling is under appeal, so it is not the final word. [3][7][8]
 
 ### Has Part 2 been published?
 
@@ -115,7 +131,7 @@ We found no sign of it. Part 1 says the second part will cover copyright in outp
 
 ### What can a startup rely on today?
 
-The Copyright Act as published. If this proposal were enacted as written, lawful access, a short disclosure, and a revenue share after commercialisation would still apply, including to systems already earning revenue. The percentage would still be unset. [1][3]
+The Copyright Act as published, and an interim High Court ruling that favours developers but is under appeal. Neither is a safe basis for ignoring a paywall or a licence term, so get legal advice before relying on the ruling. If the DPIIT proposal were enacted as written, lawful access, a short disclosure and a revenue share after commercialisation would apply, including to systems already earning revenue. [1][3][7][8]
 
 ## Sources
 
@@ -125,6 +141,13 @@ The Copyright Act as published. If this proposal were enacted as written, lawful
 4. European Union, Directive (EU) 2019/790 of 17 April 2019, Article 2(2) and Articles 3 and 4, EUR-Lex. Re-fetched 20 December 2026. https://eur-lex.europa.eu/eli/dir/2019/790/oj/eng
 5. United Kingdom, Copyright, Designs and Patents Act 1988, section 29A, legislation.gov.uk, as fetched on 10 December 2026 and re-fetched 20 December 2026 (inserted 1 June 2014). https://www.legislation.gov.uk/ukpga/1988/48/section/29A
 6. Department for Promotion of Industry and Internal Trade, publications page listing “Working Paper on Generative Artificial Intelligence and Copyright - Part I”, published date 08.12.2025, fetched 10 December 2026. https://www.dpiit.gov.in/documents/publications?page=2 (newest page, to 7 December 2026, also checked: https://www.dpiit.gov.in/documents/publications)
+7. Cyril Amarchand Mangaldas, “ANI v. Open AI: Delhi High Court Refuses Interim Injunction in Landmark AI Copyright Dispute”, July 2026, read 23 December 2026. https://corporate.cyrilamarchandblogs.com/2026/07/ani-v-open-ai-delhi-high-court-refuses-interim-injunction-in-landmark-ai-copyright-dispute/
+8. MediaNama, “Delhi HC allows intervenors in ANI’s appeal against ruling on OpenAI and fair dealing”, 9 December 2026, updated 18 December 2026, read 23 December 2026. https://www.medianama.com/2026/12/223-delhi-hc-intervenors-ani-appeal-openai-fair-dealing/
+9. Supreme Court Observer, “Public Interest, copyright and fair dealing: ANI v OpenAI”, read 23 December 2026. https://www.scobserver.in/journal/public-interest-copyright-and-fair-dealing-ani-v-openai/
+
+## Update
+
+**23 December 2026.** When first published, this article described the ANI v OpenAI case only as pending, which left out the Delhi High Court’s ruling of 24 July 2026. We have added the ruling, the appeal and the next hearing date. The account relies on a law firm’s summary, a legal journal and MediaNama’s report of the signed order. We have not read the judgment itself.
 
 ## Methodology note
 

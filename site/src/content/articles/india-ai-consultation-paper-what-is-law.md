@@ -1,12 +1,12 @@
 ---
 title: "India’s AI Rules Explained: What Is Already Law, and What Is Still Only Expected"
 seoTitle: "India AI Rules 2026: What’s Law and What’s Expected"
-description: "India’s IT Rules amendment on synthetic media has been in force since 20 February 2026. A broader AI governance consultation paper has been promised but not yet published. Here’s the difference."
+description: "India’s IT Rules amendment on synthetic media has been in force since 20 February 2026. A broader AI governance paper exists as a draft but we have not found it published. Here’s the difference."
 category: "india"
 tags: ["India","MeitY","IT Rules","Deepfakes"]
-takeaways: ["The IT (Intermediary Guidelines and Digital Media Ethics Code) Amendment Rules, 2026 were notified on 10 February and came into force on 20 February.","They add due-diligence duties for intermediaries on specified synthetic audio, visual and audiovisual content, with different takedown clocks.","A broader AI governance consultation paper has been announced. As of our 31 October check it was not on official sources, and a consultation paper would not be binding law."]
+takeaways: ["The IT (Intermediary Guidelines and Digital Media Ethics Code) Amendment Rules, 2026 were notified on 10 February and came into force on 20 February.","They add due-diligence duties for intermediaries on specified synthetic audio, visual and audiovisual content, with different takedown clocks.","A broader AI governance consultation paper exists in draft, ThePrint reported on 11 December 2026. We have not found an official release, and a consultation paper would not be binding law."]
 date: "2026-11-02T07:30:00Z"
-updated: "2026-11-27"
+updated: "2026-12-23"
 reviewer: "Aman Mishra"
 reviewedAt: "2026-11-12"
 image: "/images/articles/india-ai-consultation-paper-what-is-law/hero-1200x675.webp"
@@ -14,7 +14,7 @@ imageAlt: "India’s AI Rules Explained: What Is Already Law, and What Is Still 
 ---
 ## The bottom line
 
-India’s current framework and its next policy step are different things. The Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Amendment Rules, 2026 were notified on 10 February and came into force on 20 February. They add due-diligence duties for intermediaries concerning specified synthetic audio, visual and audiovisual information. A separate consultation paper on broader AI governance was described by the IT minister as forthcoming in October and later as arriving “in the coming weeks,” according to two news reports. As of our 31 October check, we did not locate that paper on the official sources searched. The timetable is not itself a rule, and a consultation paper—if issued—would not automatically be binding law.
+India’s current framework and its next policy step are different things. The Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Amendment Rules, 2026 were notified on 10 February and came into force on 20 February. They add due-diligence duties for intermediaries concerning specified synthetic audio, visual and audiovisual information. A separate consultation paper on broader AI governance was described by the IT minister as forthcoming in October and later as arriving “in the coming weeks,” according to two news reports. In December, ThePrint reported on a 26-page draft of it. [9] As of 23 December, we have not found an official release. The timetable is not itself a rule, and a consultation paper—if issued—would not automatically be binding law.
 
 ## Key facts at a glance
 
@@ -35,6 +35,7 @@ India’s current framework and its next policy step are different things. The I
 | 8 October 2026 | News on AIR reported the minister expected a broader AI-governance consultation paper within about a month. | Attributed statement. [7] |
 | 26 October 2026 | MediaNama reported the minister later said the paper would come “in the coming weeks.” | Attributed statement. [8] |
 | 31 October 2026 | This research check found no official consultation paper in the MeitY materials reviewed. | Search result, not proof that no document exists elsewhere. |
+| 11 December 2026 | ThePrint reported on a 26-page draft titled “Regulatory Framework for Artificial Intelligence in India”. | Reported draft, not an official release. [9] |
 
 ## The numbers in charts
 
@@ -102,7 +103,18 @@ The consultation-paper story is separate. News on AIR’s 8 October report attri
 
 The 2025 draft shows why status labels matter. It included a specific 10% marking formula; the final Gazette used different wording. An official draft is still a proposal, not an operative rule. [1][5][6]
 
-For the wider consultation, the safe description is that the minister was reported as expecting a paper. A consultation would not by itself amend the IT Rules. Check the official document and process before updating this account. [1][2][7][8]
+### What the reported draft says
+
+We have not seen the draft. These points come from Elets, which summarised ThePrint’s 11 December report. [9]
+
+- **It asks before it decides.** It has 15 principles for a future AI law and 34 questions for the public, and does not commit to one new law covering all AI.
+- **“The AI did it” would be no excuse.** The unpredictable nature of AI output would not, by itself, create liability or be a defence.
+- **No general pre-approval.** It does not presume that every AI system needs approval or a licence before release. High-risk uses would face stricter duties.
+- **A bigger role for the IndiaAI Safety Institute,** which could monitor AI risks and issue alerts. Whether it should give binding directions is left as a question.
+
+MeitY Secretary S. Krishnan said on 10 December that a reworked version, with a new chapter on AI and cryptography, would be out within days. [9] We found no official release by 23 December, and the text could change before then.
+
+A consultation would not by itself amend the IT Rules. Check the official document and process before updating this account. [1][2][7][8]
 
 ## What the record supports—and what it does not
 
@@ -124,7 +136,7 @@ For the wider consultation, the safe description is that the minister was report
 
 ## What we don’t know yet
 
-1. What exact text, scope and questions will appear in the broader AI-governance consultation paper?
+1. How far will the published consultation paper differ from the draft ThePrint described?
 2. When will the paper be issued, and what response period or consultation process will accompany it?
 3. How will MeitY or courts interpret difficult boundary cases involving material alteration, synthetic media, accessibility and technical feasibility?
 4. What implementation evidence will show how intermediaries apply the distinct three-hour and two-hour processes?
@@ -139,7 +151,7 @@ For the wider consultation, the safe description is that the minister was report
 ## FAQ
 
 ### Is India’s AI consultation paper already law?
-No. The timetable reported by news outlets is an expectation attributed to the IT minister. A consultation paper is a policy document, not automatically a binding amendment. The 2026 IT Rules amendment is a separate, notified instrument already in force.
+No. As of 23 December 2026 we have found only news reports of a draft, not an official release. [9] A consultation paper is a policy document, not automatically a binding amendment. The 2026 IT Rules amendment is a separate, notified instrument already in force.
 
 ### Do the rules cover every AI-generated text?
 The SGI definition in the notified amendment covers audio, visual or audiovisual information meeting a realism test. It does not define every AI-generated text response as SGI. Other laws or rules may still apply to particular text, conduct or services.
@@ -167,6 +179,7 @@ No. MeitY says the FAQ is explanatory and does not replace, amend or alter the I
 
 7. News on AIR, *AI Regulation Consultation Paper to Be Floated Within a Month: Ashwini Vaishnaw*, 8 October 2026. https://newsonair.gov.in/ai-regulation-consultation-paper-to-be-floated-within-a-month-ashwini-vaishnaw/
 8. MediaNama, *India’s draft AI regulations could be out in November, says IT Minister Ashwini Vaishnaw*, 26 October 2026. https://www.medianama.com/2026/10/223-india-ai-regulation-consultation-paper-vaishnaw/
+9. Elets CIO, *Draft AI Regulation Framework: Firms Can’t Blame AI for Harm*, 13 December 2026, summarising ThePrint’s report of 11 December 2026. Read 23 December 2026. https://cio.eletsonline.com/artificial-intelligence/draft-ai-regulation-framework-meity/77244/
 
 ## Methodology note
 
@@ -177,6 +190,8 @@ Research and drafting for this article were AI-assisted; the text was reviewed a
 Companies named in this article are subjects of our reporting. See our [editorial standards](/editorial-policy/) for how we handle conflicts of interest.
 
 ## Update
+
+**23 December 2026.** ThePrint reported on 11 December that a 26-page draft of the consultation paper exists. We added what is known about it, from a summary by Elets, because ThePrint’s page could not be read by our tools. Searches on 23 December found no official release.
 
 **27 November 2026.** The broader AI-governance consultation paper described in the 8 October reporting still could not be found as a published document when we re-checked today, almost seven weeks after the "within about a month" statement. Two searches, one restricted to `meity.gov.in`, `pib.gov.in` and other government domains, returned no official published paper.
 
