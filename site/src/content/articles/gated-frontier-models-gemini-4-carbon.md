@@ -1,11 +1,12 @@
 ---
-title: "Gemini 4 Carbon: Who Gets Google’s Cyber Model First, and What Its Benchmarks Really Show"
+title: "Gemini 4 Carbon: Now Open to Developers. What Its Cyber Benchmarks Really Show"
 seoTitle: "Gemini 4 Carbon: Access, Benchmarks and What’s Missing"
-description: "Google DeepMind is giving Gemini 4 Carbon to cyber defenders first, with no date for a wider release. We explain the access tiers and where each benchmark score comes from."
+description: "Google opened Gemini 4 Carbon to all paying developers on 10 November, 13 days after a defenders-first launch. What it costs now, and who ran each benchmark."
 category: "models"
 tags: ["Google DeepMind","Gemini","Cybersecurity","Benchmarks"]
-takeaways: ["Google DeepMind announced Gemini 4 Carbon on 28 October as a frontier model for cybersecurity and long-horizon work.","Access starts with a subset of cyber defenders, then trusted partners through Fairwind. Google has given no public date for a broader release.","The headline security scores come from different places—some self-computed by Google, others from public leaderboards—so they are not one comparable score."]
+takeaways: ["Google DeepMind announced Gemini 4 Carbon on 28 October as a frontier model for cybersecurity and long-horizon work.","It started with a small group of cyber defenders. Google made it generally available to paying developers on 10 November, and there is no free tier.","The headline security scores come from different places—some self-computed by Google, others from public leaderboards—so they are not one comparable score."]
 date: "2026-11-05T07:30:00Z"
+updated: "2026-12-23"
 reviewer: "Aman Mishra"
 reviewedAt: "2026-11-18"
 image: "/images/articles/gated-frontier-models-gemini-4-carbon/hero-1200x675.webp"
@@ -13,22 +14,23 @@ imageAlt: "Gemini 4 Carbon: Who Gets Google’s Cyber Model First, and What Its 
 ---
 ## The bottom line
 
-Google DeepMind announced Gemini 4 Carbon on 28 October as a frontier model for cybersecurity and long-horizon work. The company says a subset of cyber defenders will receive access first, followed by additional trusted partners through Fairwind, then developers, businesses and consumers through product surfaces “as soon as possible.” It gave no public date for that wider release. Google has published a Carbon evaluation-methodology page, so this is not a case where every claim is undocumented. But the headline security scores have different origins: Google self-computed SEC-bench Pro and ExploitGym; CWE-bench uses a public leaderboard evaluated by Collinear AI; Artificial Analysis separately reports its Intelligence Index score. Limited general access makes some independent reproduction harder, not impossible for every metric. Readers should assess each result by its method, access and source—not treat the figures as one comparable safety score.
+Google DeepMind announced Gemini 4 Carbon on 28 October as a frontier model for cybersecurity and long-horizon work. A subset of cyber defenders got it first. Thirteen days later, on 10 November, Google made it generally available through the Gemini API, on the paid tier only. [10][11] It now costs $4 per million input tokens and $20 per million output tokens. [11] Google has published a Carbon evaluation-methodology page, so this is not a case where every claim is undocumented. But the headline security scores have different origins: Google self-computed SEC-bench Pro and ExploitGym; CWE-bench uses a public leaderboard evaluated by Collinear AI; Artificial Analysis separately reports its Intelligence Index score. Readers should assess each result by its method, access and source—not treat the figures as one comparable safety score.
 
 ## Key facts at a glance
 
 - Google announced Carbon on 28 October, about two weeks after Gemini 4 Argon’s release. [1]
 - Google describes Carbon as aimed at cybersecurity defense and long-horizon capabilities. That is the company’s positioning, not an independent capability verdict. [1]
-- Initial access is for a subset of cyber defenders; Google says it will gradually add trusted partners through Fairwind, then offer the model through product surfaces “as soon as possible.” No public date was given. [1]
+- Initial access is for a subset of cyber defenders; Google planned to add trusted partners through Fairwind, then offer it more widely “as soon as possible.” [1] General availability on the Gemini API followed on 10 November. [10]
 - Google reports 88.2% on SEC-bench Pro, 54.8% on ExploitGym and 71.0% on CWE-bench. These are different tests with different provenance. [1][2]
 - Google’s methodology page says it self-computed SEC-bench Pro and ExploitGym; CWE-bench results come from the public leaderboard evaluated across models by Collinear AI. [2]
 - Artificial Analysis reports a score of 59 on its Intelligence Index v5. That third-party index is not one of Google’s specialized cybersecurity benchmarks. [3]
 - The current Fairwind page documents controls for Gemini 4 Argon. Its partner count and access requirements should not be assumed to describe Carbon’s specific admission terms. [4]
 - Google’s official Gemini page links an Argon Safety & Security Report; a Carbon evaluation-methodology page is public, but no Carbon-specific model card or safety report was located in official pages checked on 31 October. [2][5][6]
+- Gemini 4 Argon is deprecated. Since 15 December, requests to it from existing projects go to Carbon at Carbon’s rates, and new projects cannot call it. [10]
 
-## A staged access path
+## How access opened up
 
-<img src="/images/articles/gated-frontier-models-gemini-4-carbon/access-ladder.svg" alt="Google's stated access sequence for Gemini 4 Carbon: a subset of cyber defenders first, then trusted Fairwind partners, then developers, businesses and consumers through product surfaces with no public date." loading="lazy" decoding="async" width="1200" height="675" />
+<img src="/images/articles/gated-frontier-models-gemini-4-carbon/access-ladder.svg" alt="Google's stated access sequence for Gemini 4 Carbon: a subset of cyber defenders first, then trusted Fairwind partners, then developers, businesses and consumers. The Gemini API opened to paying developers on 10 November." loading="lazy" decoding="async" width="1200" height="675" />
 
 <details><summary>View data</summary>
 
@@ -36,16 +38,16 @@ Google DeepMind announced Gemini 4 Carbon on 28 October as a frontier model for 
 |---|---|---|
 | 1 | A subset of cyber defenders | Starting the week of the announcement |
 | 2 | Additional trusted partners through Fairwind | Gradual expansion; no dated schedule |
-| 3 | Developers, businesses and consumers through product surfaces | “As soon as possible”; no public date |
+| 3 | Developers, businesses and consumers through product surfaces | “As soon as possible”. The Gemini API opened to paying developers on 10 November. [10] |
 
 Source: Google DeepMind announcement. The announcement does not publish Carbon-specific application criteria or a general availability date. [1]
 </details>
 
-Carbon’s rollout is the story’s immediate news. Google says it is participating in the U.S. government’s voluntary pre-release testing process, will begin with a subset of cyber defenders, and will expand through trusted partners before product access. Those steps describe a sequence, not a commitment that every named audience will receive access on a particular date. [1]
+At launch, Google said it was taking part in the U.S. government’s voluntary pre-release testing process, would begin with a subset of cyber defenders, and would expand through trusted partners before product access. [1] The restricted stage was short: general availability on the Gemini API came 13 days later. [10]
 
 “Fairwind” also needs careful attribution. Google’s Fairwind page currently says that the program works with more than 650 partners and describes background checks, phishing-resistant multifactor authentication, access controls, and limits on redistribution. But the page describes access to Gemini 4 Argon and its use in internal cybersecurity, incident response or penetration-testing teams. It is evidence about the program’s published Argon terms—not proof that the same exact conditions already govern Carbon. [4]
 
-The Carbon announcement does not provide a public application checklist, list of selected Carbon partners, or a date for general product access. It says Google is gathering feedback and iterating on guardrails before opening access through its product surfaces. The access ladder therefore has a clear order but incomplete operational detail. [1]
+The announcement did not publish an application checklist or a list of the first partners. It said Google would gather feedback and work on guardrails before opening access more widely. [1] Google’s changelog entry for general availability does not say what changed in those guardrails. [10]
 
 ## The scores are not one leaderboard
 
@@ -97,7 +99,7 @@ NIST’s Generative AI Profile is a risk-management reference, not a benchmark o
 
 | Example | What is controlled | What the public source says | Boundary |
 |---|---|---|---|
-| Gemini 4 Carbon | External access to a frontier model | Selected cyber defenders first, then trusted partners, followed by broader product access without a public date. [1] | Carbon-specific vetting and dates are not detailed in the announcement. |
+| Gemini 4 Carbon | External access to a frontier model | Selected cyber defenders first, then trusted partners, then general availability on the paid Gemini API from 10 November. [1][10] | The vetting used for the first group was not published. |
 | Fairwind / Gemini 4 Argon | Partner access and use | Google documents due diligence, phishing-resistant MFA, internal security-team limits and non-redistribution. [4] | The page names Argon; do not transfer its exact requirements to Carbon without confirmation. |
 | OpenAI frontier training environment | Isolation of model training infrastructure | OpenAI says it paused training after a DNS resolver misconfiguration, resumed in an offline environment and describes the containment measures. [7] | Training-environment isolation is not a public model access program. |
 
@@ -105,11 +107,11 @@ NIST’s Generative AI Profile is a risk-management reference, not a benchmark o
 
 Access restriction and training containment solve different problems. Fairwind controls which organizations and teams can use a model under specified terms. OpenAI’s October account concerns the environment used to train frontier models after an infrastructure misconfiguration; OpenAI said it resumed training offline. Neither type of control proves a model’s benchmark claims, and an offline training setup does not tell a user who can access a released model. [4][7]
 
-This distinction matters for organizations making a procurement or security decision. Ask separately: who can access the model; what controls apply to that access; what system documentation is public; and who can test the model independently? A vendor may answer one question clearly while leaving another open. The current record answers Carbon’s high-level access order and benchmark methodology more clearly than it answers Carbon-specific partner admission criteria or broad release timing. [1][2][4]
+This distinction matters for organizations making a procurement or security decision. Ask separately: who can access the model; what controls apply to that access; what system documentation is public; and who can test the model independently? A vendor may answer one question clearly while leaving another open. For Carbon, access and price are now clear, and the benchmark methods are published. How the first partners were chosen is not. [1][2][4][10]
 
 ## A timeline: Argon, then Carbon
 
-<img src="/images/articles/gated-frontier-models-gemini-4-carbon/argon-carbon-timeline.svg" alt="Gemini 4 Argon was announced in mid-October 2026, followed about two weeks later by the 28 October Gemini 4 Carbon announcement; no public Carbon general-availability date was provided." loading="lazy" decoding="async" width="1200" height="675" />
+<img src="/images/articles/gated-frontier-models-gemini-4-carbon/argon-carbon-timeline.svg" alt="Gemini 4 Argon was announced in mid-October 2026, followed about two weeks later by the 28 October Gemini 4 Carbon announcement. Carbon became generally available on 10 November." loading="lazy" decoding="async" width="1200" height="675" />
 
 <details><summary>View data</summary>
 
@@ -118,20 +120,22 @@ This distinction matters for organizations making a procurement or security deci
 | 13 October 2026 | Gemini 4 Argon reached developers, according to the official Google launch chronology. [8] |
 | 28 October 2026 | Google announced Gemini 4 Carbon and staged access. [1] |
 | 31 October 2026 | Our official-page check found a Carbon evaluation-methodology page, an Argon model card and Argon safety report, but no Carbon model card or Carbon-specific safety report. [2][5][6] |
+| 10 November 2026 | Carbon became generally available on the Gemini API. [10] |
+| 30 November 2026 | Introductory pricing ended. [10] |
+| 15 December 2026 | Requests to Gemini 4 Argon began routing to Carbon. [10] |
 
-The Carbon general-access date remains unspecified in the announcement. [1]
 </details>
 
 Google’s Carbon page now has a public evaluation-methodology document. The checked Gemini model page links to a Gemini 4 Argon model card and a Gemini 4 Argon Safety & Security Report. A direct Carbon model-card URL checked on 31 October returned 404; that response is a point-in-time check, not proof that a page will not be published later. The precise statement is that no Carbon-specific model card or safety report was found on the official pages we checked at the time of writing. [2][5][6]
 
-Carbon’s introductory API price—$2 per million input tokens and $10 per million output tokens—is also public in the announcement. Price is not availability: the company did not attach a public access date to that price. The distinction is useful for business planning because a listed rate does not establish that a team can sign up, test the model or rely on a production service. [1]
+Carbon launched on the API at an introductory $2 per million input tokens and $10 per million output tokens. That ended on 30 November, and both rates doubled to $4 and $20. [10][11] Thinking tokens are billed as output, and Google says Carbon can spend more of them on complex tasks than Argon did, so the bill per request can rise too. [10][11]
 
 ## What the record supports—and what it does not
 
 | Claim | Evidence | Assessment |
 |---|---|---|
 | Google announced Carbon and staged access on 28 October. | Google DeepMind announcement. [1] | Supported as a vendor announcement. |
-| Carbon is already broadly available to developers. | Google says defenders and trusted partners first; wider product access will follow “as soon as possible.” [1] | Not supported by the announcement checked. |
+| Carbon is broadly available to developers. | Google’s changelog lists it as generally available from 10 November, paid tier only. [10][11] | Supported since 10 November. It was not true at launch. |
 | Google reports 88.2% SEC-bench Pro, 54.8% ExploitGym and 71.0% CWE-bench. | Launch post and evaluation page. [1][2] | Supported as reported figures; provenance differs by benchmark. |
 | No one outside Google has evaluated Carbon. | Artificial Analysis publishes an Index v5 result; Collinear AI evaluated CWE-bench across models. [2][3] | Not supported. |
 | The 59 Artificial Analysis score confirms Google’s security results. | It is a general capability index, separate from SEC-bench Pro, ExploitGym and CWE-bench. [2][3] | Not supported. |
@@ -140,9 +144,9 @@ Carbon’s introductory API price—$2 per million input tokens and $10 per mill
 
 ## What this means for…
 
-**Security teams:** A restricted model can be useful for controlled evaluation, but request the exact version, access conditions, test settings, data handling terms and incident contacts. Do not treat Google’s reported score as a substitute for an evaluation against your own defensive tasks and policies.
+**Security teams:** You can now test Carbon yourself. Record the exact version, test settings and data handling terms. Do not treat Google’s reported score as a substitute for an evaluation against your own defensive tasks and policies.
 
-**Startups that depend on APIs:** The introductory rate is not a launch date or service commitment. Keep architecture and cost assumptions flexible until the model is actually available under documented terms. Verify rate limits, data retention, uptime commitments and the distinction between preview and production access.
+**Startups that depend on APIs:** Budget with the current rates, not the launch price. If your code still calls `gemini-4-argon`, it is already being answered by Carbon, so check your output token spend and timeouts. Our explainer covers [how Google reroutes older models](/article/gemini-silent-model-reroutes/), and the [token cost calculator](/tools/token-cost-calculator/) has Carbon’s current price.
 
 **Regulators and evaluators:** Separate capability claims from access rules and safety documentation. A published evaluation method helps scrutiny; independent replication requires suitable access, stable versions and enough task detail to reproduce outcomes. The Carbon case shows why a general index, a public leaderboard and a vendor-run benchmark should be reported as different evidence.
 
@@ -150,8 +154,8 @@ Carbon’s introductory API price—$2 per million input tokens and $10 per mill
 
 ## What we don’t know yet
 
-1. Which organizations have been selected for Carbon’s first defender group, and what Carbon-specific vetting requirements apply?
-2. When will Carbon become available to developers, businesses or consumers through a public product surface?
+1. Which organizations were in Carbon’s first defender group, and how were they vetted?
+2. What changed in Carbon’s guardrails between the restricted launch and general availability?
 3. Will Google publish a Carbon-specific model card or Safety & Security Report, and how will it describe safety evaluations?
 4. Can independent researchers reproduce the SEC-bench Pro and ExploitGym results with the same model version and test conditions?
 5. How do real defensive deployments perform after accounting for false positives, human review, patch quality and operational constraints?
@@ -159,24 +163,26 @@ Carbon’s introductory API price—$2 per million input tokens and $10 per mill
 ## What to watch next
 
 - **If Google updates Fairwind materials:** check whether the page names Carbon and states Carbon-specific participant, authentication and redistribution requirements.
-- **If Carbon reaches a public surface:** record the version, date, terms, rate limits and whether the released model matches the evaluated version.
 - **If a Carbon safety report or model card appears:** compare the documented safety scope with the existing evaluation-methodology page; do not substitute one document for the other.
 - **If a new benchmark result is reported:** identify who ran it and whether its method is independent, public or vendor-computed.
-- **If Google changes the launch price:** record the effective date and distinguish introductory rates from standard pricing.
+- **If independent teams publish security tests:** Carbon is now open enough for outsiders to repeat some of Google’s results.
 
 ## FAQ
 
 ### Is Gemini 4 Carbon available to everyone?
-No public general-availability date was stated in Google’s 28 October announcement. Google said a subset of cyber defenders would receive access first, then additional trusted partners through Fairwind, followed by developers, businesses and consumers through product surfaces “as soon as possible.” The announcement describes a staged sequence, not a public signup date.
+It is available to any developer on the paid tier of the Gemini API, since 10 November 2026. There is no free tier. At launch on 28 October it was limited to a subset of cyber defenders. [1][10][11]
+
+### How much does Gemini 4 Carbon cost?
+The standard rate is $4 per million input tokens and $20 per million output tokens, including thinking tokens. The introductory rate of $2 and $10 ended on 30 November 2026. [10][11]
 
 ### Are Google’s cybersecurity benchmark results independently verified?
 Not all in the same way. Google says it self-computed the SEC-bench Pro and ExploitGym results. It says CWE-bench comes from the public leaderboard evaluated by Collinear AI. Artificial Analysis reports a separate general capability index score. These sources provide different kinds of evidence and do not establish identical independent reproduction for each benchmark.
 
 ### Does “without guardrails” mean Carbon will ship without safeguards?
-No. Google says its external cybersecurity evaluations were run without guardrails, and separately says it is iterating on guardrails during the staged rollout. Evaluation conditions describe how a test was run; they do not by themselves establish the safeguards in a future product deployment.
+No. Google says its external cybersecurity evaluations were run without guardrails, and at launch it said it was still working on guardrails. Evaluation conditions describe how a test was run; they do not by themselves establish the safeguards in a future product deployment.
 
 ### Does Fairwind’s published MFA requirement apply to Carbon?
-The Fairwind page we checked describes controls for Gemini 4 Argon, including phishing-resistant MFA, background checks and restrictions on which teams may use the model. The Carbon announcement refers to staged Fairwind access but does not state that every Argon-specific condition already applies to Carbon. Wait for Carbon-specific terms before assuming they are identical.
+The Fairwind page we checked describes controls for Gemini 4 Argon, including phishing-resistant MFA, background checks and restrictions on which teams may use the model. The Carbon announcement refers to staged Fairwind access but does not state that every Argon-specific condition already applies to Carbon. Using Carbon through the paid Gemini API is a separate route from the Fairwind program.
 
 ### Is the 59 Artificial Analysis score a cybersecurity score?
 No. Artificial Analysis calls it an Intelligence Index v5 score, a broader capability measure. It is separate from SEC-bench Pro, ExploitGym and CWE-bench. It provides an external evaluation reference, but it cannot validate or replace the specialized cybersecurity results for those separate tasks.
@@ -194,6 +200,12 @@ No. Artificial Analysis calls it an Intelligence Index v5 score, a broader capab
 7. OpenAI, *Securing our frontier model training environment*, 23 October 2026. https://openai.com/index/securing-our-frontier-model-training-environment
 8. Google DeepMind, *Introducing Gemini 4 Argon*, 13 October 2026. https://deepmind.google/blog/gemini-4-argon-our-next-era-of-frontier-intelligence
 9. NIST, *Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile*, July 2024. https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf
+10. Google, *Gemini API release notes*, entries for 10 November, 1 December and 15 December 2026, accessed 23 December 2026. https://aistudio.google.com/docs/changelog
+11. Google, *Gemini API pricing*, Gemini Carbon section, accessed 23 December 2026. https://aistudio.google.com/docs/pricing
+
+## Update
+
+**23 December 2026.** This article was published on 5 November, when Carbon was limited to selected cyber defenders and had no wider release date. Google made it generally available on 10 November, and we did not update the page until now. We have corrected the access, price and Argon details throughout, and changed the headline to match. The benchmark analysis is unchanged.
 
 ## Methodology note
 

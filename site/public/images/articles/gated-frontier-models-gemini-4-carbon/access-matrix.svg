@@ -7,7 +7,7 @@
   <text class="title" x="38" y="48">Three controls, three different questions</text>
   <rect class="card a" x="30" y="78" width="265" height="345" rx="16"/>
   <text class="head" x="55" y="121">Carbon</text>
-  <text class="body" x="55" y="164"><tspan x="55">Staged external</tspan><tspan x="55" dy="31">model access:</tspan><tspan x="55" dy="31">defenders, then</tspan><tspan x="55" dy="31">trusted partners,</tspan><tspan x="55" dy="31">then product users.</tspan><tspan x="55" dy="40">No public date.</tspan></text>
+  <text class="body" x="55" y="164"><tspan x="55">Staged external</tspan><tspan x="55" dy="31">model access:</tspan><tspan x="55" dy="31">defenders, then</tspan><tspan x="55" dy="31">trusted partners,</tspan><tspan x="55" dy="31">then product users.</tspan><tspan x="55" dy="40">Open: 10 Nov.</tspan></text>
   <rect class="card b" x="318" y="78" width="265" height="345" rx="16"/>
   <text class="head" x="343" y="121">Fairwind / Argon</text>
   <text class="body" x="343" y="164"><tspan x="343">Program page lists</tspan><tspan x="343" dy="31">due diligence and</tspan><tspan x="343" dy="31">phishing-resistant</tspan><tspan x="343" dy="31">MFA for Argon.</tspan><tspan x="343" dy="40">Do not assume</tspan><tspan x="343" dy="31">same Carbon terms.</tspan></text>

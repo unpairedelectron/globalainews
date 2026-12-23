@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" role="img" aria-labelledby="title desc">
   <title id="title">Gemini 4 Carbon staged access ladder</title>
-  <desc id="desc">Google's announcement says selected cyber defenders first, additional trusted partners through Fairwind next, then developers, businesses and consumers through product surfaces without a public date.</desc>
+  <desc id="desc">Google's announcement says selected cyber defenders first, additional trusted partners through Fairwind next, then developers, businesses and consumers. Paid API access opened on 10 November.</desc>
   <style>
     text{font-family:Arial,sans-serif;fill:#172b3a}.heading{font-size:31px;font-weight:700}.label{font-size:27px;font-weight:700}.body{font-size:24px;fill:#526574}.box{fill:#fffdf7;stroke:#b8c7d1;stroke-width:2}.first{stroke:#287b63}.later{stroke:#477da8}.future{stroke:#a87947}.arrow{stroke:#285b7a;stroke-width:4;fill:none}
   </style>
@@ -15,6 +15,6 @@
   <path class="arrow" d="M450 307v28m-12-12 12 12 12-12"/>
   <rect class="box future" x="40" y="336" width="820" height="112" rx="16"/>
   <text class="label" x="74" y="378">3 · Developers, businesses and consumers</text>
-  <text class="body" x="74" y="411">Product access “as soon as possible”; no public date.</text>
+  <text class="body" x="74" y="411">Paid Gemini API access opened on 10 November.</text>
   <text class="body" x="40" y="482">Carbon-specific criteria were not public.</text>
 </svg>

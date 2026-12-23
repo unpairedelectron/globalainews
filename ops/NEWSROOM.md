@@ -103,6 +103,8 @@ Articles are written days before they publish. On 7 December 2026 the queue was 
 6. **Check internal consistency.** Takeaways, section headings, tables and FAQ answers drift apart during edits; make the counts and claims in them match each other.
 7. **Then re-run `npm run build && npm run test:schedule`.** The schedule test is what catches an internal link to an article that is not live yet, so it also constrains **moving a publish date**: if a later article links to this one, this one cannot move after it.
 
+**Launch and access stories go stale fastest.** Once a week, re-check every live article that says a model is limited, gated, in preview or has "no date" against the vendor's changelog. (Our Gemini 4 Carbon article said "no date" for six weeks after Google opened it on 10 November.) Google's API docs now live at `aistudio.google.com/docs/`; adding `.md` to the address gives plain text.
+
 Only update the access dates of sources you actually re-fetched in this run. Record what you corrected in the log. If the article cannot be made accurate in the time available, move its date to a free slot rather than publishing it — unless step 7 shows a later article links to it, in which case fix it now.
 
 ## Step 5: Maintain (every run, small)
