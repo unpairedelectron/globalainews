@@ -746,3 +746,29 @@ I read the column headers on both pricing tables before taking any number. OpenA
 **Queue.** Unchanged: 23 and 26 December, then 29 December and 1, 4, 7 and 10 January. The weekly rhythm takes over from 11 January.
 
 **Still open.** Alert #61, sixteen days: `ANALYTICS.ga4` is an empty string.
+
+## 2026-12-23 newsroom run
+
+**Health.** 98 passed, 0 failed, 0 info on the script as it stood; 107 after the change below. `host` reads `cloudflare-workers` and the deployed sha matches `origin/main`.
+
+**Seven commits landed overnight from other sessions**, covering design, indexing fixes, tracker data and a calculator fix. Two touched work from yesterday, so both were checked rather than assumed. The "calculator fix" turned out to be layout, not data: my six price presets survived intact, and another session added two more from the same Anthropic page — Claude Opus 5.6 at \$4/\$20 and Sonnet 5.6 at \$2/\$10, which match what I read there yesterday. Twelve presets now.
+
+**Two new runbook rules noted.** Never add `whyItMatters` to an article: it is Aman's own opinion and goes in only when the owner supplies the words. And an article listed in `src/data/story-art.ts` has a drawn figure, so correcting a number in its body means correcting the figure in `StoryArt.astro`, rebuilding and running `make-cards.mjs --refresh`. None of the seven queued articles has a figure, so that rule does not bite today, but it changes what a future Step 4b correction has to do.
+
+**Step 4b on today's article.** `openai-skydive-computer-use-safety` publishes at 07:30. All three sources re-fetched: **27 of 27 quotations hold** for the third consecutive day, "prompt injection" still appears zero times on the launch page by count, and the retest table that the headline rests on is intact. Clean.
+
+**An indexing audit that found nothing wrong, which is itself worth recording.** With Google holding at 1 of 104 pages, I checked the technical signals I can actually verify rather than assume the cause. `robots.txt` allows every major crawler and declares both sitemaps. The sitemap carries 84 URLs; of 58 published articles, 55 are listed and the three absent ones are exactly the three the 12 December audit deliberately noindexed, so the omissions are intentional and correct. Canonicals on the home page, an article, a tracker, the calculator, the datasets index and `/this-week/` all self-reference, and none of those pages carries a stray noindex.
+
+So the technical side is sound, which matches the owner's finding that crawling is fine and points the problem at domain trust rather than configuration. Not a fix, but a verified negative is worth more than an assumed one.
+
+**The news sitemap is empty, and that is correct.** `news-sitemap.xml` returns well-formed XML with zero entries. Its generator filters to articles published in the last 48 hours, and the most recent publish was 20 December, about 68 hours ago. Recording it because under the every-third-day cadence this file will be empty for roughly a third of each cycle, and a future run should not "fix" a non-bug.
+
+**Twice today I nearly reported a problem that was not there.** The datasets page looked to be missing citation guidance until I searched for the word it actually uses: every dataset already carries a suggested credit with title, publisher and URL, and the JSON carries an `attribution` field. The lesson is the same as the Bhashini "5 Services" false alarm on the 18th and the five formatting false positives this week — check the thing before naming it a defect.
+
+**Maintenance: the open datasets had no automated check.** Eight endpoints and the index page were verified by hand on the 20th and again today, which means a broken dataset would be found only when somebody happened to look. Recovery mode makes these the site's most citable asset, so section K now covers them: the index returns 200, each of the four CSVs returns 200 with at least one data row, and each of the four JSONs returns 200 carrying its `attribution` field. The row counts it reports also show the data is being maintained — model retirements is up to 44 rows from 35 on the 20th, and India GPU prices to 22 from 18.
+
+The expected health total moves from 98 to 107, and the runbook line was updated in the same change. That line now says the total is a running figure rather than a constant, and that anyone adding checks updates it with them — leaving it stale is exactly what produced the phantom "missing check" I corrected on 16 December.
+
+**Queue.** 26 December next, then 29 December and 1, 4, 7 and 10 January. Nothing new before 11 January, per the runbook.
+
+**Still open.** Alert #61, seventeen days: `ANALYTICS.ga4` is an empty string.
