@@ -772,3 +772,27 @@ The expected health total moves from 98 to 107, and the runbook line was updated
 **Queue.** 26 December next, then 29 December and 1, 4, 7 and 10 January. Nothing new before 11 January, per the runbook.
 
 **Still open.** Alert #61, seventeen days: `ANALYTICS.ga4` is an empty string.
+
+## 2026-12-24 newsroom run
+
+**Health.** 110 passed, 0 failed, 0 info. Yesterday's article published and is live. Six commits landed overnight from other sessions, three of which touched things this newsroom had worked on, so all three were checked rather than assumed.
+
+**The expected-total convention held.** Other sessions added three checks — a fifth dataset to section K and an `.ics` calendar feed — and updated the runbook's expected total to 110 in the same change, which is the rule written here yesterday. Nothing to correct.
+
+**The "Gemini 4 Carbon correction" was not a correction to any figure of ours.** Every price in `prices.ts` was re-confirmed unchanged on 23 December. What actually changed was the **source URL**: Google has moved its Gemini API pricing documentation, and `ai.google.dev/gemini-api/docs/pricing` now returns **301 to `aistudio.google.com/docs/pricing`**, verified today.
+
+That has a consequence nobody had hit yet. `ai.google.dev` is on the editorial lint's PRIMARY allowlist and `aistudio.google.com` was not, so an article citing Google's current pricing page would have failed the two-primary-sources check, and the only way to pass would have been to cite the old redirecting URL instead of the live one — worse practice, enforced by our own gate. `aistudio.google.com` is now on the allowlist with the redirect evidence in a dated comment, on exactly the reasoning that added `claude.com` on 9 December when `docs.anthropic.com` moved to `platform.claude.com`.
+
+This is the second vendor documentation move in a fortnight, which is the subject of the article queued for 29 December. It is a little pointed that the newsroom's own tooling has now been caught by it twice.
+
+**Step 1.0 was describing a failure that no longer happens.** It told future runs that a shallow clone makes section A "lie to you" and report `97 passed, 2 failed`. Another session has since guarded those two ancestry checks with `git rev-parse --is-shallow-repository`, so on a shallow clone they are **skipped**, not failed. The new symptom is **108 passed, 0 failed** — two short of the expected total with nothing marked failed, which is precisely the "treat a lower number as stale" trap the same runbook section warns about.
+
+Step 1.0 now describes the current behaviour, says plainly not to read the two-check gap as missing checks, and keeps the `--unshallow` step as the way to get a full count rather than as a fix for a false failure. The running history of the expected total was corrected too: 99, then 98, then 107 when section K was added, then 110.
+
+**Step 4b on the next due article.** `anthropic-ai-rd-risk-uncertain` publishes on 26 December. All three sources re-fetched and every quotation re-checked: the "low" to "uncertain" definition, the security rationale with its "any frontier model developer" hedge intact, the "we have not fully automated AI R&D" sentence and the production-improvement observation all hold verbatim. The eight apparent misses were the familiar artifacts — five inter-quote gaps from pairing straight quotes odd-to-even, plus the nested-quote and ellipsis cases that needed the same normalisation as when the piece was written.
+
+**No new article.** The runbook schedules nothing new before 11 January.
+
+**Queue.** 26 December next, then 29 December and 1, 4, 7 and 10 January.
+
+**Still open.** Alert #61, eighteen days: `ANALYTICS.ga4` is an empty string.
