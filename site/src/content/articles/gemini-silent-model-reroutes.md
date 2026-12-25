@@ -149,9 +149,9 @@ Log the model ID from each response and alert when it changes, rather than relyi
 
 **Primary**
 
-1. Google, *Gemini API pricing* — the current Gemini 4 Carbon and Argon rates, the Gemini 3.8 Flash tiers dated "through December 31, 2026" and "starting January 1, 2027", Gemini 3.5 Flash-Lite, Gemini 2.5 Pro and Flash rates, grounding allowances and the per-search-query billing note. This page shows rates in force, not the change itself. Accessed 1 December 2026; re-read 10 December 2026. https://ai.google.dev/gemini-api/docs/pricing
+1. Google, *Gemini API pricing* — the current Gemini 4 Carbon and Argon rates, the Gemini 3.8 Flash tiers dated "through December 31, 2026" and "starting January 1, 2027", Gemini 3.5 Flash-Lite, Gemini 2.5 Pro and Flash rates, grounding allowances and the per-search-query billing note. This page shows rates in force, not the change itself. Accessed 1 December 2026; re-read 10 December 2026. https://aistudio.google.com/docs/pricing
 2. Google, *Gemini API changelog* — the deprecation and automatic-routing notices for `gemini-2.5-pro`, `gemini-2.5-flash`, `gemini-omni-1.1-flash`, `gemini-3.7-flash`, `gemini-3.5-flash` and `gemini-embedding-2-preview`, including the listed breaking API changes. The Argon routing notice of 15 December was read on 23 December 2026. Accessed 1 December 2026; re-read 10 December 2026. https://aistudio.google.com/docs/changelog
-3. Google, *Gemini API models* — the restriction of 2.5 access to prior users, the capacity rationale, and the status of `gemini-2.5-flash-lite`. Accessed 1 December 2026; re-read 10 December 2026. https://ai.google.dev/gemini-api/docs/models
+3. Google, *Gemini API models* — the restriction of 2.5 access to prior users, the capacity rationale, and the status of `gemini-2.5-flash-lite`. Accessed 1 December 2026; re-read 10 December 2026. https://aistudio.google.com/docs/models
 4. OpenAI, *Deprecations* — the "Shutdown" lifecycle state. Re-read 10 December 2026. https://developers.openai.com/api/docs/deprecations
 5. Anthropic, *Model deprecations* — the "Retired" lifecycle state. Re-read 10 December 2026. https://platform.claude.com/docs/en/about-claude/model-deprecations
 
