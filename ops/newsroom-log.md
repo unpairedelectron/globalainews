@@ -796,3 +796,28 @@ Step 1.0 now describes the current behaviour, says plainly not to read the two-c
 **Queue.** 26 December next, then 29 December and 1, 4, 7 and 10 January.
 
 **Still open.** Alert #61, eighteen days: `ANALYTICS.ga4` is an empty string.
+
+## 2026-12-25 newsroom run
+
+**Health.** 110 passed, 0 failed, 0 info. No commits landed overnight, the first quiet night in a week, and no article was due today — the cadence runs 23, 26, 29 December.
+
+**Step 4b on tomorrow's article.** `anthropic-ai-rd-risk-uncertain` publishes on 26 December. All three sources re-fetched and every substantive quotation re-checked: the "low" to "uncertain" definition, the "we have not fully automated AI R&D" sentence, the production-improvement observation and the security passage all hold. That last one is quoted with an elision, so both halves were checked separately against the page, including the "any frontier model developer" hedge that I had to repair in my own draft on the 19th. Four apparent misses: three were inter-quote gaps from pairing straight quotes odd-to-even, the fourth was the ellipsis. Clean to publish.
+
+**Maintenance: the site was citing four Google URLs that no longer resolve directly.** Yesterday's finding — that Google had moved its Gemini pricing page — turned out to be one corner of a larger move. Auditing all 307 source URLs across live articles for `ai.google.dev` turned up four, and **every one now returns 301**:
+
+- `gemini-api/docs/pricing` → `aistudio.google.com/docs/pricing`
+- `gemini-api/docs/models` → `aistudio.google.com/docs/models`
+- `gemma/docs/core` → `gemma.ai/models/gemma-4/`
+- `gemma/terms` → `gemma.ai/resources/terms/`
+
+Google has not only moved the Gemini docs but split Gemma onto its own domain. Before repointing anything I checked that `gemma.ai` is Google's rather than a lookalike: it is reached by 301 from an allowlisted Google host, the pages carry Google LLC and DeepMind, and the titles match what the articles cite them for — "Gemma Terms of Use" and "Gemma 4 model overview". The Gemma 4 page is worth naming specifically, because `/gemma/docs/core` landing on a model-version page could easily have been a content shift rather than a move; it is not, the citation reads "Gemma 4 model overview" and the destination is titled exactly that.
+
+Five citations across four live articles now point at the live pages, `gemma.ai` is on the lint's PRIMARY allowlist with the redirect evidence in a dated comment, and no `ai.google.dev` reference remains anywhere in content or data. All four destinations were re-checked afterwards and return 200 with no further hop.
+
+**What I deliberately did not do.** No `updated:` field was touched and no `## Update` note was added to any of the four articles. Nothing a reader relies on changed — the documents are the same documents at new addresses — and bumping `updated:` would signal a content revision to readers and to search engines that did not happen. With the site already struggling to be indexed, manufacturing freshness signals is the wrong instinct. The change is recorded here instead.
+
+There is an irony worth writing down: the article queued for 29 December argues that a URL is a pointer rather than evidence and that citations should follow the live page. This is the second day running that our own tooling and our own back catalogue have been caught by exactly that, and the fix is the one the article recommends.
+
+**Queue.** 26 December next, then 29 December and 1, 4, 7 and 10 January. Nothing new before 11 January.
+
+**Still open.** Alert #61, nineteen days: `ANALYTICS.ga4` is an empty string.

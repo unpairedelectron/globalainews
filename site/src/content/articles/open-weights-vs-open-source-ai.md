@@ -101,7 +101,7 @@ Under OSI’s definition, not necessarily all of it, but it must provide enough 
 1. Open Source Initiative, *The Open Source AI Definition 1.0*, October 2024. https://opensource.org/ai/open-source-ai-definition
 2. Meta, *Meta Llama 3 Community License Agreement*. https://www.llama.com/llama3/license/
 3. Apache Software Foundation, *Apache License, Version 2.0*. https://www.apache.org/licenses/LICENSE-2.0
-4. Google, *Gemma Terms of Use*. https://ai.google.dev/gemma/terms
+4. Google, *Gemma Terms of Use*. https://gemma.ai/resources/terms/
 5. Regulation (EU) 2024/1689 (Artificial Intelligence Act), Article 53(2), Official Journal of the EU. https://eur-lex.europa.eu/eli/reg/2024/1689/oj
 6. Allen Institute for AI, *OLMo*. https://allenai.org/olmo
 
