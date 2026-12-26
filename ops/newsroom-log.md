@@ -821,3 +821,25 @@ There is an irony worth writing down: the article queued for 29 December argues 
 **Queue.** 26 December next, then 29 December and 1, 4, 7 and 10 January. Nothing new before 11 January.
 
 **Still open.** Alert #61, nineteen days: `ANALYTICS.ga4` is an empty string.
+
+## 2026-12-26 newsroom run
+
+**Health.** 110 passed, 0 failed, 0 info. No commits landed overnight, tree clean, `paused: false`, `mode: auto`. `host` is `cloudflare-workers`, `contentSync.sha` matches `origin/main`, `buildTime` 2026-12-25T03:48:33Z. Today's article, `anthropic-ai-rd-risk-uncertain`, correctly returned 404 at 03:42 UTC — it is due at 07:30.
+
+**Step 4b on the next due article.** `vendor-docs-change-under-your-citation` publishes on 29 December, and all four of its dated measurements still hold on re-measurement: the rolling `/guides/latest-model` now serves "# Using GPT-6.3" while the versioned `/latest-model/gpt-6.2-astra` still serves "# Using GPT-6.2"; `docs.anthropic.com` still 301s to `platform.claude.com`; and the past-deprecations page still carries six `Dec 11, 2026` rows for GPT-5 and o3. Quotation check: the three quotations the article presents as present all verify literally, and the two it reports as *removed* are confirmed still absent, which is the claim. Two further apparent misses were my own illustrative phrasings, not quoted material. The article has no entry in `src/data/story-art.ts`, so the figure rule does not apply.
+
+**The article was a week out of date, and I fixed that rather than publishing it as written.** It argued that vendor documentation moves under citations, using four instances at two vendors on 17 December. In the nine days since, this newsroom found four more at a third vendor — the `ai.google.dev` redirects recorded on 24 and 25 December. Publishing a piece about citation rot that was itself stale would have been the wrong joke to make. Added:
+
+- a section, "A third vendor, nine days later", with the four Google 301s in a table, and the note that `/gemma/docs/core` landing on a model-version page "could easily have been a move onto *different* content. It is not — the citation reads 'Gemma 4 model overview' and the destination page is titled exactly that. But you only know that by opening it."
+- two amended "What we don't know" bullets. The count now reads "four instances across two vendors on 17 December, and four more at a third vendor over the following week", and the honesty clause is kept: "Eight instances at three vendors in nine days is still not a rate." The second bullet now says which vendors we actually checked, so the sample is stated rather than implied.
+- source 6, and a methodology paragraph dating the Google section separately: those redirects were recorded a week after the rest, and the article says so instead of presenting one audit date for two different weeks of work.
+
+1,911 → 2,250 words. Gates re-run after the edit: BUILD PASS, SCHEDULE PASS.
+
+**Saturday roundup, the first one.** `ops/outreach/weekly/2026-12-26.md`, six stories with one line of take each, in two formats — an email block and a WhatsApp block — plus a sourcing-notes section marked not to paste. Items: the Anthropic risk reclassification publishing today; Skydive's 6-of-24 retest figure; the DPIIT blanket-licence paper; the retirement tracker's 45 rows and the text-to-speech migration trap; the fine-tuning endpoint now returning 410; and the OpenAI 272,000-token cliff, where the long-context rates apply to the whole request rather than the excess. Every item links to one of our own pages and every page was checked for a 200 before it went in.
+
+Two judgments worth recording. First, I cut each take back to roughly a line: my drafts ran to three sentences and the rule says one. Second, I removed a line claiming the Anthropic delay was "the first time we have seen it with a date attached" — I cannot verify a first, and this is copy that goes out under the owner's name. The note at the top of the file warns that item 1's link 404s until 07:30 UTC.
+
+**Queue.** 29 December next, then 1, 4, 7 and 10 January. Nothing new before 11 January.
+
+**Still open.** Alert #61, twenty days: `ANALYTICS.ga4` is an empty string, so traffic still cannot be measured at all. Social copy for roughly thirty articles sits unposted in `ops/social/` because `SITE.social.sameAs` is empty and there are no accounts to post to. The infrastructure article remains blocked on IEA returning 403 and NVIDIA rendering its spec tables client-side.
