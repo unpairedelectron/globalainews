@@ -65,6 +65,23 @@ If your monitoring greps the page for a model ID, it still matches. If it greps 
 
 A permanent redirect is the considerate way to move a site, and the old links keep working. But two things follow. First, an archived link check that only looks for a 200 will pass without telling you the publisher reorganised. Second, and more practically: a redirect preserves the *address*, not the *text*. The page you land on is today's page, not the one you read when you wrote the citation.
 
+## A third vendor, nine days later
+
+Everything above was measured on 17 December. Between then and publication a third vendor did the same thing, and we found it the way most people will — by having a citation stop pointing where it used to.
+
+On 24 December, `ai.google.dev/gemini-api/docs/pricing` was returning **301** to `aistudio.google.com/docs/pricing`. Checking the rest of our own back catalogue the following day turned up three more, all 301: [6]
+
+| Cited URL | Now redirects to |
+|---|---|
+| `ai.google.dev/gemini-api/docs/pricing` | `aistudio.google.com/docs/pricing` |
+| `ai.google.dev/gemini-api/docs/models` | `aistudio.google.com/docs/models` |
+| `ai.google.dev/gemma/docs/core` | `gemma.ai/models/gemma-4/` |
+| `ai.google.dev/gemma/terms` | `gemma.ai/resources/terms/` |
+
+Google has not only moved the Gemini documentation to a new host; it has split the Gemma documentation onto a **separate domain** entirely. Both are permanent redirects, so nothing is broken, and that is exactly the problem described above: every one of those citations still resolves, and every one now lands somewhere its author never read.
+
+One of them is a good illustration of why a redirect deserves a look rather than a blind update. `/gemma/docs/core` lands on a page for a specific model version, `gemma-4`, which could easily have been a move onto *different* content. It is not — the citation reads "Gemma 4 model overview" and the destination page is titled exactly that. But you only know that by opening it.
+
 ## What to do instead
 
 Five habits, none of them expensive.
@@ -88,8 +105,8 @@ Two situations make this sharper than it looks.
 ## What we don't know
 
 - **Whether the removed sentences were edited or deleted.** We can only observe that they are not on the pages now. Neither vendor publishes a visible page-level changelog, so we cannot date the edits.
-- **How often this happens.** We measured four instances across two vendors on one day because our own work surfaced them. That is not a rate, and we do not present it as one.
-- **Whether other vendors version their docs.** We checked OpenAI and Anthropic. We did not survey the field.
+- **How often this happens.** We measured four instances across two vendors on 17 December, and four more at a third vendor over the following week, because our own work surfaced them. Eight instances at three vendors in nine days is still not a rate, and we do not present it as one.
+- **Whether other vendors version their docs.** We checked OpenAI, Anthropic and Google. We did not survey the field, and we did not look for migrations that left no redirect behind, which would be invisible to this method.
 - **Whether archived copies exist.** We did not test third-party archives for these specific pages, and a third-party archive is in any case not the publisher's own record.
 
 ## FAQ
@@ -124,6 +141,8 @@ Yes, and it is the reason this article exists: re-checking the queue before publ
 4. OpenAI, *Supervised fine-tuning* — the rewritten opening stating that "The self-serve fine-tuning API and dashboard shut down on December 15, 2026", used here as the replacement for the anticipatory wording the page previously carried. Accessed 17 December 2026. https://developers.openai.com/api/docs/guides/supervised-fine-tuning
 5. Anthropic, *Model deprecations* — reached at `platform.claude.com`, and the HTTP 301 returned by the former `docs.anthropic.com` address for the same page. Accessed 17 December 2026. https://platform.claude.com/docs/en/about-claude/model-deprecations
 
+6. Google, *Gemini API pricing*, *Models*, *Gemma 4 model overview* and *Gemma Terms of Use* — reached by HTTP 301 from the four `ai.google.dev` addresses listed above, recorded on 24 and 25 December 2026. The destination pages carry Google LLC and DeepMind. https://aistudio.google.com/docs/pricing
+
 ## Methodology note
 
-Research and drafting for this article were AI-assisted and checked against the cited sources. Every observation here is a measurement we made on 17 December 2026, not a report of someone else's finding: we fetched the rolling and versioned OpenAI model-guide URLs minutes apart and compared their first headings; we re-fetched the two fine-tuning pages and tested nine previously quoted sentences against them by literal string search, of which one matched; we located the GPT-5 and o3 rows in the past-deprecations table; and we requested the former `docs.anthropic.com` address and recorded the 301 and its target. The "eight of nine" figure counts sentences quoted in our own earlier guide, so it describes that guide's citations rather than the pages as a whole, and we say so rather than presenting it as a general rate. We did **not** establish when any edit was made, because neither vendor publishes a page-level changelog, and we do not infer intent from the changes. We checked two vendors on one day; nothing here should be read as a measured frequency. See our [editorial policy](/editorial-policy/).
+Research and drafting for this article were AI-assisted and checked against the cited sources. Every observation here is a measurement we made on 17 December 2026, not a report of someone else's finding: we fetched the rolling and versioned OpenAI model-guide URLs minutes apart and compared their first headings; we re-fetched the two fine-tuning pages and tested nine previously quoted sentences against them by literal string search, of which one matched; we located the GPT-5 and o3 rows in the past-deprecations table; and we requested the former `docs.anthropic.com` address and recorded the 301 and its target. The "eight of nine" figure counts sentences quoted in our own earlier guide, so it describes that guide's citations rather than the pages as a whole, and we say so rather than presenting it as a general rate. We did **not** establish when any edit was made, because neither vendor publishes a page-level changelog, and we do not infer intent from the changes. We checked two vendors on one day; nothing here should be read as a measured frequency. The Google section is dated separately and deliberately: those four redirects were recorded on 24 and 25 December 2026, a week after the rest, when a routine check of our own citations found them. We added them rather than publishing a piece about citation rot that was itself a week out of date, and we have kept the two measurement dates apart rather than folding the later ones into the original sweep. Each of the four destinations was opened and checked against what the citing article had used it for, because a redirect that resolves is not the same as a redirect that lands on the document you cited. See our [editorial policy](/editorial-policy/).
