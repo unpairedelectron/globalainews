@@ -843,3 +843,5 @@ Two judgments worth recording. First, I cut each take back to roughly a line: my
 **Queue.** 29 December next, then 1, 4, 7 and 10 January. Nothing new before 11 January.
 
 **Still open.** Alert #61, twenty days: `ANALYTICS.ga4` is an empty string, so traffic still cannot be measured at all. Social copy for roughly thirty articles sits unposted in `ops/social/` because `SITE.social.sameAs` is empty and there are no accounts to post to. The infrastructure article remains blocked on IEA returning 403 and NVIDIA rendering its spec tables client-side.
+
+**Publication confirmed, 07:35 UTC.** `/article/anthropic-ai-rd-risk-uncertain/` returns 200, `buildTime` advanced to 2026-12-26T07:30:29Z, the canonical self-references, there is no stray noindex, and all three sources render as live links. (A first pass reported "0 source links" — that was my own regex looking for an `id="source-"` pattern the markup does not use, not a missing section.)
