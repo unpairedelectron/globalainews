@@ -845,3 +845,31 @@ Two judgments worth recording. First, I cut each take back to roughly a line: my
 **Still open.** Alert #61, twenty days: `ANALYTICS.ga4` is an empty string, so traffic still cannot be measured at all. Social copy for roughly thirty articles sits unposted in `ops/social/` because `SITE.social.sameAs` is empty and there are no accounts to post to. The infrastructure article remains blocked on IEA returning 403 and NVIDIA rendering its spec tables client-side.
 
 **Publication confirmed, 07:35 UTC.** `/article/anthropic-ai-rd-risk-uncertain/` returns 200, `buildTime` advanced to 2026-12-26T07:30:29Z, the canonical self-references, there is no stray noindex, and all three sources render as live links. (A first pass reported "0 source links" — that was my own regex looking for an `id="source-"` pattern the markup does not use, not a missing section.)
+
+## 2026-12-27 newsroom run
+
+**Health.** 110 passed, 0 failed, 0 info, run from the repository root on a full clone (548 commits, `is-shallow-repository` false, so section A ran rather than skipping). `host` is `cloudflare-workers`, `buildTime` 2026-12-26T07:30:29Z, yesterday's article still 200, and the 29 December article correctly 404.
+
+`contentSync.sha` reads `aeef929` while `main` is at `43c5ed5`. That is benign reason one from Step 1.2 and I confirmed it rather than assuming it: `43c5ed5` changes `ops/newsroom-log.md` and nothing else, so it triggers no deploy and the sha will never catch up to it.
+
+**Step 4b on the next due article.** `vendor-docs-change-under-your-citation` (29 December). All six sources re-fetched and every measurement re-confirmed: the rolling `/guides/latest-model` still serves "# Using GPT-6.3" and the versioned `/latest-model/gpt-6.2-astra` still serves "# Using GPT-6.2", so the article's recommended fix still works; `docs.anthropic.com` still 301s to `platform.claude.com`; all four `ai.google.dev` addresses still 301 to the destinations in the table; the GPT-5 and o3 rows are still at `Dec 11, 2026` in past-deprecations; and the two sentences the article reports as *removed* are confirmed still absent.
+
+One quotation failed a literal match: "The self-serve fine-tuning API and dashboard shut down on December 15, 2026". It is on the page. The match failed because the page wraps "self-serve fine-tuning API and dashboard" in a markdown link whose URL sits inside the quoted span, split across two lines. Normalising link syntax and whitespace matched it exactly. This is the same false-positive pattern as seven previous instances; a failed literal match is a question, not a finding.
+
+**Three corrections to that article, all mine, all arithmetic or consistency.**
+
+- The section heading read "A third vendor, nine days later". 17 to 24 December is seven days elapsed and 17 to 25 is eight. The methodology note already said "a week after the rest", so the heading was both wrong and inconsistent with the note. Changed to "A third vendor, a week later". For an article whose subject is citation precision this was the wrong error to ship.
+- The "How often this happens" bullet said "Eight instances at three vendors in nine days". Replaced the span with the dates themselves — "four more at a third vendor on 24 and 25 December", "between 17 and 25 December" — so a reader is not left to do arithmetic that does not come out.
+- The methodology note said "We checked two vendors on one day" two sentences before describing a third vendor. Now "two vendors on one day and a third a week later".
+
+Also extended takeaway 4 to cover both host migrations rather than Anthropic alone, since the article now documents Google moving Gemini to a new host and splitting Gemma onto a separate domain, and removed a stray blank line between sources 5 and 6 that made the list render loose. 2,250 → 2,282 words. Gates after the edits: BUILD PASS, SCHEDULE PASS.
+
+**Maintenance: a queued article was citing a source it never referenced.** The editorial lint has been warning on every build that `lora-rank-alpha-explained` (7 January) "only 2 sources are cited in the text" while listing three. Source 3 is the Microsoft LoRA reference implementation, listed on the grounds that PEFT names it as the reference its default initialisation matches — a claim no sentence in the article actually made.
+
+It is true. PEFT's documentation reads "By default, PEFT initializes LoRA weights with Kaiming-uniform for weight A and zeros for weight B resulting in an identity transform (same as the reference implementation)", and that parenthetical is a link whose href is `https://github.com/microsoft/LoRA`. I resolved the href rather than taking the wording on trust. So the fix was to cite it where it belongs: the initialisation paragraph now quotes the "same as the reference implementation" phrase and carries [2] [3]. The lint warning is gone and the build reports 49 articles checked with no warnings.
+
+`github.com/microsoft/LoRA` itself returned 403 to our request today. That is bot blocking and inconclusive, not a dead link, so I did not route around it and did not touch its 18 December access date. Source 3's note now says exactly that: what was confirmed on 27 December (the link target), what was not re-read (the code), and why.
+
+**Queue.** 29 December next, then 1, 4, 7 and 10 January. Nothing new before 11 January, and no new article today — correct under recovery mode, not an omission. No social copy, because no new article.
+
+**Still open.** Alert #61, twenty-one days: `ANALYTICS.ga4` is an empty string, so traffic cannot be measured. Roughly thirty articles of social copy sit unposted in `ops/social/` with `SITE.social.sameAs` empty. The infrastructure article is still blocked on IEA 403 and NVIDIA's client-side spec tables. Tomorrow is Monday: retirement-tracker re-read, the growth review, and an outreach item are due.
