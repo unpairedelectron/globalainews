@@ -44,7 +44,7 @@ They are a committee report the ministry published, in four parts: seven princip
 
 MeitY told the Parliamentary Standing Committee that a sub-committee was set up on 9 November 2023, and that its report went out for consultation on 6 January 2025. [9] More than 2,500 submissions came back. A drafting committee constituted in July 2025 wrote this framework. [2] Additional Secretary Abhishek Singh said a second committee was formed “to review these inputs and refine the final guidelines.” [1] Principal Scientific Adviser Ajay Kumar Sood called the spirit “Do No Harm.” [1] That phrase is his, not a sutra.
 
-A February 2026 PIB note restates the four parts and sets them beside the IT Rules, including the 2026 deepfake amendment, and the DPDP Act. [3] These guidelines are also a different document from the consultation paper in [India’s AI rules: what is already law, and what was still only expected](/article/india-ai-consultation-paper-what-is-law/). That piece covers the notified February 2026 rules and a later paper the IT minister was reported, in October 2026, as still expecting. These guidelines had already been public for eleven months.
+A February 2026 PIB note restates the four parts and sets them beside the IT Rules, including the 2026 deepfake amendment, and the DPDP Act. [3] These guidelines are also a different document from the consultation paper in [India’s AI rules: what is already law, and what MeitY’s new paper only asks](/article/india-ai-consultation-paper-what-is-law/). That piece covers the notified February 2026 rules and the paper MeitY published on 24 December 2026, which is open for comments until 31 January 2027. These guidelines had already been public for more than a year.
 
 ## Who they speak to
 
