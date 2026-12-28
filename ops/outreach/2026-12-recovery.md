@@ -140,3 +140,31 @@ Title: **PSA: OpenAI's "recommended replacement" for a deprecated model is somet
 > Not law: the India AI Governance Guidelines (voluntary) and the plan for a single copyright licence for AI training (a proposal).
 >
 > We keep the list up to date, with the official source for each: https://www.globalainews.in/trackers/india-ai/
+
+## 8. Reddit r/ClaudeAI or r/LocalLLaMA: the parameter your code still sends was removed
+
+*Drafted 28 December 2026 from Anthropic's model-deprecations page, re-read that morning. Distinct from items 3 and 6: both of those are about models being switched off. This one is about a request parameter disappearing while every model you use keeps working, which is a different failure and arrives as a 400 rather than a `model_not_found`. Post at least a week apart from item 6.*
+
+Title: **PSA: Anthropic removed `temperature`, `top_p` and `top_k` — and whether you get a 400 depends on your API version, not the date**
+
+> Model deprecation gets all the attention. Parameter deprecation is quieter and can break you without a single model being retired.
+>
+> From Anthropic's own deprecations page: `temperature`, `top_p` and `top_k` are **removed in API version `2026-10-21`**, where they return a **400 error**.
+>
+> The part worth reading twice: this is tied to the API version you send, not to a calendar cutover. On earlier API versions the parameters still work — except that Claude 4.7 and later models, and Claude Mythos Preview, return an error when one is set to a non-default value. So the same code can be fine on one model and fail on another, on the same day, on the same API version.
+>
+> Anthropic's recommended path is to omit them and steer behaviour by prompting instead.
+>
+> Two practical consequences:
+>
+> 1. **Pinning an old API version is not a fix, it is a deadline.** It buys you time on older models only.
+> 2. **A 400 is not always your bug.** If you are debugging a sampling parameter rejection, check the model generation before you check your payload.
+>
+> Anthropic's framing of the general case is worth quoting, because it names both routes: "A new model can reject a deprecated parameter, and a new API version can remove it for every model."
+>
+> We track this alongside the model shutdowns, each row linked to the vendor page it came from: https://www.globalainews.in/trackers/model-retirements/
+> CSV and JSON under CC BY if you want it in CI: https://www.globalainews.in/datasets/
+
+**If asked "is this new":** no — the API version is dated 21 October 2026. It is in our table because the question people ask is not "when was it announced" but "does my code still work", and a parameter removal does not show up in any model-shutdown calendar.
+
+**Do not claim** that every Claude request now fails, or that the parameters are gone from every API version. Both are wrong and the page says so plainly.
