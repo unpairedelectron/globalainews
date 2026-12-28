@@ -796,3 +796,106 @@ Step 1.0 now describes the current behaviour, says plainly not to read the two-c
 **Queue.** 26 December next, then 29 December and 1, 4, 7 and 10 January.
 
 **Still open.** Alert #61, eighteen days: `ANALYTICS.ga4` is an empty string.
+
+## 2026-12-25 newsroom run
+
+**Health.** 110 passed, 0 failed, 0 info. No commits landed overnight, the first quiet night in a week, and no article was due today — the cadence runs 23, 26, 29 December.
+
+**Step 4b on tomorrow's article.** `anthropic-ai-rd-risk-uncertain` publishes on 26 December. All three sources re-fetched and every substantive quotation re-checked: the "low" to "uncertain" definition, the "we have not fully automated AI R&D" sentence, the production-improvement observation and the security passage all hold. That last one is quoted with an elision, so both halves were checked separately against the page, including the "any frontier model developer" hedge that I had to repair in my own draft on the 19th. Four apparent misses: three were inter-quote gaps from pairing straight quotes odd-to-even, the fourth was the ellipsis. Clean to publish.
+
+**Maintenance: the site was citing four Google URLs that no longer resolve directly.** Yesterday's finding — that Google had moved its Gemini pricing page — turned out to be one corner of a larger move. Auditing all 307 source URLs across live articles for `ai.google.dev` turned up four, and **every one now returns 301**:
+
+- `gemini-api/docs/pricing` → `aistudio.google.com/docs/pricing`
+- `gemini-api/docs/models` → `aistudio.google.com/docs/models`
+- `gemma/docs/core` → `gemma.ai/models/gemma-4/`
+- `gemma/terms` → `gemma.ai/resources/terms/`
+
+Google has not only moved the Gemini docs but split Gemma onto its own domain. Before repointing anything I checked that `gemma.ai` is Google's rather than a lookalike: it is reached by 301 from an allowlisted Google host, the pages carry Google LLC and DeepMind, and the titles match what the articles cite them for — "Gemma Terms of Use" and "Gemma 4 model overview". The Gemma 4 page is worth naming specifically, because `/gemma/docs/core` landing on a model-version page could easily have been a content shift rather than a move; it is not, the citation reads "Gemma 4 model overview" and the destination is titled exactly that.
+
+Five citations across four live articles now point at the live pages, `gemma.ai` is on the lint's PRIMARY allowlist with the redirect evidence in a dated comment, and no `ai.google.dev` reference remains anywhere in content or data. All four destinations were re-checked afterwards and return 200 with no further hop.
+
+**What I deliberately did not do.** No `updated:` field was touched and no `## Update` note was added to any of the four articles. Nothing a reader relies on changed — the documents are the same documents at new addresses — and bumping `updated:` would signal a content revision to readers and to search engines that did not happen. With the site already struggling to be indexed, manufacturing freshness signals is the wrong instinct. The change is recorded here instead.
+
+There is an irony worth writing down: the article queued for 29 December argues that a URL is a pointer rather than evidence and that citations should follow the live page. This is the second day running that our own tooling and our own back catalogue have been caught by exactly that, and the fix is the one the article recommends.
+
+**Queue.** 26 December next, then 29 December and 1, 4, 7 and 10 January. Nothing new before 11 January.
+
+**Still open.** Alert #61, nineteen days: `ANALYTICS.ga4` is an empty string.
+
+## 2026-12-26 newsroom run
+
+**Health.** 110 passed, 0 failed, 0 info. No commits landed overnight, tree clean, `paused: false`, `mode: auto`. `host` is `cloudflare-workers`, `contentSync.sha` matches `origin/main`, `buildTime` 2026-12-25T03:48:33Z. Today's article, `anthropic-ai-rd-risk-uncertain`, correctly returned 404 at 03:42 UTC — it is due at 07:30.
+
+**Step 4b on the next due article.** `vendor-docs-change-under-your-citation` publishes on 29 December, and all four of its dated measurements still hold on re-measurement: the rolling `/guides/latest-model` now serves "# Using GPT-6.3" while the versioned `/latest-model/gpt-6.2-astra` still serves "# Using GPT-6.2"; `docs.anthropic.com` still 301s to `platform.claude.com`; and the past-deprecations page still carries six `Dec 11, 2026` rows for GPT-5 and o3. Quotation check: the three quotations the article presents as present all verify literally, and the two it reports as *removed* are confirmed still absent, which is the claim. Two further apparent misses were my own illustrative phrasings, not quoted material. The article has no entry in `src/data/story-art.ts`, so the figure rule does not apply.
+
+**The article was a week out of date, and I fixed that rather than publishing it as written.** It argued that vendor documentation moves under citations, using four instances at two vendors on 17 December. In the nine days since, this newsroom found four more at a third vendor — the `ai.google.dev` redirects recorded on 24 and 25 December. Publishing a piece about citation rot that was itself stale would have been the wrong joke to make. Added:
+
+- a section, "A third vendor, nine days later", with the four Google 301s in a table, and the note that `/gemma/docs/core` landing on a model-version page "could easily have been a move onto *different* content. It is not — the citation reads 'Gemma 4 model overview' and the destination page is titled exactly that. But you only know that by opening it."
+- two amended "What we don't know" bullets. The count now reads "four instances across two vendors on 17 December, and four more at a third vendor over the following week", and the honesty clause is kept: "Eight instances at three vendors in nine days is still not a rate." The second bullet now says which vendors we actually checked, so the sample is stated rather than implied.
+- source 6, and a methodology paragraph dating the Google section separately: those redirects were recorded a week after the rest, and the article says so instead of presenting one audit date for two different weeks of work.
+
+1,911 → 2,250 words. Gates re-run after the edit: BUILD PASS, SCHEDULE PASS.
+
+**Saturday roundup, the first one.** `ops/outreach/weekly/2026-12-26.md`, six stories with one line of take each, in two formats — an email block and a WhatsApp block — plus a sourcing-notes section marked not to paste. Items: the Anthropic risk reclassification publishing today; Skydive's 6-of-24 retest figure; the DPIIT blanket-licence paper; the retirement tracker's 45 rows and the text-to-speech migration trap; the fine-tuning endpoint now returning 410; and the OpenAI 272,000-token cliff, where the long-context rates apply to the whole request rather than the excess. Every item links to one of our own pages and every page was checked for a 200 before it went in.
+
+Two judgments worth recording. First, I cut each take back to roughly a line: my drafts ran to three sentences and the rule says one. Second, I removed a line claiming the Anthropic delay was "the first time we have seen it with a date attached" — I cannot verify a first, and this is copy that goes out under the owner's name. The note at the top of the file warns that item 1's link 404s until 07:30 UTC.
+
+**Queue.** 29 December next, then 1, 4, 7 and 10 January. Nothing new before 11 January.
+
+**Still open.** Alert #61, twenty days: `ANALYTICS.ga4` is an empty string, so traffic still cannot be measured at all. Social copy for roughly thirty articles sits unposted in `ops/social/` because `SITE.social.sameAs` is empty and there are no accounts to post to. The infrastructure article remains blocked on IEA returning 403 and NVIDIA rendering its spec tables client-side.
+
+**Publication confirmed, 07:35 UTC.** `/article/anthropic-ai-rd-risk-uncertain/` returns 200, `buildTime` advanced to 2026-12-26T07:30:29Z, the canonical self-references, there is no stray noindex, and all three sources render as live links. (A first pass reported "0 source links" — that was my own regex looking for an `id="source-"` pattern the markup does not use, not a missing section.)
+
+## 2026-12-27 newsroom run
+
+**Health.** 110 passed, 0 failed, 0 info, run from the repository root on a full clone (548 commits, `is-shallow-repository` false, so section A ran rather than skipping). `host` is `cloudflare-workers`, `buildTime` 2026-12-26T07:30:29Z, yesterday's article still 200, and the 29 December article correctly 404.
+
+`contentSync.sha` reads `aeef929` while `main` is at `43c5ed5`. That is benign reason one from Step 1.2 and I confirmed it rather than assuming it: `43c5ed5` changes `ops/newsroom-log.md` and nothing else, so it triggers no deploy and the sha will never catch up to it.
+
+**Step 4b on the next due article.** `vendor-docs-change-under-your-citation` (29 December). All six sources re-fetched and every measurement re-confirmed: the rolling `/guides/latest-model` still serves "# Using GPT-6.3" and the versioned `/latest-model/gpt-6.2-astra` still serves "# Using GPT-6.2", so the article's recommended fix still works; `docs.anthropic.com` still 301s to `platform.claude.com`; all four `ai.google.dev` addresses still 301 to the destinations in the table; the GPT-5 and o3 rows are still at `Dec 11, 2026` in past-deprecations; and the two sentences the article reports as *removed* are confirmed still absent.
+
+One quotation failed a literal match: "The self-serve fine-tuning API and dashboard shut down on December 15, 2026". It is on the page. The match failed because the page wraps "self-serve fine-tuning API and dashboard" in a markdown link whose URL sits inside the quoted span, split across two lines. Normalising link syntax and whitespace matched it exactly. This is the same false-positive pattern as seven previous instances; a failed literal match is a question, not a finding.
+
+**Three corrections to that article, all mine, all arithmetic or consistency.**
+
+- The section heading read "A third vendor, nine days later". 17 to 24 December is seven days elapsed and 17 to 25 is eight. The methodology note already said "a week after the rest", so the heading was both wrong and inconsistent with the note. Changed to "A third vendor, a week later". For an article whose subject is citation precision this was the wrong error to ship.
+- The "How often this happens" bullet said "Eight instances at three vendors in nine days". Replaced the span with the dates themselves — "four more at a third vendor on 24 and 25 December", "between 17 and 25 December" — so a reader is not left to do arithmetic that does not come out.
+- The methodology note said "We checked two vendors on one day" two sentences before describing a third vendor. Now "two vendors on one day and a third a week later".
+
+Also extended takeaway 4 to cover both host migrations rather than Anthropic alone, since the article now documents Google moving Gemini to a new host and splitting Gemma onto a separate domain, and removed a stray blank line between sources 5 and 6 that made the list render loose. 2,250 → 2,282 words. Gates after the edits: BUILD PASS, SCHEDULE PASS.
+
+**Maintenance: a queued article was citing a source it never referenced.** The editorial lint has been warning on every build that `lora-rank-alpha-explained` (7 January) "only 2 sources are cited in the text" while listing three. Source 3 is the Microsoft LoRA reference implementation, listed on the grounds that PEFT names it as the reference its default initialisation matches — a claim no sentence in the article actually made.
+
+It is true. PEFT's documentation reads "By default, PEFT initializes LoRA weights with Kaiming-uniform for weight A and zeros for weight B resulting in an identity transform (same as the reference implementation)", and that parenthetical is a link whose href is `https://github.com/microsoft/LoRA`. I resolved the href rather than taking the wording on trust. So the fix was to cite it where it belongs: the initialisation paragraph now quotes the "same as the reference implementation" phrase and carries [2] [3]. The lint warning is gone and the build reports 49 articles checked with no warnings.
+
+`github.com/microsoft/LoRA` itself returned 403 to our request today. That is bot blocking and inconclusive, not a dead link, so I did not route around it and did not touch its 18 December access date. Source 3's note now says exactly that: what was confirmed on 27 December (the link target), what was not re-read (the code), and why.
+
+**Queue.** 29 December next, then 1, 4, 7 and 10 January. Nothing new before 11 January, and no new article today — correct under recovery mode, not an omission. No social copy, because no new article.
+
+**Still open.** Alert #61, twenty-one days: `ANALYTICS.ga4` is an empty string, so traffic cannot be measured. Roughly thirty articles of social copy sit unposted in `ops/social/` with `SITE.social.sameAs` empty. The infrastructure article is still blocked on IEA 403 and NVIDIA's client-side spec tables. Tomorrow is Monday: retirement-tracker re-read, the growth review, and an outreach item are due.
+
+## 2026-12-28 newsroom run
+
+**Health.** 110 passed, 0 failed, 0 info, from the repository root on a full clone (549 commits). `host` is `cloudflare-workers`, and `contentSync.sha` equals `origin/main` exactly today — yesterday's ops-only lag has cleared because yesterday's merge touched `site/`.
+
+**Step 4b on tomorrow's article.** `vendor-docs-change-under-your-citation` publishes at 07:30 on 29 December, so this was its last check. All six sources re-fetched and every measurement re-confirmed: the rolling `/guides/latest-model` still serves "# Using GPT-6.3" and the versioned `/latest-model/gpt-6.2-astra` still serves "# Using GPT-6.2" (the fix the article recommends still works, which is the claim that would hurt most if it had rotted); every quotation matched by literal string search; the two sentences reported as removed are still absent; the `/v1/fine_tuning` 410 table is still a table of four endpoint groups under the sentence "These endpoints under `/v1/fine_tuning` return HTTP 410:"; all six `Dec 11, 2026` rows are still in past-deprecations; `docs.anthropic.com` still 301s; all four `ai.google.dev` addresses still 301 to the tabled destinations. No changes needed. Clean to publish.
+
+**Monday: retirement tracker re-read.** Both vendors' pages re-read in full and all 44 existing rows re-confirmed against them, `checked` bumped to 2026-12-28. Two real gaps found.
+
+*The table was listing aliases but not the dated snapshots the vendor lists beside them.* OpenAI's tables name both — `gpt-4o`, `gpt-4o-2024-08-06` and `gpt-4o-2024-11-20` all stop on 14 January 2027 — and our rows carried only the alias, inconsistently: some rows already had snapshots (`gpt-realtime-2025-08-28`, `claude-sonnet-4-5-20250929`), so this was an omission rather than a policy. A reader who has pinned `gpt-4o-2024-08-06` and searches the page finds nothing. Fifteen snapshot IDs added across eight rows, taken verbatim from the page: the Dec 11 GPT-5 and o3 rows, Jan 6 TTS, Jan 14 GPT-4 series, Feb 10 image, Feb 26 transcription and the two Apr 1 rows. The paste-your-code checker already resolved these by alias, so this closes the gap for anyone reading the table itself.
+
+*Anthropic deprecates request parameters, and we were tracking only models.* `temperature`, `top_p` and `top_k` are "Removed in API version `2026-10-21`", where they return a 400. The mechanics are worth stating precisely, because the page does: on earlier API versions they still work, except that Claude 4.7 and later models and Claude Mythos Preview return an error when one is set to a non-default value. So the breakage depends on the API version *and* the model generation rather than on a date, and it surfaces as a 400, not a `model_not_found`. Added as a feature row. 45 rows now.
+
+**A test caught a design question, and I did not paper over it.** `test-model-scan.mjs` asserts every ID in the table is findable by the scanner, so the first version of the parameter row — `what: ['temperature', 'top_p', 'top_k']` — failed. The fix was not to loosen the test: `temperature` appears in virtually every API call anyone would paste, so making it scannable would have made the paste-your-code checker noisy and wrong. Written instead as a feature name, `'temperature, top_p and top_k (sampling parameters)'`, which is how the other feature rows read and which the scanner skips by design.
+
+The snapshot additions then broke a second assertion, `one('gpt-4o-2024-08-06').via === 'gpt-4o'`, which encoded the old fallback: the ID used to resolve *via* its undated base because we did not list it. Now it matches exactly, so `via` is undefined. That test was documenting real and still-valuable behaviour, so rather than delete it I pointed it at an unlisted dated snapshot and added an assertion that a listed one matches exactly — both paths are now covered and the change is recorded in a comment.
+
+**Monday: growth review.** Still no Search Console connector, so this is the runbook's fallback. I did not do a trending-topics sweep: with 1 of 104 pages indexed, what is trending is not actionable for this domain, which is the judgment last Monday recorded and nothing has changed it. Three topics added to `ops/topics.md`, all from documents fetched this morning rather than from trend guessing, and all tracker-adjacent as recovery mode asks: parameter deprecation as a category; whether to pin an alias or a dated snapshot, which has a different answer per vendor; and a recommended replacement whose correct answer depends on a data-retention review rather than a benchmark.
+
+**Monday: outreach.** Item 8 added to `ops/outreach/2026-12-recovery.md` — the parameter removal, for r/ClaudeAI or r/LocalLLaMA. Marked distinct from items 3 and 6, which are both about models being switched off, and carries the two cautions that matter: pinning an old API version is a deadline rather than a fix, and a 400 on a sampling parameter may be the model generation rather than your payload. It also says plainly what not to claim, since "Anthropic removed temperature" overstates it.
+
+No indexed counts to record: none have been shared since 19 December.
+
+**Week in review (22–28 December).** Two articles published, both at 07:30 UTC: `openai-skydive-computer-use-safety` (23rd) and `anthropic-ai-rd-risk-uncertain` (26th). The worst rolling 7-day window across everything scheduled since recovery mode began is exactly 3, at the limit and not over. Fixes: six token-calculator presets re-dated and two added; section K of `verify-deploy.sh` (nine dataset checks); `aistudio.google.com` and `gemma.ai` added to the lint allowlist with dated redirect evidence; five citations across four live articles repointed off `ai.google.dev`; the first Saturday roundup written; the 29 December article brought up to date and then corrected three times for arithmetic and consistency; a queued article's uncited third source fixed; and today's tracker work. No alerts opened this week. Next week publishes from the existing queue only — 29 December, then 1, 4, 7 and 10 January — and schedules nothing new before 11 January, when the Monday/Wednesday rhythm starts.
+
+**Still open.** Alert #61, twenty-two days: `ANALYTICS.ga4` is an empty string. Social copy for roughly thirty articles is unposted in `ops/social/` with `SITE.social.sameAs` empty. The infrastructure article is still blocked on IEA 403 and NVIDIA's client-side spec tables. `bhashini-explained` (10 January) runs 3,660 words against the runbook's 1,200–2,500 guidance and needs a browser render for its primary source — flagged now so its Step 4b pass is not a surprise.

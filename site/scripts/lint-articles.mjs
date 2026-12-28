@@ -17,6 +17,11 @@ const PRIMARY = [
   // verified 24 December 2026. Same publisher, new host, so it counts as primary — the same
   // reasoning that added claude.com when docs.anthropic.com moved to platform.claude.com.
   'aistudio.google.com',
+  // Google also split the Gemma documentation onto its own host in December 2026:
+  // ai.google.dev/gemma/terms now returns 301 to gemma.ai/resources/terms/ and
+  // ai.google.dev/gemma/docs/core to gemma.ai/models/gemma-4/, verified 25 December 2026.
+  // The destination pages carry Google LLC and DeepMind and the same document titles.
+  'gemma.ai',
   // Anthropic moved its developer documentation off docs.anthropic.com in 2026:
   // docs.anthropic.com/en/docs/... now returns 301 to platform.claude.com/docs/en/...,
   // verified 7 and 9 December 2026. Same publisher, new host, so it counts as primary.

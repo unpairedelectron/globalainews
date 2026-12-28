@@ -111,8 +111,8 @@ MAI-Code-2 and MAI-Code-2-Flash for coding, MAI-Image-2.7 and MAI-Image-2.7-Flas
 
 1. Microsoft (Satya Nadella), *Ignite 2026: Building the frontier ecosystem* (edited keynote remarks), 17 November 2026. https://blogs.microsoft.com/blog/2026/11/17/ignite-2026-building-the-frontier-ecosystem/
 2. Microsoft, *Microsoft Ignite 2026 Book of News*, accessed 18 November 2026. https://news.microsoft.com/events/ignite/2026/book-of-news/
-3. Google, *Gemma 4 model overview*, accessed 18 November 2026. https://ai.google.dev/gemma/docs/core
-4. Google, *Gemma Terms of Use*, accessed 18 November 2026. https://ai.google.dev/gemma/terms
+3. Google, *Gemma 4 model overview*, accessed 18 November 2026. https://gemma.ai/models/gemma-4/
+4. Google, *Gemma Terms of Use*, accessed 18 November 2026. https://gemma.ai/resources/terms/
 
 ## Methodology note
 
