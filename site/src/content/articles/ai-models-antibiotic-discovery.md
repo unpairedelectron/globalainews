@@ -129,9 +129,9 @@ The paper says the datasets used to build and test the models are on Zenodo, and
 
 ## Sources
 
-1. Wang, Zhao, Li, Xi, Pan, Zhao and Zhang, *A generative artificial intelligence approach for the discovery of antimicrobial peptides against multidrug-resistant bacteria*, *Nature Microbiology*, published 3 October 2025 (volume 10, pages 2997–3012). https://www.nature.com/articles/s41564-025-02114-4
+1. Wang, Zhao, Li, Xi, Pan, Zhao and Zhang, *A generative artificial intelligence approach for the discovery of antimicrobial peptides against multidrug-resistant bacteria*, *Nature Microbiology*, published 3 October 2025 (volume 10, pages 2997–3012). DOI 10.1038/s41564-025-02114-4. https://www.nature.com/articles/s41564-025-02114-4
 2. Stokes, Yang, Swanson, Barzilay, Collins and colleagues, *A Deep Learning Approach to Antibiotic Discovery*, *Cell*, published 20 February 2020. https://doi.org/10.1016/j.cell.2020.01.021
-3. Wong, Zheng, Valeri, Collins and colleagues, *Discovery of a structural class of antibiotics with explainable deep learning*, *Nature*, published 20 December 2023 (volume 626, pages 177–185, 2024). https://www.nature.com/articles/s41586-023-06887-8
+3. Wong, Zheng, Valeri, Collins and colleagues, *Discovery of a structural class of antibiotics with explainable deep learning*, *Nature*, published 20 December 2023 (volume 626, pages 177–185, 2024). DOI 10.1038/s41586-023-06887-8. https://www.nature.com/articles/s41586-023-06887-8
 
 ## Methodology note
 
