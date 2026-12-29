@@ -10,7 +10,7 @@ updated: "2026-12-28"
 reviewer: "Aman Mishra"
 reviewedAt: "2026-11-12"
 image: "/images/articles/india-ai-consultation-paper-what-is-law/hero-1200x675.webp"
-imageAlt: "India’s AI Rules Explained: What Is Already Law, and What Is Still Only Expected"
+imageAlt: "India’s AI rules: what is law, and what is still a question? In force, explained, comments open."
 ---
 ## The bottom line
 
