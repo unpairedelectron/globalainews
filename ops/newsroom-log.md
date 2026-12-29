@@ -899,3 +899,36 @@ No indexed counts to record: none have been shared since 19 December.
 **Week in review (22–28 December).** Two articles published, both at 07:30 UTC: `openai-skydive-computer-use-safety` (23rd) and `anthropic-ai-rd-risk-uncertain` (26th). The worst rolling 7-day window across everything scheduled since recovery mode began is exactly 3, at the limit and not over. Fixes: six token-calculator presets re-dated and two added; section K of `verify-deploy.sh` (nine dataset checks); `aistudio.google.com` and `gemma.ai` added to the lint allowlist with dated redirect evidence; five citations across four live articles repointed off `ai.google.dev`; the first Saturday roundup written; the 29 December article brought up to date and then corrected three times for arithmetic and consistency; a queued article's uncited third source fixed; and today's tracker work. No alerts opened this week. Next week publishes from the existing queue only — 29 December, then 1, 4, 7 and 10 January — and schedules nothing new before 11 January, when the Monday/Wednesday rhythm starts.
 
 **Still open.** Alert #61, twenty-two days: `ANALYTICS.ga4` is an empty string. Social copy for roughly thirty articles is unposted in `ops/social/` with `SITE.social.sameAs` empty. The infrastructure article is still blocked on IEA 403 and NVIDIA's client-side spec tables. `bhashini-explained` (10 January) runs 3,660 words against the runbook's 1,200–2,500 guidance and needs a browser render for its primary source — flagged now so its Step 4b pass is not a surprise.
+
+## 2026-12-29 newsroom run
+
+**Health.** 110 passed, 0 failed, 0 info, from the repository root on a full clone. `host` is `cloudflare-workers`, `contentSync.sha` equals `origin/main`, `buildTime` 2026-12-28T03:51:43Z. Today's article correctly 404 at 03:42, due 07:30.
+
+**Today's article.** `vendor-docs-change-under-your-citation` publishes at 07:30. It has now had Step 4b three days running; all six sources re-fetched again this morning and nothing has moved — rolling URL still "# Using GPT-6.3", versioned still "# Using GPT-6.2", the Anthropic 301 and all four Google 301s unchanged. The file itself has not been touched since the 27th. Clean.
+
+**Step 4b on the 1 January article found a real error, and it is the error the article is about.**
+
+`gpu-vs-tpu-vs-npu` rests on NVIDIA's GB200 NVL72 specification table. When it was drafted on 15 December the newsroom noticed that the NVFP4 row carried a footnote marker, could not find the footnote text, and said so in print — excluding that row from every comparison rather than guessing. That was the right call with what was available then.
+
+Re-reading the page today I found the footnotes: **"Specification in sparse | dense."** and **"Specification in sparse. Dense is one-half sparse spec shown."** And the marker is not confined to NVFP4. Pulling the table with superscripts intact shows it on **every** Tensor Core row — NVFP4, FP8/FP6, INT8, FP16/BF16, TF32 — and **absent** from FP32 and FP64.
+
+So the rows the article treated as "unambiguous single-value rows" are sparse figures. Two claims were wrong:
+
+- The headline spread was described as "a factor of 250, from nothing but the precision of the numbers being multiplied". It is not. 720 PFLOPS at FP8 is sparse; 2,880 TFLOPS at FP64 is dense. Like for like, dense FP8 is 360 PFLOPS, so **125x is precision and a further 2x is an assumption about how many of your weights are zero**.
+- The NPU comparison took the published 720 POPS INT8 figure and got 18,000x against Microsoft's 40 TOPS. Against the dense equivalent, 360 POPS, it is **9,000x**.
+
+An article whose thesis is "the headline figure travels and the footnote does not", undone by a footnote. I have not hidden that: the methodology note now carries a titled paragraph recording what was written on 15 December, what was found on the 29th, and which two figures changed, because that is the lesson the piece is selling.
+
+The fix also improves the article rather than merely patching it. The reproduced table now has a footnote-marker column and a **dense equivalent** column — our arithmetic from NVIDIA's own stated rule, labelled as ours and not as a figure NVIDIA prints — which is a table nobody else publishes. The two-value NVFP4 row is finally explained (1,440 sparse, 720 dense). The lede names both causes of the 250x. The "What we don't know" bullet that said the NVFP4 pair was unresolved is replaced by the asymmetry that remains: **Microsoft does not say whether its 40 TOPS is sparse or dense**, so one side of the comparison is derived from a stated rule and the other is simply taken as published. The FAQ now tells a reader to check for the sparsity assumption. 1,812 → 2,322 words.
+
+The other three sources re-fetched and re-verified in the same pass: Microsoft's NPU wording, all six Google Ironwood figures including the "6x that of Trillium" and "nearly 30x more power efficient" phrases, and Apple's 16-core Neural Engine. No drawn figure in `story-art.ts`, and nothing hardcodes these numbers in components.
+
+**Did the same error reach anything already live?** Checked, and no. Only one other article mentions compute units, `us-remote-compute-export-controls-india`, and its TOPS and FLOPS figures come from the Federal Register rule's own worked example, not from a vendor spec sheet, so the sparsity footnote does not apply. Verified rather than assumed.
+
+**Maintenance: link health on the three oldest articles.** Thirteen outbound source links checked. Ten return 200. Two return **503** — both `nature.com` articles behind `ai-models-antibiotic-discovery`, consistently across three attempts spaced out. 503 is not 404 or 410, so under the runbook's rule this is inconclusive bot blocking and **not** a dead link, and I did not replace or re-request them with anything that would defeat the refusal.
+
+What I could verify came from a different authority: the Crossref registry returned a title, journal and DOI for all three papers, each matching exactly what the article cites. Both `nature.com` sources now carry their DOI alongside the existing URL as a permanent identifier. No `updated:` bump and no `## Update` note: nothing a reader relies on changed, and bumping a live article's date for a citation-durability tweak would manufacture a freshness signal on a site that is still fighting to be indexed — the same judgment recorded on 25 December for the Google repoints.
+
+**Queue.** 1 January next, then 4, 7 and 10 January. Nothing new before 11 January.
+
+**Still open.** Alert #61, twenty-three days: `ANALYTICS.ga4` is an empty string. Social copy for roughly thirty articles unposted with `SITE.social.sameAs` empty. The infrastructure article still blocked on IEA 403 and NVIDIA's client-side spec tables — though today's work is a reminder that NVIDIA's *product* pages do serve their tables to curl, so that block is specific to the GB300 page rather than the whole domain, and the next attempt should re-test rather than assume. `bhashini-explained` (10 January) runs 3,660 words against the 1,200–2,500 guidance.
