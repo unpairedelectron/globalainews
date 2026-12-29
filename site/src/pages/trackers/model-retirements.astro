@@ -24,7 +24,7 @@ const nextModels = upcoming.filter((r) => r.kind === 'model' && r.date !== nextD
 const ids = (r: (typeof RETIREMENTS)[number]) => r.what.filter((w) => !w.startsWith('and ')).map((w) => `<code>${w}</code>`).join(', ');
 const verb = (r: (typeof RETIREMENTS)[number]) => (r.vendor === 'Anthropic' ? 'retires' : 'shuts down');
 // Model IDs people search for by name. Only IDs present in the data produce a question.
-const ASKED = ['gpt-4o', 'gpt-4.1', 'claude-opus-4-5', 'whisper-1', 'tts-1', 'gpt-image-2'];
+const ASKED = ['gpt-4o', 'gpt-4o-mini', 'gpt-4.1', 'gpt-4.1-mini', 'tts-1', 'gpt-realtime', 'claude-opus-4-5', 'whisper-1', 'gpt-image-2', 'gpt-5.1'];
 const modelFaq = ASKED.flatMap((id) => {
   const r = dated.find((x) => x.what.includes(id));
   if (!r) return [];
@@ -34,6 +34,10 @@ const modelFaq = ASKED.flatMap((id) => {
   const repl = r.replacement && r.replacement !== '—' ? ` Its recommended replacement is ${r.replacement}.` : '';
   return [{ q: r.vendor === 'Anthropic' ? `When is ${id} retired?` : `When does ${id} shut down?`, a: `On ${r.vendor}’s own API, ${id} ${when}.${notice}${repl} Cloud platforms that resell the model can use a different date.` }];
 });
+// Search description: the nearest dated models by name, so the snippet stays true after each shutdown passes.
+const soon = upcoming.filter((r) => r.kind === 'model').flatMap((r) => r.what.map((id) => ({ id, date: r.date })));
+const headline = ['gpt-4o', 'tts-1', 'claude-opus-4-5', 'whisper-1', 'gpt-5.1'].flatMap((id) => soon.find((s) => s.id === id) ?? []).slice(0, 3);
+const description = `${headline.map((s) => `${s.id}: ${fmt(s.date)}`).join('. ')}${headline.length ? '. ' : ''}Every announced OpenAI and Claude API shutdown date, with days left and what to move to.`;
 const faq = [
   ...modelFaq,
   { q: 'Does “deprecated” mean a model has stopped working?', a: 'No. At both OpenAI and Anthropic a deprecated model still works until its shutdown or retirement date. It is a notice to migrate, not an outage.' },
@@ -47,7 +51,7 @@ const jsonLd = [
   { '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
 ];
 ---
-<Base title="AI Model Retirement Tracker: OpenAI and Claude Shutdown Dates" description="Every announced OpenAI and Anthropic model shutdown and retirement date in one calendar, with days left, the recommended replacement and a link to the vendor's own page." path="/trackers/model-retirements/" jsonLd={jsonLd}>
+<Base title="OpenAI and Claude API Shutdown Dates: Model Retirement Tracker" description={description} path="/trackers/model-retirements/" jsonLd={jsonLd}>
   <div class="wrap">
     <article class="tracker">
       <PageBand title="AI model retirement tracker" dek="When each OpenAI and Anthropic model or API feature stops working, how many days are left, and what the vendor says to move to. Read straight from the vendors’ deprecation pages." pic="model-retirements" crumbs={[['Home', '/'], ['Trackers', '/trackers/']]} fig={nextDate ? new Date(`${nextDate}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' }) : undefined} figText="is the next shutdown date">
