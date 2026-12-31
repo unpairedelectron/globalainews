@@ -34,9 +34,11 @@ Write the headline a reader would type into Google, then add the hook.
 | **Named thing + “Explained” + the real question** | India’s AI Rules Explained: What Is Already Law, and What Is Still Only Expected |
 | **The number + what it really means** | GitHub Octoverse 2026: AI Agents Now Start 40% of Pull Requests. Here’s What That Really Means |
 | **Direct question readers are asking** | Should You Give an AI Agent Your Password? |
-| **X vs Y (year)** | ChatGPT vs Claude vs Gemini vs Copilot: AI Assistants Compared (2026) |
+| **X vs Y** | ChatGPT vs Claude vs Gemini vs Copilot: AI Assistants Compared |
 | **Date guide** | EU AI Act Deadlines 2026–2028: The Date-by-Date Guide |
 | **Myth-busting** | Did AI Really Cause the Microsoft Job Cuts? What the Evidence Shows |
+
+**A year goes in a title only when the year is the subject.** "EU AI Act Deadlines 2026–2028" and "GitHub Octoverse 2026" are about those years, so the number is information. A year bolted onto an evergreen comparison — "AI Assistants Compared (2026)" — is a freshness marker, and on 1 January it becomes a staleness marker instead, on a page whose content has not changed. Five such titles were made year-free on 31 December 2026. Keep evergreen titles year-free and let `updated:` carry recency.
 
 Rules:
 - Put the main entity (company, product, law) in the first five words.

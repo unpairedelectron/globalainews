@@ -1,10 +1,10 @@
 ---
-title: "What Is MCP (Model Context Protocol)? A Plain-English Guide for 2026"
+title: "What Is MCP (Model Context Protocol)? A Plain-English Guide"
 seoTitle: "What Is MCP? Model Context Protocol Explained"
 description: "MCP lets assistants such as Claude and ChatGPT connect to tools through one open standard. The current specification is still the 28 July 2026 version."
 category: "models"
 image: "/images/articles/what-is-mcp-model-context-protocol/hero.jpg"
-imageAlt: "What Is MCP (Model Context Protocol)? A Plain-English Guide for 2026"
+imageAlt: "What Is MCP (Model Context Protocol)? A Plain-English Guide"
 tags: ["MCP", "AI agents", "Explainer"]
 date: "2026-11-19T07:30:00Z"
 updated: "2026-12-10"

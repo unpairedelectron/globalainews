@@ -1,10 +1,10 @@
 ---
-title: "ChatGPT vs Claude vs Gemini vs Copilot: AI Assistants Compared (2026)"
-seoTitle: "ChatGPT vs Claude vs Gemini vs Copilot (2026)"
+title: "ChatGPT vs Claude vs Gemini vs Copilot: AI Assistants Compared"
+seoTitle: "ChatGPT vs Claude vs Gemini vs Copilot Compared"
 description: "ChatGPT, Claude, Gemini and Copilot compared on documented workflows. Access depends on plan, age, country and programme tier, not on a shared score."
 category: "guides"
 image: "/images/articles/ai-assistants-compared/hero.jpg"
-imageAlt: "ChatGPT vs Claude vs Gemini vs Copilot: AI Assistants Compared (2026)"
+imageAlt: "ChatGPT vs Claude vs Gemini vs Copilot: AI Assistants Compared"
 tags: ["Comparison","Buyer’s guide"]
 date: "2026-10-14"
 updated: "2026-12-10"

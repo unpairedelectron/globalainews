@@ -958,3 +958,31 @@ I also re-derived every figure I introduced yesterday from first principles rath
 **Queue.** 1 January next, then 4, 7 and 10 January. Nothing new before 11 January.
 
 **Still open.** Alert #61, twenty-four days: `ANALYTICS.ga4` is an empty string. Social copy for roughly thirty articles unposted with `SITE.social.sameAs` empty. Infrastructure article blocked on IEA 403 and the GB300 page's client-side tables — re-test rather than assume, since the GB200 page serves its table to curl fine. `bhashini-explained` (10 January) runs 3,660 words against the 1,200–2,500 guidance.
+
+## 2026-12-31 newsroom run
+
+**Health.** 110 passed, 0 failed, 0 info. `host` is `cloudflare-workers`, `contentSync.sha` equals `origin/main` at `0988fe7`. PR #130 from the other session (GPU tracker hourly-price answers) merged overnight; tomorrow's article correctly 404.
+
+**Step 4b on tomorrow's article: nothing to change.** `gpu-vs-tpu-vs-npu` publishes at 07:30 on 1 January, so this was its last check. All four sources re-fetched; both NVIDIA footnotes still present verbatim, the superscript markers still on every Tensor Core row and still absent from FP32 and FP64, the whole spec table unchanged, and Microsoft, Google and Apple all re-confirmed.
+
+Because it publishes on New Year's Day I also checked it specifically for year-boundary problems. Every "2026" in it is an access date or part of the dated correction note, and there are no relative time words. Clean.
+
+**That check turned into today's maintenance: ten live articles carry 2026 in a title.** Tomorrow it is 2027. Five of them are properly date-anchored and keep the year, because the year is the subject: the December 2026 deprecation calendar, the EU AI Act 2026–2028 deadlines, GitHub Octoverse 2026, 2026 hyperscaler capex and IndiaAI compute in 2026. The other five are evergreen guides where the year is only a freshness marker, and from tomorrow it reads as a staleness marker on pages whose content has not changed:
+
+- `ai-assistants-compared` — "…AI Assistants Compared (2026)"
+- `ai-image-tools-compared` — "…What Each Tool Documents in 2026"
+- `coding-agent-benchmarks-compared` — seoTitle "(2026)"
+- `hosted-vs-open-weight-models` — "How to Choose in 2026" (content genuinely refreshed yesterday, so the title was the only stale part)
+- `what-is-mcp-model-context-protocol` — "A Plain-English Guide for 2026"
+
+All five are now **year-free rather than bumped to 2027**, so this does not become an annual chore. Slugs and URLs are untouched, so no redirect is needed, and every seoTitle is still inside 60 characters.
+
+**I nearly got the image side of this wrong.** `make-covers.mjs` never mentions the title, so I first concluded the cover art could not contain it. Then I opened `public/images/articles/hosted-vs-open-weight-models/og.jpg` and it renders the title in full, year included. The grep had been right about the wrong file: there are two image systems, and the live pages use neither of the ones I had checked by inference. Reading the deployed HTML settled it — `og:image` points at `/images/covers/<slug>-og.jpg`, which is 3D scene art with no text, and `ArticleLayout.astro` builds the alt as `Illustration for "${d.title}"` from the title at build time. The `/images/articles/<slug>/` title cards are legacy, referenced nowhere in the served page, and their generator is no longer in the repository. So no image needed regenerating. The lesson is the ordinary one: an inference from a grep is not a check, and looking at the artefact took ten seconds.
+
+**Checked for stale references to the old titles.** Only build artefacts (`dist/`, `node_modules/.astro/`) and one real file: `site/CONTENT-GUIDE.md` recommended an "X vs Y (year)" headline pattern and used this very article as its example. Renaming the article without that would have left the guide teaching the pattern I had just removed, so the row is now "X vs Y" with the year-free title, and a short rule records the reasoning: a year goes in a title only when the year is the subject; otherwise keep it out and let `updated:` carry recency. The "Date guide" row keeps its 2026–2028 example, which is a legitimate case.
+
+**One claim verified in passing.** The MCP explainer's description asserts "the current specification is still the 28 July 2026 version" — exactly the sort of statement that goes stale silently, and it sits in a description I was editing next to. `modelcontextprotocol.io/specification/latest` still redirects to `/specification/2026-07-28` and the page header reads "Version 2026-07-28 (latest)". The claim holds. A `2026-11-24` on the page is the page's own last-modified timestamp, not a newer spec version — checked rather than assumed.
+
+**Queue.** 1 January next, then 4, 7 and 10 January. Nothing new before 11 January, when the Monday/Wednesday rhythm starts.
+
+**Still open.** Alert #61, twenty-five days: `ANALYTICS.ga4` is an empty string. Social copy for roughly thirty articles unposted with `SITE.social.sameAs` empty. Infrastructure article blocked on IEA 403 and the GB300 page's client-side tables. `bhashini-explained` (10 January) runs 3,660 words against the 1,200–2,500 guidance.

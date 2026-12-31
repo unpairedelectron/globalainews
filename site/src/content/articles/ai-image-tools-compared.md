@@ -1,10 +1,10 @@
 ---
-title: "AI Image Generators Compared: What Each Tool Documents in 2026"
-seoTitle: "AI Image Generators Compared (2026)"
+title: "AI Image Generators Compared: What Each Tool Documents"
+seoTitle: "AI Image Generators Compared: What Each Documents"
 description: "Compare documented generation and editing workflows in ChatGPT Images, Adobe Firefly, Midjourney and Gemini Apps."
 category: "guides"
 image: "/images/articles/ai-image-tools-compared/hero.jpg"
-imageAlt: "AI Image Generators Compared: What Each Tool Documents in 2026"
+imageAlt: "AI Image Generators Compared: What Each Tool Documents"
 tags: ["Comparison","Buyer’s guide"]
 date: "2026-10-14"
 updated: "2026-12-02"
