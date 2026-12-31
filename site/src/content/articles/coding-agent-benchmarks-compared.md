@@ -1,6 +1,6 @@
 ---
 title: "AI Coding Agent Benchmarks Compared: How to Read SWE-bench and Friends"
-seoTitle: "AI Coding Agent Benchmarks Compared (2026)"
+seoTitle: "AI Coding Agent Benchmarks Compared"
 description: "A source-led comparison of two coding-agent benchmarks, their task designs, graders and limits."
 category: "guides"
 image: "/images/articles/coding-agent-benchmarks-compared/hero.jpg"

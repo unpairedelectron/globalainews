@@ -1,10 +1,10 @@
 ---
-title: "Hosted API vs Open-Weight Models: How to Choose in 2026"
+title: "Hosted API vs Open-Weight Models: How to Choose"
 seoTitle: "Hosted API vs Open-Weight Models: How to Choose"
 description: "Compare provider-hosted Gemini access with documented Gemma and Mistral open-weight deployment options."
 category: "guides"
 image: "/images/articles/hosted-vs-open-weight-models/hero.jpg"
-imageAlt: "Hosted API vs Open-Weight Models: How to Choose in 2026"
+imageAlt: "Hosted API vs Open-Weight Models: How to Choose"
 tags: ["Comparison","Buyer’s guide"]
 date: "2026-10-06"
 updated: "2026-12-30"
