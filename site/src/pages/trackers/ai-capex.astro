@@ -9,7 +9,7 @@ import { getArticles, articlePath, absolute } from '../../lib/articles';
 import { LICENSE, distribution, trackerBreadcrumb } from '../../lib/datasets';
 const explainer = (await getArticles()).find((a) => a.id === 'hyperscaler-capex-2026-reconciled');
 const top = [...CAPEX_TRACKER].sort((a, b) => b.max - a.max)[0];
-const lastChecked = CAPEX_TRACKER.map((r) => r.checked).sort().at(-1)!;
+const lastChecked = CAPEX_TRACKER.map((r) => r.checked).sort()[0]!; // oldest row, so the date never overstates what was re-read
 const fmt = (s: string) => new Date(`${s}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 const jsonLd = [{
   '@type': 'Dataset',
