@@ -35,8 +35,8 @@ const priceFaq = (g: GpuKey) => {
   const offers = GPU_OFFERS.filter((o) => o.gpu === g).sort((a, b) => perGpuInr(a) - perGpuInr(b));
   const portal = offers.find((o) => o.route === 'IndiaAI');
   return {
-    q: `How much does an ${name} GPU cost per hour in India?`.replace('an B200', 'a B200'),
-    a: `On demand, one ${name} costs ${list(offers.filter((o) => o !== portal).map(offerPrice))}, per GPU-hour.${portal ? ` The IndiaAI Compute Portal lists ${rs(perGpuInr(portal))} for approved projects, before any subsidy.` : ''} These are list prices before tax, checked on ${fmt(lastChecked)}.${offers.some((o) => o.provider.startsWith('Yotta')) ? ' Yotta does not say whether its price includes GST.' : ''}`,
+    q: `How much does an ${name} GPU cost per hour in India?`.replace('an B', 'a B'),
+    a: `On demand, one ${name} costs ${list(offers.filter((o) => o !== portal).map(offerPrice))}, per GPU-hour.${portal ? ` The IndiaAI Compute Portal lists ${rs(perGpuInr(portal))} for approved projects, before any subsidy.` : ''} These are list prices before tax, checked on ${fmt(lastChecked)}.${offers.some((o) => o.provider.startsWith('Yotta')) ? ' Yotta does not say whether its price includes GST.' : ''}${g === 'b300' ? ' On 31 December 2026 the portal did not let users select the B300, and E2E Networks was taking pre-bookings for a mid-January 2027 launch without publishing a price.' : ''}`,
   };
 };
 const h100Top = [...h100].sort((a, b) => perGpuInr(b) - perGpuInr(a))[0];
@@ -54,7 +54,7 @@ const jsonLd = [
   {
     '@type': 'Dataset',
     name: 'India GPU Price Tracker',
-    description: 'On-demand and long-term prices for one GPU-hour of NVIDIA H100, H200, B200, A100, RTX PRO 6000 and L40S in India: IndiaAI Compute Portal rates, Indian GPU clouds and hyperscaler India regions, each linked to the provider’s published price.',
+    description: 'On-demand and long-term prices for one GPU-hour of NVIDIA H100, H200, B200, B300, A100, RTX PRO 6000 and L40S in India: IndiaAI Compute Portal rates, Indian GPU clouds and hyperscaler India regions, each linked to the provider’s published price.',
     url: absolute('/trackers/gpu-prices/'),
     creator: { '@type': 'Organization', '@id': `${SITE.url}/#organization`, name: SITE.name, url: `${SITE.url}/` },
     license: LICENSE.url,
@@ -75,10 +75,10 @@ const calcData = GPU_OFFERS.map((o) => ({
   lt: o.term ? Math.round(perGpuInr(o, o.term.price) * 100) / 100 : null, ltSize: o.term?.gpus ?? o.gpus, ltLabel: o.term?.label ?? null,
 }));
 ---
-<Base title={`GPU Price in India per Hour: H100, H200, B200 Compared (${lastChecked.slice(0, 4)})`} description={`What one GPU-hour costs in India: IndiaAI Compute Portal rates against E2E, Yotta, AWS Mumbai and Azure, for H100, H200, B200, A100, RTX PRO 6000 and L40S. Checked ${fmt(lastChecked)}.`} path="/trackers/gpu-prices/" jsonLd={jsonLd}>
+<Base title={`GPU Price in India per Hour: H100, H200, B200 Compared (${lastChecked.slice(0, 4)})`} description={`What one GPU-hour costs in India: IndiaAI Compute Portal rates against E2E, Yotta, AWS and Azure, for H100, H200, B200, B300, A100, RTX PRO 6000 and L40S. Checked ${fmt(lastChecked)}.`} path="/trackers/gpu-prices/" jsonLd={jsonLd}>
   <div class="wrap">
     <article class="tracker">
-      <PageBand title="India GPU price tracker" dek="What one hour on an NVIDIA H100, H200, B200, A100, RTX PRO 6000 or L40S costs in India: the IndiaAI Compute Portal’s rates against Indian GPU clouds and the hyperscalers’ Indian regions. Every price links to the provider’s own published rate." pic="gpu-prices" crumbs={[['Home', '/'], ['Trackers', '/trackers/']]} fig={rs(govInr)} figText="for one H100 hour on the IndiaAI portal, for approved projects">
+      <PageBand title="India GPU price tracker" dek="What one hour on an NVIDIA H100, H200, B200, B300, A100, RTX PRO 6000 or L40S costs in India: the IndiaAI Compute Portal’s rates against Indian GPU clouds and the hyperscalers’ Indian regions. Every price links to the provider’s own published rate." pic="gpu-prices" crumbs={[['Home', '/'], ['Trackers', '/trackers/']]} fig={rs(govInr)} figText="for one H100 hour on the IndiaAI portal, for approved projects">
         <p class="meta">Last checked: {fmt(lastChecked)} · Maintained by the {SITE.desk} · <a href="/contact-us/">Report a price change</a></p>
       </PageBand>
       <div class="page wide">
@@ -105,7 +105,7 @@ const calcData = GPU_OFFERS.map((o) => ({
         <thead><tr><th>Provider</th><th>On-demand total</th><th>Longer-term total</th></tr></thead>
         <tbody><tr><td colspan="3">Turn on JavaScript to use the calculator, or use the table below.</td></tr></tbody>
       </table></div>
-      <p class="meta">GPU-hours × list price, for whole instances: AWS rents the H200 and B200 only in eights. Excludes GST, storage, networking and support. Real bills differ; ask providers for a quote before you commit.</p>
+      <p class="meta">GPU-hours × list price, for whole instances: AWS rents the H200, B200 and B300 only in eights. Excludes GST, storage, networking and support. Real bills differ; ask providers for a quote before you commit.</p>
 
       <h2 id="prices">All prices and their sources</h2>
       <div class="rt-filter gpu-filter" role="group" aria-label="Choose a GPU" hidden>
