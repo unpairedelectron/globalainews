@@ -50,7 +50,7 @@ Title: **What it costs to run a 70B model yourself in India: about ₹2.9 lakh a
 
 ## 3. Reddit r/OpenAI: which of your models stop working in January (post before 6 January)
 
-*Rewritten 23 December 2026 around the new checker and calendar feed. Post only once both are live. Check the subreddit's self-promotion rules first.*
+*Rewritten 23 December 2026 around the new checker and calendar feed. Dates re-read on both vendors' pages on 31 December: all correct, gpt-image-2 added. Best on Monday 4 January, evening in India. Check the subreddit's self-promotion rules first.*
 
 Title: **GPT-4o and GPT-4.1 leave the API on 14 Jan, tts-1 on 6 Jan. I made a free checker: paste your code, see what breaks**
 
@@ -65,6 +65,7 @@ Title: **GPT-4o and GPT-4.1 leave the API on 14 Jan, tts-1 on 6 Jan. I made a fr
 > - 14 Jan: gpt-4o, gpt-4o-mini, gpt-4.1, gpt-4.1-mini
 > - 20 Jan: gpt-realtime, gpt-audio, gpt-4o-realtime/audio (and minis)
 > - 22 Jan: claude-opus-4-5
+> - 10 Feb: gpt-image-2
 > - 26 Feb: whisper-1 and the gpt-4o transcribe models
 >
 > https://www.globalainews.in/trackers/model-retirements/#check
@@ -127,19 +128,25 @@ Title: **PSA: OpenAI's "recommended replacement" for a deprecated model is somet
 
 **If asked "why should I trust your table":** every row links to the vendor page it came from, and the CSV carries the same source column. We re-read both vendors' deprecation pages every Monday and correct what has moved.
 
-## 7. LinkedIn (your personal profile): which AI rules actually bind you in India
+## 7. LinkedIn (your personal profile): the government is asking how to regulate AI
 
-*Drafted 23 December 2026. Post only once the new India AI tracker is live. Good for early January.*
+*Rewritten 31 December 2026: MeitY's paper came out on 24 December, so the 23 December version is out of date. Read against the official PDF and the MyGov page. Best on Wednesday 6 January. Do not post after 31 January, when comments close.*
 
-> Which AI rules do you actually have to follow in India today? Fewer than most people think, and one big date is coming.
+> The Indian government is asking how AI should be regulated, and anyone can answer until 31 January.
 >
-> In force: the deepfake rules (IT Rules amendment, since 20 February 2026). They cover platforms and tools that make or share synthetic audio, images or video.
+> MeitY's consultation paper came out on 24 December. It is 20 pages long and ends with 26 questions. Three that matter if you build with AI:
 >
-> Coming on 13 May 2027: the main duties under the DPDP Act. It isn't an AI law, but it applies to any AI product that processes personal data.
+> • If you fine-tune or rebrand someone else's model, when do you become responsible for it? (Question 8)
+> • When an AI agent makes a payment or gives consent, who is accountable? (Question 9)
+> • Does India need a dedicated AI law, or are changes to existing laws enough? (Question 6)
 >
-> Not law: the India AI Governance Guidelines (voluntary) and the plan for a single copyright licence for AI training (a proposal).
+> The paper isn't law, and it doesn't choose an answer. What already applies is the deepfake rules, in force since 20 February 2026. The main data protection duties follow on 13 May 2027.
 >
-> We keep the list up to date, with the official source for each: https://www.globalainews.in/trackers/india-ai/
+> To respond, email ai.regulation@meity.gov.in or use the MyGov portal, and say which question you're answering.
+>
+> We've explained the questions in plain language, with links to the official paper: https://www.globalainews.in/article/india-ai-consultation-paper-what-is-law/
+>
+> Which question would you answer first?
 
 ## 8. Reddit r/ClaudeAI or r/LocalLLaMA: the parameter your code still sends was removed
 
