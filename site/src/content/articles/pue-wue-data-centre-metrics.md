@@ -1,7 +1,7 @@
 ---
 title: "PUE and WUE: Two Numbers Data Centres Report, and Why They Don't Compare"
 seoTitle: "PUE vs WUE: Data Centre Efficiency Explained"
-description: "Amazon calls its water-efficiency table an apples-to-apples comparison. Google's row in it is eleven times every rival's and is the only estimated one. Here is how to read these metrics."
+description: "Amazon calls its water-efficiency table an apples-to-apples comparison. Google's row is eleven times Amazon's, nine times Meta's, and the only estimated one."
 category: "infrastructure"
 image: "/images/articles/pue-wue-data-centre-metrics/hero.jpg"
 imageAlt: "PUE and WUE: Two Numbers Data Centres Report, and Why They Don't Compare"
