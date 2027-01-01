@@ -10,7 +10,7 @@ date: "2026-12-14T07:30:00Z"
 updated: "2026-12-15"
 takeaways:
   - "Amazon Ergo is a mixture-of-experts model with \"1.1 trillion parameters in total\" using \"only 55 billion of them for each token\", a 1M-token context window and 128K maximum output."
-  - "The licence grants rights to \"use, run, deploy, copy, fine-tune or otherwise modify, merge, publish, distribute, sublicense, and/or sell\" — wording close to MIT, and the opposite of the restrictions other labs added this year."
+  - "The licence grants rights to \"use, run, deploy, copy, fine-tune or otherwise modify, merge, publish, distribute, sublicense, and/or sell\" — wording close to MIT, and the opposite of the restrictions other labs added during 2026."
   - "There is no distillation ban. The only training-related prohibition is on attempting to \"reverse engineer or reconstruct the data used to train Amazon Ergo\"."
   - "The commercial gate is aimed at competitors, not builders: a separate agreement is needed only above US$20,000,000 revenue and only for a \"Model as a Service business\", with explicit carve-outs for internal use and for powering your own product."
   - "It is still not open source: a custom licence with an Acceptable Use Policy attached, which states Ergo \"is not intended, designed, or validated for any use classified as high-risk under Article 6 of the EU AI Act\"."

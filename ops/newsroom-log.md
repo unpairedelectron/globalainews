@@ -986,3 +986,27 @@ All five are now **year-free rather than bumped to 2027**, so this does not beco
 **Queue.** 1 January next, then 4, 7 and 10 January. Nothing new before 11 January, when the Monday/Wednesday rhythm starts.
 
 **Still open.** Alert #61, twenty-five days: `ANALYTICS.ga4` is an empty string. Social copy for roughly thirty articles unposted with `SITE.social.sameAs` empty. Infrastructure article blocked on IEA 403 and the GB300 page's client-side tables. `bhashini-explained` (10 January) runs 3,660 words against the 1,200–2,500 guidance.
+
+## 2027-01-01 newsroom run
+
+**Health.** 110 passed, 0 failed, 0 info. `host` is `cloudflare-workers`, `contentSync.sha` equals `origin/main` at `f108957`. Today's article correctly 404 at 03:42, due 07:30. One overnight commit from another session, #135, adding an AJEYA game privacy policy page and a footer link — a legal page, so left alone.
+
+**Publishing today.** `gpu-vs-tpu-vs-npu` at 07:30, the piece whose sparsity footnote took three days to get right.
+
+**Step 4b on the 4 January article found an overstatement in its meta description.** `pue-wue-data-centre-metrics` rests on Amazon's four-company water-efficiency table, and all twenty claims across its four sources re-verified, the PIB PDF included. Pulling Amazon's table as real cells gives 2025 figures of Amazon 0.12, Meta 0.14, Microsoft 0.27 and Google 1.32, with only Google's row asterisked: "Google figures are estimated by Koomey Analytics based on company-reported data."
+
+So Google's row is 11.0 times Amazon's, 9.4 times Meta's and **4.9 times Microsoft's**. The body says exactly that — "eleven times Amazon's, and about nine times Meta's" — and the takeaway is correctly scoped to Amazon too. But the description claimed Google's row was "eleven times **every rival's**", which is true of one rival out of three. Corrected to name Amazon and Meta and drop the universal claim. That text is what search results and shared links show, so it was the worst place in the article to be loose. 157 characters, inside the 110–200 rule.
+
+The methodology's own arithmetic also re-checked and holds: 1 − 0.09/0.56 = 84% and 1 − 0.09/0.54 = 83%, the two baselines being the 1.56 and 1.54 industry averages Google publishes on different pages.
+
+**Year rollover: what I checked, and what was already fine.** First run of 2027, so I swept for things that go stale silently at midnight rather than waiting to be told.
+
+The footer is `new Date().getFullYear()`, so it rolled over by itself. Every hardcoded "2026" in layouts and components turned out to be a correct label for 2026 data — the capex chart really is 2026 capital-spending guidance, the India tracker figure really is June 2026 shared capacity, and `ModelCheck`'s note that the table starts on 30 November 2026 is still true. Nothing to change, which is worth writing down so next January does not re-investigate it.
+
+**One real break, in a live article.** A sweep of every published article for relative-year phrasing found `amazon-ergo-open-weights-licence`, published 14 December, whose takeaway read "the opposite of the restrictions other labs added **this year**". Written in December that meant 2026; read today it means 2027. Changed to "during 2026". No `updated:` bump and no `## Update` note — the meaning is unchanged and the date would be a manufactured freshness signal, the same call made on 25, 29 and 30 December. The only other hit, `anthropic-ai-rd-risk-uncertain`'s "the shape of the next year", is a rolling phrase that is correct from any reading date and was left alone.
+
+**Runbook updated** so this is caught before a rollover rather than after: Step 4b rule 4 now says that "this year" breaks on 1 January in articles that are *already live*, gives the sweep to run on the first run of each year, says to fix the wording without touching `updated:`, and notes that rolling phrases like "the next year" are fine.
+
+**Queue.** 4 January next, then 7 and 10 January. Nothing new before 11 January, when the Monday/Wednesday rhythm starts — that is a week on Monday.
+
+**Still open.** Alert #61, twenty-six days: `ANALYTICS.ga4` is an empty string. Social copy for roughly thirty articles unposted with `SITE.social.sameAs` empty. Infrastructure article blocked on IEA 403 and the GB300 page's client-side tables. `bhashini-explained` (10 January) runs 3,660 words against the 1,200–2,500 guidance. And a cosmetic one recorded so it is not rediscovered: `ai-image-tools-compared`'s seoTitle is 49 characters, one over the threshold at which `ArticleLayout` appends the site name, so that page serves without the brand suffix.
