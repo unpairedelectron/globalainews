@@ -9,7 +9,7 @@
 // - USD prices are converted to rupees on the page with FX below, and are
 //   always shown as approximate. Never mix in another exchange rate.
 
-export type GpuKey = 'h100' | 'h200' | 'b200' | 'a100-80' | 'rtx-pro-6000' | 'l40s';
+export type GpuKey = 'h100' | 'h200' | 'b200' | 'b300' | 'a100-80' | 'rtx-pro-6000' | 'l40s';
 export type Route = 'IndiaAI' | 'Indian cloud' | 'Hyperscaler (India region)';
 
 export interface GpuOffer {
@@ -35,6 +35,8 @@ export const GPUS: Record<GpuKey, { name: string; gb: number; blurb: string }> =
   h100: { name: 'NVIDIA H100', gb: 80, blurb: 'The workhorse for training and serving large models; 80 GB (SXM) or 94 GB (NVL).' },
   h200: { name: 'NVIDIA H200', gb: 141, blurb: 'H100 with 141 GB of faster memory; fits bigger models per GPU.' },
   b200: { name: 'NVIDIA B200', gb: 180, blurb: 'Blackwell generation; the newest GPU most Indian providers list.' },
+  // AWS lists 2,144 GB for eight (268 GB each); E2E’s B300 page gives 288 GB. The lower figure keeps the planner on the safe side.
+  b300: { name: 'NVIDIA B300', gb: 268, blurb: 'Blackwell Ultra; the largest memory here, at 268 GB per GPU as AWS lists it.' },
   'a100-80': { name: 'NVIDIA A100 80 GB', gb: 80, blurb: 'Previous generation; still common for fine-tuning and inference.' },
   'rtx-pro-6000': { name: 'NVIDIA RTX PRO 6000', gb: 96, blurb: '96 GB Blackwell card for inference and graphics; double the L40S’s memory.' },
   l40s: { name: 'NVIDIA L40S', gb: 48, blurb: '48 GB inference and graphics card; the cheapest serious option for serving models.' },
@@ -82,6 +84,10 @@ export const GPU_OFFERS: GpuOffer[] = [
   { gpu: 'b200', provider: 'IndiaAI Compute Portal', route: 'IndiaAI', product: 'B200SXM.1x', variant: 'B200 SXM', gpus: 1, price: 290.7, currency: 'INR', term: { label: '12-month reserved', price: 251.1 }, notes: 'On 29 December 2026 the portal’s calculator listed this rate but did not let users select the GPU; it does not say why. Eligible projects only; before subsidy; GST extra.', source: INDIAAI, checked: C },
   { gpu: 'b200', provider: 'E2E Networks', route: 'Indian cloud', product: 'B200', variant: 'B200 180 GB', gpus: 1, price: 759.05, currency: 'INR', term: { label: 'Committed (3+ months)', price: 683.05 }, notes: 'GST extra.', source: E2E, checked: C },
   { gpu: 'b200', provider: 'AWS', route: 'Hyperscaler (India region)', product: 'p6-b200.48xlarge', variant: 'B200', gpus: 8, price: 160.64525, currency: 'USD', region: 'Mumbai (ap-south-1)', notes: 'Sold as an 8-GPU instance only. Linux, on-demand. Taxes extra.', source: AWS, checked: C },
+
+  // ---- B300 ----
+  { gpu: 'b300', provider: 'IndiaAI Compute Portal', route: 'IndiaAI', product: 'B300SXM.1x', variant: 'B300 SXM', gpus: 1, price: 351, currency: 'INR', term: { label: '12-month reserved', price: 319.5 }, notes: 'When we checked on 31 December 2026, the portal’s calculator listed this rate but did not let users select the GPU; it does not say why. Eligible projects only; before subsidy; GST extra.', source: INDIAAI, checked: '2026-12-31' },
+  { gpu: 'b300', provider: 'AWS', route: 'Hyperscaler (India region)', product: 'p6-b300.48xlarge', variant: 'B300', gpus: 8, price: 200.80656, currency: 'USD', region: 'Hyderabad (ap-south-2)', notes: 'Sold as an 8-GPU instance only. Not in AWS’s Mumbai price list. Linux, on-demand. Taxes extra.', source: { label: 'AWS EC2 price list, Asia Pacific (Hyderabad), published 29 Dec 2026', url: 'https://aws.amazon.com/ec2/pricing/on-demand/' }, checked: '2026-12-31' },
 
   // ---- A100 80 GB ----
   { gpu: 'a100-80', provider: 'IndiaAI Compute Portal', route: 'IndiaAI', product: 'A100.80GB.1x', variant: 'A100 80 GB', gpus: 1, price: 135.9, currency: 'INR', term: { label: '12-month reserved', price: 81.0 }, notes: 'Eligible projects only; before subsidy; GST extra.', source: INDIAAI, checked: C },
