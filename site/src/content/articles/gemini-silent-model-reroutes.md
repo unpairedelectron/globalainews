@@ -7,12 +7,12 @@ image: "/images/articles/gemini-silent-model-reroutes/hero.jpg"
 imageAlt: "Google Doesn't Fail Deprecated Model Calls. It Reroutes Them — Into Breaking Changes"
 tags: ["Gemini", "Deprecations", "API", "Pricing"]
 date: "2026-12-10T07:30:00Z"
-updated: "2026-12-23"
+updated: "2027-01-01"
 takeaways:
   - "OpenAI and Anthropic fail requests to retired models. Google reroutes them: from 1 December 2026, calls to gemini-2.5-pro \"automatically route to gemini-3.8-flash and be billed at Gemini 3.8 Flash rates\"."
   - "The reroute is not a drop-in. Google's own notice lists breaking changes: function calling and thought_signature validation, thinking_level replacing thinking_budget, and removed sampling parameters and prefilled model turns."
   - "Both reroutes move you down a tier — Pro to Flash, and Flash to Flash-Lite."
-  - "Gemini 4 Carbon and Argon introductory pricing ended on 30 November. Input went from $2.00 to $4.00 and output from $10.00 to $20.00 per million tokens. Gemini 3.8 Flash doubles on 1 January 2027."
+  - "Gemini 4 Carbon and Argon introductory pricing ended on 30 November. Input went from $2.00 to $4.00 and output from $10.00 to $20.00 per million tokens. Gemini 3.8 Flash doubled on 1 January 2027."
   - "Access to the 2.5 models is now restricted to \"users who have actively used them in the past\"."
 ---
 ## The bottom line
@@ -66,7 +66,7 @@ Compare that with the 2.5 notices, which instead carry a list of breaking change
 
 ## What it costs
 
-Two separate price events. The change itself is recorded in Google's API changelog; the current rates are on the pricing page. Both were re-read on 10 December 2026.
+Two separate price events. The change itself is recorded in Google's API changelog; the current rates are on the pricing page. Both were re-read on 10 December 2026, and the pricing page again on 1 January 2027.
 
 **Gemini 4 Carbon and Gemini 4 Argon introductory pricing has ended.** Google's changelog states that the introductory period "ended on November 30, 2026" and that "Standard paid-tier rates are now $4.00 per 1M input tokens, $20.00 per 1M output tokens (including thinking tokens), and $0.20 per 1M cached input tokens". Per million tokens: [1][2]
 
@@ -80,9 +80,9 @@ Argon itself is now gone as a separate model. Since 15 December, requests to `ge
 
 A doubling, on both models, on the same day. And on Carbon the billing base is wide: "Every token the model processes is counted and billed, including thinking tokens and internal tool system instructions and function declarations when using grounding." [1] Neither model is on the free tier.
 
-**Gemini 3.8 Flash — the destination of the 2.5 Pro reroute — doubles on 1 January 2027**, from $0.75 to $1.50 input and $3.75 to $7.50 output. [1] So the reroute lands you on introductory pricing that expires in a month.
+**Gemini 3.8 Flash — the destination of the 2.5 Pro reroute — doubled on 1 January 2027**, from $0.75 to $1.50 input and $3.75 to $7.50 output. [1] So traffic rerouted in December had one month at the introductory price.
 
-On the reroutes themselves, the immediate effect is cheaper rather than dearer. Gemini 2.5 Pro was $1.25 input and $10.00 output for prompts up to 200k tokens; 3.8 Flash is $0.75 and $3.75 through the end of December. [1] For the 2.5 Flash reroute, text input and output are unchanged at $0.30 and $2.50, and audio input actually falls from $1.00 to $0.30. [1]
+On the reroutes themselves, the effect in December was cheaper rather than dearer. Gemini 2.5 Pro was $1.25 input and $10.00 output for prompts up to 200k tokens; 3.8 Flash was $0.75 and $3.75 until 31 December. Since 1 January it is $1.50 and $7.50, so input now costs more than it did on 2.5 Pro and output still costs less. [1] For the 2.5 Flash reroute, text input and output are unchanged at $0.30 and $2.50, and audio input actually falls from $1.00 to $0.30. [1]
 
 **Do not read "cheaper" as "fine".** You did not choose a cheaper model; you were moved to one, and a lower tier at a lower price is the expected shape of a quality reduction. Check your own evaluations before you accept the saving. You can work the numbers for your own volumes with our [token cost calculator](/tools/token-cost-calculator/).
 
@@ -131,11 +131,11 @@ Not for the 2.5 models. Google's notices list breaking changes: function calling
 
 ### Did Gemini prices go up on 1 December?
 
-For Gemini 4 Carbon and Argon, yes: introductory pricing ended, taking input from $2.00 to $4.00 and output from $10.00 to $20.00 per million tokens. Gemini 3.8 Flash doubles on 1 January 2027. [1]
+For Gemini 4 Carbon and Argon, yes: introductory pricing ended, taking input from $2.00 to $4.00 and output from $10.00 to $20.00 per million tokens. Gemini 3.8 Flash followed on 1 January 2027, from $0.75 to $1.50 input and $3.75 to $7.50 output. [1]
 
 ### Will the reroute make my bill bigger or smaller?
 
-Initially smaller for both 2.5 reroutes, on the published rates. [1] But you are on a lower model tier than you chose, and 3.8 Flash's introductory pricing ends on 1 January 2027, so a saving now is not a saving to budget on.
+It was smaller for both reroutes in December, on the published rates. Since 1 January 2027, the 2.5 Pro reroute costs more for input ($1.50 against $1.25 per million tokens) and less for output ($7.50 against $10.00), for prompts up to 200k tokens, so the answer depends on your mix. [1] Either way, you are on a lower model tier than you chose.
 
 ### Can I keep using Gemini 2.5?
 

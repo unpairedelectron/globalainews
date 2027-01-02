@@ -43,7 +43,7 @@ const CARDS = [
   { path: '/trackers/gpu-prices/', kick: 'India GPU price tracker', title: 'What one H100 hour costs in India', rows: gpuRows,
     foot: `Per GPU-hour, list prices before GST, checked ${fmtDate(latest(GPU_OFFERS))}.<br>IndiaAI rate is for approved projects only. ≈ converted from US$.`, data: true },
   { path: '/trackers/ai-capex/', kick: 'Big Tech AI capex tracker', title: '2026 capital-spending guidance', rows: capexRows,
-    foot: `Company guidance for 2026, US dollars, checked ${fmtDate(latest(CAPEX_TRACKER))}.<br>Bases differ by company; not AI-only figures.`, data: true },
+    foot: `Company guidance for 2026, US dollars, checked ${fmtDate(CAPEX_TRACKER.map((r) => r.checked).sort()[0])}.<br>Bases differ by company; not AI-only figures.`, data: true },
   { path: '/trackers/india-ai/', kick: 'India AI tracker', title: 'IndiaAI GPU figures, stage by stage', rows: stageRows, pad: 330,
     foot: 'Different stages of the same programme, per PIB releases.<br>Not additive. Plus rules in force vs draft and Indian AI models.', data: true },
 
