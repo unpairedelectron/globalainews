@@ -6,6 +6,7 @@ import RetirementTable from '../../components/RetirementTable.astro';
 import ModelCheck from '../../components/ModelCheck.astro';
 import EmbedCode from '../../components/EmbedCode.astro';
 import { RETIREMENTS, SOURCES, NOTICE_POLICY } from '../../data/retirements';
+import { FOUNDRY, FOUNDRY_DATES } from '../../data/foundry-dates';
 import { getArticles, articlePath, absolute } from '../../lib/articles';
 import { LICENSE, distribution, trackerBreadcrumb } from '../../lib/datasets';
 const feed = `${SITE.url.replace(/^https?:/, 'webcal:')}/datasets/model-retirements.ics`;
@@ -38,8 +39,21 @@ const modelFaq = ASKED.flatMap((id) => {
 const soon = upcoming.filter((r) => r.kind === 'model').flatMap((r) => r.what.map((id) => ({ id, date: r.date })));
 const headline = ['gpt-4o', 'tts-1', 'claude-opus-4-5', 'whisper-1', 'gpt-5.1'].flatMap((id) => soon.find((s) => s.id === id) ?? []).slice(0, 3);
 const description = `${headline.map((s) => `${s.id}: ${fmt(s.date)}`).join('. ')}${headline.length ? '. ' : ''}Every announced OpenAI and Claude API shutdown date, with days left and what to move to.`;
+// OpenAI's date beside Microsoft's. OpenAI dates come from the tracker data, so the two tables cannot disagree.
+const azure = FOUNDRY_DATES.map((f) => {
+  const openai = f.openai ?? dated.find((r) => r.vendor === 'OpenAI' && r.what.includes(f.id))?.date;
+  if (!openai) throw new Error(`No OpenAI shutdown date for ${f.id} in retirements.ts. If its row was removed as old, set "openai" on it in foundry-dates.ts.`);
+  return { ...f, openai, gap: Math.round((Date.parse(f.foundry) - Date.parse(openai)) / 864e5) };
+});
+const az = (id: string) => azure.find((f) => f.id === id)!;
+const azureFaq = {
+  q: 'When does gpt-4o retire on Azure?',
+  a: `It depends on the version. Microsoft’s schedule gives ${fmt(az('gpt-4o-2024-05-13').foundry)} for gpt-4o version 2024-05-13, and ${fmt(az('gpt-4o-2024-08-06').foundry)} for versions 2024-08-06 and 2024-11-20 and for gpt-4o-mini. OpenAI’s own API ends gpt-4o and gpt-4o-mini on ${fmt(az('gpt-4o-2024-08-06').openai)}. Checked on ${fmt(FOUNDRY.checked)}.`,
+};
 const faq = [
-  ...modelFaq,
+  ...modelFaq.slice(0, 2),
+  azureFaq,
+  ...modelFaq.slice(2),
   { q: 'Does “deprecated” mean a model has stopped working?', a: 'No. At both OpenAI and Anthropic a deprecated model still works until its shutdown or retirement date. It is a notice to migrate, not an outage.' },
   { q: 'Does pinning the undated model alias protect me?', a: 'No. Anthropic states that retiring claude-sonnet-4-5-20250929 also retires the undated claude-sonnet-4-5 ID. An alias hides which version you are on; it does not extend its life.' },
   { q: 'Do fine-tuned models outlive their base model?', a: 'No. OpenAI says fine-tuned versions follow the same shutdown schedule as their underlying base models.' },
@@ -73,18 +87,20 @@ const jsonLd = [
       <p class="meta">Free data: <a href="/datasets/model-retirements.csv" download>download CSV</a> · <a href="/datasets/model-retirements.json">JSON</a> · <a href="/datasets/">all open datasets</a> (CC BY 4.0)</p>
       <h2>These dates are first-party only</h2>
       <div class="prose">
-        <p>Everything above is the date on <strong>OpenAI's and Anthropic's own pages</strong>, which govern their own endpoints. If you call a model through Amazon Bedrock, Microsoft Foundry or Google Cloud, a different page governs and the date can differ by months.</p>
+        <p>Everything above is the date on <strong>OpenAI's and Anthropic's own pages</strong>, which govern their own endpoints. If you call a model through Amazon Bedrock, Microsoft Foundry or Google Cloud, a different page governs and the date can differ by months. <a href="#azure">See the Azure dates</a>.</p>
         <p>Amazon says so in a note box: &ldquo;Model lifecycle dates are specific to Amazon Bedrock and may differ from dates published by model providers&hellip; For Amazon Bedrock usage, only the dates on the model card apply.&rdquo; Anthropic scopes its own table the same way, noting that partner-operated platforms &ldquo;set their own retirement schedules, so a model&rsquo;s lifecycle status and dates can differ&rdquo;.</p>
-        <p>The gap is real and it is not a constant you can apply. Checked on 13 December 2026:</p>
+      </div>
+
+      <h2 id="azure">When do OpenAI models retire on Azure?</h2>
+      <div class="prose">
+        <p>Often later than on OpenAI’s own API, but not always. Microsoft sets its own date for each model <em>version</em>, so two gpt-4o deployments can end three months apart. Checked on {fmt(FOUNDRY.checked)}:</p>
         <table>
-          <thead><tr><th>Model version</th><th>OpenAI&rsquo;s own API</th><th>Microsoft Foundry</th></tr></thead>
-          <tbody>
-            <tr><td><code>gpt-4o</code> 2024-08-06</td><td>14 Jan 2027</td><td><strong>14 Apr 2027</strong></td></tr>
-            <tr><td><code>gpt-4o-mini</code> 2024-07-18</td><td>14 Jan 2027</td><td><strong>14 Apr 2027</strong></td></tr>
-            <tr><td><code>gpt-4o-transcribe</code> 2025-03-20</td><td>26 Feb 2027</td><td>26 Feb 2027</td></tr>
-          </tbody>
+          <thead><tr><th>Model version</th><th>OpenAI’s own API</th><th>Azure (Microsoft Foundry)</th><th>Extra time on Azure</th></tr></thead>
+          <tbody>{azure.map((f) => (
+            <tr><td><code>{f.model}</code> {f.version}</td><td>{fmt(f.openai)}</td><td><strong>{fmt(f.foundry)}</strong></td><td>{f.gap > 0 ? `${f.gap} days` : 'None'}</td></tr>
+          ))}</tbody>
         </table>
-        <p>Two versions move three months later on Foundry; a third lands on the same day. So record the <strong>platform</strong> next to each model ID, not just the vendor, and check that platform&rsquo;s own page. Sources: <a href="https://learn.microsoft.com/en-us/azure/ai-foundry/concepts/model-lifecycle-retirement" rel="noopener">Microsoft Foundry retirements</a>, <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle.html" rel="noopener">Amazon Bedrock model lifecycle</a>.</p>
+        <p>Look up the version in your Azure deployment, not just the model name. Microsoft says Global Standard and Data Zone Standard deployments of gpt-4o 2024-05-13 upgrade to gpt-5.1 automatically at retirement, and that provisioned deployments do not. Some Regional Standard deployments have already been retired. Microsoft can also extend a model’s date, so check before you plan around one. Fine-tuned models follow a separate schedule. Sources: <a href={FOUNDRY.schedule.url} rel="noopener">{FOUNDRY.schedule.label}</a>, <a href={FOUNDRY.policy.url} rel="noopener">{FOUNDRY.policy.label}</a>, <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle.html" rel="noopener">Amazon Bedrock model lifecycle</a>.</p>
       </div>
 
       <h2>How much notice you get</h2>
