@@ -1010,3 +1010,23 @@ The footer is `new Date().getFullYear()`, so it rolled over by itself. Every har
 **Queue.** 4 January next, then 7 and 10 January. Nothing new before 11 January, when the Monday/Wednesday rhythm starts — that is a week on Monday.
 
 **Still open.** Alert #61, twenty-six days: `ANALYTICS.ga4` is an empty string. Social copy for roughly thirty articles unposted with `SITE.social.sameAs` empty. Infrastructure article blocked on IEA 403 and the GB300 page's client-side tables. `bhashini-explained` (10 January) runs 3,660 words against the 1,200–2,500 guidance. And a cosmetic one recorded so it is not rediscovered: `ai-image-tools-compared`'s seoTitle is 49 characters, one over the threshold at which `ArticleLayout` appends the site name, so that page serves without the brand suffix.
+
+## 2027-01-02 newsroom run
+
+**Health.** 110 passed, 0 failed, 0 info. `host` is `cloudflare-workers`, `contentSync.sha` equals `origin/main` at `a12932b`. Yesterday's article is live and the 4 January article correctly 404.
+
+**Yesterday's publication checked, not assumed.** `gpu-vs-tpu-vs-npu` returns 200 and the live page carries every correction made to it: the dense-equivalent column, 125x, 9,000x, and NVIDIA's sparsity footnote quoted in full. The two remaining mentions of 18,000x are the deliberate ones in the correction note.
+
+**Overnight from other sessions:** #138 added an AJEYA terms-of-service page (a legal page, left alone), and another session improved `ops/outreach/2026-12-recovery.md` — item 3 gained the 10 February `gpt-image-2` date and item 7 was rewritten around MeitY's 24 December consultation paper. Both changes check out against our own tracker. My item 8 is untouched. The runbook is still at the version I committed yesterday.
+
+**Step 4b on the 4 January article: nothing to change.** `pue-wue-data-centre-metrics` re-verified in full. All four sources re-fetched including the PIB PDF, every quotation and figure re-confirmed, and Amazon's table still reads Amazon 0.12, Microsoft 0.27, Meta 0.14 and Google 1.32 with only Google's row asterisked as a Koomey Analytics estimate. Yesterday's correction to the meta description stands.
+
+**Saturday roundup written:** `ops/outreach/weekly/2027-01-02.md`, the second one. Six stories, one line of take each, email and WhatsApp blocks, sourcing notes marked not to paste.
+
+I led with the January shutdown calendar rather than with the week's articles, because it is the only item with a clock on it: `tts-1` goes on 6 January, four days from writing, then `gpt-4o` and `gpt-4.1` on the 14th, the realtime and audio family on the 20th and `claude-opus-4-5` on the 22nd. The take makes the practical point that came out of last Monday's tracker work — the snapshot IDs share the alias's date, so pinning `gpt-4o-2024-08-06` buys nothing. The other five are the citation-rot piece, the GPU/TPU/NPU piece and its sparsity footnote, the Anthropic parameter removal, MeitY's consultation, and Mistral's new memory figure.
+
+**One deadline verified at source rather than inherited.** The roundup tells readers MeitY's comments close on 31 January. That date reached me through another session's outreach rewrite and our own published article, both of which are reasonable, but it is a hard deadline going out as copy under the owner's name, so I checked the primary source myself: MyGov's consultation page reads "24/12/2026 to 31/01/2027" and "Timeline 24th December 2026 Start Date 31st January 2027 End Date", with submissions to `ai.regulation@meity.gov.in`. Confirmed. A literal search for "31 January" missed it because the page writes "31st January" — the eleventh instance of the quotation false-positive pattern, this time an ordinal suffix.
+
+**Queue.** 4 January next, then 7 and 10 January. Nothing new before 11 January, when the Monday/Wednesday rhythm starts.
+
+**Still open.** Alert #61, twenty-seven days: `ANALYTICS.ga4` is an empty string, so none of this week's outreach can be measured even if the owner sends it. Social copy for roughly thirty articles unposted with `SITE.social.sameAs` empty. Infrastructure article blocked on IEA 403 and the GB300 page's client-side tables. `bhashini-explained` (10 January) runs 3,660 words against the 1,200–2,500 guidance, and its Step 4b pass is a week away.
